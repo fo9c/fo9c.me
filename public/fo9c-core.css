@@ -507,9 +507,9 @@ a { color: inherit; }
 }
 
 .seam-dark-room > .ambient-type-wall {
-  height: calc(clamp(420px, 56vh, 540px) - 44px);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 36%, #000 72%, #000 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.35) 36%, #000 72%, #000 100%);
+  height: calc(clamp(420px, 56vh, 540px) - 104px);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.36) 24%, #000 58%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.36) 24%, #000 58%, #000 100%);
 }
 
 .ambient-wall-base,
@@ -553,98 +553,26 @@ a { color: inherit; }
 }
 
 /* =========================================================
-   4. SHARED FOOTER — 5 EDITORIAL / ARCHITECTURAL SCHEMES (E, F, J, K, L)
-   Built around `fo9c.us&alstarg.3a`, dark-room monochrome + emerald
+   4. SHARED FOOTER — VERTICAL PLUMB SPINE SIGNATURE
+   Built around `fo9c.us & alstarg.3a`, dark-room monochrome + emerald
    ========================================================= */
 .finale-room {
   position: relative;
   z-index: 10;
   background: var(--dark-room);
   color: #F4F2EE;
-  padding: 52px clamp(24px, 5vw, 68px) 52px;
+  padding: clamp(56px, 8vh, 92px) clamp(24px, 5vw, 68px) 48px;
   overflow: hidden;
-}
-
-/* Preview Scheme Switcher */
-.footer-scheme-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-bottom: 24px;
-  margin-bottom: 44px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.footer-scheme-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: rgba(244, 242, 238, 0.44);
-  white-space: nowrap;
-}
-
-.footer-scheme-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  flex-wrap: wrap;
-}
-
-.footer-scheme-tab {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: rgba(244, 242, 238, 0.56);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  line-height: 1;
-  padding: 8px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.16s ease, background 0.16s ease;
-}
-
-.footer-scheme-tab:hover {
-  color: #F4F2EE;
-}
-
-.footer-scheme-tab.is-active {
-  background: rgba(244, 242, 238, 0.12);
-  color: #FFFFFF;
 }
 
 .finale-room button:focus-visible,
 .finale-room a:focus-visible {
   outline: 2px solid var(--green);
-  outline-offset: 3px;
+  outline-offset: 4px;
   border-radius: 2px;
 }
 
-.ft-pane {
-  display: none;
-}
-
-.ft-pane.is-active,
-.finale-room[data-footer-scheme="e"] .ft-pane[data-pane="e"],
-.finale-room[data-footer-scheme="f"] .ft-pane[data-pane="f"],
-.finale-room[data-footer-scheme="j"] .ft-pane[data-pane="j"],
-.finale-room[data-footer-scheme="k"] .ft-pane[data-pane="k"],
-.finale-room[data-footer-scheme="l"] .ft-pane[data-pane="l"] {
-  display: block;
-}
-
 /* Shared Editorial Tokens */
-.ft-amp {
-  color: var(--green);
-}
-
 .ft-muted {
   color: rgba(244, 242, 238, 0.44);
 }
@@ -652,6 +580,13 @@ a { color: inherit; }
 .ft-tabular {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.ft-inline-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .ft-link,
@@ -678,660 +613,253 @@ a { color: inherit; }
   color: var(--green);
 }
 
-.ft-glyph-cell {
+.ft-email {
+  position: relative;
   display: inline-block;
-}
-
-.ft-glyph-cell.is-glyph {
-  color: var(--green);
-}
-
-.ft-glyph-cell.is-fading {
-  opacity: 0.42;
-}
-
-.ft-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: rgba(244, 242, 238, 0.38);
-  margin-bottom: 12px;
-}
-
-/* ---------------------------------------------------------
-   SCHEME E: 双极张力轴 (Bilateral Axis)
-   --------------------------------------------------------- */
-.ft-e-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  flex-wrap: wrap;
-  margin-bottom: 56px;
-}
-
-.ft-e-lead {
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.65;
-  color: rgba(244, 242, 238, 0.62);
-  max-width: 400px;
-}
-
-.ft-e-contact {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.ft-e-email {
   font-family: var(--font-display);
   font-size: clamp(22px, 2.3vw, 32px);
   font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.025em;
   color: #F4F2EE;
-  padding-bottom: 4px;
+  padding-bottom: 5px;
   border-bottom: 1px solid rgba(244, 242, 238, 0.24);
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.ft-e-email:hover,
-.ft-e-email.is-copied {
+.ft-email:hover,
+.ft-email.is-copied {
   color: var(--green);
   border-bottom-color: var(--green);
 }
 
-.ft-e-hint {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgba(244, 242, 238, 0.36);
+/* Zero-Shift Locked Morph Architecture:
+   Ghost holds immutable box width/height; Live sits absolutely on top;
+   Each glyph slot locks individual character width/baseline. */
+.ft-lock-ghost {
+  display: inline-block;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
 }
 
-.ft-e-axis-stage {
+.ft-lock-live {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: inherit;
+  text-align: inherit;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ft-pole-dot {
+  color: var(--green);
+  font-weight: 700;
+  margin: 0 0.01em;
+}
+
+.ft-pole-ext {
+  font-size: 0.72em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgba(244, 242, 238, 0.08);
+  -webkit-text-stroke: 1.35px rgba(244, 242, 238, 0.56);
+  paint-order: stroke fill;
+  transition: color 0.24s ease, -webkit-text-stroke-color 0.24s ease;
+}
+
+.ft-glyph-slot {
   position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+}
+
+.ft-glyph-ghost {
+  display: inline-block;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.ft-glyph-face {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: clamp(18px, 3vw, 44px);
-  padding: 28px 0 42px;
+  justify-content: center;
+  pointer-events: none;
 }
 
-.ft-e-pole {
+.ft-glyph-face.is-glyph {
+  color: var(--green);
+  -webkit-text-stroke: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ft-glyph-face.is-fading {
+  opacity: 0.34;
+}
+
+/* ---------------------------------------------------------
+   VERTICAL PLUMB SPINE STAGE (fo9c.us | & | alstarg.3a)
+   --------------------------------------------------------- */
+.ft-k-spine-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(76px, 7.6vw, 114px) minmax(0, 1fr);
+  align-items: stretch;
+  padding: clamp(8px, 1.8vh, 18px) 0 clamp(40px, 6.2vh, 66px);
+  user-select: none;
+}
+
+.ft-k-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(38px, 5.8vh, 66px);
+  min-width: 0;
+}
+
+.ft-k-side-l {
+  align-items: flex-end;
+  text-align: right;
+  padding-right: clamp(14px, 2vw, 30px);
+}
+
+.ft-k-side-r {
+  align-items: flex-start;
+  text-align: left;
+  padding-left: clamp(14px, 2vw, 30px);
+}
+
+.ft-k-pole {
+  position: relative;
+  display: inline-block;
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
   font-family: var(--font-display);
-  font-size: clamp(34px, 5.4vw, 84px);
-  font-weight: 600;
-  line-height: 0.96;
-  letter-spacing: -0.045em;
+  font-size: clamp(48px, 7.6vw, 126px);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.056em;
+  font-feature-settings: "ss01" 1, "ss02" 1, "cv01" 1;
   color: #F4F2EE;
   white-space: nowrap;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.32s ease, color 0.24s ease;
 }
 
-.ft-e-pole-ext {
-  color: rgba(244, 242, 238, 0.42);
-  font-weight: 500;
+.ft-k-side-l .ft-k-pole {
+  text-align: right;
 }
 
-.ft-e-bridge {
+.ft-k-side-r .ft-k-pole {
+  text-align: left;
+}
+
+.ft-k-pole:hover {
+  color: #FFFFFF;
+}
+
+.ft-k-pole:hover .ft-pole-ext {
+  color: rgba(244, 242, 238, 0.16);
+  -webkit-text-stroke-color: rgba(244, 242, 238, 0.86);
+}
+
+.ft-k-meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ft-k-side-l .ft-k-meta-block {
+  align-items: flex-end;
+}
+
+.ft-k-side-r .ft-k-meta-block {
+  align-items: flex-start;
+}
+
+.ft-k-lead {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: rgba(244, 242, 238, 0.58);
+  max-width: 360px;
+}
+
+.ft-k-rail {
   position: relative;
-  flex: 1;
-  min-width: 72px;
-  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.ft-e-bridge::before {
+.ft-k-rail::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: rgba(244, 242, 238, 0.18);
-}
-
-.ft-e-fulcrum {
-  position: relative;
-  z-index: 1;
-  padding: 0 16px;
-  background: var(--dark-room);
-  font-family: var(--font-display);
-  font-size: clamp(22px, 2.4vw, 34px);
-  font-weight: 500;
-  color: var(--green);
-  line-height: 1;
-  will-change: transform;
-  user-select: none;
-}
-
-.ft-e-colophon {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.10);
-  font-size: 13px;
-  color: rgba(244, 242, 238, 0.48);
-}
-
-.ft-inline-nav {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-/* ---------------------------------------------------------
-   SCHEME F: 光学对焦叠印 (Optical Focus × Star Catalog)
-   --------------------------------------------------------- */
-.ft-f-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.48fr) minmax(240px, 0.52fr);
-  gap: clamp(36px, 6vw, 84px);
-  align-items: end;
-}
-
-.ft-f-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-bottom: 12px;
-}
-
-.ft-f-line {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 0;
-  text-align: left;
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: clamp(44px, 7vw, 110px);
-  font-weight: 600;
-  line-height: 0.96;
-  letter-spacing: -0.05em;
-  color: #F4F2EE;
-  white-space: nowrap;
-  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), filter 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ft-f-line.is-second {
-  padding-left: clamp(18px, 6vw, 88px);
-}
-
-.ft-f-line.is-focused {
-  opacity: 1;
-  filter: blur(0px);
-}
-
-.ft-f-line.is-soft {
-  opacity: 0.26;
-  filter: blur(1.8px);
-}
-
-.ft-f-line.is-soft:hover {
-  opacity: 0.52;
-  filter: blur(0.6px);
-}
-
-.ft-f-amp-inline {
-  color: var(--green);
-  font-weight: 500;
-  margin-right: 0.12em;
-}
-
-.ft-f-controls {
-  margin-top: 28px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: rgba(244, 242, 238, 0.42);
-}
-
-.ft-f-plane-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 2px 0;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: rgba(244, 242, 238, 0.44);
-  cursor: pointer;
-  border-bottom: 1px solid transparent;
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.ft-f-plane-btn.is-active {
-  color: #F4F2EE;
-  border-bottom-color: var(--green);
-}
-
-.ft-f-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 26px;
-  padding-left: clamp(20px, 3vw, 36px);
-  border-left: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.ft-f-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.ft-f-email {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: #F4F2EE;
-  text-align: left;
-}
-
-.ft-f-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-}
-
-.ft-f-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  font-size: 12px;
-  color: rgba(244, 242, 238, 0.44);
-}
-
-/* ---------------------------------------------------------
-   SCHEME J: 巨型&叠印 (Monumental Ampersand Sculpture — fo9c.us / Giant & / alstarg.3a)
-   --------------------------------------------------------- */
-.ft-j-top {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.ft-j-email {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.1vw, 28px);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: #F4F2EE;
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(244, 242, 238, 0.22);
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.ft-j-email:hover,
-.ft-j-email.is-copied {
-  color: var(--green);
-  border-bottom-color: var(--green);
-}
-
-.ft-j-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: clamp(210px, 24vw, 310px);
-  padding: clamp(26px, 4vh, 42px) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  overflow: hidden;
-  user-select: none;
-}
-
-.ft-j-giant-amp {
-  position: absolute;
+  top: 0;
+  bottom: 0;
   left: 50%;
-  top: 50%;
-  transform: translate3d(-50%, -52%, 0);
-  font-family: var(--font-display);
-  font-size: clamp(190px, 27vw, 370px);
-  font-weight: 500;
-  line-height: 0.8;
-  letter-spacing: -0.06em;
-  color: rgba(34, 197, 94, 0.12);
-  -webkit-text-stroke: 1px rgba(34, 197, 94, 0.34);
-  pointer-events: none;
-  z-index: 0;
-  will-change: transform;
-  transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 242, 238, 0.08) 0%,
+    rgba(34, 197, 94, 0.44) 50%,
+    rgba(244, 242, 238, 0.08) 100%
+  );
+  transform: translateX(-50%);
 }
 
-.ft-j-stage.is-active .ft-j-giant-amp {
-  color: rgba(34, 197, 94, 0.18);
-  -webkit-text-stroke-color: rgba(34, 197, 94, 0.56);
-}
-
-.ft-j-word {
+.ft-k-plumb {
   position: relative;
   z-index: 1;
+  appearance: none;
+  border: none;
+  background: var(--dark-room);
+  padding: 16px 8px;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: clamp(44px, 7.2vw, 114px);
+  font-size: clamp(48px, 5.8vw, 88px);
   font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.048em;
-  color: #F4F2EE;
-  white-space: nowrap;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: var(--green);
+  text-shadow: 0 0 36px rgba(34, 197, 94, 0.30);
   will-change: transform;
+  transition: text-shadow 0.28s ease, color 0.22s ease;
 }
 
-.ft-j-word-top {
-  align-self: flex-start;
+.ft-k-plumb:hover,
+.ft-k-plumb.is-morphing {
+  color: #4ADE80;
+  text-shadow: 0 0 44px rgba(34, 197, 94, 0.50);
 }
 
-.ft-j-word-bot {
-  align-self: flex-end;
-}
-
-.ft-j-bot {
+.ft-k-colophon {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
   padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
   font-size: 13px;
-  color: rgba(244, 242, 238, 0.46);
-}
-
-/* ---------------------------------------------------------
-   SCHEME K: 标点精密卡尺 (Punctuation Plumb Grid — . & . as Architectural Columns)
-   --------------------------------------------------------- */
-.ft-k-stage {
-  user-select: none;
-}
-
-.ft-k-banner {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  width: 100%;
-  padding: 12px 0 clamp(28px, 4.2vh, 46px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
-  font-family: var(--font-display);
-  font-size: clamp(30px, 6.2vw, 106px);
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.048em;
-  color: #F4F2EE;
-  white-space: nowrap;
-}
-
-.ft-k-seg {
-  display: inline-flex;
-  align-items: baseline;
-  transition: opacity 0.28s ease, transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ft-k-sym {
-  position: relative;
-  display: inline-block;
-  color: var(--green);
-  font-weight: 500;
-  padding: 0 0.03em;
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.ft-k-sym-amp {
-  font-size: 0.86em;
-  padding: 0 clamp(6px, 1vw, 16px);
-}
-
-.ft-k-ext {
-  color: rgba(244, 242, 238, 0.46);
-  font-weight: 500;
-}
-
-.ft-k-stage.is-focus-0 .ft-k-seg-r { opacity: 0.44; }
-.ft-k-stage.is-focus-2 .ft-k-seg-l { opacity: 0.44; }
-.ft-k-stage.is-focus-1 .ft-k-sym-amp { transform: scale(1.1); }
-
-.ft-k-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr) minmax(0, 0.8fr);
-}
-
-.ft-k-col {
-  position: relative;
-  padding: clamp(24px, 3.6vh, 38px) clamp(18px, 2.5vw, 34px) clamp(28px, 4vh, 42px);
-  border-left: 1px solid rgba(255, 255, 255, 0.09);
-  transition: border-color 0.25s ease;
-}
-
-.ft-k-col:first-child {
-  padding-left: 0;
-  border-left: none;
-}
-
-.ft-k-col:last-child {
-  padding-right: 0;
-}
-
-.ft-k-col.is-lit {
-  border-left-color: rgba(34, 197, 94, 0.5);
-}
-
-.ft-k-col-sym {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--green);
-  margin-bottom: 14px;
-}
-
-.ft-k-email {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2.1vw, 28px);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: #F4F2EE;
-  text-align: left;
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(244, 242, 238, 0.22);
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.ft-k-email:hover,
-.ft-k-email.is-copied {
-  color: var(--green);
-  border-bottom-color: var(--green);
-}
-
-.ft-k-sub {
-  margin-top: 10px;
-  font-size: 13.5px;
-  line-height: 1.6;
   color: rgba(244, 242, 238, 0.48);
-  max-width: 320px;
-}
-
-.ft-k-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
-.ft-k-bot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: rgba(244, 242, 238, 0.42);
-}
-
-/* ---------------------------------------------------------
-   SCHEME L: 对角轴心& (Diagonal Axis Fulcrum — 4-Quadrant Editorial Composition)
-   --------------------------------------------------------- */
-.ft-l-stage {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  row-gap: clamp(46px, 7vh, 84px);
-  column-gap: clamp(28px, 4vw, 64px);
-  padding: clamp(24px, 3.6vh, 42px) 0 clamp(34px, 4.8vh, 54px);
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  overflow: hidden;
-  user-select: none;
-}
-
-.ft-l-diag-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ft-l-diag-line {
-  stroke: rgba(244, 242, 238, 0.14);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  transition: stroke 0.28s ease;
-}
-
-.ft-l-stage.is-active .ft-l-diag-line {
-  stroke: rgba(34, 197, 94, 0.36);
-}
-
-.ft-l-pivot {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  padding: 6px 14px;
-  background: var(--dark-room);
-  border: none;
-  appearance: none;
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-size: clamp(28px, 3.2vw, 46px);
-  font-weight: 500;
-  line-height: 1;
-  color: var(--green);
-  will-change: transform;
-}
-
-.ft-l-pivot-inner {
-  display: inline-block;
-  will-change: transform;
-}
-
-.ft-l-q {
-  position: relative;
-  z-index: 1;
-  min-width: 0;
-}
-
-.ft-l-q-tl {
-  align-self: start;
-  justify-self: start;
-}
-
-.ft-l-q-tr {
-  align-self: start;
-  justify-self: end;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  text-align: right;
-}
-
-.ft-l-q-bl {
-  align-self: end;
-  justify-self: start;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.ft-l-q-br {
-  align-self: end;
-  justify-self: end;
-  text-align: right;
-}
-
-.ft-l-word {
-  font-family: var(--font-display);
-  font-size: clamp(40px, 6.4vw, 102px);
-  font-weight: 600;
-  line-height: 0.94;
-  letter-spacing: -0.048em;
-  color: #F4F2EE;
-  white-space: nowrap;
-  transition: opacity 0.25s ease;
-}
-
-.ft-l-email {
-  font-family: var(--font-display);
-  font-size: clamp(20px, 2vw, 28px);
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  color: #F4F2EE;
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(244, 242, 238, 0.22);
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.ft-l-email:hover,
-.ft-l-email.is-copied {
-  color: var(--green);
-  border-bottom-color: var(--green);
-}
-
-.ft-l-note {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: rgba(244, 242, 238, 0.38);
-}
-
-.ft-l-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-top: 20px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: rgba(244, 242, 238, 0.44);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ft-f-line,
-  .ft-e-fulcrum,
-  .ft-j-giant-amp,
-  .ft-j-word,
-  .ft-k-sym,
-  .ft-l-pivot-inner {
+  .ft-k-plumb {
     transition: none;
     transform: none !important;
   }
@@ -1341,29 +869,55 @@ a { color: inherit; }
   .md-grid { grid-template-columns: 1fr; }
   .clock { display: none; }
 
-  .ft-e-head { align-items: flex-start; margin-bottom: 36px; }
-  .ft-e-contact { align-items: flex-start; }
-  .ft-e-axis-stage { flex-direction: column; align-items: flex-start; gap: 14px; padding: 12px 0 28px; }
-  .ft-e-bridge { width: 100%; height: 28px; justify-content: flex-start; }
-  .ft-e-fulcrum { padding: 0 12px 0 0; }
-
-  .ft-f-grid { grid-template-columns: 1fr; gap: 36px; }
-  .ft-f-line.is-second { padding-left: 16px; }
-  .ft-f-aside { padding-left: 0; border-left: none; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.09); }
-
-  .ft-j-stage { min-height: 180px; gap: 28px; }
-  .ft-j-word { font-size: clamp(32px, 9.2vw, 66px); }
-
-  .ft-k-banner { font-size: clamp(22px, 6.8vw, 52px); justify-content: flex-start; gap: 2px; }
-  .ft-k-grid { grid-template-columns: 1fr; }
-  .ft-k-col { padding: 20px 0; border-left: none; border-top: 1px solid rgba(255, 255, 255, 0.09); }
-  .ft-k-col:first-child { border-top: none; }
-
-  .ft-l-stage { grid-template-columns: 1fr; row-gap: 24px; }
-  .ft-l-diag-svg, .ft-l-pivot { display: none; }
-  .ft-l-q-tr, .ft-l-q-br { justify-self: start; align-items: flex-start; text-align: left; }
-  .ft-l-word { font-size: clamp(32px, 9.2vw, 64px); }
+  .ft-k-spine-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 4px 0 36px;
+  }
+  .ft-k-side-l,
+  .ft-k-side-r {
+    align-items: flex-start;
+    text-align: left;
+    padding: 0;
+    gap: 24px;
+  }
+  .ft-k-side-l .ft-k-pole,
+  .ft-k-side-r .ft-k-pole {
+    text-align: left;
+    font-size: clamp(42px, 12vw, 76px);
+  }
+  .ft-k-side-l .ft-lock-live {
+    justify-content: flex-start;
+  }
+  .ft-k-side-l .ft-k-meta-block {
+    align-items: flex-start;
+  }
+  .ft-k-rail {
+    height: 56px;
+    justify-content: flex-start;
+  }
+  .ft-k-rail::before {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      rgba(34, 197, 94, 0.48) 0%,
+      rgba(244, 242, 238, 0.10) 100%
+    );
+    transform: none;
+  }
+  .ft-k-plumb {
+    padding: 0 18px 0 0;
+    font-size: clamp(38px, 10vw, 56px);
+  }
 }
+
+
+
 
 
 
