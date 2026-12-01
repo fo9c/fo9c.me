@@ -1,11 +1,132 @@
-<div align="center">
+# fo9c — Code & Reality (Official Site Package)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+> **“How do you code like you're running out of time? Code day and night like you're running out of time?”**
 
-  <h1>Built with AI Studio</h2>
+这是个人开发者 / 创意技术工程师 **`fo9c`** 个人网站的纯净正式版工程包（零第三方框架依赖：原生 HTML5 + CSS3 + Vanilla JS + Canvas 2D + WebGL2 `#version 300 es`）。本文档完整记录了全站的**创作理念、美学红线、首屏纯字符物理引擎参数、WebGL2 流体过渡机制与多页面架构约定**，以便在 Google AI Studio 或任何后续开发环境中**零信息损耗**地接力迭代。
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 1. 目录结构（仅保留全局共享内核 + 5 个正式页面 + 静态资产）
 
-</div>
+```text
+fo9c-site-package/
+├── README.md                  # 创作理念、视觉规范、物理/着色器技术契约与 AI Studio 接力指南
+├── index.html                 # [Home] 首页：纯字符交互主视觉 + 1:1 流体过渡 + 定位/精选作品/手记与实验导流
+├── works.html                 # [Works] 代表作页：领域筛选 + OASIS 世界观设定与激光切片拆解 + 深度案例 + 归档总表
+├── lab.html                   # [Lab] 实验场页：全暗室 6 宫格 Bento 实时交互实验 + 页内全屏参数调节弹窗
+├── notes.html                 # [Notes] 手记页：暖纸分类目录 + 页内单篇沉浸阅读器（含阅读进度条与悬浮 TOC）
+├── about.html                 # [About] 关于页：动态字符几何铭牌 + 个人自述 + 4 象限能力栈 + 履历 + /now + A4 简历打印单
+├── public/fo9c-core.css       # 全局共享样式：色彩与字体变量、单壳体锁步变形导航、MENU 全局目录抽屉、页脚样式
+├── public/fo9c-core.js        # 全局共享内核：导航阻尼动画、MENU 抽屉逻辑、F1 WebGL2 微点阵波涛引擎、页脚流体光迹
+└── public/assets/
+    ├── creation-hands.jpg     # 首屏《创造亚当》双臂明暗采样底图 (1376×768)
+    └── oasis.jpg              # OASIS: Northern Frontier 科幻粗野主义巨构建筑渲染图
+```
+
+### 本地预览与 AI Studio 运行注意事项
+- **必须通过 HTTP 服务访问（不可直接双击 `file://` 打开）**：首屏纯字符引擎需使用离屏 Canvas `getImageData()` 读取 `assets/creation-hands.jpg` 的像素明暗与边缘梯度，浏览器安全策略会拦截 `file://` 下的本地图片像素读取。
+- **本地启动命令**：
+  ```bash
+  python3 -m http.server 8766 --directory ./fo9c-site-package
+  # 浏览器访问 http://127.0.0.1:8766/
+  ```
+- **Google AI Studio 使用方式**：将该目录下的文件（保持 `assets/` 子目录路径一致）直接上传至 AI Studio 项目中即可直接运行与修改。
+
+---
+
+## 2. 品牌定位与核心创作理念（Creative Philosophy）
+
+### 2.1 核心母题：`Code & Reality.`
+- **受众目标**：面向面试官、潜在合作方与同行访客，在打开网页的前 5 秒内同时立住**「强悍的底层实现力」**与**「克制高级的空间审美与产品思维」**——不走堆砌后端开源库列表的路线，也不做脱离逻辑的花哨特效。
+- **文学与精神暗线**：取意自音乐剧 *Hamilton*（《Non-Stop》）中的追问：
+  > *"How do you code like you're running out of time? Code day and night like you're running out of time?"*
+  - 这里传递的**不是焦虑，而是凌晨两点万籁俱寂时带着一丝自嘲的浪漫执念**：当世界安静下来，敲击键盘成为连接抽象符号与可感知真实世界的最安静的桥梁。
+  - 首屏米开朗基罗《创造亚当》双臂隔空相望的隐喻：**左手代表物理现实（重力、混凝土、光影、人类感知），右手代表代码逻辑（确定性语法、状态机、矩阵、着色器）**，两指尖之间悬停的 `2.00 CM` 间隙即是创造力蓄势待发的势能场。
+
+### 2.2 左上角品牌标识规范（`> fo9c █` · Live Terminal Cursor）
+- 结构：`>`（命令行提示符，`rgba(255,255,255,0.38)` 弱化灰白，右距 `7px`）+ `fo9c`（纯白 `#FFFFFF`，`JetBrains Mono`）+ 右侧实心终端绿光标（`7×14px` 矩形，`#22C55E`，带发光阴影，按 **`1.8s` 周期平滑呼吸**）。
+- 严禁将其替换为压扁的矢量图形 Logo，保持纯粹极客终端质感。
+
+---
+
+## 3. 严格锁定的视觉与色彩红线（Design System Redlines）
+
+后续无论如何扩充内容或增改组件，**必须严格遵守以下三色体系，严禁引入紫色、蓝紫霓虹渐变或杂乱彩色（避免典型廉价 AI 感）**：
+
+| 语义角色 | 色值 / 变量 | 适用场景与设计意图 |
+| :--- | :--- | :--- |
+| **暖纸昼境（Warm Paper）** | `--paper: #F3F1EC`<br>`--paper-elevated: #FAF9F6`<br>`--ink: #111214` / `--muted: #62605A` | 首屏雕塑画布、建筑线框图纸、`Notes` 沉浸阅读室、`About` 个人档案上半部。营造美术馆纸本与建筑蓝图的呼吸感。 |
+| **深夜暗室（Dark Room）** | `--dark-room: #16171A`<br>`--void: #0B0C0E`<br>`--obsidian-card: #1E2025` | 精选项目展厅、`Lab` 实验沙盒、`/now` 深夜信号与终章落款。暗室背景铺设极低对比度（`~5.5%` 白）不重复的深夜独白代码墙（`.ambient-type-wall`）。 |
+| **唯一强调信号色（Emerald）** | `--green: #22C55E`<br>`--green-deep: #16A34A` | **极度克制地作为点睛信号**：仅用于 `> fo9c █` 呼吸光标、指尖相触瞬间的 `█` 触点与单次冲击波、对角激光切片线、实时状态指示点。 |
+
+- **字体规范**：
+  - 大标题与展示字：`Space Grotesk`（字重 `600/700`，负字距 `-0.035em ~ -0.052em`，行高紧凑有力）。
+  - 中文与长正文：`Inter`, `'PingFang SC'`, sans-serif。
+  - 参数、标签、代码与纯字符画：`JetBrains Mono`（确保等宽对齐）。
+
+---
+
+## 4. 首屏纯字符雕塑引擎（Hero Pure-Glyph Engine）创作细节与物理约束
+
+首屏代码位于 `index.html` 内联 `<script>` 中，所有核心手感均经过多轮精细调校，修改时请务必保留以下设计约束：
+
+### 4.1 无轮廓纯字符明暗成像（Chiaroscuro by Glyph Density）
+- **核心原则**：**100% 由非重叠代码字符构成**——不画多边形轮廓线、不叠加半透明原图、指尖未接触前绝不在两指之间画任何连线或绿点。
+- **光学采样**：将 `assets/creation-hands.jpg`（`1376×768`）离屏降采样至 `688×384`，以 `SPLIT_X = 344`（`u = 0.500`）将左右手完全独立分离采样（左指尖归一化坐标 `L_TIP = (0.4927, 0.4974)`，右指尖 `R_TIP = (0.5080, 0.4505)`），预计算归一化亮度 `lumBuf` 与 Sobel 边缘梯度 `edgeBuf`。
+- **网格与字符分层**：画布划分为 **`6×8px` 严格不重叠单元格**（字号 `600 7.6px JetBrains Mono`），根据明暗权重 `ink` 映射三层字符与 *Hamilton* 歌词流：
+  - 重暗部：`['█', '▓', '#', '@', '%', '&']`
+  - 中灰过渡：`['{', '}', '(', ')', ';', '=', '+', '*', '/', '0', '1', 'f', 'o', '9', 'c']` 与歌词字符交替
+  - 亮部受光面：`[':', '-', '~', '·', '.']` 稀疏点缀
+- **构图比例与左下角排版保护场（`anchorFade`）**：
+  - 默认静止比例 `restScale: 1.28`，画面中心锚定在 `(restPosX: 0.55, restPosY: 0.48)`，使双手体量饱满且右下角不显空旷。
+  - 左下角围绕 `Code & Reality.` 标题设有椭圆形平滑消隐场（`anchorFade`），静止时左前臂末端自然淡出绝不压字；长按推镜放大时随文字淡出恢复完整前臂细节。
+
+### 4.2 悬停交互：`W2` 卡门涡街尾流（Karman Vortex Wake）
+- 摒弃常见的圆形局部放大镜遮罩，采用 `96×60` 低开销二维流体速度网格（`fluidVX`, `fluidVY`, `wakeHeat`）。
+- 鼠标划过时沿法线方向交替注入正反旋涡冲量（`vortexSign` 翻转），使局部字符产生真实的流体尾迹偏移，并在边缘梯度较高处短暂浮现克制的深翠绿微光。
+
+### 4.3 长按蓄力、推镜变焦、接触高潮与松手回退（`Z1 + S3 + █`）
+1. **三段式蓄力速度曲线（`rebuildHoldLUT`）**：
+   - 总蓄力时长 `holdDuration: 2.00s`：
+   - **Phase 1 快速启动（`0 ~ 8%`，`launchEnd: 0.08`）**：正弦高加速度瞬间响应按压；
+   - **Phase 2 最大速度巡航（`8% ~ 28%`，`cruiseSpan: 0.20`）**：保持峰值速度推进；
+   - **Phase 3 动态磁阻尼减速（`28% ~ 100%`，`decelPower: 3.3`）**：越接近指尖速度越柔和，营造磁悬浮般的临门张力。
+2. **指尖相触高潮（`0.00 CM`）的三重精确反馈**：
+   - **唯一实心绿光标触点 `[ █ ]`**：两指尖并拢在中心焦点两侧（相距各 `0.95` 个字宽），正中央预留的单个独立网格单元清空普通字符，专门绘制一枚 **`5×8px` 实心绿色终端光标 `█`**，按 `1.80s` 周期与左上角 `> fo9c █` 同频呼吸。
+   - **单次绿色冲击波**：仅在接触达成的瞬间向外释放 **1 道** `#22C55E` 环形脉冲光波。
+   - **`S3` 纯单色双向代码潮汐（严禁染绿！）**：接触维持期间，代码潮汐波纹从触点沿左右手臂双向传输（波长系数 `tideWavelengthK: 0.038` 约 `165px` 宽灯带，角速度 `tideOmega: 5.60`），**100% 仅靠字符明暗对比与疏密呼吸呈现，绝不给持续灯带加绿色**，从而保证接触后画面依然充满生命力且视觉极其干净。
+3. **`Z1` 蓄力推镜与高潮回拉锁定（`climaxLatched`）**：
+   - 按住蓄力过程中，镜头从 `1.28×` 等比推近至 `peakZoom: 2.50×`（焦点移向 `(0.50, 0.41)`）；
+   - **抵达高潮瞬间，镜头自动弹性回拉至全景 `1.28×` 并置 `climaxLatched = true`**——此后无论鼠标继续按住还是松开，镜头都稳定保持在 `1.28×`，**绝不能出现松手时再次放大又缩小的二次跳变**（仅当指尖完全回退归零后才重置锁存器）。
+4. **松手丝滑回退物理（Jerk-Limited C2 Over-Damped Spring）**：
+   - 松开鼠标时，采用 `0.24s` `smoothstep` 加加速度起势缓冲（`releaseRamp`）+ 二阶过阻尼弹簧（`ω = 3.25, ζ = 1.05`）驱动位置回退，配合 `contactEnv` 连续余韵衰减包络与相位积分器（`metabPhase`, `lyricPhase`）：松手瞬间零速柔和加速 -> 中段顺滑回拉 -> 末端磁阻尼缓慢减速并无感汇入待机呼吸；回退中途再次按下时通过 `invertHoldCurve()` 二分反查精确接力，零位置跳变。
+
+### 4.4 多图案轮换扩展架构（`HERO_SCENES`）
+- 当前《创造亚当》仅是首屏图案注册表 `HERO_SCENES` 中的 `Scene 01`。
+- 所有场景参数均解耦在 `HERO_ENGINE_CONFIG` 与 `HERO_SCENES[i]` 对象中；后续若要加入第 2、第 3 种纯字符主视觉并支持轮换，只需向 `HERO_SCENES` 追加场景数据并将 `HERO_ENGINE_CONFIG.autoRotate` 设为 `true`，请勿将首屏逻辑写死在单一图案上。
+
+---
+
+## 5. 全局导航与 `F1` 流体过渡的底层工程红线（`fo9c-core.js`）
+
+以下两项是为了解决浏览器渲染残影与滚动卡顿而专门确立的架构，后续修改时**切勿回退**：
+
+1. **单壳体锁步导航栏（消除变形残影）**
+   - **导航策略**：仅首页（`data-header-mode="morph"`）保留“最顶部全宽跑马灯 -> `scrollY > 150px` 收缩为悬浮胶囊”的开场仪式；`Works / Lab / Notes / About` 四个内页均采用 `data-header-mode="pill"` 全程常驻居中悬浮胶囊；右上角 `MENU` 按钮在全站统一呼出全局目录抽屉（`#fo9c-menu-drawer`）。
+   - **实现机制**：只使用**唯一一层实色 `.h-shell`（`rgba(15,16,19,0.96)`，全程不降透明度）**，由同一个临界阻尼弹簧标量 `p` 在单次 `requestAnimationFrame` 内同步驱动外框 `clip-path: inset(... round ...)`（圆角从 `0.01px` 等比过渡至 `23px`）、左右元素 `transform` 位移与跑马灯内缩裁剪。**严禁改回双层半透明背景交叉淡入淡出（会产生灰色长方形残影）或分线程 CSS `transition`（会导致左右文字瞬间被裁切）**。
+
+2. **`F1` LamaLama 微点阵流体波涛 + 100% 原生 `1:1` 无劫持滚动**
+   - **视觉机制**：`fo9c-core.js` 中的 `createWaveShaderRenderer` 使用 WebGL2 `#version 300 es` 实时计算双层域扭曲 FBM 流体场，将上层画面分解为 `4.5px` 间距的微点阵（圆点半径随源画面亮度与流体进度平滑收缩，边缘带微弱光学色散与 `#22C55E` 稀疏微闪），同时复用于首屏向正文过渡及各章节之间的 `.boundary-canvas` 过渡带。
+   - **性能与手感红线**：
+     - **严禁对 `#body-curtain` 施加任何 JS `translate3d` 位移劫持，也严禁在 `html` 上设置全局 `scroll-behavior: smooth`**。页面全程使用浏览器原生合成器线程 `1:1` 滚动：首屏在 `0 ~ enterSy`（约 `0.38vh`）自然滚动期间完成指尖并拢，随后 `waveScrollUv = (scrollY - enterSy) / vh` 与下方暗室顶边严格按 `1:1` 像素速度同步上移，手指停在任意位置页面即刻静止，零自动吸附、零强制推进。
+     - **零拷贝纹理更新**：禁用高开销的 `gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)`，统一在片元着色器内通过 `toTexUv()` 翻转 Y 轴，并配合 `prewarm()` 预分配与 `gl.texSubImage2D()` 原地更新纹理（DPR 上限 `1.5`）及波浪下方不可见字符行剔除，确保 Retina 屏幕满帧丝滑。
+
+---
+
+## 6. 五大正式页面职责一览（后续填充个人真实内容指南）
+
+1. **`index.html`（Home 首页）**：首屏纯字符交互吸引 + 简短身份定位（`00 // Identity & Signal`）+ 3～4 个精选代表作入口 + 精选笔记与实验微预览 + 页脚联络。后续可根据实际内容偏好增删首页下方的模块。
+2. **`works.html`（Works 代表作页）**：面向面试官证明“完整产品交付力 + 视觉审美”。包含顶部分类过滤、`OASIS` 世界观设定与 `Blueprint vs. Reality` 激光切片技术拆解（70% 设定展示 + 30% 工程实现拆解）、带实时画布预览的深度案例卡，以及可点击展开详情的历年项目总表。
+3. **`lab.html`（Lab 实验场页）**：全暗室 Bento 沙盒，用于放置所有不成完整商业产品但极具巧思的 Shader、物理阻尼、3D 线框与微交互玩具，支持点击打开页内全屏参数滑块弹窗。
+4. **`notes.html`（Notes 手记页）**：全暖纸安静阅读室，左侧主题过滤，右侧瑞士网格文章流，支持 URL Hash（`#note-1` 等）直达页内单篇沉浸阅读器（带顶部阅读进度条与左侧 TOC）。
+5. **`about.html`（About 关于我页）**：转化落地页，包含交互式字符几何身份铭牌、三段式个人定位、4 象限能力矩阵（替代工作室 Services）、履历时间线槽位、`/now` 深夜工作台状态，以及一键打开的 A4 可打印简历单弹窗（`#resume-modal`）。

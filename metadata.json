@@ -1,0 +1,6 @@
+{
+  "name": "fo9c — Code & Reality",
+  "description": "Personal site of Creative Technologist & Product Engineer fo9c — interactive pure-glyph WebGL2 shaders, spatial 3D worlds, laboratory experiments, and technical notes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

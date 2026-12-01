@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes — fo9c</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=7" />
+  <style>
+    /* =========================================================
+       NOTES PAGE — WARM-PAPER SWISS EDITORIAL & INLINE READER
+       ========================================================= */
+    .notes-sanctuary {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 136px clamp(28px, 5vw, 68px) 120px;
+      min-height: 78vh;
+    }
+
+    .notes-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      margin-bottom: 18px;
+    }
+
+    .notes-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-deep);
+    }
+
+    .notes-hero-head {
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .notes-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.4vw, 72px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .notes-subtitle {
+      max-width: 680px;
+      font-size: clamp(15px, 1.3vw, 17.5px);
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    /* Mode A: 2-Column Swiss Directory */
+    .notes-dir-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .notes-sidebar {
+      position: sticky;
+      top: 94px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .sidebar-block-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--paper-elevated);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .filter-btn.is-active {
+      background: var(--dark-room);
+      color: #F4F2EE;
+      border-color: var(--dark-room);
+    }
+
+    .filter-btn .f-count {
+      font-size: 10.5px;
+      opacity: 0.65;
+    }
+
+    .filter-btn.is-active .f-count {
+      color: var(--green);
+      opacity: 1;
+    }
+
+    .archive-meta-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .archive-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .archive-meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .archive-meta-row span {
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .archive-meta-row strong {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .note-row {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 28px 20px;
+      border: none;
+      border-top: 1px solid var(--line);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: background 0.22s ease, padding-left 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .note-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .note-row:hover {
+      background: var(--paper-elevated);
+      padding-left: 28px;
+    }
+
+    .note-row.is-hidden {
+      display: none;
+    }
+
+    .note-row-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .note-row-topic {
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+
+    .note-row-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+
+    .note-row-title {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.1vw, 27px);
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .note-row-cursor {
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--green-deep);
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .note-row:hover .note-row-cursor {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .note-row-preview {
+      max-width: 760px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Mode B: Distraction-Free Inline Article Reader */
+    .notes-reader[hidden],
+    .notes-directory[hidden] {
+      display: none !important;
+    }
+
+    .reader-topbar {
+      position: sticky;
+      top: 76px;
+      z-index: 40;
+      background: rgba(243, 241, 236, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 18px 14px;
+      margin-bottom: 44px;
+      overflow: hidden;
+    }
+
+    .reader-topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .back-notes-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-elevated);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .back-notes-btn:hover {
+      background: var(--dark-room);
+      color: #F4F2EE;
+      border-color: var(--dark-room);
+    }
+
+    .reader-topbar-status {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .reader-topbar-status strong {
+      color: var(--green-deep);
+    }
+
+    .reader-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(17, 18, 20, 0.08);
+    }
+
+    .reader-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.08s linear;
+    }
+
+    .reader-grid {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 680px);
+      gap: clamp(32px, 6vw, 88px);
+      align-items: start;
+      justify-content: start;
+    }
+
+    .reader-toc {
+      position: sticky;
+      top: 158px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-right: 12px;
+    }
+
+    .toc-progress-box {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-progress-box span {
+      color: var(--muted);
+    }
+
+    .toc-progress-box strong {
+      color: var(--green-deep);
+      font-size: 13px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-left: 2px solid transparent;
+      border-radius: 0 6px 6px 0;
+      text-decoration: none;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--ink);
+      background: rgba(17, 18, 20, 0.04);
+    }
+
+    .toc-link.is-active {
+      color: var(--ink);
+      font-weight: 600;
+      border-left-color: var(--green-deep);
+      background: var(--paper-elevated);
+    }
+
+    .toc-idx {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--green-deep);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .article-shell {
+      max-width: 680px;
+    }
+
+    .article-header {
+      padding-bottom: 32px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .article-meta .tag-accent {
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+
+    .article-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .article-deck {
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .article-body {
+      font-size: 16px;
+      line-height: 1.82;
+      color: #262522;
+    }
+
+    .article-section {
+      scroll-margin-top: 156px;
+      margin-bottom: 42px;
+    }
+
+    .article-section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .article-section h2 .sec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green-deep);
+    }
+
+    .article-section p {
+      margin-bottom: 16px;
+    }
+
+    .article-section p code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--paper-card);
+      color: var(--ink);
+    }
+
+    .article-quote {
+      margin: 26px 0;
+      padding: 20px 24px;
+      background: var(--paper-elevated);
+      border-left: 3px solid var(--green-deep);
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .article-quote p {
+      font-family: var(--font-display);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .article-quote cite {
+      display: block;
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--green-deep);
+    }
+
+    .code-card {
+      margin: 24px 0;
+      background: var(--dark-room);
+      color: #E7E5DF;
+      border: 1px solid var(--line-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(17, 18, 20, 0.09);
+    }
+
+    .code-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #111214;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      color: rgba(244, 242, 238, 0.56);
+    }
+
+    .code-card-lang {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .code-card pre {
+      margin: 0;
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #F4F2EE;
+    }
+
+    .code-card .c-cm { color: rgba(244, 242, 238, 0.44); }
+    .code-card .c-kw { color: var(--green); }
+    .code-card .c-num { color: #B9F6CA; }
+
+    .article-pager {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .pager-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper-elevated);
+      text-align: left;
+      cursor: pointer;
+      color: inherit;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pager-card:hover {
+      border-color: var(--green-deep);
+      transform: translateY(-2px);
+      background: #FFFFFF;
+    }
+
+    .pager-card.is-next {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .pager-card.is-disabled {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .pager-dir {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      color: var(--green-deep);
+      font-weight: 600;
+    }
+
+    .pager-title {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    @media (max-width: 960px) {
+      .notes-dir-grid,
+      .reader-grid {
+        grid-template-columns: 1fr;
+      }
+      .notes-sidebar,
+      .reader-toc {
+        position: static;
+      }
+      .filter-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        width: auto;
+        gap: 10px;
+      }
+      .article-pager {
+        grid-template-columns: 1fr;
+      }
+      .pager-card.is-next {
+        text-align: left;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="morph-header" id="morph-header" data-header-mode="pill" data-active-nav="notes"></header>
+
+  <main class="notes-sanctuary">
+    <div class="sec-wrap">
+      <!-- MODE A: EDITORIAL DIRECTORY -->
+      <section class="notes-directory" id="notes-directory" aria-label="Notes Directory">
+        <div class="notes-hero-head">
+          <div class="notes-eyebrow">03 // TECHNICAL NOTES &amp; ESSAYS</div>
+          <h1 class="notes-title">Field Notes &amp; Reflections.</h1>
+          <p class="notes-subtitle">记录高难度视觉效果的实现复盘、物理动效细节与产品设计判断——不写流水账，只留值得反复推敲的笔记。</p>
+        </div>
+
+        <div class="notes-dir-grid">
+          <aside class="notes-sidebar" aria-label="Topic Filters and Archive Metadata">
+            <div>
+              <div class="sidebar-block-label">Filter by Topic</div>
+              <div class="filter-list" id="topic-filters">
+                <button type="button" class="filter-btn is-active" data-topic="all">
+                  <span>All</span><span class="f-count">[05]</span>
+                </button>
+                <button type="button" class="filter-btn" data-topic="Visual Engineering">
+                  <span>Visual Engineering</span><span class="f-count">[02]</span>
+                </button>
+                <button type="button" class="filter-btn" data-topic="Motion &amp; Physics">
+                  <span>Motion &amp; Physics</span><span class="f-count">[01]</span>
+                </button>
+                <button type="button" class="filter-btn" data-topic="3D &amp; Worlds">
+                  <span>3D &amp; Worlds</span><span class="f-count">[01]</span>
+                </button>
+                <button type="button" class="filter-btn" data-topic="Product Thinking">
+                  <span>Product Thinking</span><span class="f-count">[01]</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="archive-meta-card">
+              <div class="archive-meta-row">
+                <span>PUBLISHED</span>
+                <strong>05 ESSAYS</strong>
+              </div>
+              <div class="archive-meta-row">
+                <span>FORMAT</span>
+                <strong>LONG-FORM &amp; BREAKDOWNS</strong>
+              </div>
+              <div class="archive-meta-row">
+                <span>DEEP LINKS</span>
+                <strong>#note-1 .. #note-5</strong>
+              </div>
+            </div>
+          </aside>
+
+          <div class="notes-list" id="notes-list" role="list">
+            <button type="button" class="note-row" data-note-id="note-1" data-topic="Visual Engineering" role="listitem">
+              <div class="note-row-meta">
+                <span>2026.11</span>
+                <span>·</span>
+                <span class="note-row-topic">VISUAL ENGINEERING</span>
+                <span>·</span>
+                <span>06 MIN READ</span>
+              </div>
+              <div class="note-row-head">
+                <h2 class="note-row-title">在浏览器里雕刻光影：纯字符明暗矩阵与微点阵流体着色器复盘</h2>
+                <span class="note-row-cursor" aria-hidden="true">█</span>
+              </div>
+              <p class="note-row-preview">当页面转场不再依赖整块淡入淡出，而是用 4.5px 物理网格和 2-octave FBM 在 WebGL2 里拆解暖纸与暗房的边界，如何控制灰度密度与翡翠粒子闪烁的克制感。</p>
+            </button>
+
+            <button type="button" class="note-row" data-note-id="note-2" data-topic="Motion & Physics" role="listitem">
+              <div class="note-row-meta">
+                <span>2026.10</span>
+                <span>·</span>
+                <span class="note-row-topic">MOTION &amp; PHYSICS</span>
+                <span>·</span>
+                <span>05 MIN READ</span>
+              </div>
+              <div class="note-row-head">
+                <h2 class="note-row-title">为什么物理阻尼比花哨动画更耐看：二阶弹簧与 Jerk 平滑控制</h2>
+                <span class="note-row-cursor" aria-hidden="true">█</span>
+              </div>
+              <p class="note-row-preview">贝塞尔曲线往往在中途打断时暴露出"速度断崖"。记录如何用临界阻尼微分方程替代预设缓动，并把帧间 dt 钳位与加速度变化率（Jerk）收拢进直观的物理直觉。</p>
+            </button>
+
+            <button type="button" class="note-row" data-note-id="note-3" data-topic="3D & Worlds" role="listitem">
+              <div class="note-row-meta">
+                <span>2026.09</span>
+                <span>·</span>
+                <span class="note-row-topic">3D &amp; WORLDBUILDING</span>
+                <span>·</span>
+                <span>08 MIN READ</span>
+              </div>
+              <div class="note-row-head">
+                <h2 class="note-row-title">OASIS 空间设定手记：如何将粗野主义巨构压缩进 2.7MB 实时网页</h2>
+                <span class="note-row-cursor" aria-hidden="true">█</span>
+              </div>
+              <p class="note-row-preview">网页端的实时三维场景不能靠堆砌高模取胜。拆解 OASIS 项目中从 Blender 建筑体块语言、光照烘焙、Draco 几何量化到 KTX2 BasisU 纹理流式加载的完整预算表。</p>
+            </button>
+
+            <button type="button" class="note-row" data-note-id="note-4" data-topic="Product Thinking" role="listitem">
+              <div class="note-row-meta">
+                <span>2026.08</span>
+                <span>·</span>
+                <span class="note-row-topic">PRODUCT THINKING</span>
+                <span>·</span>
+                <span>07 MIN READ</span>
+              </div>
+              <div class="note-row-head">
+                <h2 class="note-row-title">跳出对话框：空间画布（Spatial Canvas）如何重塑 AI 创造力工具</h2>
+                <span class="note-row-cursor" aria-hidden="true">█</span>
+              </div>
+              <p class="note-row-preview">线性聊天流擅长问答，却杀死了发散比较与多分支草图并置的直觉。从信息架构、局部上下文引用到 Agent 状态显性化，梳理非对话式 AI 工作台的设计准则。</p>
+            </button>
+
+            <button type="button" class="note-row" data-note-id="note-5" data-topic="Visual Engineering" role="listitem">
+              <div class="note-row-meta">
+                <span>2026.06</span>
+                <span>·</span>
+                <span class="note-row-topic">VISUAL ENGINEERING</span>
+                <span>·</span>
+                <span>04 MIN READ</span>
+              </div>
+              <div class="note-row-head">
+                <h2 class="note-row-title">零布局重排（Zero-Reflow）：单壳体锁步导航变形的性能实践</h2>
+                <span class="note-row-cursor" aria-hidden="true">█</span>
+              </div>
+              <p class="note-row-preview">为什么全宽顶栏变形为居中悬浮胶囊时常出现"双矩形撕裂"与掉帧？复盘如何用单一 .h-shell 配合 GPU clip-path 与 translate3d 锁步标量完成零重排形态切换。</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE B: DISTRACTION-FREE FULL ARTICLE READER -->
+      <section class="notes-reader" id="notes-reader" aria-label="Article Reader" hidden>
+        <div class="reader-topbar">
+          <div class="reader-topbar-row">
+            <button type="button" class="back-notes-btn" id="back-to-notes">← BACK TO ALL NOTES</button>
+            <div class="reader-topbar-status">
+              <span id="reader-top-index">NOTE 01 / 05</span>
+              <span>·</span>
+              <strong id="reader-top-percent">0% READ</strong>
+            </div>
+          </div>
+          <div class="reader-progress-track" aria-hidden="true">
+            <div class="reader-progress-bar" id="reader-progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="reader-grid">
+          <aside class="reader-toc" aria-label="Table of Contents">
+            <div class="toc-progress-box">
+              <span>PROGRESS</span>
+              <strong id="toc-percent">0% READ</strong>
+            </div>
+            <div class="sidebar-block-label" style="margin-bottom: 0;">ON THIS PAGE</div>
+            <nav class="toc-list" id="reader-toc-list"></nav>
+          </aside>
+
+          <article class="article-shell" id="article-content"></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="section-boundary">
+    <canvas class="boundary-canvas" data-from="#F3F1EC" data-to="#16171A"></canvas>
+  </div>
+
+  <footer data-fo9c-footer data-cta="Enjoyed an essay or want to exchange notes on shaders and product craft?"></footer>
+
+  <script src="./fo9c-core.js?v=7"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const ARTICLES = [
+        {
+          id: 'note-1',
+          indexLabel: 'NOTE 01 / 05',
+          date: '2026.11',
+          topic: 'VISUAL ENGINEERING',
+          readTime: '06 MIN READ',
+          title: '在浏览器里雕刻光影：纯字符明暗矩阵与微点阵流体着色器复盘',
+          deck: '当页面转场不再依赖整块淡入淡出，而是用 4.5px 物理网格和流体噪声场在 WebGL2 里拆解暖纸与暗房的边界，光影就从装饰变成了材料本身。',
+          sections: [
+            {
+              id: 'sec-1-1',
+              num: '01',
+              heading: '为什么放弃整块遮罩，转向物理网格溶解',
+              paragraphs: [
+                '传统网页在暗色与亮色区块之间做切换时，最常见的做法是一条直切线或一层 `linear-gradient` 渐变。问题在于，渐变一旦拉宽，中间过渡区就会显得发灰且缺乏结构感；而直线切割又过于生硬，无法传达材质切换的重量。',
+                '在 `fo9c` 的转场实验室里，我们选用了两套互补的语言：其一是基于亮度权重映射的字符矩阵（`f o 9 c + : # █`），其二是运行在 Fragment Shader 中的 4.5px 物理微点阵（Micro-Dot Halftone）。两者共同遵循一条原则——每一颗像素或字符都必须是离散、可数、有几何边缘的实体。'
+              ]
+            },
+            {
+              id: 'sec-1-2',
+              num: '02',
+              heading: '用 Domain Warping 驱动波浪前缘',
+              paragraphs: [
+                '单纯的正弦波很快会被人眼识破周期性。为了让液态前缘具备印刷油墨渗透纸纤维的有机质感，我们在 `WAVE_FS` 里引入了两层错相位的 Simplex FBM，用第一层的向量场 `q` 去扭曲第二层的采样坐标。',
+                '注意这里对像素尺寸的处理：我们将 `gl_FragCoord.xy` 除以 `uDpr` 得到逻辑 CSS 像素坐标，再按固定 `pitch = 4.5` 取整。这样无论用户使用 1x 外接屏还是 2x Retina 屏幕，点阵密度在物理视觉上都能保持完全一致。'
+              ],
+              code: {
+                lang: 'GLSL // WAVE_FS FRAGMENT',
+                label: 'fo9c-core.js — Micro-Dot Boundary',
+                body: `<span class="c-cm">// 1. 逻辑像素网格划分，保证跨 DPR 物理尺寸恒定</span>
+<span class="c-kw">float</span> pitch = <span class="c-num">4.5</span>;
+<span class="c-kw">vec2</span> fragPx = gl_FragCoord.xy / max(<span class="c-num">0.5</span>, uDpr);
+<span class="c-kw">vec2</span> cell = floor(fragPx / pitch);
+<span class="c-kw">vec2</span> local = fract(fragPx / pitch) - <span class="c-num">0.5</span>;
+
+<span class="c-cm">// 2. 依据过渡进度 m 收缩点阵半径，并在边缘注入克制的翡翠粒子</span>
+<span class="c-kw">float</span> dotRadius = (<span class="c-num">1.0</span> - m) * (<span class="c-num">0.44</span> + <span class="c-num">0.34</span> * heroLum);
+<span class="c-kw">float</span> dotMask = <span class="c-num">1.0</span> - smoothstep(max(<span class="c-num">0.0</span>, dotRadius - <span class="c-num">0.12</span>), dotRadius + <span class="c-num">0.12</span>, length(local));
+<span class="c-kw">float</span> sparkle = (hash2(cell + uSeed) &gt; <span class="c-num">0.968</span> &amp;&amp; m &gt; <span class="c-num">0.25</span> &amp;&amp; m &lt; <span class="c-num">0.75</span>) ? <span class="c-num">1.0</span> : <span class="c-num">0.0</span>;`
+              }
+            },
+            {
+              id: 'sec-1-3',
+              num: '03',
+              heading: '3.2% 翡翠闪烁与 IntersectionObserver 休眠',
+              paragraphs: [
+                '终端绿 `#22C55E` 在这个系统里被严格限制为"信号色"。在 `sparkle` 阈值上我们反复对比过 `0.90`、`0.95` 与 `0.968`：只有将随机触发概率压到约 3.2% 且仅限过渡带中段（`0.25 < m < 0.75`）时，绿点才像暗房示波器上的偶发脉冲，而不是廉价的彩色噪点。',
+                '性能侧则通过 `IntersectionObserver` 只激活当前视口及上下 `240px` 缓冲区内的边界画布。页面静止阅读正文时，GPU 几乎零唤醒。'
+              ],
+              quote: {
+                text: '视觉工程的克制不在于少写 Shader，而在于让每一行算力都服务于材质的真实边界，把炫技的冲动收敛进 3.2% 的信号密度里。',
+                cite: '// DESIGN PRINCIPLE — VISUAL SIGNAL DENSITY'
+              }
+            }
+          ]
+        },
+        {
+          id: 'note-2',
+          indexLabel: 'NOTE 02 / 05',
+          date: '2026.10',
+          topic: 'MOTION & PHYSICS',
+          readTime: '05 MIN READ',
+          title: '为什么物理阻尼比花哨动画更耐看：二阶弹簧与 Jerk 平滑控制',
+          deck: '贝塞尔曲线假设时间是单向不回头的，而真实交互随时会被手指、滚轮或状态切换打断。二阶弹簧的价值，在于让"打断"也保有连续的速度与质量感。',
+          sections: [
+            {
+              id: 'sec-2-1',
+              num: '01',
+              heading: '时间驱动缓动的致命盲区：速度断崖',
+              paragraphs: [
+                '当我们写 `transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)` 时，系统隐含了一个前提：用户不会在 `0.15s` 时改变主意。一旦目标值在半途逆转，CSS 往往只能从新起点重新计算斜率，或者把旧速度粗暴清零。',
+                '人眼对位置误差不敏感，但对加速度突变（即 Jerk，位置对时间的三阶导数）极为敏锐。哪怕只有一帧的速度归零，交互就会立刻失去"实体感"，显出网页 DOM 的塑料味。'
+              ]
+            },
+            {
+              id: 'sec-2-2',
+              num: '02',
+              heading: '临界阻尼弹簧：只需一个固有频率参数 ω',
+              paragraphs: [
+                '在 `fo9c-core.js` 的导航变形器中，我们没有使用繁琐的刚度 `stiffness` 与阻尼比 `damping` 双参组合，而是直接采用临界阻尼方程（Damping Ratio = 1）。只需要调节单一角频率 `omega = 15.5`，就能稳定获得"干脆收紧、绝不回弹抖动"的机械阻尼手感。',
+                '同时，任何 `rAF` 积分器都必须把 `dt` 钳位在 `0.032s` 以内。否则标签页切换回来时，巨大的时间差会让数值瞬间爆炸。'
+              ],
+              code: {
+                lang: 'JAVASCRIPT // CRITICALLY DAMPED SPRING',
+                label: 'fo9c-core.js — stepHeaderMorph',
+                body: `<span class="c-kw">const</span> dt = Math.min(<span class="c-num">0.032</span>, Math.max(<span class="c-num">0.001</span>, (now - lastT) * <span class="c-num">0.001</span>));
+<span class="c-kw">const</span> omega = <span class="c-num">15.5</span>;
+
+<span class="c-cm">// 二阶临界阻尼微分方程：F = k*(target - x) - c*v，其中 k = ω^2, c = 2ω</span>
+vel += ((targetP - currentP) * (omega * omega) - <span class="c-num">2.0</span> * omega * vel) * dt;
+currentP += vel * dt;
+
+<span class="c-cm">// 速度与位移双重收敛阈值，避免无限微颤占用 rAF</span>
+<span class="c-kw">if</span> (Math.abs(targetP - currentP) &lt; <span class="c-num">0.0008</span> &amp;&amp; Math.abs(vel) &lt; <span class="c-num">0.005</span>) {
+  currentP = targetP;
+  vel = <span class="c-num">0</span>;
+}`
+              }
+            },
+            {
+              id: 'sec-2-3',
+              num: '03',
+              heading: '为不可控输入引入 Jerk 滤波',
+              paragraphs: [
+                '对于鼠标光标追踪或滚动进度映射这类高频噪音输入，直接把原始坐标喂给弹簧依然会有颗粒感。在目标端增加一层轻量低通预滤波，或者在极值反转时对速度做软限幅，能让最终呈现的曲线平滑得像液压阻尼门。'
+              ],
+              quote: {
+                text: '好的动效在用户眼里应该是"消失的"——你不会想起这里有个动画，只会觉得屏幕上的元件恰好拥有它该有的重量。',
+                cite: '// MOTION NOTE — MASS OVER DECORATION'
+              }
+            }
+          ]
+        },
+        {
+          id: 'note-3',
+          indexLabel: 'NOTE 03 / 05',
+          date: '2026.09',
+          topic: '3D & WORLDBUILDING',
+          readTime: '08 MIN READ',
+          title: 'OASIS 空间设定手记：如何将粗野主义巨构压缩进 2.7MB 实时网页',
+          deck: '在浏览器里搭建一个有呼吸感的三维世界，真正的难点从来不是建模有多精细，而是如何在 3MB 以内的传输预算下守住体量感与空气透视。',
+          sections: [
+            {
+              id: 'sec-3-1',
+              num: '01',
+              heading: '粗野主义建筑是天然的 Web3D 盟友',
+              paragraphs: [
+                'OASIS 的视觉骨架源自粗野主义混凝土巨构：大尺度斜切立面、深凹窗洞、重复模数柱廊与强烈的天光剪影。这种建筑语言天然适合实时网页——它不依赖百万面级的曲面雕花，而是依靠清晰的一级体块关系与硬朗的明暗交界线建立秩序。',
+                '我们将原本超过 48MB 的原始场景拆解为"视觉锚点近景"与"剪影远景层"，把所有装饰性倒角替换为法线加权（Weighted Normals）与少量程序化微凹凸，首轮就砍掉了 74% 的三角面。'
+              ]
+            },
+            {
+              id: 'sec-3-2',
+              num: '02',
+              heading: '管线预算表：Draco + KTX2 + 光照烘焙',
+              paragraphs: [
+                '实时阴影贴图（Shadow Map）在移动端与集显上极其昂贵。因此 OASIS 将静态建筑的全局光照（GI）与环境遮蔽（AO）全部预烘焙进双通道轻量化 Lightmap，实时渲染器仅保留一盏方向主光与雾效散射。',
+                '资产交付严格执行双通道压缩：几何体走 `Draco` 14-bit 位置量化，漫反射与法线贴图统一转码为 `KTX2 (Basis Universal UASTC)`，直接上传 GPU 显存解码，避免解压成未压缩 RGBA 纹理撑爆内存。'
+              ],
+              code: {
+                lang: 'BASH // GLTF-TRANSFORM PIPELINE',
+                label: 'oasis-build — Asset Compression Budget',
+                body: `<span class="c-cm"># 合并冗余节点、Draco 几何量化 + KTX2 GPU 纹理压缩</span>
+gltf-transform optimize oasis-master.glb oasis-dist.glb \\
+  --compress draco \\
+  --texture-compress ktx2 \\
+  --simplify-error <span class="c-num">0.002</span>
+
+<span class="c-cm"># 最终产物体积分解 (Total: 2.71 MB gzipped):</span>
+<span class="c-cm">#   geometry (Draco) .... 0.84 MB</span>
+<span class="c-cm">#   ktx2 textures ....... 1.62 MB</span>
+<span class="c-cm">#   scene graph + anim .. 0.25 MB</span>`
+              }
+            },
+            {
+              id: 'sec-3-3',
+              num: '03',
+              heading: '空气深度：比高分辨率贴图更省钱的沉浸感',
+              paragraphs: [
+                '决定建筑宏伟感的往往不是墙面有多少裂纹，而是前景与远景之间的空气厚度。我们在场景着色器里叠加了高度指数雾（Height-Aware Exponential Fog）与低频体积尘埃粒子，用不到 15 行 GLSL 就让 2.7MB 的模型拥有了电影级的空间纵深。'
+              ],
+              quote: {
+                text: '把每一千个三角面省下来，去换取一层呼吸均匀的大气散射——这是网页三维造境最划算的交易。',
+                cite: '// OASIS LOGBOOK — BUDGET & ATMOSPHERE'
+              }
+            }
+          ]
+        },
+        {
+          id: 'note-4',
+          indexLabel: 'NOTE 04 / 05',
+          date: '2026.08',
+          topic: 'PRODUCT THINKING',
+          readTime: '07 MIN READ',
+          title: '跳出对话框：空间画布（Spatial Canvas）如何重塑 AI 创造力工具',
+          deck: '对话流是为线性问答设计的容器；当工作流进入探索、并置对比与多轮推敲，我们需要把 AI 从一条竖直滚动的聊天记录里解放出来。',
+          sections: [
+            {
+              id: 'sec-4-1',
+              num: '01',
+              heading: '为什么聊天窗口会扼杀视觉与结构创作',
+              paragraphs: [
+                '在传统 Chat UI 里，第 3 轮的灵感和第 18 轮的结论被强制塞进同一条时间轴。用户想要同时对比三个方案、把 A 方案的排版结构嫁接到 B 方案的配色上时，不得不反复向上翻找并复制大段文本。',
+                '创作本质上是非线性的：人的工作记忆依赖于空间位置记忆（"左上角那张草图"、"右边那列数据"）。把创造性 AI 锁死在单列气泡里，等于强迫建筑师在窄纸条上画总平图。'
+              ]
+            },
+            {
+              id: 'sec-4-2',
+              num: '02',
+              heading: '空间画布上的三个设计支点',
+              paragraphs: [
+                '在设计 Spatial AI 工作台原型时，我们将交互收敛为三个基础原语：第一是"可框选的局部上下文"——圈选画布上的任意几张卡片即可生成临时上下文切片，而不是把整个历史塞进 Prompt；第二是"分支即平行邻接"——每次变体生成直接在原节点右侧展开，形成可一眼扫视的矩阵。',
+                '第三则是将 Agent 的多步状态（检索、推理、渲染）从黑盒加载转圈变成画布上的局部进度节点，让人类随时可以暂停、微调约束并从任意节点重新分叉。'
+              ],
+              code: {
+                lang: 'TYPESCRIPT // SPATIAL CONTEXT SLICE',
+                label: 'canvas-engine — Local Graph Gathering',
+                body: `<span class="c-kw">function</span> gatherSpatialContext(selectedIds: <span class="c-kw">string</span>[], graph: CanvasGraph) {
+  <span class="c-kw">const</span> anchors = selectedIds.map(id =&gt; graph.nodes.get(id)).filter(Boolean);
+  <span class="c-kw">const</span> upstream = graph.collectImmediateParents(anchors, { maxDepth: <span class="c-num">1</span> });
+
+  <span class="c-kw">return</span> {
+    spatialOrder: anchors.sort((a, b) =&gt; a.x - b.x || a.y - b.y),
+    constraints: upstream.filter(n =&gt; n.kind === <span class="c-num">'rule'</span>),
+    tokenBudget: <span class="c-num">4096</span>
+  };
+}`
+              }
+            },
+            {
+              id: 'sec-4-3',
+              num: '03',
+              heading: '留白与缩放层级（Semantic Zoom）',
+              paragraphs: [
+                '无限画布最容易掉进的陷阱是信息过载。通过语义缩放（Semantic Zoom），在 25% 缩略视角下只渲染节点标题与状态色点，放大到 100% 时才挂载可交互编辑器与代码预览，既保证了全局掌控感，也让画布在数百个节点下依旧保持 60fps。'
+              ],
+              quote: {
+                text: '下一代 AI 工具的竞争力不在模型参数本身，而在它能否为人类思维提供一张足够安静、可随时并置比较的桌面。',
+                cite: '// PRODUCT NOTE — BEYOND THE CHATBOX'
+              }
+            }
+          ]
+        },
+        {
+          id: 'note-5',
+          indexLabel: 'NOTE 05 / 05',
+          date: '2026.06',
+          topic: 'VISUAL ENGINEERING',
+          readTime: '04 MIN READ',
+          title: '零布局重排（Zero-Reflow）：单壳体锁步导航变形的性能实践',
+          deck: '如果全宽顶栏与悬浮胶囊之间用两个元素切换，总有一帧会露馅。用单一壳体的 GPU 裁切与位移锁步，可以把复杂变形压进纯粹的合成层。',
+          sections: [
+            {
+              id: 'sec-5-1',
+              num: '01',
+              heading: '双节点交替的视觉破绽',
+              paragraphs: [
+                '很多站点在实现"滚动后顶栏收拢为悬浮药丸"时，会准备两个独立 DOM 节点并在阈值处做交叉淡入淡出。结果在快速滚动时，用户会清晰看到两个半透明背景叠在一起，或者边框圆角突然跳变。',
+                '更隐蔽的问题是，如果直接动画化 `width`、`left` 和 `top`，浏览器每一帧都会触发 Layout 与 Paint，直接拖垮页面的滚动跟手度。'
+              ]
+            },
+            {
+              id: 'sec-5-2',
+              num: '02',
+              heading: '一个标量 p 驱动全壳体几何',
+              paragraphs: [
+                '在 `fo9c-core.js` 里，整个导航栏只有一个全宽容器 `.h-shell`。所有的视觉变形都由同一个归一化标量 `p ∈ [0, 1]` 同步计算：壳体边界通过 `clip-path: inset(...)` 收缩，品牌图标、中间链接与右侧按钮组则通过 `translate3d` 精确对齐内缩后的胶囊内边距。',
+                '由于 `clip-path` 与 `transform` 均不改变元素在文档流中的几何占位，整个过程零 Layout Reflow。'
+              ],
+              code: {
+                lang: 'JAVASCRIPT // LOCKSTEP HEADER MORPH',
+                label: 'fo9c-core.js — applyHeaderFrame(p)',
+                body: `<span class="c-kw">const</span> c = Math.max(<span class="c-num">0</span>, Math.min(<span class="c-num">1</span>, p));
+<span class="c-kw">const</span> topI = <span class="c-num">16</span> * c;
+<span class="c-kw">const</span> sideI = hdrGeom.insetX * c;
+<span class="c-kw">const</span> botI = <span class="c-num">26</span> * (<span class="c-num">1</span> - c);
+<span class="c-kw">const</span> rad = Math.max(<span class="c-num">0.01</span>, <span class="c-num">23</span> * c);
+<span class="c-kw">const</span> yShift = <span class="c-num">21</span> * c;
+
+hShellEl.style.clipPath = <span class="c-num">\`inset(\${topI.toFixed(2)}px \${sideI.toFixed(2)}px \${botI.toFixed(2)}px \${sideI.toFixed(2)}px round \${rad.toFixed(2)}px)\`</span>;
+brandEl.style.transform = <span class="c-num">\`translate3d(\${(hdrGeom.shiftL * c).toFixed(2)}px, \${yShift.toFixed(2)}px, 0)\`</span>;`
+              }
+            },
+            {
+              id: 'sec-5-3',
+              num: '03',
+              heading: 'round 0.01px 的 Blink 渲染细节',
+              paragraphs: [
+                '一个容易踩坑的细节是：当圆角半径从 `0px` 过渡到 `23px` 时，部分 Chromium 版本在 `round 0px` 与非零值切换瞬间会出现像素抖动。将最小圆角锚定为 `0.01px`，就能彻底消除首帧的矩形闪烁。'
+              ],
+              quote: {
+                text: '质感往往藏在浏览器渲染管线最不起眼的角落——比如把 round 0px 改成 0.01px，换来毫无察觉的丝滑一帧。',
+                cite: '// ENGINEERING DETAIL — ZERO REFLOW'
+              }
+            }
+          ]
+        }
+      ];
+
+      const dirEl = document.getElementById('notes-directory');
+      const readerEl = document.getElementById('notes-reader');
+      const filterBtns = Array.from(document.querySelectorAll('#topic-filters .filter-btn'));
+      const noteRows = Array.from(document.querySelectorAll('#notes-list .note-row'));
+      const backBtn = document.getElementById('back-to-notes');
+      const tocListEl = document.getElementById('reader-toc-list');
+      const articleEl = document.getElementById('article-content');
+      const progressBarEl = document.getElementById('reader-progress-bar');
+      const topPercentEl = document.getElementById('reader-top-percent');
+      const tocPercentEl = document.getElementById('toc-percent');
+      const topIndexEl = document.getElementById('reader-top-index');
+
+      let activeArticle = null;
+      let tocLinks = [];
+      let sectionEls = [];
+
+      function getArticleById(id) {
+        return ARTICLES.find(a => a.id === id) || null;
+      }
+
+      function applyFilter(topic) {
+        filterBtns.forEach(btn => {
+          btn.classList.toggle('is-active', btn.dataset.topic === topic);
+        });
+        noteRows.forEach(row => {
+          const match = topic === 'all' || row.dataset.topic === topic;
+          row.classList.toggle('is-hidden', !match);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyFilter(btn.dataset.topic || 'all');
+        });
+      });
+
+      function renderArticle(article) {
+        activeArticle = article;
+        const idx = ARTICLES.findIndex(a => a.id === article.id);
+        const prevArt = idx > 0 ? ARTICLES[idx - 1] : null;
+        const nextArt = idx < ARTICLES.length - 1 ? ARTICLES[idx + 1] : null;
+
+        topIndexEl.textContent = article.indexLabel;
+
+        tocListEl.innerHTML = article.sections.map(sec => `
+          <a href="#${sec.id}" class="toc-link" data-toc-target="${sec.id}">
+            <span class="toc-idx">${sec.num}</span>
+            <span>${sec.heading}</span>
+          </a>
+        `).join('');
+
+        const sectionsHtml = article.sections.map(sec => {
+          const paras = sec.paragraphs.map(p => `<p>${p}</p>`).join('');
+          const codeHtml = sec.code ? `
+            <div class="code-card">
+              <div class="code-card-head">
+                <span>${sec.code.label}</span>
+                <span class="code-card-lang">${sec.code.lang}</span>
+              </div>
+              <pre><code>${sec.code.body}</code></pre>
+            </div>
+          ` : '';
+          const quoteHtml = sec.quote ? `
+            <blockquote class="article-quote">
+              <p>${sec.quote.text}</p>
+              <cite>${sec.quote.cite}</cite>
+            </blockquote>
+          ` : '';
+          return `
+            <section class="article-section" id="${sec.id}">
+              <h2><span class="sec-num">${sec.num} //</span><span>${sec.heading}</span></h2>
+              ${paras}
+              ${codeHtml}
+              ${quoteHtml}
+            </section>
+          `;
+        }).join('');
+
+        articleEl.innerHTML = `
+          <header class="article-header">
+            <div class="article-meta">
+              <span>${article.date}</span>
+              <span>·</span>
+              <span class="tag-accent">${article.topic}</span>
+              <span>·</span>
+              <span>${article.readTime}</span>
+            </div>
+            <h1 class="article-title">${article.title}</h1>
+            <p class="article-deck">${article.deck}</p>
+          </header>
+          <div class="article-body">
+            ${sectionsHtml}
+          </div>
+          <nav class="article-pager" aria-label="Adjacent Notes">
+            <button type="button" class="pager-card${prevArt ? '' : ' is-disabled'}" ${prevArt ? `data-open-note="${prevArt.id}"` : 'disabled'}>
+              <span class="pager-dir">← PREVIOUS NOTE</span>
+              <span class="pager-title">${prevArt ? prevArt.title : 'Beginning of Archive'}</span>
+            </button>
+            <button type="button" class="pager-card is-next${nextArt ? '' : ' is-disabled'}" ${nextArt ? `data-open-note="${nextArt.id}"` : 'disabled'}>
+              <span class="pager-dir">NEXT NOTE →</span>
+              <span class="pager-title">${nextArt ? nextArt.title : 'End of Archive'}</span>
+            </button>
+          </nav>
+        `;
+
+        tocLinks = Array.from(tocListEl.querySelectorAll('.toc-link'));
+        sectionEls = article.sections.map(s => document.getElementById(s.id)).filter(Boolean);
+
+        tocLinks.forEach(link => {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.getElementById(link.dataset.tocTarget);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          });
+        });
+
+        articleEl.querySelectorAll('[data-open-note]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openNote(btn.getAttribute('data-open-note'), true);
+          });
+        });
+      }
+
+      function updateReadProgress() {
+        if (!activeArticle || readerEl.hidden) return;
+        const rect = articleEl.getBoundingClientRect();
+        const totalScrollable = Math.max(1, articleEl.offsetHeight - window.innerHeight * 0.58);
+        const scrolled = Math.max(0, 160 - rect.top);
+        const pct = Math.max(0, Math.min(100, Math.round((scrolled / totalScrollable) * 100)));
+
+        progressBarEl.style.width = `${pct}%`;
+        topPercentEl.textContent = `${pct}% READ`;
+        tocPercentEl.textContent = `${pct}% READ`;
+
+        let currentId = sectionEls[0]?.id || '';
+        for (let i = 0; i < sectionEls.length; i++) {
+          const sRect = sectionEls[i].getBoundingClientRect();
+          if (sRect.top <= 200) {
+            currentId = sectionEls[i].id;
+          }
+        }
+        tocLinks.forEach(link => {
+          link.classList.toggle('is-active', link.dataset.tocTarget === currentId);
+        });
+      }
+
+      function openNote(noteId, updateHash) {
+        const article = getArticleById(noteId);
+        if (!article) return showDirectory(updateHash);
+
+        renderArticle(article);
+        dirEl.hidden = true;
+        readerEl.hidden = false;
+        document.title = `${article.title} — Notes — fo9c`;
+
+        if (updateHash && window.location.hash !== `#${article.id}`) {
+          history.pushState({ noteId: article.id }, '', `#${article.id}`);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        requestAnimationFrame(updateReadProgress);
+      }
+
+      function showDirectory(updateHash) {
+        activeArticle = null;
+        readerEl.hidden = true;
+        dirEl.hidden = false;
+        document.title = 'Notes — fo9c';
+        progressBarEl.style.width = '0%';
+
+        if (updateHash && window.location.hash) {
+          history.pushState({}, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      }
+
+      noteRows.forEach(row => {
+        row.addEventListener('click', () => {
+          openNote(row.dataset.noteId, true);
+        });
+      });
+
+      backBtn.addEventListener('click', () => {
+        showDirectory(true);
+      });
+
+      function syncFromHash() {
+        const hashId = (window.location.hash || '').replace(/^#/, '');
+        if (hashId && getArticleById(hashId)) {
+          openNote(hashId, false);
+        } else {
+          showDirectory(false);
+        }
+      }
+
+      window.addEventListener('hashchange', syncFromHash);
+      window.addEventListener('scroll', updateReadProgress, { passive: true });
+      window.addEventListener('resize', updateReadProgress);
+
+      syncFromHash();
+    })();
+  </script>
+</body>
+</html>

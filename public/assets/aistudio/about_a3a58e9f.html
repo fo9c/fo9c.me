@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — fo9c</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fo9c-core.css" />
+  <style>
+    /* =========================================================
+       ABOUT PAGE — ARCHITECTURAL DOSSIER, STACK, TIMELINE & /NOW
+       ========================================================= */
+    .about-paper-room {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 136px clamp(28px, 5vw, 68px) 110px;
+    }
+
+    /* 01 // IDENTITY & POSITIONING */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .dossier-card {
+      background: var(--dark-room);
+      color: #F4F2EE;
+      border: 1px solid rgba(17, 18, 20, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 54px rgba(17, 18, 20, 0.14);
+    }
+
+    .monogram-frame {
+      position: relative;
+      height: 230px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #111214;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    #about-monogram-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .monogram-hud {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: rgba(244, 242, 238, 0.48);
+    }
+
+    .monogram-hud strong {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .dossier-kv {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .kv-row {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .kv-key {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(244, 242, 238, 0.45);
+    }
+
+    .kv-val {
+      color: #F4F2EE;
+      text-align: right;
+    }
+
+    .kv-val .cursor-blink {
+      color: var(--green);
+      animation: fo9cBreathe 1.8s ease-in-out infinite;
+    }
+
+    .kv-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      color: var(--green);
+    }
+
+    .kv-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+
+    .dossier-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .dossier-btn-primary {
+      flex: 1 1 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: none;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .dossier-btn-primary:hover {
+      transform: translateY(-1px);
+      background: #FFFFFF;
+    }
+
+    .dossier-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.04);
+      color: #F4F2EE;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .dossier-btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .dossier-btn-secondary.is-copied {
+      background: var(--green);
+      border-color: var(--green);
+      color: #08110B;
+      font-weight: 600;
+    }
+
+    .narrative-col {
+      padding-top: 4px;
+    }
+
+    .about-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--green-deep);
+      margin-bottom: 18px;
+    }
+
+    .about-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green-deep);
+    }
+
+    .about-title {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.2vw, 68px);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      margin-bottom: 28px;
+      max-width: 780px;
+    }
+
+    .about-prose {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 720px;
+    }
+
+    .about-prose p {
+      font-size: clamp(15.5px, 1.3vw, 17.5px);
+      line-height: 1.82;
+      color: #2A2925;
+    }
+
+    .about-prose p code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--paper-card);
+      color: var(--ink);
+    }
+
+    /* 02 // CAPABILITIES & TECH STACK */
+    .capabilities-section {
+      margin-top: 88px;
+      padding-top: 56px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-head-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .sec-head-left small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--green-deep);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .sec-head-left h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .sec-head-idx {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .cap-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      transition: border-color 0.2s ease, transform 0.22s ease;
+    }
+
+    .cap-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+    }
+
+    .cap-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+    }
+
+    .cap-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .cap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .cap-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cap-list li::before {
+      content: '>';
+      color: var(--green-deep);
+      font-size: 10px;
+    }
+
+    /* LOWER SECTION — DARK ROOM: TIMELINE & /NOW */
+    .about-dark-room {
+      position: relative;
+      background: var(--dark-room);
+      color: #F4F2EE;
+      padding: 96px clamp(28px, 5vw, 68px) 64px;
+      overflow: hidden;
+    }
+
+    .dark-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .dark-sec-head small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    .dark-sec-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      color: #FFFFFF;
+    }
+
+    .dark-sec-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-dark);
+      letter-spacing: 0.04em;
+    }
+
+    .timeline-list {
+      border-top: 1px solid var(--line-dark);
+      margin-bottom: 84px;
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr) auto;
+      gap: 20px 32px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .tl-period {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      padding-top: 4px;
+    }
+
+    .tl-role {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2vw, 24px);
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .tl-summary {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: rgba(244, 242, 238, 0.72);
+      max-width: 680px;
+    }
+
+    .tl-slot {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      color: rgba(244, 242, 238, 0.45);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 6px 12px;
+      white-space: nowrap;
+    }
+
+    .now-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .now-card {
+      background: var(--obsidian-card);
+      border: 1px solid var(--line-dark);
+      border-radius: 14px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .now-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--green);
+    }
+
+    .now-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .now-card p {
+      font-size: 15px;
+      line-height: 1.72;
+      color: rgba(244, 242, 238, 0.84);
+    }
+
+    .now-card code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* RESUME / CV MODAL (A4 SHEET) */
+    .resume-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(11, 12, 14, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 42px);
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .resume-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .resume-modal-shell {
+      width: min(820px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform: translate3d(0, 14px, 0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .resume-modal-backdrop.is-open .resume-modal-shell {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .resume-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--dark-room);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F4F2EE;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .resume-toolbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .resume-sheet {
+      background: #FAF9F6;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: clamp(28px, 5vw, 52px);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.52);
+      border: 1px solid rgba(17, 18, 20, 0.15);
+    }
+
+    .rs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .rs-name {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .rs-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--green-deep);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .rs-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .rs-section {
+      margin-bottom: 22px;
+    }
+
+    .rs-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .rs-sec-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--green-deep);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rs-summary {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #2A2925;
+    }
+
+    .rs-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    .rs-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+
+    .rs-item-head strong {
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .rs-item-head span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .rs-item-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .rs-exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 1120px) {
+      .cap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .identity-grid,
+      .timeline-row,
+      .now-grid,
+      .rs-two-col {
+        grid-template-columns: 1fr;
+      }
+      .tl-slot {
+        justify-self: start;
+      }
+      .rs-contact {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .morph-header,
+      .about-paper-room,
+      .section-boundary,
+      .about-dark-room,
+      footer,
+      .menu-drawer-backdrop,
+      .resume-toolbar {
+        display: none !important;
+      }
+      .resume-modal-backdrop {
+        position: static !important;
+        padding: 0 !important;
+        background: transparent !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .resume-modal-shell {
+        width: 100% !important;
+        transform: none !important;
+      }
+      .resume-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="morph-header" id="morph-header" data-header-mode="pill" data-active-nav="about"></header>
+
+  <main>
+    <!-- UPPER SECTION: WARM PAPER DOSSIER & CAPABILITIES -->
+    <section class="about-paper-room">
+      <div class="sec-wrap">
+        <!-- 01 // IDENTITY & POSITIONING -->
+        <div class="identity-grid">
+          <aside class="dossier-card" aria-label="Identity Dossier">
+            <div class="monogram-frame">
+              <canvas id="about-monogram-canvas" aria-label="Interactive sculptural glyph monogram"></canvas>
+              <div class="monogram-hud">
+                <span>GLYPH MATRIX // PRISM.04</span>
+                <strong>LIVE INPUT</strong>
+              </div>
+            </div>
+
+            <div class="dossier-kv">
+              <div class="kv-row">
+                <span class="kv-key">HANDLE</span>
+                <span class="kv-val">&gt; fo9c <span class="cursor-blink">█</span></span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">ROLE</span>
+                <span class="kv-val">Creative Technologist &amp; Product Engineer</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">BASE</span>
+                <span class="kv-val">China // UTC+8</span>
+              </div>
+              <div class="kv-row">
+                <span class="kv-key">STATUS</span>
+                <span class="kv-val kv-status">Open to Roles &amp; Select Projects</span>
+              </div>
+            </div>
+
+            <div class="dossier-actions" id="resume">
+              <button type="button" class="dossier-btn-primary" id="open-resume-btn">VIEW / PRINT RESUME ↓</button>
+              <button type="button" class="dossier-btn-secondary" data-copy-email="hello@fo9c.dev">COPY EMAIL</button>
+            </div>
+          </aside>
+
+          <div class="narrative-col">
+            <div class="about-eyebrow">04 // ABOUT ME</div>
+            <h1 class="about-title">Engineering with Aesthetic Conviction.</h1>
+            <div class="about-prose">
+              <p>我是 <code>fo9c</code>，一名被视觉手艺、空间建筑感与产品直觉驱动的创意技术工程师（Creative Technologist &amp; Product Engineer）。我相信真正扎实的技术实力不需要冗长的自证——当页面在最初的五秒内呈现克制的秩序、真实的光影与恰到好处的阻尼反馈时，代码本身就已经开口说话。</p>
+              <p><code>Code &amp; Reality</code> 是我所有工作的出发点：一方面深入 <code>WebGL2</code>、<code>GLSL</code> 着色器与二阶弹簧物理模型，在浏览器里雕刻具有材料重量的交互界面；另一方面则带着完整的产品思维去拆解信息架构，探索跳出传统聊天框的 <code>Spatial AI</code> 创造力工具，并持续构建个人三维世界项目 <code>OASIS</code>。</p>
+              <p>相比按部就班堆砌功能列表，我更享受与高水准的设计工程团队、前沿 AI 产品实验室以及对数字体验有执念的创造者并肩作战——在工程严谨性与审美判断力坐同一张桌子的地方，把大胆的产品构想变成触手可及的现实。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02 // CAPABILITIES & TECH STACK -->
+        <section class="capabilities-section" aria-label="Capabilities and Toolkit">
+          <div class="sec-head-row">
+            <div class="sec-head-left">
+              <small>02 // CAPABILITIES &amp; TECH STACK</small>
+              <h2>Capabilities &amp; Toolkit</h2>
+            </div>
+            <span class="sec-head-idx">01 — 04</span>
+          </div>
+
+          <div class="cap-grid">
+            <article class="cap-card">
+              <div>
+                <div class="cap-code">01 // VISUAL &amp; GRAPHICS</div>
+                <h3 class="cap-title">Interactive Shaders &amp; Motion</h3>
+              </div>
+              <ul class="cap-list">
+                <li>WebGL2 / GLSL</li>
+                <li>Three.js</li>
+                <li>Canvas 2D</li>
+                <li>Spring &amp; Fluid Physics</li>
+                <li>Post-Processing</li>
+              </ul>
+            </article>
+
+            <article class="cap-card">
+              <div>
+                <div class="cap-code">02 // PRODUCT &amp; FRONTEND</div>
+                <h3 class="cap-title">High-Craft Web Systems</h3>
+              </div>
+              <ul class="cap-list">
+                <li>TypeScript</li>
+                <li>React / Next.js</li>
+                <li>Zero-Reflow UI</li>
+                <li>Design Systems</li>
+                <li>State Machines</li>
+              </ul>
+            </article>
+
+            <article class="cap-card">
+              <div>
+                <div class="cap-code">03 // SPATIAL &amp; 3D</div>
+                <h3 class="cap-title">Worldbuilding &amp; Architecture</h3>
+              </div>
+              <ul class="cap-list">
+                <li>Blender Modeling</li>
+                <li>Light Baking</li>
+                <li>Draco / KTX2 Optimization</li>
+                <li>Atmospheric Lighting</li>
+              </ul>
+            </article>
+
+            <article class="cap-card">
+              <div>
+                <div class="cap-code">04 // AI &amp; WORKFLOWS</div>
+                <h3 class="cap-title">Spatial &amp; Agentic Interfaces</h3>
+              </div>
+              <ul class="cap-list">
+                <li>Multi-Agent UX</li>
+                <li>Infinite Canvas Tools</li>
+                <li>Streaming UI</li>
+                <li>Rapid Prototyping</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- WAVE BOUNDARY: WARM PAPER -> DARK ROOM -->
+    <div class="section-boundary">
+      <canvas class="boundary-canvas" data-from="#F3F1EC" data-to="#16171A"></canvas>
+    </div>
+
+    <!-- LOWER SECTION: TIMELINE & /NOW MIDNIGHT DESK -->
+    <section class="about-dark-room">
+      <div class="ambient-type-wall"></div>
+      <div class="sec-wrap">
+        <!-- 03 // SELECTED MILESTONES & EXPERIENCE -->
+        <div class="dark-sec-head">
+          <div>
+            <small>03 // SELECTED MILESTONES &amp; EXPERIENCE</small>
+            <h2>Timeline &amp; Track</h2>
+          </div>
+          <span class="dark-sec-note">TEMPLATE SLOTS // READY FOR EXACT ORG &amp; SCHOOL NAMES</span>
+        </div>
+
+        <div class="timeline-list">
+          <div class="timeline-row">
+            <div class="tl-period">2026 — PRESENT</div>
+            <div>
+              <h3 class="tl-role">Independent Creative Engineering &amp; Spatial AI R&amp;D</h3>
+              <p class="tl-summary">主导个人空间计算与创意工具实验：研发基于无限画布的 AI 协同工作台原型、WebGL2 物理微点阵转场引擎与 <code>OASIS</code> 实时建筑场景管线。</p>
+            </div>
+            <span class="tl-slot">[ INDEPENDENT LAB // EDITABLE SLOT ]</span>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-period">2024 — 2025</div>
+            <div>
+              <h3 class="tl-role">Full-Stack Frontend &amp; Interactive Visualization Systems</h3>
+              <p class="tl-summary">负责高密度数据界面、实时图表渲染管线与前端设计系统落地，在复杂业务流中推行零布局重排交互架构与状态机驱动 UI。</p>
+            </div>
+            <span class="tl-slot">[ COMPANY / TEAM NAME // EDITABLE SLOT ]</span>
+          </div>
+
+          <div class="timeline-row">
+            <div class="tl-period">2022 — 2024</div>
+            <div>
+              <h3 class="tl-role">Core Computer Science, Graphics &amp; 3D Worldbuilding Foundations</h3>
+              <p class="tl-summary">系统研习计算机图形学、线性代数与人机交互基础，并在 Blender 建筑建模、着色器光照模型及交互原型实验中确立个人审美坐标。</p>
+            </div>
+            <span class="tl-slot">[ UNIVERSITY / PROGRAM // EDITABLE SLOT ]</span>
+          </div>
+        </div>
+
+        <!-- 04 // /NOW — CURRENTLY ON MY DESK -->
+        <div class="dark-sec-head">
+          <div>
+            <small>04 // /NOW — CURRENTLY ON MY DESK</small>
+            <h2>Midnight Signal</h2>
+          </div>
+          <span class="dark-sec-note">UPDATED 2026.11 // UTC+8</span>
+        </div>
+
+        <div class="now-grid">
+          <article class="now-card">
+            <div class="now-tag">BUILDING</div>
+            <p>Refining <code>OASIS</code> real-time volumetric web scenes &amp; pure-glyph optical shaders — keeping total scene delivery under <code>2.7MB</code> without losing atmospheric depth.</p>
+          </article>
+
+          <article class="now-card">
+            <div class="now-tag">EXPLORING</div>
+            <p>Spatial canvas paradigms for human-AI co-creation beyond chat boxes — spatial context selection, parallel branching, and visible agent state graphs.</p>
+          </article>
+
+          <article class="now-card">
+            <div class="now-tag">MIDNIGHT ROTATION</div>
+            <p><em>Hamilton</em> ("Non-Stop"), brutalist architectural monographs, and <code>JetBrains Mono</code> at <code>02:17 AM</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-fo9c-footer data-cta="Let's turn bold product ideas and visual concepts into reality."></footer>
+
+  <!-- A4 RESUME / CV MODAL -->
+  <div class="resume-modal-backdrop" id="resume-modal" aria-hidden="true">
+    <div class="resume-modal-shell" role="dialog" aria-modal="true" aria-label="fo9c Resume Preview">
+      <div class="resume-toolbar">
+        <span>&gt; RESUME_SHEET // A4 PRINT-READY VIEW</span>
+        <div class="resume-toolbar-actions">
+          <button type="button" class="md-chip" id="print-resume-btn">PRINT / SAVE PDF ⎙</button>
+          <button type="button" class="md-close" id="close-resume-btn">CLOSE ✕</button>
+        </div>
+      </div>
+
+      <article class="resume-sheet">
+        <header class="rs-header">
+          <div>
+            <div class="rs-name">fo9c</div>
+            <div class="rs-role">Creative Technologist &amp; Product Engineer</div>
+          </div>
+          <div class="rs-contact">
+            <span>hello@fo9c.dev</span>
+            <span>China // UTC+8</span>
+            <span>WebGL2 · TypeScript · Spatial AI · 3D</span>
+          </div>
+        </header>
+
+        <section class="rs-section">
+          <div class="rs-sec-title">01 // PROFILE SUMMARY</div>
+          <p class="rs-summary">专注于图形渲染、高水准前端工程与空间 AI 交互体验的创意技术工程师。擅长将 WebGL2/GLSL 着色器、物理弹簧动效与完整产品设计语言结合，构建兼具 60fps 性能与强烈视觉识别度的数字产品与三维体验。</p>
+        </section>
+
+        <section class="rs-section">
+          <div class="rs-sec-title">02 // EXPERIENCE &amp; MILESTONES</div>
+          <div class="rs-exp-list">
+            <div>
+              <div class="rs-item-head">
+                <strong>Independent Creative Engineering &amp; Spatial AI R&amp;D</strong>
+                <span>2026 — PRESENT</span>
+              </div>
+              <p class="rs-item-desc">设计并开发空间画布 AI 协同原型、OASIS 轻量化实时三维建筑世界（Draco + KTX2 总包 &lt; 2.7MB）及零重排锁定步态交互系统。</p>
+            </div>
+            <div>
+              <div class="rs-item-head">
+                <strong>Full-Stack Frontend &amp; Interactive Visualization Systems</strong>
+                <span>2024 — 2025</span>
+              </div>
+              <p class="rs-item-desc">主导复杂前端架构、Design System 规范与实时可视化组件开发，推进 TypeScript 严格状态机与渲染性能优化。</p>
+            </div>
+            <div>
+              <div class="rs-item-head">
+                <strong>Core Computer Science, Graphics &amp; 3D Worldbuilding Foundations</strong>
+                <span>2022 — 2024</span>
+              </div>
+              <p class="rs-item-desc">夯实计算机图形学、WebGL 着色器管线与 Blender 建筑建模基础，完成多个交互图形与界面实验项目。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="rs-section">
+          <div class="rs-sec-title">03 // CORE CAPABILITIES</div>
+          <div class="rs-two-col">
+            <div>
+              <div class="rs-item-head"><strong>Visual &amp; Graphics</strong><span>Shaders / Physics</span></div>
+              <p class="rs-item-desc">WebGL2 / GLSL, Three.js, Canvas 2D, Spring &amp; Fluid Physics, Post-Processing</p>
+            </div>
+            <div>
+              <div class="rs-item-head"><strong>Product &amp; Frontend</strong><span>UI Systems</span></div>
+              <p class="rs-item-desc">TypeScript, React / Next.js, Zero-Reflow UI, Design Systems, State Machines</p>
+            </div>
+            <div>
+              <div class="rs-item-head"><strong>Spatial &amp; 3D</strong><span>Web3D Pipeline</span></div>
+              <p class="rs-item-desc">Blender Modeling, Light Baking, Draco / KTX2 Optimization, Atmospheric Lighting</p>
+            </div>
+            <div>
+              <div class="rs-item-head"><strong>AI &amp; Workflows</strong><span>Agentic UX</span></div>
+              <p class="rs-item-desc">Multi-Agent UX, Infinite Canvas Tools, Streaming UI, Rapid Prototyping</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <script src="./fo9c-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. GENERATIVE CODE MONOGRAM & ISOMETRIC PRISM CANVAS
+      // =========================================================
+      const canvas = document.getElementById('about-monogram-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const GLYPHS = [' ', '.', ':', '+', 'f', 'o', '9', 'c', '#', '█'];
+        const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: false };
+
+        const frameEl = canvas.parentElement;
+        frameEl.addEventListener('mousemove', e => {
+          const r = canvas.getBoundingClientRect();
+          pointer.tx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+          pointer.ty = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+          pointer.active = true;
+        });
+        frameEl.addEventListener('mouseleave', () => {
+          pointer.tx = 0.5;
+          pointer.ty = 0.5;
+          pointer.active = false;
+        });
+
+        // Octahedral architectural prism faces + fo9c watermark grid
+        const VERTS = [
+          [0, -1.25, 0],
+          [1.0, 0, 0],
+          [0, 0, 1.0],
+          [-1.0, 0, 0],
+          [0, 0, -1.0],
+          [0, 1.25, 0]
+        ];
+        const EDGES = [
+          [0, 1], [0, 2], [0, 3], [0, 4],
+          [5, 1], [5, 2], [5, 3], [5, 4],
+          [1, 2], [2, 3], [3, 4], [4, 1]
+        ];
+        const FACES = [
+          [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
+          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
+        ];
+
+        function rotatePoint(p, rx, ry) {
+          const cy = Math.cos(ry), sy = Math.sin(ry);
+          const x1 = p[0] * cy - p[2] * sy;
+          const z1 = p[0] * sy + p[2] * cy;
+          const cx = Math.cos(rx), sx = Math.sin(rx);
+          const y2 = p[1] * cx - z1 * sx;
+          const z2 = p[1] * sx + z1 * cx;
+          return [x1, y2, z2];
+        }
+
+        function distToSegment(px, py, ax, ay, bx, by) {
+          const abx = bx - ax, aby = by - ay;
+          const len2 = abx * abx + aby * aby || 1;
+          const t = Math.max(0, Math.min(1, ((px - ax) * abx + (py - ay) * aby) / len2));
+          const cx = ax + abx * t, cy = ay + aby * t;
+          return Math.hypot(px - cx, py - cy);
+        }
+
+        function pointInTri(px, py, a, b, c) {
+          const d1 = (px - b[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (py - b[1]);
+          const d2 = (px - c[0]) * (b[1] - c[1]) - (b[0] - c[0]) * (py - c[1]);
+          const d3 = (px - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (py - a[1]);
+          const hasNeg = (d1 < 0) || (d2 < 0) || (d3 < 0);
+          const hasPos = (d1 > 0) || (d2 > 0) || (d3 > 0);
+          return !(hasNeg && hasPos);
+        }
+
+        let w = 0, h = 0, dpr = 1;
+        function syncSize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const cw = canvas.clientWidth || 340;
+          const ch = canvas.clientHeight || 230;
+          if (w !== cw || h !== ch) {
+            w = cw;
+            h = ch;
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+        }
+
+        function renderMonogram(now) {
+          syncSize();
+          const t = now * 0.001;
+          pointer.x += (pointer.tx - pointer.x) * 0.09;
+          pointer.y += (pointer.ty - pointer.y) * 0.09;
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.fillStyle = '#111214';
+          ctx.fillRect(0, 0, w, h);
+
+          const rx = 0.42 + (pointer.y - 0.5) * 0.65 + Math.sin(t * 0.65) * 0.08;
+          const ry = t * 0.42 + (pointer.x - 0.5) * 1.15;
+
+          const scale = Math.min(w, h) * 0.34;
+          const cx = w * 0.5;
+          const cy = h * 0.48;
+
+          const proj = VERTS.map(v => {
+            const r = rotatePoint(v, rx, ry);
+            const persp = 3.2 / (3.2 - r[2] * 0.55);
+            return [cx + r[0] * scale * persp, cy + r[1] * scale * persp, r[2], r];
+          });
+
+          const cellW = 10;
+          const cellH = 13;
+          const cols = Math.floor(w / cellW);
+          const rows = Math.floor(h / cellH);
+          const mx = pointer.x * w;
+          const my = pointer.y * h;
+
+          ctx.font = '500 10.5px "JetBrains Mono", monospace';
+          ctx.textBaseline = 'middle';
+          ctx.textAlign = 'center';
+
+          const logoTokens = ['f', 'o', '9', 'c'];
+
+          for (let r = 0; r < rows; r++) {
+            const py = (r + 0.5) * cellH;
+            for (let c = 0; c < cols; c++) {
+              const px = (c + 0.5) * cellW;
+
+              let bestFaceLum = 0;
+              let bestEdgeDist = 999;
+
+              for (let fi = 0; fi < FACES.length; fi++) {
+                const f = FACES[fi];
+                const a = proj[f[0]], b = proj[f[1]], d = proj[f[2]];
+                if (pointInTri(px, py, a, b, d)) {
+                  const ux = b[3][0] - a[3][0], uy = b[3][1] - a[3][1], uz = b[3][2] - a[3][2];
+                  const vx = d[3][0] - a[3][0], vy = d[3][1] - a[3][1], vz = d[3][2] - a[3][2];
+                  const nx = uy * vz - uz * vy;
+                  const ny = uz * vx - ux * vz;
+                  const nz = ux * vy - uy * vx;
+                  const nLen = Math.hypot(nx, ny, nz) || 1;
+                  const light = Math.max(0.15, ((-nx * 0.45 - ny * 0.65 + nz * 0.6) / nLen));
+                  if (nz > -0.25) {
+                    bestFaceLum = Math.max(bestFaceLum, light);
+                  }
+                }
+              }
+
+              for (let ei = 0; ei < EDGES.length; ei++) {
+                const e = EDGES[ei];
+                const dSeg = distToSegment(px, py, proj[e[0]][0], proj[e[0]][1], proj[e[1]][0], proj[e[1]][1]);
+                if (dSeg < bestEdgeDist) bestEdgeDist = dSeg;
+              }
+
+              const cursorDist = Math.hypot(px - mx, py - my);
+              const cursorPulse = Math.max(0, 1 - cursorDist / 68);
+              const wave = 0.5 + 0.5 * Math.sin(c * 0.35 + r * 0.25 - t * 2.1);
+
+              let lum = bestFaceLum * 0.65;
+              const isEdge = bestEdgeDist < 5.5;
+              if (isEdge) lum = Math.max(lum, 0.78);
+              if (lum < 0.08 && wave > 0.72) lum = 0.14;
+              lum = Math.min(1, lum + cursorPulse * 0.45);
+
+              if (lum < 0.08) continue;
+
+              let ch;
+              if (isEdge && ((c + r) % 3 === 0)) {
+                ch = logoTokens[(c + r) % logoTokens.length];
+              } else {
+                const gIdx = Math.min(GLYPHS.length - 1, Math.floor(lum * (GLYPHS.length - 1)));
+                ch = GLYPHS[gIdx];
+              }
+              if (ch === ' ') continue;
+
+              const isSpark = (pointer.active && cursorPulse > 0.35 && ((c * 13 + r * 7) % 5 === 0))
+                || (isEdge && Math.sin(t * 3.0 + c * 0.7 + r * 0.9) > 0.86);
+
+              if (isSpark) {
+                ctx.fillStyle = `rgba(34, 197, 94, ${Math.min(1, 0.58 + cursorPulse * 0.42).toFixed(2)})`;
+              } else {
+                const alpha = Math.min(0.92, 0.16 + lum * 0.72);
+                ctx.fillStyle = `rgba(243, 241, 236, ${alpha.toFixed(2)})`;
+              }
+              ctx.fillText(ch, px, py);
+            }
+          }
+
+          requestAnimationFrame(renderMonogram);
+        }
+
+        requestAnimationFrame(renderMonogram);
+      }
+
+      // =========================================================
+      // 2. RESUME / CV MODAL (PRINT / SAVE PDF + ESCAPE)
+      // =========================================================
+      const resumeModal = document.getElementById('resume-modal');
+      const openResumeBtn = document.getElementById('open-resume-btn');
+      const closeResumeBtn = document.getElementById('close-resume-btn');
+      const printResumeBtn = document.getElementById('print-resume-btn');
+
+      function setResumeOpen(open) {
+        if (!resumeModal) return;
+        resumeModal.classList.toggle('is-open', open);
+        resumeModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+      }
+
+      if (openResumeBtn) {
+        openResumeBtn.addEventListener('click', () => setResumeOpen(true));
+      }
+      if (closeResumeBtn) {
+        closeResumeBtn.addEventListener('click', () => setResumeOpen(false));
+      }
+      if (printResumeBtn) {
+        printResumeBtn.addEventListener('click', () => window.print());
+      }
+      if (resumeModal) {
+        resumeModal.addEventListener('click', e => {
+          if (e.target === resumeModal) setResumeOpen(false);
+        });
+      }
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && resumeModal?.classList.contains('is-open')) {
+          setResumeOpen(false);
+        }
+      });
+
+      if (window.location.hash === '#resume') {
+        requestAnimationFrame(() => setResumeOpen(true));
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fo9c — Lab &amp; Interactive Sandbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=7" />
+  <style>
+    /* =========================================================
+       LAB DARK-ROOM STUDIO PLAYGROUND
+       ========================================================= */
+    .lab-room {
+      position: relative;
+      background: var(--dark-room);
+      color: #F4F2EE;
+      padding: 136px clamp(28px, 5vw, 68px) 110px;
+      overflow: hidden;
+    }
+
+    .eyebrow-mono {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      color: var(--green);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-mono::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+    }
+
+    .lab-room h1 {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 5.8vw, 84px);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      color: #FFFFFF;
+      max-width: 920px;
+      margin-bottom: 20px;
+    }
+
+    .lab-subtitle {
+      font-size: clamp(15px, 1.35vw, 18px);
+      line-height: 1.72;
+      color: rgba(244, 242, 238, 0.64);
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .lab-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 0 36px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .tag-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(244, 242, 238, 0.72);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .tag-pill:hover {
+      border-color: rgba(255, 255, 255, 0.36);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .tag-pill.is-active {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+      font-weight: 600;
+    }
+
+    .tag-pill .count {
+      opacity: 0.62;
+    }
+
+    .lab-status {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(244, 242, 238, 0.48);
+      letter-spacing: 0.05em;
+    }
+
+    /* =========================================================
+       12-COLUMN ASYMMETRIC BENTO GRID
+       ========================================================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .exp-card {
+      background: #1B1D22;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(34, 197, 94, 0.42);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36);
+    }
+
+    .exp-card.is-hidden {
+      display: none !important;
+    }
+
+    .exp-span-7 { grid-column: span 7; }
+    .exp-span-5 { grid-column: span 5; }
+    .exp-span-4 { grid-column: span 4; }
+    .exp-span-12 { grid-column: span 12; }
+
+    .bento-grid.is-single-result .exp-card:not(.is-hidden) {
+      grid-column: span 12;
+    }
+
+    .exp-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(11, 12, 14, 0.56);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+    }
+
+    .exp-tag {
+      color: rgba(244, 242, 238, 0.78);
+    }
+
+    .exp-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .exp-live-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+    }
+
+    .exp-stage {
+      position: relative;
+      height: 310px;
+      background: #111214;
+      overflow: hidden;
+    }
+
+    .exp-span-12 .exp-stage {
+      height: 340px;
+    }
+
+    .exp-stage canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .exp-stage-hint {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(11, 12, 14, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: rgba(244, 242, 238, 0.62);
+      pointer-events: none;
+    }
+
+    .exp-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 18px 18px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      background: #181A1E;
+      flex: 1;
+    }
+
+    .exp-meta h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+
+    .exp-meta p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(244, 242, 238, 0.58);
+    }
+
+    .tune-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: #F4F2EE;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .tune-btn:hover {
+      background: var(--green);
+      color: #08110B;
+      border-color: var(--green);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================
+       FULLSCREEN SANDBOX MODAL (#lab-modal)
+       ========================================================= */
+    .lab-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(10, 11, 13, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 3vw, 36px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .lab-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lab-modal-panel {
+      width: min(1160px, 100%);
+      max-height: 94vh;
+      overflow-y: auto;
+      background: #16171A;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.65);
+      color: #F4F2EE;
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(0, 14px, 0) scale(0.985);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lab-modal-backdrop.is-open .lab-modal-panel {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .modal-title-group small {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--green);
+    }
+
+    .modal-title-group h2 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .modal-btn:hover {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .modal-stage-wrap {
+      position: relative;
+      height: 520px;
+      background: #111214;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-stage-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .modal-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 20px 24px 24px;
+      background: #1A1C21;
+    }
+
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .slider-label-row span:first-child {
+      color: rgba(244, 242, 238, 0.78);
+      letter-spacing: 0.04em;
+    }
+
+    .slider-val {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .slider-group input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .slider-group input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #111214;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+      cursor: pointer;
+    }
+
+    .slider-group input[type="range"]::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--green);
+      border: 2px solid #111214;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+      cursor: pointer;
+    }
+
+    footer[data-fo9c-footer] {
+      border-top: 1px solid var(--line-dark);
+    }
+
+    @media (max-width: 1080px) {
+      .exp-span-7,
+      .exp-span-5,
+      .exp-span-4 {
+        grid-column: span 6;
+      }
+      .exp-span-12 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .exp-span-7,
+      .exp-span-5,
+      .exp-span-4,
+      .exp-span-12 {
+        grid-column: span 12;
+      }
+      .modal-controls {
+        grid-template-columns: 1fr;
+      }
+      .modal-stage-wrap {
+        height: 360px;
+      }
+      .exp-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="morph-header" id="morph-header" data-header-mode="pill" data-active-nav="lab"></header>
+
+  <main>
+    <section class="lab-room">
+      <div class="ambient-type-wall"></div>
+      <div class="sec-wrap">
+        <div class="eyebrow-mono">02 // EXPERIMENTAL SANDBOX</div>
+        <h1>Fragments, Shaders &amp; Toys.</h1>
+        <p class="lab-subtitle">
+          不求成为完整商业产品的试验田——用来验证物理阻尼手感、流体着色器、3D 线框结构与突发奇想的微交互。
+        </p>
+
+        <div class="lab-filter-bar">
+          <div class="tag-pills" role="tablist" aria-label="Filter experiments by discipline">
+            <button type="button" class="tag-pill is-active" data-tag="all">All <span class="count">[06]</span></button>
+            <button type="button" class="tag-pill" data-tag="Shaders">Shaders</button>
+            <button type="button" class="tag-pill" data-tag="Physics">Physics</button>
+            <button type="button" class="tag-pill" data-tag="3D Space">3D Space</button>
+            <button type="button" class="tag-pill" data-tag="Typography">Typography</button>
+          </div>
+          <div class="lab-status" id="lab-filter-status">06 ACTIVE EXPERIMENTS // REAL-TIME CANVAS2D</div>
+        </div>
+
+        <div class="bento-grid" id="bento-grid">
+          <!-- #exp-01: Karman Vortex Glyph Field (7 cols) -->
+          <article class="exp-card exp-span-7" id="exp-01" data-tag="Shaders">
+            <div class="exp-hud-top">
+              <span class="exp-tag">EXP-01 // SHADERS</span>
+              <span class="exp-live-badge" data-fps-for="exp-01">60 FPS · INTERACTIVE</span>
+            </div>
+            <div class="exp-stage">
+              <canvas id="canvas-exp-01"></canvas>
+              <div class="exp-stage-hint">MOVE CURSOR TO SHED KARMAN VORTICES</div>
+            </div>
+            <div class="exp-bottom">
+              <div class="exp-meta">
+                <h3>Karman Vortex Glyph Field</h3>
+                <p>光标扫过字符矩阵时产生交错卡门涡街旋度，高剪切边缘以终端翠绿点亮。</p>
+              </div>
+              <button type="button" class="tune-btn" data-tune="exp-01">TUNE PARAMETERS ↗</button>
+            </div>
+          </article>
+
+          <!-- #exp-02: Ferrofluid Magnetic Peaks (5 cols) -->
+          <article class="exp-card exp-span-5" id="exp-02" data-tag="Shaders">
+            <div class="exp-hud-top">
+              <span class="exp-tag">EXP-02 // SHADERS</span>
+              <span class="exp-live-badge" data-fps-for="exp-02">60 FPS · INTERACTIVE</span>
+            </div>
+            <div class="exp-stage">
+              <canvas id="canvas-exp-02"></canvas>
+              <div class="exp-stage-hint">CURSOR = MAGNETIC POLE</div>
+            </div>
+            <div class="exp-bottom">
+              <div class="exp-meta">
+                <h3>Ferrofluid Magnetic Peaks</h3>
+                <p>模拟磁流体在磁极牵引下的同心波峰与锐利高光镜面反射。</p>
+              </div>
+              <button type="button" class="tune-btn" data-tune="exp-02">TUNE PARAMETERS ↗</button>
+            </div>
+          </article>
+
+          <!-- #exp-03: Brutalist Megascaffold 3D (4 cols) -->
+          <article class="exp-card exp-span-4" id="exp-03" data-tag="3D Space">
+            <div class="exp-hud-top">
+              <span class="exp-tag">EXP-03 // 3D SPACE</span>
+              <span class="exp-live-badge" data-fps-for="exp-03">60 FPS · INTERACTIVE</span>
+            </div>
+            <div class="exp-stage">
+              <canvas id="canvas-exp-03"></canvas>
+              <div class="exp-stage-hint">DRAG TO ORBIT 3D WIREFRAME</div>
+            </div>
+            <div class="exp-bottom">
+              <div class="exp-meta">
+                <h3>Brutalist Megascaffold 3D</h3>
+                <p>拖拽旋转 3D 粗野主义巨构塔楼线框与实时高程标尺准星。</p>
+              </div>
+              <button type="button" class="tune-btn" data-tune="exp-03">TUNE PARAMETERS ↗</button>
+            </div>
+          </article>
+
+          <!-- #exp-04: Jerk-Limited C2 Spring Lab (4 cols) -->
+          <article class="exp-card exp-span-4" id="exp-04" data-tag="Physics">
+            <div class="exp-hud-top">
+              <span class="exp-tag">EXP-04 // PHYSICS</span>
+              <span class="exp-live-badge" data-fps-for="exp-04">60 FPS · INTERACTIVE</span>
+            </div>
+            <div class="exp-stage">
+              <canvas id="canvas-exp-04"></canvas>
+              <div class="exp-stage-hint">CLICK ANYWHERE TO MOVE TARGET</div>
+            </div>
+            <div class="exp-bottom">
+              <div class="exp-meta">
+                <h3>Jerk-Limited C2 Spring Lab</h3>
+                <p>点击设定目标锚点，实时对比线性、标准弹簧与 C2 加加速度限制曲线。</p>
+              </div>
+              <button type="button" class="tune-btn" data-tune="exp-04">TUNE PARAMETERS ↗</button>
+            </div>
+          </article>
+
+          <!-- #exp-05: Optical Halftone Dispersion (4 cols) -->
+          <article class="exp-card exp-span-4" id="exp-05" data-tag="Typography">
+            <div class="exp-hud-top">
+              <span class="exp-tag">EXP-05 // TYPOGRAPHY</span>
+              <span class="exp-live-badge" data-fps-for="exp-05">60 FPS · INTERACTIVE</span>
+            </div>
+            <div class="exp-stage">
+              <canvas id="canvas-exp-05"></canvas>
+              <div class="exp-stage-hint">MOVE REFRACTIVE LENS OVER FO9C</div>
+            </div>
+            <div class="exp-bottom">
+              <div class="exp-meta">
+                <h3>Optical Halftone Dispersion</h3>
+                <p>折射透镜扫过 FO9C 粗体字形，解构为高反差半调微点与翠绿衍射边。</p>
+              </div>
+              <button type="button" class="tune-btn" data-tune="exp-05">TUNE PARAMETERS ↗</button>
+            </div>
+          </article>
+
+          <!-- #exp-06: OASIS Topographic Isolines (12 cols) -->
+          <article class="exp-card exp-span-12" id="exp-06" data-tag="3D Space">
+            <div class="exp-hud-top">
+              <span class="exp-tag">EXP-06 // 3D SPACE</span>
+              <span class="exp-live-badge" data-fps-for="exp-06">60 FPS · INTERACTIVE</span>
+            </div>
+            <div class="exp-stage">
+              <canvas id="canvas-exp-06"></canvas>
+              <div class="exp-stage-hint" id="exp-06-elev-hint">ELEV: 1,420M · GRADIENT: 0.00</div>
+            </div>
+            <div class="exp-bottom">
+              <div class="exp-meta">
+                <h3>OASIS Topographic Isolines</h3>
+                <p>极北冻土带 FBM 高程等高线地形场，指针悬停实时探测海拔与坡度梯度。</p>
+              </div>
+              <button type="button" class="tune-btn" data-tune="exp-06">TUNE PARAMETERS ↗</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE FULLSCREEN SANDBOX MODAL (#lab-modal) -->
+  <div class="lab-modal-backdrop" id="lab-modal" aria-hidden="true">
+    <div class="lab-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-exp-title">
+      <div class="modal-top">
+        <div class="modal-title-group">
+          <small id="modal-exp-eyebrow">EXP-01 // SANDBOX TUNER</small>
+          <h2 id="modal-exp-title">Karman Vortex Glyph Field</h2>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="modal-btn" id="modal-reset-btn">RESET</button>
+          <button type="button" class="modal-btn" id="modal-close-btn">CLOSE ✕</button>
+        </div>
+      </div>
+
+      <div class="modal-stage-wrap">
+        <canvas id="modal-canvas"></canvas>
+      </div>
+
+      <div class="modal-controls">
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span id="slider-label-0">Intensity / Speed</span>
+            <span class="slider-val" id="slider-val-0">0.55</span>
+          </div>
+          <input type="range" id="slider-input-0" min="0" max="1" step="0.01" value="0.55" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span id="slider-label-1">Scale / Density</span>
+            <span class="slider-val" id="slider-val-1">0.50</span>
+          </div>
+          <input type="range" id="slider-input-1" min="0" max="1" step="0.01" value="0.50" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span id="slider-label-2">Damping / Twist</span>
+            <span class="slider-val" id="slider-val-2">0.50</span>
+          </div>
+          <input type="range" id="slider-input-2" min="0" max="1" step="0.01" value="0.50" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer data-fo9c-footer data-cta="Have an experimental interface, shader, or spatial prototype in mind?"></footer>
+
+  <script src="./fo9c-core.js?v=7"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // SHARED MATH & FBM HELPERS
+      // =========================================================
+      function hash2(x, y) {
+        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+
+      function valueNoise(x, y) {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+        const a = hash2(ix, iy);
+        const b = hash2(ix + 1, iy);
+        const c = hash2(ix, iy + 1);
+        const d = hash2(ix + 1, iy + 1);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      function fbm(x, y) {
+        let v = 0, amp = 0.5, freq = 1;
+        for (let i = 0; i < 4; i++) {
+          v += amp * valueNoise(x * freq, y * freq);
+          freq *= 2.02;
+          amp *= 0.5;
+        }
+        return v;
+      }
+
+      // =========================================================
+      // EXPERIMENT REGISTRY & PARAMETER STATE
+      // =========================================================
+      const EXPERIMENTS = {
+        'exp-01': {
+          id: 'exp-01',
+          code: 'EXP-01 // SHADERS',
+          title: 'Karman Vortex Glyph Field',
+          defaults: [0.55, 0.50, 0.58],
+          params: [0.55, 0.50, 0.58],
+          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
+          state: {
+            mx: 0.45, my: 0.5, pmx: 0.45, pmy: 0.5, inside: false,
+            vortices: []
+          }
+        },
+        'exp-02': {
+          id: 'exp-02',
+          code: 'EXP-02 // SHADERS',
+          title: 'Ferrofluid Magnetic Peaks',
+          defaults: [0.60, 0.52, 0.45],
+          params: [0.60, 0.52, 0.45],
+          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
+          state: { mx: 0.5, my: 0.5, tx: 0.5, ty: 0.5, inside: false }
+        },
+        'exp-03': {
+          id: 'exp-03',
+          code: 'EXP-03 // 3D SPACE',
+          title: 'Brutalist Megascaffold 3D',
+          defaults: [0.40, 0.55, 0.25],
+          params: [0.40, 0.55, 0.25],
+          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
+          state: { yaw: 0.65, pitch: 0.34, dragging: false, lx: 0, ly: 0 }
+        },
+        'exp-04': {
+          id: 'exp-04',
+          code: 'EXP-04 // PHYSICS',
+          title: 'Jerk-Limited C2 Spring Lab',
+          defaults: [0.55, 0.50, 0.62],
+          params: [0.55, 0.50, 0.62],
+          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
+          state: {
+            targetX: 0.74, targetY: 0.36,
+            linX: 0.22, linY: 0.5,
+            sprX: 0.22, sprY: 0.5, sprVx: 0, sprVy: 0,
+            c2X: 0.22, c2Y: 0.5, c2Vx: 0, c2Vy: 0, c2Ax: 0, c2Ay: 0,
+            history: []
+          }
+        },
+        'exp-05': {
+          id: 'exp-05',
+          code: 'EXP-05 // TYPOGRAPHY',
+          title: 'Optical Halftone Dispersion',
+          defaults: [0.62, 0.48, 0.55],
+          params: [0.62, 0.48, 0.55],
+          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
+          state: { mx: 0.5, my: 0.5, tx: 0.5, ty: 0.5, inside: false, maskCanvas: null }
+        },
+        'exp-06': {
+          id: 'exp-06',
+          code: 'EXP-06 // 3D SPACE',
+          title: 'OASIS Topographic Isolines',
+          defaults: [0.42, 0.54, 0.50],
+          params: [0.42, 0.54, 0.50],
+          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
+          state: { mx: 0.52, my: 0.48, inside: false }
+        }
+      };
+
+      // =========================================================
+      // INDIVIDUAL RENDERERS (Used by both Bento Card & Modal)
+      // =========================================================
+      const GLYPHS = ['f', 'o', '9', 'c', '+', ':', '█'];
+
+      function renderExp01(ctx, w, h, t, dt, exp) {
+        const [pSpeed, pScale, pTwist] = exp.params;
+        const st = exp.state;
+        if (!st.inside) {
+          st.pmx = st.mx;
+          st.pmy = st.my;
+          st.mx = 0.5 + Math.cos(t * (0.4 + pSpeed * 0.8)) * 0.28;
+          st.my = 0.5 + Math.sin(t * (0.65 + pSpeed * 0.9)) * 0.22;
+        }
+        const vx = (st.mx - st.pmx) * w;
+        const vy = (st.my - st.pmy) * h;
+        const speedMag = Math.hypot(vx, vy);
+        if (speedMag > 2.2 || (!st.inside && st.vortices.length < 6)) {
+          const sign = st.vortices.length % 2 === 0 ? 1 : -1;
+          st.vortices.push({
+            x: st.mx * w,
+            y: st.my * h,
+            vx: vx * 0.28 + 38 * (0.4 + pSpeed),
+            vy: vy * 0.28 + sign * 14,
+            spin: sign * (1.2 + pTwist * 2.4),
+            life: 1.0
+          });
+          if (st.vortices.length > 14) st.vortices.shift();
+        }
+        st.pmx = st.mx;
+        st.pmy = st.my;
+
+        for (let i = st.vortices.length - 1; i >= 0; i--) {
+          const v = st.vortices[i];
+          v.x += v.vx * dt;
+          v.y += v.vy * dt;
+          v.life -= dt * (0.42 + (1 - pTwist) * 0.35);
+          if (v.life <= 0) st.vortices.splice(i, 1);
+        }
+
+        ctx.fillStyle = '#111214';
+        ctx.fillRect(0, 0, w, h);
+
+        const step = Math.round(22 - pScale * 10);
+        ctx.font = `500 ${Math.max(9, step - 3)}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let y = step * 0.5; y < h; y += step) {
+          for (let x = step * 0.5; x < w; x += step) {
+            let curl = 0;
+            let dxTotal = 0;
+            let dyTotal = 0;
+            for (let k = 0; k < st.vortices.length; k++) {
+              const v = st.vortices[k];
+              const dx = x - v.x;
+              const dy = y - v.y;
+              const r2 = dx * dx + dy * dy + 680;
+              const strength = (v.life * v.spin * 1800) / r2;
+              curl += Math.abs(strength);
+              dxTotal += -dy * strength * 0.08;
+              dyTotal += dx * strength * 0.08;
+            }
+            const baseWave = 0.22 + 0.16 * Math.sin(x * 0.024 - t * (1.4 + pSpeed * 2) + Math.cos(y * 0.03));
+            const energy = Math.min(1, baseWave + curl * 0.58);
+            const idx = Math.min(GLYPHS.length - 1, Math.floor(energy * GLYPHS.length));
+            const ch = GLYPHS[idx];
+
+            if (curl > 0.36) {
+              ctx.fillStyle = `rgba(34, 197, 94, ${Math.min(1, 0.35 + curl * 0.65).toFixed(2)})`;
+            } else {
+              ctx.fillStyle = `rgba(243, 241, 236, ${(0.12 + energy * 0.45).toFixed(2)})`;
+            }
+            ctx.fillText(ch, x + Math.max(-5, Math.min(5, dxTotal)), y + Math.max(-5, Math.min(5, dyTotal)));
+          }
+        }
+      }
+
+      function renderExp02(ctx, w, h, t, dt, exp) {
+        const [pStrength, pFreq, pTwist] = exp.params;
+        const st = exp.state;
+        if (!st.inside) {
+          st.tx = 0.5 + Math.cos(t * 0.7) * 0.22;
+          st.ty = 0.5 + Math.sin(t * 0.9) * 0.18;
+        }
+        st.mx += (st.tx - st.mx) * 0.12;
+        st.my += (st.ty - st.my) * 0.12;
+
+        ctx.fillStyle = '#111214';
+        ctx.fillRect(0, 0, w, h);
+
+        const poleX = st.mx * w;
+        const poleY = st.my * h;
+        const step = 7;
+        const freq = 0.045 + pFreq * 0.085;
+        const amp = 0.45 + pStrength * 1.1;
+
+        for (let y = step * 0.5; y < h; y += step) {
+          for (let x = step * 0.5; x < w; x += step) {
+            const dx = x - poleX;
+            const dy = y - poleY;
+            const d = Math.hypot(dx, dy);
+            const ang = Math.atan2(dy, dx);
+            const falloff = Math.exp(-d * 0.0055);
+            const ridges = Math.sin(d * freq - t * (2.5 + pStrength * 3) + Math.sin(ang * (4 + Math.round(pTwist * 6)) + t) * (1.2 + pTwist * 2));
+            const height = (0.5 + 0.5 * ridges) * falloff * amp + 0.12 * Math.sin(x * 0.02 + y * 0.02 + t);
+
+            if (height > 0.18) {
+              const r = Math.min(3.3, Math.max(0.6, height * 2.6));
+              const spec = Math.pow(Math.min(1, height), 3.0);
+              if (spec > 0.55) {
+                ctx.fillStyle = `rgba(34, 197, 94, ${Math.min(1, spec).toFixed(2)})`;
+              } else {
+                const lum = Math.round(115 + Math.min(1, height) * 130);
+                ctx.fillStyle = `rgba(${lum}, ${lum - 2}, ${lum - 5}, ${(0.25 + height * 0.65).toFixed(2)})`;
+              }
+              ctx.beginPath();
+              ctx.arc(x, y, r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+
+        // Magnetic pole ring
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(poleX, poleY, 16 + Math.sin(t * 4) * 2, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      function renderExp03(ctx, w, h, t, dt, exp) {
+        const [pSpin, pScale, pTwist] = exp.params;
+        const st = exp.state;
+        if (!st.dragging) {
+          st.yaw += dt * (0.15 + pSpin * 0.9);
+        }
+
+        ctx.fillStyle = '#111214';
+        ctx.fillRect(0, 0, w, h);
+
+        // Background architectural elevation lines
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.lineWidth = 1;
+        for (let gy = 32; gy < h; gy += 32) {
+          ctx.beginPath();
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+          ctx.stroke();
+        }
+
+        const fov = 260 + pScale * 260;
+        const camZ = 4.2;
+        const floors = 7 + Math.round(pScale * 6);
+        const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw);
+        const cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);
+
+        function project(x, y, z) {
+          const x1 = x * cy - z * sy;
+          const z1 = x * sy + z * cy;
+          const y2 = y * cp - z1 * sp;
+          const z2 = y * sp + z1 * cp + camZ;
+          const s = fov / Math.max(0.6, z2);
+          return { x: w * 0.5 + x1 * s, y: h * 0.52 + y2 * s, z: z2 };
+        }
+
+        const rings = [];
+        for (let i = 0; i <= floors; i++) {
+          const f = i / floors;
+          const y = (f - 0.5) * 2.4;
+          const radius = (i % 3 === 0 ? 0.92 : 0.72) * (1.05 - f * 0.25);
+          const twist = f * pTwist * 2.1;
+          const pts = [];
+          for (let c = 0; c < 4; c++) {
+            const a = twist + (c * Math.PI) / 2 + Math.PI / 4;
+            pts.push(project(Math.cos(a) * radius, y, Math.sin(a) * radius));
+          }
+          rings.push(pts);
+        }
+
+        // Draw vertical struts
+        ctx.lineWidth = 1;
+        for (let c = 0; c < 4; c++) {
+          ctx.beginPath();
+          for (let i = 0; i < rings.length; i++) {
+            const p = rings[i][c];
+            if (i === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = c % 2 === 0 ? 'rgba(34, 197, 94, 0.58)' : 'rgba(243, 241, 236, 0.34)';
+          ctx.stroke();
+        }
+
+        // Draw horizontal slab rings + diagonal bracing
+        for (let i = 0; i < rings.length; i++) {
+          const r = rings[i];
+          ctx.beginPath();
+          for (let c = 0; c < 4; c++) {
+            const p = r[c];
+            if (c === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.closePath();
+          ctx.strokeStyle = i % 3 === 0 ? 'rgba(243, 241, 236, 0.72)' : 'rgba(243, 241, 236, 0.24)';
+          ctx.stroke();
+
+          if (i < rings.length - 1) {
+            ctx.beginPath();
+            ctx.moveTo(r[0].x, r[0].y);
+            ctx.lineTo(rings[i + 1][1].x, rings[i + 1][1].y);
+            ctx.moveTo(r[2].x, r[2].y);
+            ctx.lineTo(rings[i + 1][3].x, rings[i + 1][3].y);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+            ctx.stroke();
+          }
+        }
+
+        // Elevation crosshair
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.45)';
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5 - 16, h * 0.52);
+        ctx.lineTo(w * 0.5 + 16, h * 0.52);
+        ctx.moveTo(w * 0.5, h * 0.52 - 16);
+        ctx.lineTo(w * 0.5, h * 0.52 + 16);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      function renderExp04(ctx, w, h, t, dt, exp) {
+        const [pStiff, pWin, pDamp] = exp.params;
+        const st = exp.state;
+        const omega = 5 + pStiff * 14;
+        const zeta = 0.28 + pDamp * 0.85;
+
+        // 1. Linear follower
+        const linSpeed = 1.6 + pStiff * 3.5;
+        st.linX += (st.targetX - st.linX) * Math.min(1, dt * linSpeed);
+        st.linY += (st.targetY - st.linY) * Math.min(1, dt * linSpeed);
+
+        // 2. Standard 2nd-order Spring
+        const ax = (st.targetX - st.sprX) * omega * omega - 2 * zeta * omega * st.sprVx;
+        const ay = (st.targetY - st.sprY) * omega * omega - 2 * zeta * omega * st.sprVy;
+        st.sprVx += ax * dt;
+        st.sprVy += ay * dt;
+        st.sprX += st.sprVx * dt;
+        st.sprY += st.sprVy * dt;
+
+        // 3. Jerk-Limited C2 Spring (3rd-order smoothed acceleration)
+        const desiredAx = (st.targetX - st.c2X) * omega * omega - 2 * Math.max(0.7, zeta) * omega * st.c2Vx;
+        const desiredAy = (st.targetY - st.c2Y) * omega * omega - 2 * Math.max(0.7, zeta) * omega * st.c2Vy;
+        const jerkRate = 18 + pDamp * 28;
+        st.c2Ax += (desiredAx - st.c2Ax) * Math.min(1, dt * jerkRate);
+        st.c2Ay += (desiredAy - st.c2Ay) * Math.min(1, dt * jerkRate);
+        st.c2Vx += st.c2Ax * dt;
+        st.c2Vy += st.c2Ay * dt;
+        st.c2X += st.c2Vx * dt;
+        st.c2Y += st.c2Vy * dt;
+
+        const maxHist = Math.round(70 + pWin * 120);
+        st.history.push({ lin: st.linX, spr: st.sprX, c2: st.c2X, tgt: st.targetX });
+        while (st.history.length > maxHist) st.history.shift();
+
+        ctx.fillStyle = '#111214';
+        ctx.fillRect(0, 0, w, h);
+
+        // Top arena area (60% height)
+        const arenaH = h * 0.58;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.beginPath();
+        ctx.moveTo(0, arenaH);
+        ctx.lineTo(w, arenaH);
+        ctx.stroke();
+
+        const tx = st.targetX * w;
+        const ty = st.targetY * arenaH;
+
+        // Target anchor crosshair
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.75)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(tx, ty, 12, 0, Math.PI * 2);
+        ctx.moveTo(tx - 18, ty); ctx.lineTo(tx + 18, ty);
+        ctx.moveTo(tx, ty - 18); ctx.lineTo(tx, ty + 18);
+        ctx.stroke();
+
+        // Draw 3 pucks
+        const pucks = [
+          { x: st.linX * w, y: st.linY * arenaH - 18, color: 'rgba(243, 241, 236, 0.42)', label: 'LINEAR' },
+          { x: st.sprX * w, y: st.sprY * arenaH, color: '#F3F1EC', label: 'SPRING' },
+          { x: st.c2X * w, y: st.c2Y * arenaH + 18, color: '#22C55E', label: 'C2 JERK' }
+        ];
+        pucks.forEach(p => {
+          ctx.strokeStyle = p.color;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(tx, ty);
+          ctx.globalAlpha = 0.25;
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = '500 9px "JetBrains Mono", monospace';
+          ctx.fillText(p.label, p.x + 10, p.y + 3);
+        });
+
+        // Bottom live waveform comparator
+        const waveTop = arenaH + 14;
+        const waveH = h - waveTop - 28;
+        if (st.history.length > 2 && waveH > 20) {
+          const drawWave = (key, color, dashed) => {
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            if (dashed) ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            for (let i = 0; i < st.history.length; i++) {
+              const px = (i / Math.max(1, maxHist - 1)) * (w - 32) + 16;
+              const py = waveTop + (1 - st.history[i][key]) * waveH;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+            ctx.restore();
+          };
+          drawWave('tgt', 'rgba(255,255,255,0.16)', true);
+          drawWave('lin', 'rgba(243, 241, 236, 0.4)', false);
+          drawWave('spr', '#F3F1EC', false);
+          drawWave('c2', '#22C55E', false);
+        }
+      }
+
+      function ensureTextMask(st, w, h) {
+        const mw = 220, mh = 120;
+        if (!st.maskCanvas) {
+          st.maskCanvas = document.createElement('canvas');
+          st.maskCanvas.width = mw;
+          st.maskCanvas.height = mh;
+        }
+        const mctx = st.maskCanvas.getContext('2d');
+        mctx.clearRect(0, 0, mw, mh);
+        mctx.fillStyle = '#FFFFFF';
+        mctx.font = '700 66px "Space Grotesk", sans-serif';
+        mctx.textAlign = 'center';
+        mctx.textBaseline = 'middle';
+        mctx.fillText('FO9C', mw * 0.5, mh * 0.52);
+        return mctx.getImageData(0, 0, mw, mh);
+      }
+
+      function renderExp05(ctx, w, h, t, dt, exp) {
+        const [pPower, pPitch, pSplit] = exp.params;
+        const st = exp.state;
+        if (!st.inside) {
+          st.tx = 0.5 + Math.cos(t * 0.65) * 0.24;
+          st.ty = 0.5 + Math.sin(t * 0.85) * 0.16;
+        }
+        st.mx += (st.tx - st.mx) * 0.14;
+        st.my += (st.ty - st.my) * 0.14;
+
+        ctx.fillStyle = '#111214';
+        ctx.fillRect(0, 0, w, h);
+
+        const img = ensureTextMask(st, w, h);
+        const mw = img.width, mh = img.height, data = img.data;
+        const lx = st.mx * w, ly = st.my * h;
+        const lensR = Math.min(w, h) * (0.24 + pPower * 0.18);
+        const step = Math.max(5, Math.round(10 - pPitch * 4));
+
+        for (let y = step * 0.5; y < h; y += step) {
+          for (let x = step * 0.5; x < w; x += step) {
+            const dx = x - lx, dy = y - ly;
+            const d = Math.hypot(dx, dy);
+            const inLens = d < lensR;
+            const disp = inLens ? (1 - d / lensR) * (12 + pSplit * 22) : 0;
+            const ang = Math.atan2(dy, dx);
+
+            const sampleAt = (ox, oy) => {
+              const sx = Math.floor(((x + ox) / w) * mw);
+              const sy = Math.floor(((y + oy) / h) * mh);
+              if (sx < 0 || sx >= mw || sy < 0 || sy >= mh) return 0;
+              return data[(sy * mw + sx) * 4 + 3] / 255;
+            };
+
+            const aBase = sampleAt(0, 0);
+            if (inLens) {
+              const shiftX = Math.cos(ang) * disp;
+              const shiftY = Math.sin(ang) * disp;
+              const aPaper = sampleAt(shiftX * 0.55, shiftY * 0.55);
+              const aGreen = sampleAt(-shiftX * 0.85, -shiftY * 0.85);
+              if (aPaper > 0.2) {
+                ctx.fillStyle = 'rgba(243, 241, 236, 0.9)';
+                ctx.beginPath();
+                ctx.arc(x, y, step * 0.36 * aPaper, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              if (aGreen > 0.2) {
+                ctx.fillStyle = 'rgba(34, 197, 94, 0.85)';
+                ctx.beginPath();
+                ctx.arc(x + 1.8, y - 1.2, step * 0.3 * aGreen, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            } else if (aBase > 0.2) {
+              ctx.fillStyle = 'rgba(243, 241, 236, 0.86)';
+              ctx.beginPath();
+              ctx.arc(x, y, step * 0.34 * aBase, 0, Math.PI * 2);
+              ctx.fill();
+            } else if ((Math.round(x / step) + Math.round(y / step)) % 4 === 0) {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+              ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
+            }
+          }
+        }
+
+        // Optical lens ring
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.72)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(lx, ly, lensR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      function renderExp06(ctx, w, h, t, dt, exp, isModal) {
+        const [pDrift, pScale, pRelief] = exp.params;
+        const st = exp.state;
+        const drift = t * (0.06 + pDrift * 0.25);
+        const scale = 2.2 + pScale * 3.8;
+        const levels = 7 + Math.round(pRelief * 9);
+
+        ctx.fillStyle = '#111214';
+        ctx.fillRect(0, 0, w, h);
+
+        const cell = 10;
+        const cols = Math.ceil(w / cell) + 1;
+        const rows = Math.ceil(h / cell) + 1;
+        const grid = new Float32Array(cols * rows);
+
+        for (let j = 0; j < rows; j++) {
+          for (let i = 0; i < cols; i++) {
+            const nx = (i / cols) * scale + drift;
+            const ny = (j / rows) * (scale * (h / Math.max(1, w))) + drift * 0.45;
+            grid[j * cols + i] = fbm(nx, ny);
+          }
+        }
+
+        // Draw marching-contour line segments (clean crisp isolines)
+        for (let lv = 1; lv < levels; lv++) {
+          const threshold = lv / levels;
+          const isMajor = lv % 3 === 0;
+          ctx.strokeStyle = isMajor ? 'rgba(34, 197, 94, 0.62)' : 'rgba(243, 241, 236, 0.2)';
+          ctx.lineWidth = isMajor ? 1.35 : 0.85;
+          ctx.beginPath();
+
+          for (let j = 0; j < rows - 1; j++) {
+            for (let i = 0; i < cols - 1; i++) {
+              const v0 = grid[j * cols + i];
+              const v1 = grid[j * cols + i + 1];
+              const v2 = grid[(j + 1) * cols + i + 1];
+              const v3 = grid[(j + 1) * cols + i];
+
+              const pts = [];
+              if ((v0 < threshold) !== (v1 < threshold)) {
+                const f = (threshold - v0) / (v1 - v0 || 1e-5);
+                pts.push([(i + f) * cell, j * cell]);
+              }
+              if ((v1 < threshold) !== (v2 < threshold)) {
+                const f = (threshold - v1) / (v2 - v1 || 1e-5);
+                pts.push([(i + 1) * cell, (j + f) * cell]);
+              }
+              if ((v2 < threshold) !== (v3 < threshold)) {
+                const f = (threshold - v2) / (v3 - v2 || 1e-5);
+                pts.push([(i + 1 - f) * cell, (j + 1) * cell]);
+              }
+              if ((v3 < threshold) !== (v0 < threshold)) {
+                const f = (threshold - v3) / (v0 - v3 || 1e-5);
+                pts.push([i * cell, (j + 1 - f) * cell]);
+              }
+              if (pts.length >= 2) {
+                ctx.moveTo(pts[0][0], pts[0][1]);
+                ctx.lineTo(pts[1][0], pts[1][1]);
+              }
+            }
+          }
+          ctx.stroke();
+        }
+
+        // Cursor altitude & gradient probe
+        const px = st.mx * w;
+        const py = st.my * h;
+        const nx = st.mx * scale + drift;
+        const ny = st.my * (scale * (h / Math.max(1, w))) + drift * 0.45;
+        const elevVal = fbm(nx, ny);
+        const gradX = (fbm(nx + 0.05, ny) - elevVal) / 0.05;
+        const gradY = (fbm(nx, ny + 0.05) - elevVal) / 0.05;
+        const gradMag = Math.hypot(gradX, gradY);
+        const meters = Math.round(400 + elevVal * 2200);
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(34, 197, 94, 0.78)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(px, 0); ctx.lineTo(px, h);
+        ctx.moveTo(0, py); ctx.lineTo(w, py);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#22C55E';
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        const label = `ELEV: ${meters.toLocaleString()}M · GRAD: ${gradMag.toFixed(2)}`;
+        ctx.fillStyle = 'rgba(11, 12, 14, 0.84)';
+        ctx.fillRect(Math.min(w - 196, px + 10), Math.max(12, py - 26), 184, 20);
+        ctx.fillStyle = '#22C55E';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.fillText(label, Math.min(w - 190, px + 16), Math.max(25, py - 13));
+        ctx.restore();
+
+        if (!isModal) {
+          const hint = document.getElementById('exp-06-elev-hint');
+          if (hint) hint.textContent = label;
+        }
+      }
+
+      const RENDERERS = {
+        'exp-01': renderExp01,
+        'exp-02': renderExp02,
+        'exp-03': renderExp03,
+        'exp-04': renderExp04,
+        'exp-05': renderExp05,
+        'exp-06': renderExp06
+      };
+
+      // =========================================================
+      // ATTACH CANVAS INTERACTION HANDLERS (Shared Card & Modal)
+      // =========================================================
+      function bindCanvasEvents(canvas, getExpId) {
+        canvas.addEventListener('mousemove', e => {
+          const id = getExpId();
+          const exp = EXPERIMENTS[id];
+          if (!exp) return;
+          const r = canvas.getBoundingClientRect();
+          const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+          const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+          const st = exp.state;
+          if (id === 'exp-01' || id === 'exp-06') {
+            st.mx = nx; st.my = ny; st.inside = true;
+          } else if (id === 'exp-02' || id === 'exp-05') {
+            st.tx = nx; st.ty = ny; st.inside = true;
+          } else if (id === 'exp-03' && st.dragging) {
+            st.yaw += (e.clientX - st.lx) * 0.01;
+            st.pitch = Math.max(-1.1, Math.min(1.1, st.pitch + (e.clientY - st.ly) * 0.01));
+            st.lx = e.clientX;
+            st.ly = e.clientY;
+          }
+        });
+
+        canvas.addEventListener('mousedown', e => {
+          const id = getExpId();
+          const exp = EXPERIMENTS[id];
+          if (!exp) return;
+          const r = canvas.getBoundingClientRect();
+          const nx = Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / Math.max(1, r.width)));
+          const ny = Math.max(0.12, Math.min(0.88, (e.clientY - r.top) / Math.max(1, r.height)));
+          if (id === 'exp-03') {
+            exp.state.dragging = true;
+            exp.state.lx = e.clientX;
+            exp.state.ly = e.clientY;
+          } else if (id === 'exp-04') {
+            exp.state.targetX = nx;
+            exp.state.targetY = Math.max(0.15, Math.min(0.85, (e.clientY - r.top) / Math.max(1, r.height * 0.58)));
+          }
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+          const id = getExpId();
+          const exp = EXPERIMENTS[id];
+          if (!exp) return;
+          exp.state.inside = false;
+        });
+      }
+
+      window.addEventListener('mouseup', () => {
+        EXPERIMENTS['exp-03'].state.dragging = false;
+      });
+
+      Object.keys(EXPERIMENTS).forEach(id => {
+        const c = document.getElementById(`canvas-${id}`);
+        if (c) bindCanvasEvents(c, () => id);
+      });
+
+      // =========================================================
+      // LIVE TAG FILTERING
+      // =========================================================
+      const tagPills = Array.from(document.querySelectorAll('.tag-pill'));
+      const bentoGrid = document.getElementById('bento-grid');
+      const expCards = Array.from(document.querySelectorAll('.exp-card'));
+      const labStatus = document.getElementById('lab-filter-status');
+
+      tagPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const tag = pill.dataset.tag || 'all';
+          tagPills.forEach(p => p.classList.toggle('is-active', p === pill));
+          let visibleCount = 0;
+          expCards.forEach(card => {
+            const match = tag === 'all' || card.dataset.tag === tag;
+            card.classList.toggle('is-hidden', !match);
+            if (match) visibleCount++;
+          });
+          bentoGrid.classList.toggle('is-single-result', visibleCount === 1);
+          if (labStatus) {
+            labStatus.textContent = `${String(visibleCount).padStart(2, '0')} ACTIVE EXPERIMENTS // ${tag === 'all' ? 'REAL-TIME CANVAS2D' : tag.toUpperCase()}`;
+          }
+        });
+      });
+
+      // =========================================================
+      // FULLSCREEN SANDBOX MODAL (#lab-modal)
+      // =========================================================
+      const modalBackdrop = document.getElementById('lab-modal');
+      const modalCanvas = document.getElementById('modal-canvas');
+      const modalEyebrow = document.getElementById('modal-exp-eyebrow');
+      const modalTitle = document.getElementById('modal-exp-title');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalResetBtn = document.getElementById('modal-reset-btn');
+      const sliderInputs = [0, 1, 2].map(i => document.getElementById(`slider-input-${i}`));
+      const sliderLabels = [0, 1, 2].map(i => document.getElementById(`slider-label-${i}`));
+      const sliderVals = [0, 1, 2].map(i => document.getElementById(`slider-val-${i}`));
+
+      let activeModalId = null;
+
+      if (modalCanvas) {
+        bindCanvasEvents(modalCanvas, () => activeModalId);
+      }
+
+      function syncModalSliders(exp) {
+        for (let i = 0; i < 3; i++) {
+          sliderLabels[i].textContent = exp.labels[i];
+          sliderInputs[i].value = exp.params[i].toFixed(2);
+          sliderVals[i].textContent = exp.params[i].toFixed(2);
+        }
+      }
+
+      function openLabModal(expId) {
+        const exp = EXPERIMENTS[expId];
+        if (!exp) return;
+        activeModalId = expId;
+        modalEyebrow.textContent = `${exp.code} // INTERACTIVE PARAMETER SANDBOX`;
+        modalTitle.textContent = exp.title;
+        syncModalSliders(exp);
+        modalBackdrop.classList.add('is-open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLabModal() {
+        activeModalId = null;
+        modalBackdrop.classList.remove('is-open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      document.querySelectorAll('[data-tune]').forEach(btn => {
+        btn.addEventListener('click', () => openLabModal(btn.getAttribute('data-tune')));
+      });
+
+      sliderInputs.forEach((input, idx) => {
+        input.addEventListener('input', () => {
+          if (!activeModalId) return;
+          const val = parseFloat(input.value);
+          EXPERIMENTS[activeModalId].params[idx] = val;
+          sliderVals[idx].textContent = val.toFixed(2);
+        });
+      });
+
+      modalResetBtn.addEventListener('click', () => {
+        if (!activeModalId) return;
+        const exp = EXPERIMENTS[activeModalId];
+        exp.params = exp.defaults.slice();
+        syncModalSliders(exp);
+      });
+
+      modalCloseBtn.addEventListener('click', closeLabModal);
+      modalBackdrop.addEventListener('click', e => {
+        if (e.target === modalBackdrop) closeLabModal();
+      });
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
+          closeLabModal();
+        }
+      });
+
+      // =========================================================
+      // UNIFIED 60FPS ANIMATION LOOP
+      // =========================================================
+      let lastTime = performance.now();
+      let fpsSmooth = 60;
+      let fpsTimer = 0;
+
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+        lastTime = now;
+        const t = now * 0.001;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        fpsSmooth += ((1 / dt) - fpsSmooth) * 0.08;
+        fpsTimer += dt;
+        const updateFpsText = fpsTimer > 0.45;
+        if (updateFpsText) fpsTimer = 0;
+
+        Object.keys(EXPERIMENTS).forEach(id => {
+          const exp = EXPERIMENTS[id];
+          const card = document.getElementById(id);
+          const canvas = document.getElementById(`canvas-${id}`);
+          if (!card || !canvas || card.classList.contains('is-hidden')) return;
+
+          // Only render Bento canvas when modal isn't covering it or when it's not active modal
+          const w = canvas.clientWidth || 360;
+          const h = canvas.clientHeight || 310;
+          const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+          if (canvas.width !== pw || canvas.height !== ph) {
+            canvas.width = pw;
+            canvas.height = ph;
+          }
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          RENDERERS[id](ctx, w, h, t, dt, exp, false);
+
+          if (updateFpsText) {
+            const badge = document.querySelector(`[data-fps-for="${id}"]`);
+            if (badge) badge.textContent = `${Math.min(120, Math.max(30, Math.round(fpsSmooth)))} FPS · INTERACTIVE`;
+          }
+        });
+
+        if (activeModalId && modalCanvas) {
+          const mw = modalCanvas.clientWidth || 900;
+          const mh = modalCanvas.clientHeight || 520;
+          const mpw = Math.round(mw * dpr), mph = Math.round(mh * dpr);
+          if (modalCanvas.width !== mpw || modalCanvas.height !== mph) {
+            modalCanvas.width = mpw;
+            modalCanvas.height = mph;
+          }
+          const mctx = modalCanvas.getContext('2d');
+          mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          RENDERERS[activeModalId](mctx, mw, mh, t, dt, EXPERIMENTS[activeModalId], true);
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
