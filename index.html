@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=29" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=35" />
   <style>
     :root {
       --spacer-h: 138dvh;
@@ -226,106 +226,112 @@
       overflow: hidden;
     }
 
-    /* Block 1: 00 // POSITIONING */
-    .pos-grid {
-      display: grid;
-      grid-template-columns: minmax(260px, 0.92fr) minmax(320px, 1.55fr);
-      gap: clamp(28px, 4.5vw, 64px);
-      padding-bottom: 68px;
+    /* Block 1: Editorial Preface — Locked Monograph Spread (Global EN / CN Synced) */
+    .preface-block {
+      position: relative;
+      padding-top: clamp(20px, 3vh, 44px);
+      padding-bottom: clamp(88px, 12vh, 144px);
       border-bottom: 1px solid var(--line-dark);
-      align-items: start;
     }
-    .pos-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--green);
-      text-transform: uppercase;
-      margin-bottom: 20px;
+    .preface-panel {
+      animation: prefaceFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .spec-list {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    @keyframes prefaceFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
     }
-    .spec-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 13px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+
+    .preface-v1 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+      gap: clamp(40px, 6vw, 108px);
+      align-items: stretch;
+    }
+    .preface-v1-lead-wrap {
+      position: relative;
+    }
+    .pf-monograph-kicker {
+      position: absolute;
+      top: 9px;
+      left: 0;
       font-family: var(--font-mono);
       font-size: 11.5px;
-      line-height: 1.55;
-      color: rgba(244, 242, 238, 0.78);
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: rgba(244, 242, 238, 0.34);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
     }
-    .spec-key {
-      color: rgba(244, 242, 238, 0.42);
-      flex-shrink: 0;
-    }
-    .spec-status-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
-      margin-right: 6px;
-      vertical-align: middle;
-      animation: fo9cBreathe 1.8s ease-in-out infinite;
-    }
-    .pos-headline {
+    .preface-v1-lead {
       font-family: var(--font-display);
-      font-size: clamp(23px, 2.55vw, 35px);
+      font-size: clamp(32px, 3.9vw, 56px);
       font-weight: 500;
-      line-height: 1.3;
-      letter-spacing: -0.025em;
-      color: #F4F2EE;
-      margin-bottom: 16px;
+      line-height: 1.15;
+      letter-spacing: -0.032em;
+      color: rgba(244, 242, 238, 0.44);
+      text-wrap: balance;
+      max-width: 22ch;
+      text-indent: clamp(46px, 6vw, 98px);
     }
-    .pos-sub {
-      font-size: 14.5px;
-      line-height: 1.78;
-      color: rgba(244, 242, 238, 0.58);
-      max-width: 680px;
-      margin-bottom: 24px;
+    .preface-v1-lead.is-zh {
+      font-family: var(--font-body);
+      font-size: clamp(27px, 3.35vw, 46px);
+      font-weight: 500;
+      line-height: 1.34;
+      letter-spacing: -0.015em;
+      max-width: 17em;
+      text-indent: clamp(42px, 5vw, 82px);
     }
-    .cap-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
+    .preface-v1-lead .v1-chunk {
+      transition: color 0.38s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .cap-pill {
-      display: inline-flex;
-      align-items: center;
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.035);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: rgba(244, 242, 238, 0.82);
-      letter-spacing: 0.02em;
+    .preface-v1-lead .v1-em {
+      color: rgba(244, 242, 238, 0.96);
     }
-    .inline-arrow-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: var(--green);
-      text-decoration: none;
-      padding-bottom: 3px;
-      border-bottom: 1px solid rgba(34, 197, 94, 0.35);
-      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    .preface-v1-lead .v1-chunk.is-lit {
+      color: rgba(244, 242, 238, 0.62);
     }
-    .inline-arrow-link:hover {
+    .preface-v1-lead .v1-em.is-lit {
       color: #FFFFFF;
-      border-bottom-color: #FFFFFF;
-      transform: translateX(3px);
+    }
+    .preface-v1-aside {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      padding-top: 3px;
+      padding-bottom: 14px;
+    }
+    .preface-v1-aside.is-zh {
+      padding-bottom: 11px;
+    }
+    .preface-v1-note {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.74;
+      color: rgba(244, 242, 238, 0.56);
+      width: 100%;
+    }
+    .preface-v1-note.is-zh {
+      line-height: 1.84;
+    }
+    .preface-link {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.2;
+      color: rgba(244, 242, 238, 0.82);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(244, 242, 238, 0.26);
+      white-space: nowrap;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .preface-link:hover {
+      color: var(--green);
+      border-bottom-color: var(--green);
     }
 
     /* Section Headers & Action Links */
@@ -497,6 +503,7 @@
       background: var(--paper);
       color: var(--ink);
       padding: 104px clamp(28px, 5vw, 68px) 128px;
+      overflow-x: clip;
     }
     .paper-room .sec-action-link {
       color: var(--muted);
@@ -577,91 +584,1130 @@
       transform: translateX(2px);
     }
 
-    /* Block 3B: Lab Peeks Live Interactive Mini-Preview Strip */
+    /* Block 3B: Lab Peeks — 4 Signature Award-Grade Architectural Paradigms */
     .lab-block {
-      margin-top: 88px;
+      margin-top: 108px;
     }
-    .lab-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .lab-card {
+    .lab-head {
       display: flex;
-      flex-direction: column;
-      text-decoration: none;
-      border-radius: 12px;
-      border: 1px solid rgba(17, 18, 20, 0.16);
-      background: var(--paper-elevated);
-      overflow: hidden;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px 28px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
-    .lab-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(17, 18, 20, 0.38);
-      box-shadow: 0 22px 46px rgba(17, 18, 20, 0.09);
+    .lab-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.2vw, 56px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
     }
-    .lab-preview-win {
+    .lab-head-right {
+      display: flex;
+      align-items: baseline;
+      gap: 14px 24px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .lab-scheme-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .lab-scheme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 3px 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      color: rgba(17, 18, 20, 0.42);
       position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: var(--dark-room);
-      overflow: hidden;
-      border-bottom: 1px solid rgba(17, 18, 20, 0.12);
+      white-space: nowrap;
+      transition: color 0.18s ease;
     }
-    .lab-preview-win canvas {
+    .lab-scheme-btn:hover {
+      color: var(--ink);
+    }
+    .lab-scheme-btn.is-active {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .lab-scheme-btn.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1.5px;
+      background: var(--green-deep);
+    }
+    .lab-scheme-btn:focus-visible {
+      outline: 2px solid var(--green-deep);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    .lab-scheme-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.56;
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-scheme-sep {
+      color: rgba(17, 18, 20, 0.18);
+      font-size: 11px;
+      user-select: none;
+    }
+    .lab-enter-link {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: rgba(17, 18, 20, 0.64);
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(17, 18, 20, 0.24);
+      white-space: nowrap;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .lab-enter-link:hover {
+      color: var(--green-deep);
+      border-bottom-color: var(--green-deep);
+    }
+
+    .lab-mode-panel {
+      display: none;
+      animation: prefaceFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lab-block[data-lab-scheme="aristide"] .lab-mode-panel[data-lab-mode="aristide"],
+    .lab-block[data-lab-scheme="bezel"] .lab-mode-panel[data-lab-mode="bezel"],
+    .lab-block[data-lab-scheme="canvas"] .lab-mode-panel[data-lab-mode="canvas"],
+    .lab-block[data-lab-scheme="wheel"] .lab-mode-panel[data-lab-mode="wheel"] {
+      display: block;
+    }
+
+    /* Shared Signature Hardware Materiality (Machined Anodized Bezel + Optical Glass) */
+    .lm-media {
       display: block;
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+      user-select: none;
     }
-    .lab-preview-badge {
+    .lm-media.is-crop-top { object-position: center 18%; }
+    .lm-media.is-crop-mid { object-position: center 48%; }
+
+    .lm-chassis {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #272A30 0%, #17181C 100%);
+      border-radius: 13px;
+      padding: 7px 7px 9px;
+      border: 1px solid rgba(17, 18, 20, 0.36);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.17),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.48),
+        0 3px 10px rgba(17, 18, 20, 0.14),
+        0 26px 48px -26px rgba(17, 18, 20, 0.48);
+      color: #F2F0EC;
+      text-decoration: none;
+      user-select: none;
+    }
+    .lm-chassis-glass {
+      position: relative;
+      width: 100%;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #121316;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .lm-chassis-glass::after {
+      content: '';
       position: absolute;
-      top: 12px;
-      left: 12px;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 28%, rgba(255, 255, 255, 0) 52%);
+      pointer-events: none;
+    }
+    .lm-chassis-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 7px 1px;
+    }
+    .lm-chassis-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: rgba(244, 242, 238, 0.90);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lm-chassis-meta {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.07em;
+      color: rgba(244, 242, 238, 0.44);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      transition: color 0.2s ease;
+    }
+
+    /* =========================================================
+       PARADIGM 01: 3D 弧面展台 (Iconic 3D Perspective Orbital Stage)
+       ========================================================= */
+    .lab-wheel-wrap {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: 18px 0 8px;
+      overflow: hidden;
+    }
+    .lab-wheel-wrap::before,
+    .lab-wheel-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 84px;
+      width: clamp(44px, 7vw, 130px);
+      z-index: 25;
+      pointer-events: none;
+    }
+    .lab-wheel-wrap::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+    .lab-wheel-wrap::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+    .lab-wheel-stage {
+      position: relative;
+      height: clamp(390px, 52vh, 490px);
+      perspective: 1450px;
+      perspective-origin: 50% 48%;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+    .lab-wheel-stage.is-dragging {
+      cursor: grabbing;
+    }
+    .lab-wheel-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(310px, 34vw, 490px);
+      margin-left: calc(clamp(310px, 34vw, 490px) * -0.5);
+      margin-top: calc(clamp(235px, 25vw, 340px) * -0.5);
+      will-change: transform, opacity;
+      transition: box-shadow 0.25s ease;
+    }
+    .lab-wheel-card .lm-chassis-glass {
+      aspect-ratio: 16 / 10;
+    }
+    .lab-wheel-card.is-center {
+      box-shadow:
+        inset 0 1px 0 rgba(52, 211, 153, 0.45),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+        0 6px 18px rgba(17, 18, 20, 0.16),
+        0 34px 64px -26px rgba(17, 18, 20, 0.54);
+    }
+    .lab-wheel-card.is-center .lm-chassis-meta {
+      color: var(--green);
+    }
+    .lab-wheel-card.is-center:hover .lm-media {
+      transform: scale(1.03);
+    }
+    .lab-wheel-hud {
+      max-width: 1380px;
+      margin: 22px auto 0;
+      padding: 20px clamp(28px, 5vw, 68px) 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: end;
+      gap: 20px 36px;
+    }
+    .lab-wheel-info-top {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .lab-wheel-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-wheel-hint {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: rgba(17, 18, 20, 0.36);
+    }
+    .lab-wheel-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.5vw, 34px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .lab-wheel-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: rgba(17, 18, 20, 0.60);
+      max-width: 48ch;
+    }
+    .lab-wheel-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .lab-wheel-dial {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .lab-dial-tick {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 6px 7px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      color: rgba(17, 18, 20, 0.36);
+      transition: color 0.18s ease;
+    }
+    .lab-dial-tick::before {
+      content: '';
+      width: 1px;
+      height: 14px;
+      background: rgba(17, 18, 20, 0.22);
+      transition: height 0.24s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease, width 0.2s ease;
+    }
+    .lab-dial-tick:hover {
+      color: var(--ink);
+    }
+    .lab-dial-tick.is-active {
+      color: var(--ink);
+    }
+    .lab-dial-tick.is-active::before {
+      width: 2px;
+      height: 26px;
+      background: var(--green-deep);
+    }
+    .lab-dial-tick span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .lab-wheel-open {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      text-decoration: none;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(17, 18, 20, 0.32);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .lab-wheel-open:hover {
+      color: var(--green-deep);
+      border-bottom-color: var(--green-deep);
+    }
+
+    /* =========================================================
+       PARADIGM 02: 无限拖拽画布 (Infinite 2D Free-Roam Tabletop)
+       ========================================================= */
+    .lab-canvas-bleed {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: clamp(540px, 76vh, 700px);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+      background: transparent;
+    }
+    .lab-canvas-bleed.is-dragging {
+      cursor: grabbing;
+    }
+    .lab-canvas-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(17, 18, 20, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 45%, transparent 100%);
+      pointer-events: none;
+    }
+    .lab-canvas-bleed::before,
+    .lab-canvas-bleed::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 68px;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .lab-canvas-bleed::before {
+      top: 0;
+      background: linear-gradient(180deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+    .lab-canvas-bleed::after {
+      bottom: 0;
+      background: linear-gradient(0deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+    .lab-canvas-world {
+      position: absolute;
+      inset: 0;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .lab-canvas-node {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      will-change: transform;
+      transition: box-shadow 0.25s ease;
+    }
+    .lab-canvas-node.is-lg { width: 348px; }
+    .lab-canvas-node.is-sm { width: 220px; }
+    .lab-canvas-node .lm-chassis-glass {
+      height: 176px;
+    }
+    .lab-canvas-node.is-sm .lm-chassis-glass {
+      height: 176px;
+    }
+    .lab-canvas-node:hover {
+      z-index: 6;
+      box-shadow:
+        inset 0 1px 0 rgba(52, 211, 153, 0.52),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+        0 6px 16px rgba(17, 18, 20, 0.18),
+        0 30px 54px -24px rgba(17, 18, 20, 0.52);
+    }
+    .lab-canvas-node:hover .lm-chassis-meta {
+      color: var(--green);
+    }
+    .lab-canvas-node:hover .lm-media {
+      transform: scale(1.03);
+    }
+    .lab-canvas-plaque {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 164px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: rgba(250, 249, 245, 0.86);
+      border: 1px solid rgba(17, 18, 20, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 26px -18px rgba(17, 18, 20, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      user-select: none;
+    }
+    .lab-canvas-plaque small {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--green-deep);
+    }
+    .lab-canvas-plaque strong {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .lab-canvas-hud {
+      position: absolute;
+      left: clamp(28px, 5vw, 68px);
+      right: clamp(28px, 5vw, 68px);
+      bottom: 18px;
+      z-index: 12;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: rgba(17, 18, 20, 0.48);
+    }
+
+    /* =========================================================
+       PARADIGM 01: 胶片光圈 (Aristide Benoist Signature Slit Filmstrip)
+       Vertical optical slits + proximity aperture bloom + velocity skew +
+       synchronized Vernier ruler + click-to-expand architectural stage
+       ========================================================= */
+    .ab-stage-wrap {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: 8px 0 6px;
+      overflow: hidden;
+      background: transparent;
+    }
+    .ab-ruler-bar {
+      max-width: 1380px;
+      margin: 0 auto 14px;
+      padding: 0 clamp(28px, 5vw, 68px);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 20px;
+    }
+    .ab-ruler-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ab-ruler-count span {
+      color: rgba(17, 18, 20, 0.36);
+    }
+    .ab-ruler-track {
+      position: relative;
+      height: 24px;
+      overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .ab-ruler-ticks {
+      position: absolute;
+      inset: 4px 0 0;
+      background-image:
+        repeating-linear-gradient(90deg, rgba(17, 18, 20, 0.28) 0 1px, transparent 1px 48px),
+        repeating-linear-gradient(90deg, rgba(17, 18, 20, 0.11) 0 1px, transparent 1px 12px);
+      background-size: 48px 14px, 12px 7px;
+      background-repeat: repeat-x;
+      background-position: 0 100%, 0 100%;
+      will-change: background-position;
+    }
+    .ab-ruler-needle {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--green-deep);
+      transform: translateX(-0.5px);
+    }
+    .ab-ruler-needle::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -2.5px;
+      width: 6px;
+      height: 2px;
+      background: var(--green-deep);
+    }
+    .ab-ruler-hint {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.06em;
-      color: var(--green);
-      background: rgba(15, 16, 19, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 4px 9px;
-      border-radius: 4px;
+      color: rgba(17, 18, 20, 0.40);
+      white-space: nowrap;
+    }
+
+    .ab-viewport {
+      position: relative;
+      height: clamp(390px, 54vh, 490px);
+      cursor: grab;
+      touch-action: pan-y;
+      user-select: none;
+      outline: none;
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ab-viewport:focus-visible {
+      outline: 2px solid var(--green-deep);
+      outline-offset: -4px;
+    }
+    .ab-viewport.is-dragging {
+      cursor: grabbing;
+    }
+    .ab-stage-wrap.is-expanded .ab-viewport {
+      opacity: 0.06;
+      transform: scale(0.96);
       pointer-events: none;
     }
-    .lab-card-meta {
-      padding: 18px 20px 20px;
+    .ab-viewport::before,
+    .ab-viewport::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(36px, 6vw, 110px);
+      z-index: 16;
+      pointer-events: none;
+    }
+    .ab-viewport::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+    .ab-viewport::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+
+    /* Center Precision Crosshair Reticle */
+    .ab-reticle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+      z-index: 18;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ab-reticle::before,
+    .ab-reticle::after {
+      content: '';
+      position: absolute;
+      background: rgba(243, 241, 236, 0.86);
+      mix-blend-mode: difference;
+    }
+    .ab-reticle::before {
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      transform: translateX(-0.5px);
+    }
+    .ab-reticle::after {
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      transform: translateY(-0.5px);
+    }
+    .ab-viewport.is-dragging .ab-reticle {
+      transform: scale(0.75) rotate(45deg);
+      opacity: 0.72;
+    }
+
+    /* Floating Pointer-Tracking Micro-Cursor Tag */
+    .ab-cursor-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 22;
+      pointer-events: none;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: #F4F2EE;
+      background: rgba(20, 21, 25, 0.84);
+      padding: 4px 8px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      opacity: 0;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      transition: opacity 0.2s ease;
+    }
+    .ab-cursor-tag.is-on {
+      opacity: 1;
+    }
+
+    /* Individual Vertical Optical Slit Slice (GPU-composited via transform + clip-path) */
+    .ab-slice {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 404px;
+      height: clamp(326px, 46vh, 412px);
+      margin-left: -202px;
+      margin-top: calc(clamp(326px, 46vh, 412px) * -0.5 - 12px);
+      will-change: transform;
+      cursor: pointer;
+    }
+    .ab-slice-mask {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141519;
+      will-change: clip-path;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+    }
+    .ab-slice-mask::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 26%, rgba(255, 255, 255, 0) 54%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ab-slice.is-focused .ab-slice-mask {
+      box-shadow:
+        inset 0 1.5px 0 rgba(52, 211, 153, 0.62),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.6);
+    }
+    .ab-slice-media {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform, filter;
+      pointer-events: none;
+      user-select: none;
+    }
+    .ab-slice-media.is-crop-top { object-position: center 18%; }
+    .ab-slice-media.is-crop-mid { object-position: center 48%; }
+
+    /* Razor-fine Machined Anodized Left & Right Slit Hairlines */
+    .ab-edge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(17, 18, 20, 0.34);
+      box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      z-index: 4;
+      will-change: transform;
+    }
+    .ab-slice.is-focused .ab-edge {
+      background: rgba(17, 18, 20, 0.55);
+    }
+    .ab-slice-idx {
+      position: absolute;
+      left: 50%;
+      bottom: -24px;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: rgba(17, 18, 20, 0.34);
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      transition: color 0.22s ease;
+    }
+    .ab-slice.is-focused .ab-slice-idx {
+      color: var(--green-deep);
+      font-weight: 500;
+    }
+
+    /* Bottom Swiss Editorial Dossier Rail */
+    .ab-caption-bar {
+      max-width: 1380px;
+      margin: 10px auto 0;
+      padding: 20px clamp(28px, 5vw, 68px) 0;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      align-items: end;
+      gap: 18px 36px;
+      transition: opacity 0.3s ease;
+    }
+    .ab-stage-wrap.is-expanded .ab-caption-bar {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ab-cap-meta {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
-    }
-    .lab-card-meta h3 {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-    .lab-card-meta span {
+      gap: 10px;
+      margin-bottom: 8px;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--muted);
-      flex-shrink: 0;
-      transition: color 0.2s ease, transform 0.2s ease;
+      letter-spacing: 0.07em;
+      color: rgba(17, 18, 20, 0.46);
+      font-variant-numeric: tabular-nums;
     }
-    .lab-card:hover .lab-card-meta span {
+    .ab-cap-code {
       color: var(--green-deep);
-      transform: translateX(2px);
+    }
+    .ab-cap-title-mask {
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .ab-cap-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.8vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      color: var(--ink);
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
+    }
+    .ab-cap-title.is-swap {
+      transform: translateY(18px);
+      opacity: 0;
+    }
+    .ab-cap-desc {
+      font-size: 14px;
+      line-height: 1.64;
+      color: rgba(17, 18, 20, 0.62);
+      max-width: 52ch;
+    }
+    .ab-cap-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .ab-step-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ab-step-btn {
+      appearance: none;
+      border: 1px solid rgba(17, 18, 20, 0.16);
+      background: transparent;
+      color: var(--ink);
+      width: 38px;
+      height: 38px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+    .ab-step-btn:hover {
+      border-color: var(--ink);
+      background: rgba(17, 18, 20, 0.04);
+    }
+    .ab-step-btn:focus-visible {
+      outline: 2px solid var(--green-deep);
+      outline-offset: 3px;
+    }
+    .ab-cap-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .ab-inspect-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0 0 3px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      border-bottom: 1px solid rgba(17, 18, 20, 0.34);
+      white-space: nowrap;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .ab-inspect-btn:hover {
+      color: var(--green-deep);
+      border-bottom-color: var(--green-deep);
+    }
+    .ab-inspect-btn:focus-visible {
+      outline: 2px solid var(--green-deep);
+      outline-offset: 4px;
+    }
+
+    /* Click-to-Expand In-Stage Architectural Showcase (Aristide Open/Close Preview) */
+    .ab-expand-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px clamp(28px, 5vw, 68px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.975);
+      transition:
+        opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0.38s;
+    }
+    .ab-stage-wrap.is-expanded .ab-expand-panel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition:
+        opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0s;
+    }
+    .ab-expand-inner {
+      width: 100%;
+      max-width: 1244px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: clamp(24px, 3.6vw, 52px);
+      align-items: stretch;
+    }
+    .ab-expand-monitor {
+      width: 100%;
+    }
+    .ab-expand-monitor .lm-chassis-glass {
+      aspect-ratio: 16 / 10;
+      height: auto;
+      min-height: 300px;
+    }
+    .ab-expand-media-host {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .ab-expand-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .ab-expand-slide.is-active {
+      opacity: 1;
+    }
+    .ab-expand-dossier {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line);
+    }
+    .ab-expand-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      gap: 12px;
+    }
+    .ab-expand-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .ab-expand-close {
+      appearance: none;
+      border: 1px solid rgba(17, 18, 20, 0.18);
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .ab-expand-close:hover {
+      border-color: var(--ink);
+      background: rgba(17, 18, 20, 0.05);
+    }
+    .ab-expand-close:focus-visible {
+      outline: 2px solid var(--green-deep);
+      outline-offset: 3px;
+    }
+    .ab-expand-body {
+      padding: 20px 0;
+    }
+    .ab-expand-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .ab-expand-desc {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: rgba(17, 18, 20, 0.68);
+      margin-bottom: 22px;
+    }
+    .ab-expand-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .ab-spec-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ab-spec-label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: rgba(17, 18, 20, 0.40);
+    }
+    .ab-spec-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .ab-expand-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      gap: 16px;
+    }
+
+    /* =========================================================
+       PARADIGM 04: 磨砂铝框斜流 (Elevated Signature Machined-Bezel Ribbon)
+       User's Favorite 02 — Full-Presence 3-Lane Tilted Hardware Wall
+       ========================================================= */
+    .lm-bleed-bez {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      padding: clamp(58px, 6.4vw, 90px) 0;
+      overflow: hidden;
+      background: transparent;
+    }
+    .lm-bleed-bez::before,
+    .lm-bleed-bez::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(44px, 6.5vw, 120px);
+      z-index: 6;
+      pointer-events: none;
+    }
+    .lm-bleed-bez::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+    .lm-bleed-bez::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+    }
+    .lm-plane-bez {
+      width: 118vw;
+      margin-left: -9vw;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: rotate(-3.5deg);
+      transform-origin: center center;
+    }
+    .lm-lane {
+      position: relative;
+      overflow: visible;
+    }
+    .lm-track {
+      display: flex;
+      flex-direction: row;
+      width: max-content;
+      gap: 14px;
+      will-change: transform;
+    }
+    .lm-seq {
+      display: flex;
+      flex-direction: row;
+      flex-shrink: 0;
+      gap: 14px;
+    }
+    .lm-bez-card {
+      flex-shrink: 0;
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, opacity 0.26s ease;
+    }
+    .lm-bez-card.is-lg { width: 354px; }
+    .lm-bez-card.is-sm { width: 218px; }
+    .lm-bez-card .lm-chassis-glass { height: 178px; }
+    .lm-plane-bez .lm-lane.is-lane-hover .lm-bez-card {
+      opacity: 0.60;
+    }
+    .lm-plane-bez .lm-lane.is-lane-hover .lm-bez-card:hover {
+      opacity: 1;
+      transform: translateY(-3px);
+      box-shadow:
+        inset 0 1px 0 rgba(52, 211, 153, 0.52),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.48),
+        0 6px 16px rgba(17, 18, 20, 0.20),
+        0 28px 46px -20px rgba(17, 18, 20, 0.54);
+      z-index: 4;
+    }
+    .lm-bez-card:hover .lm-media {
+      transform: scale(1.03);
+    }
+    .lm-bez-card:hover .lm-chassis-meta {
+      color: var(--green);
     }
 
     @media (max-width: 960px) {
-      .pos-grid { grid-template-columns: 1fr; gap: 28px; }
+      .preface-v1 { grid-template-columns: 1fr; gap: 28px; }
+      .preface-v1-lead,
+      .preface-v1-lead.is-zh { text-indent: 0; }
+      .pf-monograph-kicker { position: static; display: block; margin-bottom: 14px; }
+      .preface-v1-aside,
+      .preface-v1-aside.is-zh { padding-top: 0; padding-bottom: 0; gap: 20px; justify-content: flex-start; }
       .accordion-strip { flex-direction: column; height: 700px; }
       .note-row { grid-template-columns: 76px 1fr; gap: 8px 14px; padding: 18px 4px; }
       .note-cat { grid-column: 2; }
       .note-title-wrap { grid-column: 1 / -1; }
       .note-read { grid-column: 1 / -1; text-align: left; }
-      .lab-grid { grid-template-columns: 1fr; }
+      .lab-wheel-stage { height: 320px; }
+      .lab-wheel-hud { grid-template-columns: 1fr; }
+      .lab-wheel-controls { align-items: flex-start; }
+      .lab-canvas-bleed { height: 480px; }
+      .lab-canvas-node.is-lg { width: 256px; }
+      .lab-canvas-node.is-sm { width: 176px; }
+      .lab-canvas-node .lm-chassis-glass { height: 132px; }
+      .ab-ruler-bar { grid-template-columns: auto 1fr; gap: 12px; }
+      .ab-ruler-hint { display: none; }
+      .ab-viewport { height: 340px; }
+      .ab-slice { width: 268px; height: 274px; margin-left: -134px; margin-top: -145px; }
+      .ab-cursor-tag { display: none; }
+      .ab-caption-bar { grid-template-columns: 1fr; gap: 16px; }
+      .ab-cap-actions { align-items: flex-start; }
+      .ab-expand-panel { position: relative; inset: auto; padding: 12px clamp(20px, 5vw, 36px); display: none; }
+      .ab-stage-wrap.is-expanded .ab-expand-panel { display: flex; }
+      .ab-stage-wrap.is-expanded .ab-viewport,
+      .ab-stage-wrap.is-expanded .ab-caption-bar { display: none; }
+      .ab-expand-inner { grid-template-columns: 1fr; gap: 20px; }
+      .ab-expand-monitor .lm-chassis-glass { min-height: 210px; }
+      .lm-bleed-bez { padding: 38px 0; }
+      .lm-bez-card.is-lg { width: 256px; }
+      .lm-bez-card.is-sm { width: 164px; }
+      .lm-bez-card .lm-chassis-glass { height: 128px; }
       .hero-anchor-bl { bottom: 124px; max-width: calc(100vw - 56px); }
       .hero-statement { font-size: 13.5px; max-width: 340px; }
       .hero-dock-br {
@@ -692,10 +1738,10 @@
       <h1>Code &amp;<br />Reality.</h1>
       <div class="hero-statement-block">
         <p class="hero-comment-line">
-          <span class="hero-cmt-slash" aria-hidden="true">//</span>Personal archive of <span class="brand-inline">fo9c</span>
+          <span class="hero-cmt-slash" aria-hidden="true">//</span><span data-lang-panel="en">Personal archive of <span class="brand-inline">fo9c</span></span><span data-lang-panel="zh" hidden><span class="brand-inline">fo9c</span> 的个人数字档案</span>
         </p>
         <p class="hero-building-line">
-          Building <strong>AI systems</strong> &amp; <strong>Web interfaces</strong> with engineering craft.
+          <span data-lang-panel="en">Building <strong>AI systems</strong> &amp; <strong>Web interfaces</strong> with engineering craft.</span><span data-lang-panel="zh" hidden>专注 <strong>AI 产品架构</strong>与高完成度的 <strong>Web 交互界面</strong>。</span>
         </p>
       </div>
     </div>
@@ -714,35 +1760,54 @@
        BODY CURTAIN (4-Block Homepage Trailer)
        ========================================================= -->
   <main class="body-curtain" id="body-curtain">
-    <!-- SECTION 1: DARK ROOM — BLOCK 1 (POSITIONING) & BLOCK 2 (SELECTED WORKS) -->
+    <!-- SECTION 1: DARK ROOM — BLOCK 1 (PREFACE) & BLOCK 2 (SELECTED WORKS) -->
     <section id="worlds" class="seam-dark-room">
       <div class="ambient-type-wall"></div>
       <div class="sec-wrap">
-        <!-- BLOCK 1: 00 // POSITIONING -->
-        <div class="pos-grid">
-          <div class="pos-spec">
-            <div class="pos-label">00 // IDENTITY &amp; SIGNAL</div>
-            <div class="spec-list">
-              <div class="spec-row"><span class="spec-key">ROLE //</span><span>Creative Technologist &amp; Product Engineer</span></div>
-              <div class="spec-row"><span class="spec-key">FOCUS //</span><span>Interactive Web · 3D Worlds · AI Systems</span></div>
-              <div class="spec-row"><span class="spec-key">STATUS //</span><span><span class="spec-status-dot"></span>Open to Frontier Roles &amp; Collaboration</span></div>
+        <!-- BLOCK 1: EDITORIAL PREFACE (LOCKED MONOGRAPH — GLOBAL EN / CN) -->
+        <div class="preface-block" id="js-preface-block">
+          <!-- English Version -->
+          <div class="preface-panel" data-lang-panel="en">
+            <div class="preface-v1">
+              <div class="preface-v1-lead-wrap">
+                <span class="pf-monograph-kicker" aria-hidden="true">01</span>
+                <p class="preface-v1-lead" data-v1-lead>
+                  <span class="v1-chunk">I'm</span>
+                  <span class="v1-chunk v1-em">fo9c,</span>
+                  <span class="v1-chunk">an</span>
+                  <span class="v1-chunk v1-em">Agentic Product Architect.</span>
+                  <span class="v1-chunk">I use</span>
+                  <span class="v1-chunk v1-em">agentic workflows</span>
+                  <span class="v1-chunk">to build and iterate on</span>
+                  <span class="v1-chunk v1-em">real products,</span>
+                  <span class="v1-chunk">from initial concept to live software.</span>
+                </p>
+              </div>
+              <div class="preface-v1-aside">
+                <p class="preface-v1-note">
+                  Generative AI handles the low-level algorithms. For me, agentic products are the final instrument — freeing every decision to focus on upper-layer architecture, aesthetic direction, and tactile interaction.
+                </p>
+                <a href="./about.html" class="preface-link">About &amp; Resume</a>
+              </div>
             </div>
           </div>
 
-          <div class="pos-statement">
-            <p class="pos-headline">
-              在抽象逻辑与物理感知的交界处，构建兼具技术统治力、空间尺度与产品直觉的数字体验。
-            </p>
-            <p class="pos-sub">
-              不把工程当作枯燥的流水线，也不做空洞的视觉炫技——从底层着色器、二阶物理阻尼微交互，到完整的 AI 产品工作台与 3D 巨构空间设定，让每一次交互都既有工程精度，又有审美余韵。
-            </p>
-            <div class="cap-pills">
-              <span class="cap-pill">Interactive Engineering</span>
-              <span class="cap-pill">WebGL2 &amp; Shaders</span>
-              <span class="cap-pill">Spatial 3D Worlds</span>
-              <span class="cap-pill">AI Product Design</span>
+          <!-- Chinese Version -->
+          <div class="preface-panel" data-lang-panel="zh" hidden>
+            <div class="preface-v1">
+              <div class="preface-v1-lead-wrap">
+                <span class="pf-monograph-kicker" aria-hidden="true">01</span>
+                <p class="preface-v1-lead is-zh" data-v1-lead>
+                  <span class="v1-chunk">我是 </span><span class="v1-chunk v1-em">fo9c</span><span class="v1-chunk">，</span><span class="v1-chunk v1-em">Agentic 产品架构师</span><span class="v1-chunk">。习惯用 </span><span class="v1-chunk v1-em">Agentic 工作流</span><span class="v1-chunk">做产品，从最初的想法一路做到真正上线。</span>
+                </p>
+              </div>
+              <div class="preface-v1-aside is-zh">
+                <p class="preface-v1-note is-zh">
+                  算法和底层实现交给生成式 AI 就好。Agentic 是我把作品落地的工具，我更在意产品架构、视觉分寸和交互手感。
+                </p>
+                <a href="./about.html" class="preface-link">About &amp; Resume</a>
+              </div>
             </div>
-            <a href="./about.html" class="inline-arrow-link">More about fo9c &amp; Resume →</a>
           </div>
         </div>
 
@@ -841,46 +1906,153 @@
           </a>
         </div>
 
-        <!-- BLOCK 3B: 03 // FROM THE LAB -->
-        <div class="lab-block" id="lab-peeks">
-          <div class="sec-head">
+        <!-- BLOCK 3B: LAB PEEKS (4 SIGNATURE AWARD-GRADE ARCHITECTURAL PARADIGMS) -->
+        <div class="lab-block" id="lab-peeks" data-lab-scheme="aristide">
+          <div class="lab-head">
             <h2>Lab Peeks</h2>
-            <a href="./lab.html" class="sec-action-link">ENTER FULL LAB (06) →</a>
+            <div class="lab-head-right">
+              <div class="lab-scheme-bar" role="group" aria-label="标志性 Lab 展陈架构方案切换">
+                <button type="button" class="lab-scheme-btn is-active" data-lab-opt="aristide" aria-pressed="true"><span class="lab-scheme-num">01</span><span>胶片光圈</span></button>
+                <span class="lab-scheme-sep" aria-hidden="true">/</span>
+                <button type="button" class="lab-scheme-btn" data-lab-opt="bezel" aria-pressed="false"><span class="lab-scheme-num">02</span><span>磨砂铝框斜流</span></button>
+                <span class="lab-scheme-sep" aria-hidden="true">/</span>
+                <button type="button" class="lab-scheme-btn" data-lab-opt="canvas" aria-pressed="false"><span class="lab-scheme-num">03</span><span>无限拖拽画布</span></button>
+                <span class="lab-scheme-sep" aria-hidden="true">/</span>
+                <button type="button" class="lab-scheme-btn" data-lab-opt="wheel" aria-pressed="false"><span class="lab-scheme-num">04</span><span>3D 弧面展台</span></button>
+              </div>
+              <a href="./lab.html" class="lab-enter-link" data-i18n-en="Full Lab (06)" data-i18n-zh="全部实验 (06)">Full Lab (06)</a>
+            </div>
           </div>
 
-          <div class="lab-grid">
-            <a href="./lab.html#exp-01" class="lab-card" data-lab-peek="fluid">
-              <div class="lab-preview-win">
-                <canvas class="lab-mini-canvas"></canvas>
-                <span class="lab-preview-badge">EXP-01 // FLUID</span>
+          <!-- PARADIGM 01: ARISTIDE BENOIST SIGNATURE OPTICAL SLIT FILMSTRIP -->
+          <div class="lab-mode-panel" data-lab-mode="aristide">
+            <div class="ab-stage-wrap" id="js-ab-wrap">
+              <div class="ab-ruler-bar">
+                <div class="ab-ruler-count" id="js-ab-count">01 <span>/ 06</span></div>
+                <div class="ab-ruler-track" aria-hidden="true">
+                  <div class="ab-ruler-ticks" id="js-ab-ticks"></div>
+                  <div class="ab-ruler-needle"></div>
+                </div>
+                <div class="ab-ruler-hint" data-i18n-en="DRAG · SCROLL · CLICK CENTER TO EXPAND" data-i18n-zh="拖拽 · 滑动 · 点击居中展品展开">DRAG · SCROLL · CLICK CENTER TO EXPAND</div>
               </div>
-              <div class="lab-card-meta">
-                <h3>Karman Vortex Glyph Field</h3>
-                <span>OPEN ↗</span>
-              </div>
-            </a>
 
-            <a href="./lab.html#exp-02" class="lab-card" data-lab-peek="shader">
-              <div class="lab-preview-win">
-                <canvas class="lab-mini-canvas"></canvas>
-                <span class="lab-preview-badge">EXP-02 // SHADER</span>
+              <div class="ab-viewport" id="js-ab-viewport" tabindex="0" role="region" aria-label="Optical filmstrip prototype showcase">
+                <div class="ab-reticle" aria-hidden="true"></div>
+                <div class="ab-cursor-tag" id="js-ab-cursor" aria-hidden="true">+ DRAG</div>
               </div>
-              <div class="lab-card-meta">
-                <h3>Ferrofluid Surface Tension</h3>
-                <span>OPEN ↗</span>
-              </div>
-            </a>
 
-            <a href="./lab.html#exp-03" class="lab-card" data-lab-peek="space3d">
-              <div class="lab-preview-win">
-                <canvas class="lab-mini-canvas"></canvas>
-                <span class="lab-preview-badge">EXP-03 // 3D SPACE</span>
+              <div class="ab-caption-bar">
+                <div>
+                  <div class="ab-cap-meta">
+                    <span class="ab-cap-code" id="js-ab-code">01 · SYSTEM</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="js-ab-medium">WebGL / Spatial Engine</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="js-ab-year">2026</span>
+                  </div>
+                  <div class="ab-cap-title-mask">
+                    <h3 class="ab-cap-title" id="js-ab-title">OASIS World Engine</h3>
+                  </div>
+                  <p class="ab-cap-desc" id="js-ab-desc"></p>
+                </div>
+                <div class="ab-cap-actions">
+                  <div class="ab-step-group" role="group" aria-label="切换实验">
+                    <button type="button" class="ab-step-btn" id="js-ab-prev" aria-label="Previous prototype">←</button>
+                    <button type="button" class="ab-step-btn" id="js-ab-next" aria-label="Next prototype">→</button>
+                  </div>
+                  <div class="ab-cap-links">
+                    <button type="button" class="ab-inspect-btn" id="js-ab-inspect" data-i18n-en="Expand Preview ↗" data-i18n-zh="展开画幅细看 ↗">Expand Preview ↗</button>
+                    <a href="./lab.html#exp-06" class="lab-wheel-open" id="js-ab-open" data-i18n-en="Open Prototype →" data-i18n-zh="进入完整实验 →">Open Prototype →</a>
+                  </div>
+                </div>
               </div>
-              <div class="lab-card-meta">
-                <h3>Orthographic Megascaffold</h3>
-                <span>OPEN ↗</span>
+
+              <!-- Seamless In-Stage Expanded Showcase -->
+              <div class="ab-expand-panel" id="js-ab-expand" aria-hidden="true">
+                <div class="ab-expand-inner">
+                  <div class="ab-expand-monitor lm-chassis">
+                    <div class="lm-chassis-glass">
+                      <div class="ab-expand-media-host" id="js-ab-expand-slides"></div>
+                    </div>
+                    <div class="lm-chassis-bar">
+                      <span class="lm-chassis-title" id="js-ab-ex-bar-title">OASIS World Engine</span>
+                      <span class="lm-chassis-meta" id="js-ab-ex-bar-meta">01 · SYSTEM</span>
+                    </div>
+                  </div>
+                  <div class="ab-expand-dossier">
+                    <div class="ab-expand-top">
+                      <span class="ab-expand-kicker" id="js-ab-ex-kicker">01 / 06 · SYSTEM</span>
+                      <button type="button" class="ab-expand-close" id="js-ab-close" data-i18n-en="CLOSE [ESC] ✕" data-i18n-zh="收起 [ESC] ✕">CLOSE [ESC] ✕</button>
+                    </div>
+                    <div class="ab-expand-body">
+                      <h3 class="ab-expand-title" id="js-ab-ex-title">OASIS World Engine</h3>
+                      <p class="ab-expand-desc" id="js-ab-ex-desc"></p>
+                      <div class="ab-expand-specs">
+                        <div class="ab-spec-item">
+                          <span class="ab-spec-label" data-i18n-en="SCALE" data-i18n-zh="体量">SCALE</span>
+                          <span class="ab-spec-val" id="js-ab-ex-scale">SYSTEM</span>
+                        </div>
+                        <div class="ab-spec-item">
+                          <span class="ab-spec-label" data-i18n-en="MEDIUM" data-i18n-zh="媒介">MEDIUM</span>
+                          <span class="ab-spec-val" id="js-ab-ex-medium">WebGL / 3D</span>
+                        </div>
+                        <div class="ab-spec-item">
+                          <span class="ab-spec-label" data-i18n-en="YEAR" data-i18n-zh="年份">YEAR</span>
+                          <span class="ab-spec-val" id="js-ab-ex-year">2026</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="ab-expand-foot">
+                      <div class="ab-step-group">
+                        <button type="button" class="ab-step-btn" id="js-ab-ex-prev" aria-label="Previous prototype">←</button>
+                        <button type="button" class="ab-step-btn" id="js-ab-ex-next" aria-label="Next prototype">→</button>
+                      </div>
+                      <a href="./lab.html#exp-06" class="lab-wheel-open" id="js-ab-ex-open" data-i18n-en="Launch Full Lab →" data-i18n-zh="打开完整实验 →">Launch Full Lab →</a>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </a>
+            </div>
+          </div>
+
+          <!-- PARADIGM 02: ELEVATED MACHINED-BEZEL TILTED RIBBON -->
+          <div class="lab-mode-panel" data-lab-mode="bezel">
+            <div class="lm-bleed-bez">
+              <div class="lm-plane-bez" id="js-lm-bezel"></div>
+            </div>
+          </div>
+
+          <!-- PARADIGM 03: INFINITE 2D FREE-ROAM SPATIAL CANVAS -->
+          <div class="lab-mode-panel" data-lab-mode="canvas">
+            <div class="lab-canvas-bleed" id="js-lab-canvas-stage">
+              <div class="lab-canvas-dots" id="js-lab-canvas-dots" aria-hidden="true"></div>
+              <div class="lab-canvas-world" id="js-lab-canvas-world"></div>
+              <div class="lab-canvas-hud">
+                <span id="js-lab-canvas-coords">X +000 · Y +000</span>
+                <span data-i18n-en="GRAB &amp; DRAG FREELY IN 2D SPACE" data-i18n-zh="按住画布向任意方向自由拖拽探索">GRAB &amp; DRAG FREELY IN 2D SPACE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PARADIGM 04: 3D ORBITAL GALLERY STAGE -->
+          <div class="lab-mode-panel" data-lab-mode="wheel">
+            <div class="lab-wheel-wrap">
+              <div class="lab-wheel-stage" id="js-lab-wheel-stage"></div>
+              <div class="lab-wheel-hud">
+                <div>
+                  <div class="lab-wheel-info-top">
+                    <span class="lab-wheel-code" id="js-wheel-code">01 · SYSTEM</span>
+                    <span class="lab-wheel-hint" data-i18n-en="DRAG OR CLICK TO DIAL" data-i18n-zh="左右拖拽或点选切换">DRAG OR CLICK TO DIAL</span>
+                  </div>
+                  <h3 class="lab-wheel-title" id="js-wheel-title">OASIS World Engine</h3>
+                  <p class="lab-wheel-desc" id="js-wheel-desc"></p>
+                </div>
+                <div class="lab-wheel-controls">
+                  <div class="lab-wheel-dial" id="js-wheel-dial" role="tablist" aria-label="Lab 展品刻度"></div>
+                  <a href="./lab.html#exp-06" class="lab-wheel-open" id="js-wheel-open" data-i18n-en="Open Prototype" data-i18n-zh="进入完整实验">Open Prototype</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -893,7 +2065,7 @@
     <footer data-fo9c-footer data-cta="Looking for an engineer who obsesses over both architecture and visual soul?"></footer>
   </main>
 
-  <script src="./fo9c-core.js?v=29"></script>
+  <script src="./fo9c-core.js?v=35"></script>
   <script>
     // =========================================================================
     // CENTRALIZED HERO & SCENE CAROUSEL CONFIGURATION
@@ -2262,171 +3434,1262 @@
     });
 
     // =========================================================
-    // 3. LAB PEEKS — LIGHTWEIGHT LIVE INTERACTIVE MINI-CANVASES
+    // 3. LAB PEEKS — 4 SIGNATURE AWARD-GRADE ARCHITECTURAL PARADIGMS
+    //    01 Aristide Optical Slit Filmstrip / 02 Machined-Bezel Tilted Ribbon /
+    //    03 Infinite 2D Draggable Canvas / 04 3D Orbital Gallery
     // =========================================================
-    const labCards = Array.from(document.querySelectorAll('.lab-card[data-lab-peek]')).map(card => {
-      const canvas = card.querySelector('.lab-mini-canvas');
-      const ctx = canvas.getContext('2d');
-      return {
-        card,
-        canvas,
-        ctx,
-        kind: card.getAttribute('data-lab-peek'),
-        visible: false,
-        hovered: false,
-        mx: 0.5,
-        my: 0.5,
-        w: 0,
-        h: 0
+    (function initLabSignatureParadigms() {
+      const root = document.getElementById('lab-peeks');
+      if (!root) return;
+
+      const LAB_ITEMS = [
+        {
+          id: 'exp-06',
+          num: '01',
+          scaleLabel: 'SYSTEM',
+          mediumEn: 'WebGL / Spatial Engine',
+          mediumZh: 'WebGL 空间引擎',
+          year: '2026',
+          size: 'lg',
+          thumbSrc: './assets/oasis.jpg',
+          cropClass: 'is-crop-top',
+          title: 'OASIS World Engine',
+          descEn: 'Brutalist megastructure spatial worldbuilding & real-time volumetric lighting architecture.',
+          descZh: '粗野主义巨构空间世界观与 2.7MB 实时体积光场景引擎。',
+          href: './lab.html#exp-06'
+        },
+        {
+          id: 'exp-01',
+          num: '02',
+          scaleLabel: 'PROTOTYPE',
+          mediumEn: 'Optical Surface / Motion',
+          mediumZh: '光学触感原型',
+          year: '2026',
+          size: 'lg',
+          thumbSrc: './assets/creation-hands.jpg',
+          cropClass: 'is-crop-mid',
+          title: 'Tactile Gesture Optics',
+          descEn: 'Monochrome optical surface study exploring proximity tension and tactile micro-feedback.',
+          descZh: '围绕临近张力与触觉微反馈构建的单色光学界面原型。',
+          href: './lab.html#exp-01'
+        },
+        {
+          id: 'exp-05',
+          num: '03',
+          scaleLabel: 'WORKBENCH',
+          mediumEn: 'Spatial Canvas / Agents',
+          mediumZh: '多节点空间工作台',
+          year: '2026',
+          size: 'lg',
+          kind: 'workbench',
+          title: 'Spatial Agent Canvas',
+          descEn: 'Multi-node spatial Agentic orchestration workbench built beyond linear chat threads.',
+          descZh: '跳出线性对话框的多节点 Agentic 空间编排工作台原型。',
+          href: './lab.html#exp-05'
+        },
+        {
+          id: 'exp-02',
+          num: '04',
+          scaleLabel: 'STUDY',
+          mediumEn: 'Polar Field / GLSL',
+          mediumZh: '极坐标张力着色器',
+          year: '2025',
+          size: 'sm',
+          kind: 'shader',
+          title: 'Ferrofluid Peaks',
+          descEn: 'Concentric magnetic surface-tension rings bending smoothly across polar attractors.',
+          descZh: '向磁场极点平滑形变的同心表面张力着色器微实验。',
+          href: './lab.html#exp-02'
+        },
+        {
+          id: 'exp-04',
+          num: '05',
+          scaleLabel: 'STUDY',
+          mediumEn: 'Physics / Spring Solver',
+          mediumZh: '物理弹簧阻尼求解',
+          year: '2025',
+          size: 'sm',
+          kind: 'spring',
+          title: 'C2 Spring Phase',
+          descEn: 'Jerk-limited second-order damped harmonic oscillator and live phase-space trace.',
+          descZh: '加加速度受限的二阶弹簧阻尼谐振与实时相位曲线研究。',
+          href: './lab.html#exp-04'
+        },
+        {
+          id: 'exp-03',
+          num: '06',
+          scaleLabel: 'STUDY',
+          mediumEn: 'Orthographic / 3D CAD',
+          mediumZh: '正交建筑体块研究',
+          year: '2025',
+          size: 'sm',
+          kind: 'space3d',
+          title: 'Monolith 3D',
+          descEn: 'Orthographic architectural concrete massing and live rotational elevation scaffold.',
+          descZh: '正交投影建筑体块结构与实时线框高程模型研究。',
+          href: './lab.html#exp-03'
+        }
+      ];
+
+      function isZh() {
+        return (window.FO9C && window.FO9C.getLang ? window.FO9C.getLang() : 'en') === 'zh';
+      }
+
+      // High-res studio-lit offscreen master buffers for razor-sharp rendering across slits & expanded preview
+      const MASTER_SPECS = {
+        workbench: { w: 520, h: 400 },
+        shader: { w: 460, h: 400 },
+        spring: { w: 460, h: 400 },
+        space3d: { w: 460, h: 400 }
       };
-    });
-
-    labCards.forEach(item => {
-      item.card.addEventListener('mouseenter', () => { item.hovered = true; });
-      item.card.addEventListener('mouseleave', () => { item.hovered = false; item.mx = 0.5; item.my = 0.5; });
-      item.card.addEventListener('mousemove', e => {
-        const r = item.canvas.getBoundingClientRect();
-        if (r.width > 0 && r.height > 0) {
-          item.mx = (e.clientX - r.left) / r.width;
-          item.my = (e.clientY - r.top) / r.height;
-        }
+      const masters = {};
+      Object.keys(MASTER_SPECS).forEach(kind => {
+        const spec = MASTER_SPECS[kind];
+        const c = document.createElement('canvas');
+        c.width = spec.w;
+        c.height = spec.h;
+        masters[kind] = { canvas: c, ctx: c.getContext('2d'), w: spec.w, h: spec.h };
       });
-    });
 
-    function drawLabPeek(item, t) {
-      const { canvas, ctx, kind, mx, my, hovered } = item;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const cw = canvas.clientWidth || 360;
-      const ch = canvas.clientHeight || 225;
-      const pw = Math.max(1, Math.round(cw * dpr));
-      const ph = Math.max(1, Math.round(ch * dpr));
-      if (canvas.width !== pw || canvas.height !== ph) {
-        canvas.width = pw;
-        canvas.height = ph;
+      function fillStudioBackdrop(ctx, cw, ch, ax, ay) {
+        const bg = ctx.createRadialGradient(cw * ax, ch * ay, 12, cw * 0.5, ch * 0.5, Math.max(cw, ch) * 0.78);
+        bg.addColorStop(0, '#262930');
+        bg.addColorStop(0.56, '#181A1E');
+        bg.addColorStop(1, '#111215');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, cw, ch);
       }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#16171A';
-      ctx.fillRect(0, 0, cw, ch);
 
-      const speed = hovered ? 1.45 : 0.72;
-      const tt = t * speed;
+      function drawMaster(kind, t) {
+        const buf = masters[kind];
+        if (!buf || !buf.ctx) return;
+        const ctx = buf.ctx;
+        const cw = buf.w, ch = buf.h;
 
-      if (kind === 'fluid') {
-        // EXP-01: Karman Vortex Glyph Field
-        const glyphs = ['.', ':', '+', '*', 'o', '9', 'c', '█'];
-        const stepX = 16, stepY = 16;
-        ctx.font = '600 9px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const cx = mx * cw, cy = my * ch;
-        for (let y = 14; y < ch - 8; y += stepY) {
-          for (let x = 12; x < cw - 8; x += stepX) {
-            const dx = x - cx, dy = y - cy;
-            const d = Math.hypot(dx, dy);
-            const swirl = Math.sin(x * 0.032 - tt * 1.9 + Math.cos(y * 0.04 + tt)) * 0.5 + 0.5;
-            const wake = Math.exp(-d / (hovered ? 110 : 75));
-            const ang = Math.atan2(dy, dx) + wake * 2.4;
-            const px = x + Math.cos(ang) * wake * 6.0;
-            const py = y + Math.sin(ang) * wake * 6.0 + Math.sin(x * 0.04 - tt * 2.2) * 2.0;
-            const idx = Math.min(glyphs.length - 1, Math.floor((swirl * 0.55 + wake * 0.55) * glyphs.length));
-            ctx.fillStyle = wake > 0.38
-              ? `rgba(34, 197, 94, ${(0.45 + wake * 0.55).toFixed(2)})`
-              : `rgba(243, 241, 236, ${(0.18 + swirl * 0.42).toFixed(2)})`;
-            ctx.fillText(glyphs[idx], px, py);
+        if (kind === 'workbench') {
+          fillStudioBackdrop(ctx, cw, ch, 0.52, 0.42);
+          const glow = ctx.createRadialGradient(cw * 0.50, ch * 0.48, 8, cw * 0.50, ch * 0.48, cw * 0.36);
+          glow.addColorStop(0, 'rgba(34, 197, 94, 0.18)');
+          glow.addColorStop(1, 'rgba(34, 197, 94, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, cw, ch);
+
+          ctx.fillStyle = 'rgba(243, 241, 236, 0.08)';
+          for (let y = 18; y < ch; y += 22) {
+            for (let x = 18; x < cw; x += 22) ctx.fillRect(x, y, 1, 1);
           }
-        }
-      } else if (kind === 'shader') {
-        // EXP-02: Ferrofluid Surface Tension Concentric Rings
-        const cx = cw * (0.35 + mx * 0.30);
-        const cy = ch * (0.35 + my * 0.30);
-        const maxR = Math.hypot(cw, ch) * 0.55;
-        const rings = 14;
-        for (let i = 1; i <= rings; i++) {
-          const baseR = (i / rings) * maxR;
-          ctx.beginPath();
-          const segs = 56;
-          for (let s = 0; s <= segs; s++) {
-            const a = (s / segs) * Math.PI * 2;
-            const lobe = Math.sin(a * 5 + tt * 1.8 + i * 0.45) * (4.5 + (hovered ? 4.0 : 1.5))
-                       + Math.cos(a * 3 - tt * 1.2) * 2.5;
-            const r = baseR + lobe * (i / rings);
-            const px = cx + Math.cos(a) * r;
-            const py = cy + Math.sin(a) * r;
-            if (s === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          const isAccent = i % 4 === 0;
-          ctx.strokeStyle = isAccent
-            ? `rgba(34, 197, 94, ${(0.28 + (1 - i / rings) * 0.55).toFixed(2)})`
-            : `rgba(243, 241, 236, ${(0.12 + (1 - i / rings) * 0.38).toFixed(2)})`;
-          ctx.lineWidth = isAccent ? 1.5 : 1.0;
-          ctx.stroke();
-        }
-      } else {
-        // EXP-03: Orthographic Megascaffold Wireframe Monolith
-        const yaw = tt * 0.55 + (mx - 0.5) * 1.4;
-        const pitch = 0.42 + (my - 0.5) * 0.5;
-        const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
-        const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
 
-        function proj(vx, vy, vz) {
-          const rx = vx * cosY - vz * sinY;
-          const rz = vx * sinY + vz * cosY;
-          const ry = vy * cosP - rz * sinP;
-          return [cw * 0.5 + rx * 56, ch * 0.54 - ry * 56];
-        }
+          const drift = Math.sin(t * 0.75) * 5;
+          const nodes = [
+            { x: cw * 0.07, y: ch * 0.34 + drift * 0.4, w: cw * 0.23, h: ch * 0.23, accent: false },
+            { x: cw * 0.36, y: ch * 0.25 - drift * 0.35, w: cw * 0.28, h: ch * 0.37, accent: true },
+            { x: cw * 0.71, y: ch * 0.23 + drift * 0.35, w: cw * 0.21, h: ch * 0.20, accent: false },
+            { x: cw * 0.69, y: ch * 0.54 - drift * 0.3, w: cw * 0.23, h: ch * 0.21, accent: false }
+          ];
+          const links = [
+            [nodes[0].x + nodes[0].w, nodes[0].y + nodes[0].h * 0.5, nodes[1].x, nodes[1].y + nodes[1].h * 0.38],
+            [nodes[1].x + nodes[1].w, nodes[1].y + nodes[1].h * 0.34, nodes[2].x, nodes[2].y + nodes[2].h * 0.5],
+            [nodes[1].x + nodes[1].w, nodes[1].y + nodes[1].h * 0.72, nodes[3].x, nodes[3].y + nodes[3].h * 0.5]
+          ];
+          links.forEach(([x1, y1, x2, y2], idx) => {
+            const mx = (x1 + x2) * 0.5;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.bezierCurveTo(mx, y1, mx, y2, x2, y2);
+            ctx.strokeStyle = idx === 1 ? 'rgba(52, 211, 153, 0.68)' : 'rgba(243, 241, 236, 0.26)';
+            ctx.lineWidth = idx === 1 ? 1.6 : 1.05;
+            ctx.stroke();
 
-        function drawBox(w, h, d, yOff, strokeCol, lw) {
-          const hw = w * 0.5, hd = d * 0.5;
-          const pts = [
-            proj(-hw, yOff, -hd), proj(hw, yOff, -hd), proj(hw, yOff, hd), proj(-hw, yOff, hd),
-            proj(-hw, yOff + h, -hd), proj(hw, yOff + h, -hd), proj(hw, yOff + h, hd), proj(-hw, yOff + h, hd)
-          ];
-          const edges = [
-            [0,1],[1,2],[2,3],[3,0],
-            [4,5],[5,6],[6,7],[7,4],
-            [0,4],[1,5],[2,6],[3,7]
-          ];
-          ctx.beginPath();
-          edges.forEach(([a, b]) => {
-            ctx.moveTo(pts[a][0], pts[a][1]);
-            ctx.lineTo(pts[b][0], pts[b][1]);
+            const u = (t * 0.35 + idx * 0.33) % 1;
+            const inv = 1 - u;
+            const px = inv * inv * inv * x1 + 3 * inv * inv * u * mx + 3 * inv * u * u * mx + u * u * u * x2;
+            const py = inv * inv * inv * y1 + 3 * inv * inv * u * y1 + 3 * inv * u * u * y2 + u * u * u * y2;
+            ctx.beginPath();
+            ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#34D399';
+            ctx.fill();
           });
-          ctx.strokeStyle = strokeCol;
-          ctx.lineWidth = lw;
+
+          nodes.forEach(n => {
+            ctx.fillStyle = n.accent ? 'rgba(27, 34, 30, 0.95)' : 'rgba(28, 30, 35, 0.90)';
+            ctx.fillRect(n.x, n.y, n.w, n.h);
+            ctx.strokeStyle = n.accent ? 'rgba(52, 211, 153, 0.62)' : 'rgba(255, 255, 255, 0.15)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(n.x + 0.5, n.y + 0.5, n.w - 1, n.h - 1);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+            ctx.fillRect(n.x + 1, n.y + 1, n.w - 2, 1);
+            ctx.fillStyle = n.accent ? 'rgba(52, 211, 153, 0.90)' : 'rgba(243, 241, 236, 0.42)';
+            ctx.fillRect(n.x + 12, n.y + 14, n.w * 0.42, 3.5);
+            ctx.fillStyle = 'rgba(243, 241, 236, 0.16)';
+            ctx.fillRect(n.x + 12, n.y + 28, n.w - 24, 3);
+            ctx.fillRect(n.x + 12, n.y + 39, n.w * 0.62, 3);
+            if (n.h > 100) {
+              ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
+              ctx.fillRect(n.x + 12, n.y + 56, n.w - 24, n.h - 70);
+            }
+          });
+        } else if (kind === 'shader') {
+          fillStudioBackdrop(ctx, cw, ch, 0.48, 0.42);
+          const cx = cw * (0.5 + Math.sin(t * 0.5) * 0.08);
+          const cy = ch * (0.5 + Math.cos(t * 0.65) * 0.08);
+          const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, Math.min(cw, ch) * 0.42);
+          halo.addColorStop(0, 'rgba(243, 241, 236, 0.14)');
+          halo.addColorStop(0.55, 'rgba(34, 197, 94, 0.09)');
+          halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = halo;
+          ctx.fillRect(0, 0, cw, ch);
+
+          const maxR = Math.min(cw, ch) * 0.44;
+          const rings = 13;
+          for (let i = 1; i <= rings; i++) {
+            const baseR = (i / rings) * maxR;
+            ctx.beginPath();
+            for (let s = 0; s <= 64; s++) {
+              const a = (s / 64) * Math.PI * 2;
+              const lobe = Math.sin(a * 5 + t * 1.15 + i * 0.42) * 9.5 + Math.cos(a * 3 - t * 0.85) * 4.2;
+              const r = baseR + lobe * (i / rings);
+              const px = cx + Math.cos(a) * r;
+              const py = cy + Math.sin(a) * r;
+              if (s === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            const acc = i === 4 || i === 9;
+            ctx.strokeStyle = acc
+              ? `rgba(52, 211, 153, ${(0.38 + (1 - i / rings) * 0.52).toFixed(2)})`
+              : `rgba(243, 241, 236, ${(0.14 + (1 - i / rings) * 0.40).toFixed(2)})`;
+            ctx.lineWidth = acc ? 1.65 : 1.05;
+            ctx.stroke();
+          }
+        } else if (kind === 'spring') {
+          fillStudioBackdrop(ctx, cw, ch, 0.5, 0.45);
+          const midY = ch * 0.5;
+          ctx.strokeStyle = 'rgba(243, 241, 236, 0.07)';
+          ctx.lineWidth = 1;
+          for (let gx = 36; gx < cw; gx += 44) {
+            ctx.beginPath(); ctx.moveTo(gx, 22); ctx.lineTo(gx, ch - 22); ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.moveTo(24, midY);
+          ctx.lineTo(cw - 24, midY);
+          ctx.strokeStyle = 'rgba(243, 241, 236, 0.16)';
           ctx.stroke();
+
+          for (let layer = 2; layer >= 0; layer--) {
+            ctx.beginPath();
+            const phase = t * (1.25 + layer * 0.22);
+            for (let i = 0; i <= 76; i++) {
+              const u = i / 76;
+              const x = 24 + u * (cw - 48);
+              const env = Math.exp(-u * (1.05 + layer * 0.42)) * Math.sin(u * Math.PI);
+              const y = midY + Math.sin(u * Math.PI * 5.2 - phase) * env * (ch * 0.34);
+              if (i === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+            ctx.strokeStyle = layer === 0 ? 'rgba(52, 211, 153, 0.94)' : `rgba(243, 241, 236, ${(0.32 - layer * 0.08).toFixed(2)})`;
+            ctx.lineWidth = layer === 0 ? 2.1 : 1.1;
+            ctx.stroke();
+          }
+          const uP = 0.28 + (Math.sin(t * 0.65) * 0.5 + 0.5) * 0.42;
+          const px = 24 + uP * (cw - 48);
+          const py = midY + Math.sin(uP * Math.PI * 5.2 - t * 1.25) * Math.exp(-uP * 1.05) * Math.sin(uP * Math.PI) * (ch * 0.34);
+          const ptGlow = ctx.createRadialGradient(px, py, 1, px, py, 20);
+          ptGlow.addColorStop(0, 'rgba(52, 211, 153, 0.68)');
+          ptGlow.addColorStop(1, 'rgba(52, 211, 153, 0)');
+          ctx.fillStyle = ptGlow;
+          ctx.beginPath(); ctx.arc(px, py, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fillStyle = '#34D399'; ctx.fill();
+        } else {
+          fillStudioBackdrop(ctx, cw, ch, 0.5, 0.34);
+          const yaw = t * 0.45;
+          const pitch = 0.40 + Math.sin(t * 0.4) * 0.11;
+          const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+          const cosP = Math.cos(pitch), sinP = Math.sin(pitch);
+          const sc = Math.min(cw, ch) * 0.24;
+          function proj(vx, vy, vz) {
+            const rx = vx * cosY - vz * sinY;
+            const rz = vx * sinY + vz * cosY;
+            const ry = vy * cosP - rz * sinP;
+            return [cw * 0.5 + rx * sc, ch * 0.58 - ry * sc];
+          }
+          function box(w, h, d, yOff, strokeCol, fillCol, lw) {
+            const hw = w * 0.5, hd = d * 0.5;
+            const pts = [
+              proj(-hw, yOff, -hd), proj(hw, yOff, -hd), proj(hw, yOff, hd), proj(-hw, yOff, hd),
+              proj(-hw, yOff + h, -hd), proj(hw, yOff + h, -hd), proj(hw, yOff + h, hd), proj(-hw, yOff + h, hd)
+            ];
+            if (fillCol) {
+              ctx.beginPath();
+              ctx.moveTo(pts[4][0], pts[4][1]);
+              ctx.lineTo(pts[5][0], pts[5][1]);
+              ctx.lineTo(pts[6][0], pts[6][1]);
+              ctx.lineTo(pts[7][0], pts[7][1]);
+              ctx.closePath();
+              ctx.fillStyle = fillCol;
+              ctx.fill();
+            }
+            const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+            ctx.beginPath();
+            edges.forEach(([a, b]) => { ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); });
+            ctx.strokeStyle = strokeCol;
+            ctx.lineWidth = lw;
+            ctx.stroke();
+          }
+          box(2.2, 0.22, 2.2, -1.02, 'rgba(243, 241, 236, 0.24)', 'rgba(243, 241, 236, 0.05)', 1.15);
+          box(1.32, 1.44, 1.06, -0.80, 'rgba(243, 241, 236, 0.58)', 'rgba(243, 241, 236, 0.07)', 1.3);
+          box(0.50, 1.96, 0.50, -0.80, 'rgba(52, 211, 153, 0.90)', 'rgba(34, 197, 94, 0.16)', 1.55);
         }
-
-        drawBox(2.2, 0.25, 2.2, -1.05, 'rgba(243, 241, 236, 0.22)', 1.0);
-        drawBox(1.35, 1.55, 1.1, -0.80, 'rgba(243, 241, 236, 0.56)', 1.15);
-        drawBox(0.55, 2.05, 0.55, -0.80, 'rgba(34, 197, 94, 0.85)', 1.35);
       }
-    }
 
-    if ('IntersectionObserver' in window) {
-      const lObs = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          const item = labCards.find(c => c.card === entry.target);
-          if (item) item.visible = entry.isIntersecting;
+      const canvasBuckets = { aristide: [], aristideExpand: [], bezel: [], canvas: [], wheel: [] };
+      function createMediaEl(bucketKey, item, extraClass) {
+        const cls = extraClass || 'lm-media';
+        if (item.thumbSrc) {
+          const img = document.createElement('img');
+          img.className = cls + ' ' + (item.cropClass || '');
+          img.src = item.thumbSrc;
+          img.alt = item.title;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.draggable = false;
+          return img;
+        }
+        const spec = MASTER_SPECS[item.kind];
+        const c = document.createElement('canvas');
+        c.className = cls;
+        c.width = spec.w;
+        c.height = spec.h;
+        const ctx = c.getContext('2d');
+        canvasBuckets[bucketKey].push({ ctx, kind: item.kind, w: spec.w, h: spec.h });
+        return c;
+      }
+
+      // =====================================================
+      // PARADIGM 01: 3D ORBITAL GALLERY STAGE
+      // =====================================================
+      const wheelStage = document.getElementById('js-lab-wheel-stage');
+      const wheelDial = document.getElementById('js-wheel-dial');
+      const wheelCodeEl = document.getElementById('js-wheel-code');
+      const wheelTitleEl = document.getElementById('js-wheel-title');
+      const wheelDescEl = document.getElementById('js-wheel-desc');
+      const wheelOpenEl = document.getElementById('js-wheel-open');
+      const wheelCards = [];
+      const wheelTicks = [];
+      let wheelPos = 0;
+      let wheelTarget = 0;
+      let wheelActiveIdx = 0;
+      let wheelDragging = false;
+      let wheelDragStartX = 0;
+      let wheelDragStartTarget = 0;
+      let wheelDragMoved = 0;
+      let wheelLastX = 0;
+      let wheelVelX = 0;
+
+      function modIndex(i, n) {
+        return ((i % n) + n) % n;
+      }
+
+      function syncWheelReadout(idx) {
+        wheelActiveIdx = modIndex(idx, LAB_ITEMS.length);
+        const item = LAB_ITEMS[wheelActiveIdx];
+        if (wheelCodeEl) wheelCodeEl.textContent = `${item.num} · ${item.scaleLabel}`;
+        if (wheelTitleEl) wheelTitleEl.textContent = item.title;
+        if (wheelDescEl) wheelDescEl.textContent = isZh() ? item.descZh : item.descEn;
+        if (wheelOpenEl) wheelOpenEl.href = item.href;
+        wheelTicks.forEach((tk, i) => {
+          const on = i === wheelActiveIdx;
+          tk.classList.toggle('is-active', on);
+          tk.setAttribute('aria-selected', on ? 'true' : 'false');
         });
-      }, { rootMargin: '120px 0px' });
-      labCards.forEach(item => lObs.observe(item.card));
-    } else {
-      labCards.forEach(item => { item.visible = true; });
-    }
+      }
 
-    labCards.forEach(item => drawLabPeek(item, 0));
+      function dialWheelTo(targetIdx) {
+        const n = LAB_ITEMS.length;
+        const currMod = modIndex(Math.round(wheelTarget), n);
+        let diff = targetIdx - currMod;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+        wheelTarget = Math.round(wheelTarget) + diff;
+      }
 
-    (function tickLabPeeks(now) {
-      const tSec = now * 0.001;
-      for (let i = 0; i < labCards.length; i++) {
-        if (labCards[i].visible || labCards[i].hovered) {
-          drawLabPeek(labCards[i], tSec);
+      if (wheelStage && wheelDial) {
+        LAB_ITEMS.forEach((item, idx) => {
+          const card = document.createElement('a');
+          card.className = 'lm-chassis lab-wheel-card';
+          card.href = item.href;
+          card.draggable = false;
+          const glass = document.createElement('div');
+          glass.className = 'lm-chassis-glass';
+          glass.appendChild(createMediaEl('wheel', item));
+          const bar = document.createElement('div');
+          bar.className = 'lm-chassis-bar';
+          bar.innerHTML = `<span class="lm-chassis-title">${item.title}</span><span class="lm-chassis-meta">${item.num} · ${item.scaleLabel}</span>`;
+          card.appendChild(glass);
+          card.appendChild(bar);
+          card.addEventListener('click', e => {
+            if (wheelDragMoved > 8) {
+              e.preventDefault();
+              return;
+            }
+            if (idx !== wheelActiveIdx) {
+              e.preventDefault();
+              dialWheelTo(idx);
+            }
+          });
+          wheelStage.appendChild(card);
+          wheelCards.push(card);
+
+          const tick = document.createElement('button');
+          tick.type = 'button';
+          tick.className = 'lab-dial-tick';
+          tick.setAttribute('role', 'tab');
+          tick.innerHTML = `<span>${item.num}</span>`;
+          tick.addEventListener('click', () => dialWheelTo(idx));
+          wheelDial.appendChild(tick);
+          wheelTicks.push(tick);
+        });
+
+        wheelStage.addEventListener('pointerdown', e => {
+          wheelDragging = true;
+          wheelDragStartX = e.clientX;
+          wheelLastX = e.clientX;
+          wheelDragStartTarget = wheelTarget;
+          wheelDragMoved = 0;
+          wheelVelX = 0;
+          wheelStage.classList.add('is-dragging');
+          if (wheelStage.setPointerCapture) {
+            try { wheelStage.setPointerCapture(e.pointerId); } catch {}
+          }
+        });
+        wheelStage.addEventListener('pointermove', e => {
+          if (!wheelDragging) return;
+          const dx = e.clientX - wheelDragStartX;
+          wheelDragMoved = Math.max(wheelDragMoved, Math.abs(dx));
+          wheelVelX = e.clientX - wheelLastX;
+          wheelLastX = e.clientX;
+          wheelTarget = wheelDragStartTarget - dx / Math.max(240, window.innerWidth * 0.24);
+        });
+        const endWheelDrag = () => {
+          if (!wheelDragging) return;
+          wheelDragging = false;
+          wheelStage.classList.remove('is-dragging');
+          const fling = Math.max(-1.6, Math.min(1.6, -wheelVelX * 0.032));
+          wheelTarget = Math.round(wheelTarget + fling);
+        };
+        wheelStage.addEventListener('pointerup', endWheelDrag);
+        wheelStage.addEventListener('pointercancel', endWheelDrag);
+        syncWheelReadout(0);
+      }
+
+      function stepWheel(dt) {
+        if (!wheelCards.length) return;
+        const damp = Math.min(1, dt * (wheelDragging ? 14 : 7.5));
+        wheelPos += (wheelTarget - wheelPos) * damp;
+
+        const n = LAB_ITEMS.length;
+        const nearest = modIndex(Math.round(wheelPos), n);
+        if (nearest !== wheelActiveIdx) syncWheelReadout(nearest);
+
+        const spread = Math.min(window.innerWidth * 0.29, 385);
+        for (let i = 0; i < n; i++) {
+          let d = (i - wheelPos) % n;
+          if (d > n / 2) d -= n;
+          if (d < -n / 2) d += n;
+
+          const absD = Math.abs(d);
+          const tx = d * spread;
+          const tz = -absD * 180 - d * d * 28;
+          const ry = -d * 23;
+          const sc = Math.max(0.72, 1.04 - absD * 0.13);
+          const op = Math.max(0, 1 - Math.max(0, absD - 0.15) * 0.36);
+          const card = wheelCards[i];
+          card.style.transform = `translate3d(${tx.toFixed(1)}px, 0, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          card.style.opacity = op.toFixed(3);
+          card.style.zIndex = String(20 - Math.round(absD * 5));
+          card.classList.toggle('is-center', absD < 0.35);
+          card.style.pointerEvents = op > 0.18 ? 'auto' : 'none';
         }
       }
-      requestAnimationFrame(tickLabPeeks);
-    })(performance.now());
+
+      // =====================================================
+      // PARADIGM 02: INFINITE 2D FREE-ROAM SPATIAL CANVAS
+      // =====================================================
+      const canvasStage = document.getElementById('js-lab-canvas-stage');
+      const canvasWorld = document.getElementById('js-lab-canvas-world');
+      const canvasDots = document.getElementById('js-lab-canvas-dots');
+      const canvasCoordsEl = document.getElementById('js-lab-canvas-coords');
+      const WORLD_W = 1560;
+      const WORLD_H = 980;
+      const canvasNodes = [];
+      let camX = 0, camY = 0;
+      let camVx = -10, camVy = -4;
+      let camScale = 1;
+      let canvasDragging = false;
+      let canvasLastX = 0, canvasLastY = 0;
+      let canvasDragDist = 0;
+      let canvasInteracted = false;
+
+      if (canvasStage && canvasWorld) {
+        const LAYOUT = [
+          { item: LAB_ITEMS[0], x: -420, y: -210 },
+          { item: LAB_ITEMS[3], x: 30,   y: -250 },
+          { item: LAB_ITEMS[1], x: 390,  y: -170 },
+          { item: LAB_ITEMS[4], x: -530, y: 155 },
+          { item: LAB_ITEMS[2], x: -95,  y: 70 },
+          { item: LAB_ITEMS[5], x: 345,  y: 225 },
+          { plaque: true, k: '01—06 · ARCHIVE', v: 'Spatial\nSandbox.', x: -45, y: 365 },
+          { plaque: true, k: 'DRAG · INFINITE', v: 'Systems &\nStudies.', x: 650, y: 40 }
+        ];
+
+        LAYOUT.forEach(entry => {
+          if (entry.plaque) {
+            const div = document.createElement('div');
+            div.className = 'lab-canvas-plaque';
+            div.innerHTML = `<small>${entry.k}</small><strong>${entry.v.replace('\n', '<br />')}</strong>`;
+            canvasWorld.appendChild(div);
+            canvasNodes.push({ el: div, x: entry.x, y: entry.y, hw: 110, hh: 82 });
+            return;
+          }
+          const item = entry.item;
+          const a = document.createElement('a');
+          a.className = 'lm-chassis lab-canvas-node ' + (item.size === 'lg' ? 'is-lg' : 'is-sm');
+          a.href = item.href;
+          a.draggable = false;
+          const glass = document.createElement('div');
+          glass.className = 'lm-chassis-glass';
+          glass.appendChild(createMediaEl('canvas', item));
+          const bar = document.createElement('div');
+          bar.className = 'lm-chassis-bar';
+          bar.innerHTML = `<span class="lm-chassis-title">${item.title}</span><span class="lm-chassis-meta">${item.num} · ${item.scaleLabel}</span>`;
+          a.appendChild(glass);
+          a.appendChild(bar);
+          a.addEventListener('click', e => {
+            if (canvasDragDist > 6) e.preventDefault();
+          });
+          canvasWorld.appendChild(a);
+          canvasNodes.push({ el: a, x: entry.x, y: entry.y, hw: item.size === 'lg' ? 174 : 110, hh: 108 });
+        });
+
+        canvasStage.addEventListener('pointerdown', e => {
+          canvasDragging = true;
+          canvasInteracted = true;
+          canvasLastX = e.clientX;
+          canvasLastY = e.clientY;
+          canvasDragDist = 0;
+          camVx = 0;
+          camVy = 0;
+          canvasStage.classList.add('is-dragging');
+          if (canvasStage.setPointerCapture) {
+            try { canvasStage.setPointerCapture(e.pointerId); } catch {}
+          }
+        });
+        canvasStage.addEventListener('pointermove', e => {
+          if (!canvasDragging) return;
+          const dx = e.clientX - canvasLastX;
+          const dy = e.clientY - canvasLastY;
+          canvasLastX = e.clientX;
+          canvasLastY = e.clientY;
+          canvasDragDist += Math.hypot(dx, dy);
+          camX += dx;
+          camY += dy;
+          camVx = dx * 28;
+          camVy = dy * 28;
+        });
+        const endCanvasDrag = () => {
+          if (!canvasDragging) return;
+          canvasDragging = false;
+          canvasStage.classList.remove('is-dragging');
+        };
+        canvasStage.addEventListener('pointerup', endCanvasDrag);
+        canvasStage.addEventListener('pointercancel', endCanvasDrag);
+      }
+
+      function wrapCoord(v, span) {
+        const half = span * 0.5;
+        let r = ((v + half) % span + span) % span - half;
+        return r;
+      }
+
+      function stepCanvas(dt, reduced) {
+        if (!canvasNodes.length) return;
+        if (!canvasDragging) {
+          if (!reduced) {
+            if (!canvasInteracted) {
+              camX += -9 * dt;
+              camY += -3.5 * dt;
+            } else {
+              camX += camVx * dt;
+              camY += camVy * dt;
+              const decay = Math.pow(0.04, dt);
+              camVx *= decay;
+              camVy *= decay;
+            }
+          }
+        }
+        const targetScale = canvasDragging ? 0.962 : 1;
+        camScale += (targetScale - camScale) * Math.min(1, dt * 10);
+        if (canvasWorld) {
+          canvasWorld.style.transform = `scale(${camScale.toFixed(4)})`;
+        }
+        if (canvasDots) {
+          canvasDots.style.backgroundPosition = `${(camX % 28).toFixed(1)}px ${(camY % 28).toFixed(1)}px`;
+        }
+        for (let i = 0; i < canvasNodes.length; i++) {
+          const n = canvasNodes[i];
+          const wx = wrapCoord(n.x + camX, WORLD_W) - n.hw;
+          const wy = wrapCoord(n.y + camY, WORLD_H) - n.hh;
+          n.el.style.transform = `translate3d(${wx.toFixed(1)}px, ${wy.toFixed(1)}px, 0)`;
+        }
+        if (canvasCoordsEl) {
+          const sx = Math.round(-camX);
+          const sy = Math.round(-camY);
+          const fmt = v => (v >= 0 ? '+' : '-') + String(Math.abs(v)).padStart(3, '0');
+          canvasCoordsEl.textContent = `X ${fmt(sx)} · Y ${fmt(sy)}`;
+        }
+      }
+
+      // =====================================================
+      // PARADIGM 01: ARISTIDE BENOIST OPTICAL SLIT FILMSTRIP
+      // Infinite 18-slice wrap + continuous C1 aperture parting +
+      // velocity skew + counter-parallax + click-to-expand showcase
+      // =====================================================
+      const abWrap = document.getElementById('js-ab-wrap');
+      const abViewport = document.getElementById('js-ab-viewport');
+      const abTicks = document.getElementById('js-ab-ticks');
+      const abCountEl = document.getElementById('js-ab-count');
+      const abCursorEl = document.getElementById('js-ab-cursor');
+      const abCodeEl = document.getElementById('js-ab-code');
+      const abMediumEl = document.getElementById('js-ab-medium');
+      const abYearEl = document.getElementById('js-ab-year');
+      const abTitleEl = document.getElementById('js-ab-title');
+      const abDescEl = document.getElementById('js-ab-desc');
+      const abOpenEl = document.getElementById('js-ab-open');
+      const abPrevBtn = document.getElementById('js-ab-prev');
+      const abNextBtn = document.getElementById('js-ab-next');
+      const abInspectBtn = document.getElementById('js-ab-inspect');
+
+      const abExpandEl = document.getElementById('js-ab-expand');
+      const abExpandSlidesHost = document.getElementById('js-ab-expand-slides');
+      const abCloseBtn = document.getElementById('js-ab-close');
+      const abExBarTitle = document.getElementById('js-ab-ex-bar-title');
+      const abExBarMeta = document.getElementById('js-ab-ex-bar-meta');
+      const abExKicker = document.getElementById('js-ab-ex-kicker');
+      const abExTitle = document.getElementById('js-ab-ex-title');
+      const abExDesc = document.getElementById('js-ab-ex-desc');
+      const abExScale = document.getElementById('js-ab-ex-scale');
+      const abExMedium = document.getElementById('js-ab-ex-medium');
+      const abExYear = document.getElementById('js-ab-ex-year');
+      const abExOpen = document.getElementById('js-ab-ex-open');
+      const abExPrev = document.getElementById('js-ab-ex-prev');
+      const abExNext = document.getElementById('js-ab-ex-next');
+
+      const AB_TOTAL = LAB_ITEMS.length * 3; // 18 continuous vertical optical slits
+      const abSlices = [];
+      const abExpandSlides = [];
+      let abPos = 0;
+      let abTarget = 0;
+      let abVel = 0;
+      let abSmoothVel = 0;
+      let abActiveItemIdx = 0;
+      let abExpanded = false;
+      let abDragging = false;
+      let abDragStartX = 0;
+      let abDragStartTarget = 0;
+      let abDragLastX = 0;
+      let abDragVelX = 0;
+      let abDragMoved = 0;
+      let abHoveredSlot = -1;
+      let abCursorOn = false;
+      let abCurX = 0, abCurY = 0;
+      let abTarX = 0, abTarY = 0;
+      let abTitleTimer = 0;
+
+      function syncAristideReadout(itemIdx, animateSwap) {
+        abActiveItemIdx = modIndex(itemIdx, LAB_ITEMS.length);
+        const item = LAB_ITEMS[abActiveItemIdx];
+        const zh = isZh();
+        const totalStr = String(LAB_ITEMS.length).padStart(2, '0');
+        if (abCountEl) abCountEl.innerHTML = `${item.num} <span>/ ${totalStr}</span>`;
+        if (abCodeEl) abCodeEl.textContent = `${item.num} · ${item.scaleLabel}`;
+        if (abMediumEl) abMediumEl.textContent = zh ? item.mediumZh : item.mediumEn;
+        if (abYearEl) abYearEl.textContent = item.year;
+        if (abDescEl) abDescEl.textContent = zh ? item.descZh : item.descEn;
+        if (abOpenEl) abOpenEl.href = item.href;
+
+        if (abTitleEl) {
+          if (animateSwap && abTitleEl.textContent !== item.title) {
+            abTitleEl.classList.add('is-swap');
+            clearTimeout(abTitleTimer);
+            abTitleTimer = setTimeout(() => {
+              abTitleEl.textContent = item.title;
+              abTitleEl.classList.remove('is-swap');
+            }, 95);
+          } else {
+            abTitleEl.textContent = item.title;
+          }
+        }
+
+        // Sync expanded showcase dossier
+        abExpandSlides.forEach((s, k) => s.classList.toggle('is-active', k === abActiveItemIdx));
+        if (abExBarTitle) abExBarTitle.textContent = item.title;
+        if (abExBarMeta) abExBarMeta.textContent = `${item.num} · ${item.scaleLabel}`;
+        if (abExKicker) abExKicker.textContent = `${item.num} / ${totalStr} · ${item.scaleLabel}`;
+        if (abExTitle) abExTitle.textContent = item.title;
+        if (abExDesc) abExDesc.textContent = zh ? item.descZh : item.descEn;
+        if (abExScale) abExScale.textContent = item.scaleLabel;
+        if (abExMedium) abExMedium.textContent = zh ? item.mediumZh : item.mediumEn;
+        if (abExYear) abExYear.textContent = item.year;
+        if (abExOpen) abExOpen.href = item.href;
+      }
+
+      function setAristideExpanded(open) {
+        abExpanded = !!open;
+        if (abWrap) abWrap.classList.toggle('is-expanded', abExpanded);
+        if (abExpandEl) abExpandEl.setAttribute('aria-hidden', abExpanded ? 'false' : 'true');
+        if (abExpanded) {
+          abTarget = Math.round(abTarget);
+          syncAristideReadout(modIndex(Math.round(abTarget), LAB_ITEMS.length), false);
+        }
+      }
+
+      function stepAristideBy(delta) {
+        abTarget = Math.round(abTarget) + delta;
+        if (abExpanded) {
+          syncAristideReadout(modIndex(Math.round(abTarget), LAB_ITEMS.length), false);
+        }
+      }
+
+      if (abViewport && abExpandSlidesHost) {
+        // Build 6 expanded showcase slides
+        LAB_ITEMS.forEach((item, idx) => {
+          const slide = document.createElement('div');
+          slide.className = 'ab-expand-slide' + (idx === 0 ? ' is-active' : '');
+          slide.appendChild(createMediaEl('aristideExpand', item, 'lm-media'));
+          abExpandSlidesHost.appendChild(slide);
+          abExpandSlides.push(slide);
+        });
+
+        // Build 18 infinite vertical slit slices
+        for (let slot = 0; slot < AB_TOTAL; slot++) {
+          const item = LAB_ITEMS[slot % LAB_ITEMS.length];
+          const el = document.createElement('div');
+          el.className = 'ab-slice';
+          el.setAttribute('role', 'button');
+          el.setAttribute('tabindex', '-1');
+          el.setAttribute('aria-label', `${item.num} ${item.title}`);
+
+          const mask = document.createElement('div');
+          mask.className = 'ab-slice-mask';
+          const media = createMediaEl('aristide', item, 'ab-slice-media');
+          mask.appendChild(media);
+
+          const edgeL = document.createElement('div');
+          edgeL.className = 'ab-edge';
+          const edgeR = document.createElement('div');
+          edgeR.className = 'ab-edge';
+          const idxLabel = document.createElement('span');
+          idxLabel.className = 'ab-slice-idx';
+          idxLabel.textContent = item.num;
+
+          el.appendChild(mask);
+          el.appendChild(edgeL);
+          el.appendChild(edgeR);
+          el.appendChild(idxLabel);
+
+          el.addEventListener('pointerenter', () => { abHoveredSlot = slot; });
+          el.addEventListener('pointerleave', () => {
+            if (abHoveredSlot === slot) abHoveredSlot = -1;
+          });
+          el.addEventListener('click', () => {
+            if (abDragMoved > 7) return;
+            const currMod = modIndex(Math.round(abTarget), AB_TOTAL);
+            let diff = slot - currMod;
+            if (diff > AB_TOTAL / 2) diff -= AB_TOTAL;
+            if (diff < -AB_TOTAL / 2) diff += AB_TOTAL;
+            if (Math.abs(diff) === 0 && Math.abs(abPos - Math.round(abPos)) < 0.25) {
+              setAristideExpanded(true);
+            } else {
+              abTarget = Math.round(abTarget) + diff;
+            }
+          });
+
+          abViewport.appendChild(el);
+          abSlices.push({
+            slot,
+            itemIdx: slot % LAB_ITEMS.length,
+            el,
+            mask,
+            media,
+            edgeL,
+            edgeR,
+            hoverAmt: 0,
+            visW: 80
+          });
+        }
+
+        // Pointer drag + velocity fling
+        abViewport.addEventListener('pointerdown', e => {
+          if (abExpanded) return;
+          abDragging = true;
+          abDragStartX = e.clientX;
+          abDragLastX = e.clientX;
+          abDragStartTarget = abTarget;
+          abDragVelX = 0;
+          abDragMoved = 0;
+          abViewport.classList.add('is-dragging');
+          if (abViewport.setPointerCapture) {
+            try { abViewport.setPointerCapture(e.pointerId); } catch {}
+          }
+        });
+        abViewport.addEventListener('pointermove', e => {
+          const rect = abViewport.getBoundingClientRect();
+          abTarX = e.clientX - rect.left + 16;
+          abTarY = e.clientY - rect.top - 12;
+          if (!abCursorOn) {
+            abCurX = abTarX;
+            abCurY = abTarY;
+            abCursorOn = true;
+            if (abCursorEl) abCursorEl.classList.add('is-on');
+          }
+          if (!abDragging) return;
+          const dx = e.clientX - abDragStartX;
+          abDragMoved = Math.max(abDragMoved, Math.abs(dx));
+          abDragVelX = e.clientX - abDragLastX;
+          abDragLastX = e.clientX;
+          abTarget = abDragStartTarget - dx / Math.max(125, window.innerWidth * 0.11);
+        });
+        const endAbDrag = () => {
+          if (!abDragging) return;
+          abDragging = false;
+          abViewport.classList.remove('is-dragging');
+          const fling = Math.max(-2.6, Math.min(2.6, -abDragVelX * 0.055));
+          abTarget = Math.round(abTarget + fling);
+        };
+        abViewport.addEventListener('pointerup', endAbDrag);
+        abViewport.addEventListener('pointercancel', endAbDrag);
+        abViewport.addEventListener('pointerleave', () => {
+          abCursorOn = false;
+          abHoveredSlot = -1;
+          if (abCursorEl) abCursorEl.classList.remove('is-on');
+        });
+
+        // Non-intrusive horizontal trackpad / shift-wheel glide
+        let abWheelSnapTimer = 0;
+        abViewport.addEventListener('wheel', e => {
+          if (abExpanded) return;
+          const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.15;
+          if (!isHorizontal && !e.shiftKey) return;
+          e.preventDefault();
+          const delta = isHorizontal ? e.deltaX : e.deltaY;
+          abTarget += delta * 0.0052;
+          clearTimeout(abWheelSnapTimer);
+          abWheelSnapTimer = setTimeout(() => {
+            if (!abDragging) abTarget = Math.round(abTarget);
+          }, 140);
+        }, { passive: false });
+
+        // Keyboard navigation
+        abViewport.addEventListener('keydown', e => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); stepAristideBy(1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); stepAristideBy(-1); }
+          else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAristideExpanded(true); }
+        });
+
+        window.addEventListener('keydown', e => {
+          if (currentScheme !== 'aristide') return;
+          if (abExpanded) {
+            if (e.key === 'Escape') { e.preventDefault(); setAristideExpanded(false); }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); stepAristideBy(1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); stepAristideBy(-1); }
+          }
+        });
+
+        if (abPrevBtn) abPrevBtn.addEventListener('click', () => stepAristideBy(-1));
+        if (abNextBtn) abNextBtn.addEventListener('click', () => stepAristideBy(1));
+        if (abExPrev) abExPrev.addEventListener('click', () => stepAristideBy(-1));
+        if (abExNext) abExNext.addEventListener('click', () => stepAristideBy(1));
+        if (abInspectBtn) abInspectBtn.addEventListener('click', () => setAristideExpanded(true));
+        if (abCloseBtn) abCloseBtn.addEventListener('click', () => setAristideExpanded(false));
+        if (abExpandEl) {
+          abExpandEl.addEventListener('click', e => {
+            if (e.target === abExpandEl) setAristideExpanded(false);
+          });
+        }
+
+        syncAristideReadout(0, false);
+      }
+
+      function stepAristide(dt, reduced) {
+        if (!abSlices.length) return;
+
+        // Smooth inertial position follow
+        const prevPos = abPos;
+        const damp = Math.min(1, dt * (abDragging ? 15 : 8.2));
+        abPos += (abTarget - abPos) * damp;
+        abVel = (abPos - prevPos) / Math.max(0.008, dt);
+        abSmoothVel += (abVel - abSmoothVel) * Math.min(1, dt * 11);
+
+        // Sync live readout when centered prototype changes
+        const nearestItem = modIndex(Math.round(abPos), LAB_ITEMS.length);
+        if (nearestItem !== abActiveItemIdx) {
+          syncAristideReadout(nearestItem, true);
+        }
+
+        // Sync top Vernier millimeter tick ruler
+        if (abTicks) {
+          const tickShift = (-abPos * 96) % 48;
+          abTicks.style.backgroundPosition = `${tickShift.toFixed(1)}px 100%, ${(tickShift % 12).toFixed(1)}px 100%`;
+        }
+
+        // Floating precision crosshair tag
+        if (abCursorEl && abCursorOn && !abExpanded) {
+          const cd = Math.min(1, dt * 16);
+          abCurX += (abTarX - abCurX) * cd;
+          abCurY += (abTarY - abCurY) * cd;
+          abCursorEl.style.transform = `translate3d(${abCurX.toFixed(1)}px, ${abCurY.toFixed(1)}px, 0)`;
+          const zh = isZh();
+          const centeredSlot = modIndex(Math.round(abPos), AB_TOTAL);
+          if (abDragging) {
+            abCursorEl.textContent = zh ? '+ 滑动中' : '+ GLIDE';
+          } else if (abHoveredSlot === centeredSlot) {
+            abCursorEl.textContent = zh ? '+ 展开细看' : '+ EXPAND';
+          } else if (abHoveredSlot >= 0) {
+            abCursorEl.textContent = zh ? '+ 居中聚焦' : '+ FOCUS';
+          } else {
+            abCursorEl.textContent = zh ? '+ 拖拽胶片' : '+ DRAG';
+          }
+        }
+
+        // Responsive slit & open aperture geometry
+        const isNarrow = window.innerWidth <= 960;
+        const maxW = isNarrow ? 268 : 404;
+        const slitW = isNarrow ? 48 : 78;
+        const openW = isNarrow ? 264 : 398;
+        const gap = isNarrow ? 10 : 14;
+        const hoverDamp = Math.min(1, dt * 10);
+
+        // 1. Compute instantaneous optical aperture width for all 18 slices
+        const dVals = new Float32Array(AB_TOTAL);
+        const focusVals = new Float32Array(AB_TOTAL);
+        const widthVals = new Float32Array(AB_TOTAL);
+        for (let i = 0; i < AB_TOTAL; i++) {
+          let d = (i - abPos) % AB_TOTAL;
+          if (d > AB_TOTAL / 2) d -= AB_TOTAL;
+          if (d < -AB_TOTAL / 2) d += AB_TOTAL;
+          dVals[i] = d;
+
+          const focus = Math.exp(-(d * d) * 2.35);
+          focusVals[i] = focus;
+
+          const s = abSlices[i];
+          const targetHover = (!abDragging && !abExpanded && abHoveredSlot === i) ? 1 : 0;
+          s.hoverAmt += (targetHover - s.hoverAmt) * hoverDamp;
+          const hoverBoost = s.hoverAmt * (isNarrow ? 18 : 34) * (1 - focus);
+          const vw = slitW + (openW - slitW) * focus + hoverBoost;
+          widthVals[i] = vw;
+          s.visW = vw;
+        }
+
+        // 2. C1-continuous cumulative X placement anchored at floor(abPos) & ceil(abPos)
+        const xPos = new Float32Array(AB_TOTAL);
+        const baseFloor = Math.floor(abPos);
+        const frac = abPos - baseFloor;
+        const i0 = modIndex(baseFloor, AB_TOTAL);
+        const i1 = modIndex(baseFloor + 1, AB_TOTAL);
+        const step01 = (widthVals[i0] + widthVals[i1]) * 0.5 + gap;
+        xPos[i0] = -frac * step01;
+        xPos[i1] = (1 - frac) * step01;
+
+        const rightCount = Math.floor(AB_TOTAL / 2) - 1;
+        let prevIdx = i1;
+        for (let k = 0; k < rightCount; k++) {
+          const currIdx = modIndex(prevIdx + 1, AB_TOTAL);
+          xPos[currIdx] = xPos[prevIdx] + (widthVals[prevIdx] + widthVals[currIdx]) * 0.5 + gap;
+          prevIdx = currIdx;
+        }
+        const leftCount = AB_TOTAL - 2 - rightCount;
+        prevIdx = i0;
+        for (let k = 0; k < leftCount; k++) {
+          const currIdx = modIndex(prevIdx - 1, AB_TOTAL);
+          xPos[currIdx] = xPos[prevIdx] - (widthVals[prevIdx] + widthVals[currIdx]) * 0.5 - gap;
+          prevIdx = currIdx;
+        }
+
+        // 3. Apply GPU compositor transforms, optical aperture clip, counter-parallax, monochrome bloom & velocity skew
+        const skewDeg = reduced ? 0 : Math.max(-6.2, Math.min(6.2, -abSmoothVel * 1.48));
+        const halfVp = window.innerWidth * 0.5 + 260;
+
+        for (let i = 0; i < AB_TOTAL; i++) {
+          const s = abSlices[i];
+          const cx = xPos[i];
+          const d = dVals[i];
+          const absD = Math.abs(d);
+          const focus = focusVals[i];
+          const vw = widthVals[i];
+
+          if (Math.abs(cx) > halfVp) {
+            s.el.style.visibility = 'hidden';
+            continue;
+          }
+          s.el.style.visibility = 'visible';
+
+          const liftY = Math.min(11, absD * 1.9);
+          s.el.style.transform = `translate3d(${cx.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) skewX(${skewDeg.toFixed(2)}deg)`;
+          s.el.style.zIndex = String(10 + Math.round(focus * 6));
+          s.el.classList.toggle('is-focused', focus > 0.68);
+
+          const clipInset = Math.max(0, (maxW - vw) * 0.5);
+          s.mask.style.clipPath = `inset(0 ${clipInset.toFixed(1)}px 0 ${clipInset.toFixed(1)}px round 4px)`;
+
+          const halfW = vw * 0.5;
+          s.edgeL.style.transform = `translate3d(${(-halfW).toFixed(1)}px, 0, 0)`;
+          s.edgeR.style.transform = `translate3d(${(halfW - 1).toFixed(1)}px, 0, 0)`;
+
+          // Counter-parallax & silver-gelatin monochrome -> full color bloom
+          const colorMix = Math.min(1, focus * 1.24 + s.hoverAmt * 0.58);
+          const gray = 1 - colorMix;
+          const contrast = 1.12 - colorMix * 0.09;
+          const bright = 0.85 + colorMix * 0.17;
+          const paraX = reduced ? 0 : Math.max(-68, Math.min(68, -d * 24));
+          const mediaScale = 1.13 - focus * 0.08 + s.hoverAmt * 0.03;
+          s.media.style.transform = `translate3d(${paraX.toFixed(1)}px, 0, 0) scale(${mediaScale.toFixed(3)})`;
+          s.media.style.filter = `grayscale(${gray.toFixed(3)}) contrast(${contrast.toFixed(3)}) brightness(${bright.toFixed(3)})`;
+        }
+      }
+
+      // =====================================================
+      // PARADIGM 02: ELEVATED MACHINED-BEZEL TILTED RIBBON
+      // =====================================================
+      const bezHost = document.getElementById('js-lm-bezel');
+      const bezelLanes = [];
+      const BEZ_GAP = 14;
+
+      function measureBezelLanes() {
+        bezelLanes.forEach(lane => {
+          const span = lane.seqA.offsetWidth;
+          if (span > 20) {
+            lane.loopLen = span + BEZ_GAP;
+            while (lane.pos <= -lane.loopLen) lane.pos += lane.loopLen;
+            while (lane.pos > 0) lane.pos -= lane.loopLen;
+          }
+        });
+      }
+
+      if (bezHost) {
+        const ROW_A = [LAB_ITEMS[0], LAB_ITEMS[3], LAB_ITEMS[1], LAB_ITEMS[4], LAB_ITEMS[2], LAB_ITEMS[5]];
+        const ROW_B = [LAB_ITEMS[4], LAB_ITEMS[2], LAB_ITEMS[5], LAB_ITEMS[0], LAB_ITEMS[3], LAB_ITEMS[1]];
+        const ROW_C = [LAB_ITEMS[1], LAB_ITEMS[5], LAB_ITEMS[2], LAB_ITEMS[3], LAB_ITEMS[0], LAB_ITEMS[4]];
+        [
+          { speed: -30, seq: ROW_A },
+          { speed: 24, seq: ROW_B },
+          { speed: -27, seq: ROW_C }
+        ].forEach(cfg => {
+          const laneEl = document.createElement('div');
+          laneEl.className = 'lm-lane';
+          const trackEl = document.createElement('div');
+          trackEl.className = 'lm-track';
+          const seqA = document.createElement('div');
+          seqA.className = 'lm-seq';
+          const seqB = document.createElement('div');
+          seqB.className = 'lm-seq';
+
+          const makeCard = item => {
+            const a = document.createElement('a');
+            a.className = 'lm-chassis lm-bez-card ' + (item.size === 'lg' ? 'is-lg' : 'is-sm');
+            a.href = item.href;
+            const glass = document.createElement('div');
+            glass.className = 'lm-chassis-glass';
+            glass.appendChild(createMediaEl('bezel', item));
+            const bar = document.createElement('div');
+            bar.className = 'lm-chassis-bar';
+            bar.innerHTML = `<span class="lm-chassis-title">${item.title}</span><span class="lm-chassis-meta">${item.num} · ${item.scaleLabel}</span>`;
+            a.appendChild(glass);
+            a.appendChild(bar);
+            return a;
+          };
+
+          cfg.seq.forEach(item => {
+            seqA.appendChild(makeCard(item));
+            seqB.appendChild(makeCard(item));
+          });
+
+          trackEl.appendChild(seqA);
+          trackEl.appendChild(seqB);
+          laneEl.appendChild(trackEl);
+          bezHost.appendChild(laneEl);
+
+          const laneState = {
+            laneEl,
+            trackEl,
+            seqA,
+            baseSpeed: cfg.speed,
+            vel: cfg.speed,
+            pos: cfg.speed > 0 ? -420 : 0,
+            loopLen: 0,
+            hovered: false
+          };
+          laneEl.addEventListener('pointerenter', () => {
+            laneState.hovered = true;
+            laneEl.classList.add('is-lane-hover');
+          });
+          laneEl.addEventListener('pointerleave', () => {
+            laneState.hovered = false;
+            laneEl.classList.remove('is-lane-hover');
+          });
+          bezelLanes.push(laneState);
+        });
+      }
+
+      function stepBezel(dt, reduced) {
+        if (reduced) return;
+        const damp = Math.min(1, dt * 6.5);
+        for (let i = 0; i < bezelLanes.length; i++) {
+          const lane = bezelLanes[i];
+          if (lane.loopLen < 20) {
+            const span = lane.seqA.offsetWidth;
+            if (span > 20) lane.loopLen = span + BEZ_GAP;
+          }
+          if (lane.loopLen < 20) continue;
+          const targetVel = lane.hovered ? lane.baseSpeed * 0.14 : lane.baseSpeed;
+          lane.vel += (targetVel - lane.vel) * damp;
+          lane.pos += lane.vel * dt;
+          while (lane.pos <= -lane.loopLen) lane.pos += lane.loopLen;
+          while (lane.pos > 0) lane.pos -= lane.loopLen;
+          lane.trackEl.style.transform = `translate3d(${lane.pos.toFixed(2)}px, 0, 0)`;
+        }
+      }
+
+      // Scheme Persistence & Switching
+      const SCHEME_KEY = 'fo9c-lab-paradigm-v4';
+      const VALID_SCHEMES = ['aristide', 'bezel', 'canvas', 'wheel'];
+      const schemeBtns = Array.from(root.querySelectorAll('[data-lab-opt]'));
+      let currentScheme = 'aristide';
+      try {
+        const saved = localStorage.getItem(SCHEME_KEY);
+        if (VALID_SCHEMES.includes(saved)) currentScheme = saved;
+      } catch {}
+
+      function applyScheme(mode) {
+        currentScheme = VALID_SCHEMES.includes(mode) ? mode : 'aristide';
+        if (currentScheme !== 'aristide' && abExpanded) setAristideExpanded(false);
+        root.setAttribute('data-lab-scheme', currentScheme);
+        schemeBtns.forEach(btn => {
+          const on = btn.getAttribute('data-lab-opt') === currentScheme;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        requestAnimationFrame(() => {
+          if (currentScheme === 'bezel') measureBezelLanes();
+        });
+      }
+
+      schemeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('data-lab-opt');
+          if (!VALID_SCHEMES.includes(next)) return;
+          try { localStorage.setItem(SCHEME_KEY, next); } catch {}
+          applyScheme(next);
+        });
+      });
+
+      let isVisible = false;
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => { isVisible = entry.isIntersecting; });
+        }, { rootMargin: '220px 0px' });
+        io.observe(root);
+      } else {
+        isVisible = true;
+      }
+
+      window.addEventListener('resize', () => {
+        if (currentScheme === 'bezel') measureBezelLanes();
+      });
+      window.addEventListener('fo9c:langchange', () => {
+        syncAristideReadout(abActiveItemIdx, false);
+        syncWheelReadout(wheelActiveIdx);
+      });
+
+      applyScheme(currentScheme);
+
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const activeKinds = Object.keys(masters);
+      let lastNow = performance.now();
+
+      (function tickSignatureLab(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
+        lastNow = now;
+
+        if (isVisible) {
+          const tSec = reducedMotion ? 0.5 : now * 0.001;
+
+          for (let i = 0; i < activeKinds.length; i++) {
+            drawMaster(activeKinds[i], tSec);
+          }
+          const activeBucketKey = (currentScheme === 'aristide' && abExpanded) ? 'aristideExpand' : currentScheme;
+          const bucket = canvasBuckets[activeBucketKey];
+          if (bucket) {
+            for (let i = 0; i < bucket.length; i++) {
+              const tc = bucket[i];
+              if (tc.ctx) tc.ctx.drawImage(masters[tc.kind].canvas, 0, 0, tc.w, tc.h);
+            }
+          }
+
+          if (currentScheme === 'aristide') stepAristide(dt, reducedMotion);
+          else if (currentScheme === 'bezel') stepBezel(dt, reducedMotion);
+          else if (currentScheme === 'canvas') stepCanvas(dt, reducedMotion);
+          else if (currentScheme === 'wheel') stepWheel(dt);
+        }
+        requestAnimationFrame(tickSignatureLab);
+      })(performance.now());
+    })();
+
+    // =========================================================================
+    // BLOCK 1: EDITORIAL PREFACE SCROLL LUMINANCE REVEAL (GLOBAL EN / CN SYNC)
+    // =========================================================================
+    (function initPrefaceManifesto() {
+      const block = document.getElementById('js-preface-block');
+      if (!block) return;
+      const panels = Array.from(block.querySelectorAll('[data-lang-panel]'));
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let scrollRaf = 0;
+
+      function getActiveLead() {
+        const activePanel = panels.find(p => !p.hidden);
+        return activePanel ? activePanel.querySelector('[data-v1-lead]') : null;
+      }
+
+      function updateV1Luminance() {
+        const lead = getActiveLead();
+        if (!lead) return;
+        const chunks = Array.from(lead.querySelectorAll('.v1-chunk'));
+        if (reduced) {
+          chunks.forEach(ch => ch.classList.add('is-lit'));
+          return;
+        }
+        const rect = lead.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const progress = Math.max(0, Math.min(1, (vh * 0.88 - rect.top) / (vh * 0.44)));
+        chunks.forEach((ch, idx) => {
+          const threshold = idx / Math.max(1, chunks.length);
+          ch.classList.toggle('is-lit', progress >= threshold * 0.82);
+        });
+      }
+
+      window.addEventListener('scroll', () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = 0;
+          updateV1Luminance();
+        });
+      }, { passive: true });
+
+      window.addEventListener('fo9c:langchange', () => {
+        requestAnimationFrame(updateV1Luminance);
+      });
+
+      updateV1Luminance();
+    })();
   </script>
 </body>
 </html>

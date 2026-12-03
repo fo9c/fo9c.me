@@ -9,12 +9,52 @@
   'use strict';
 
   const NAV_ITEMS = [
-    { id: 'home', label: 'Home', href: './index.html', idx: '01', desc: 'GENESIS & OVERVIEW' },
-    { id: 'works', label: 'Works', href: './works.html', idx: '02', desc: 'CASE STUDIES & WORLDS' },
-    { id: 'lab', label: 'Lab', href: './lab.html', idx: '03', desc: 'SHADERS, 3D & SANDBOX' },
-    { id: 'notes', label: 'Notes', href: './notes.html', idx: '04', desc: 'ESSAYS & FIELD LOGS' },
-    { id: 'about', label: 'About', href: './about.html', idx: '05', desc: 'PROFILE, STACK & RESUME' }
+    { id: 'home', label: 'Home', href: './index.html', idx: '01', desc: 'ARCHIVE ENTRANCE', descZh: '档案入口' },
+    { id: 'works', label: 'Works', href: './works.html', idx: '02', desc: 'SELECTED PROJECTS', descZh: '精选作品' },
+    { id: 'lab', label: 'Lab', href: './lab.html', idx: '03', desc: 'SHADERS, 3D & SANDBOX', descZh: '交互实验场' },
+    { id: 'notes', label: 'Notes', href: './notes.html', idx: '04', desc: 'ESSAYS & FIELD LOGS', descZh: '工程随笔' },
+    { id: 'about', label: 'About', href: './about.html', idx: '05', desc: 'PROFILE & RESUME', descZh: '关于与履历' }
   ];
+
+  const LANG_KEY = 'fo9c-lang-v1';
+  let currentLang = 'en';
+  try {
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang === 'en' || savedLang === 'zh') currentLang = savedLang;
+  } catch {}
+
+  function getSiteLang() {
+    return currentLang;
+  }
+
+  function applySiteLang(lang) {
+    currentLang = lang === 'zh' ? 'zh' : 'en';
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+    document.documentElement.dataset.lang = currentLang;
+
+    document.querySelectorAll('[data-lang-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', currentLang === 'zh' ? 'true' : 'false');
+      btn.querySelectorAll('[data-lang-opt]').forEach(sp => {
+        sp.classList.toggle('is-active', sp.getAttribute('data-lang-opt') === currentLang);
+      });
+    });
+
+    document.querySelectorAll('[data-lang-panel]').forEach(panel => {
+      panel.hidden = panel.getAttribute('data-lang-panel') !== currentLang;
+    });
+
+    document.querySelectorAll('[data-i18n-en][data-i18n-zh]').forEach(el => {
+      el.textContent = currentLang === 'zh' ? el.getAttribute('data-i18n-zh') : el.getAttribute('data-i18n-en');
+    });
+
+    window.dispatchEvent(new CustomEvent('fo9c:langchange', { detail: { lang: currentLang } }));
+  }
+
+  function setSiteLang(lang) {
+    const next = lang === 'zh' ? 'zh' : 'en';
+    try { localStorage.setItem(LANG_KEY, next); } catch {}
+    applySiteLang(next);
+  }
 
   const MONOLOGUE_WALL_TEXT = [
     "STILL BUILT BY A HUMAN WHO CARES WAY TOO MUCH ABOUT SUB-PIXEL ALIGNMENT, 1PX HAIRLINES, DAMPED MOTION, AND THE QUIET BELIEF THAT SOFTWARE SHOULD FEEL LIKE A REAL OBJECT.",
@@ -326,6 +366,9 @@ void main() {
               <nav class="nav-links" id="h-links">${linksHtml}</nav>
             </div>
             <div class="nav-right">
+              <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+                <span class="lang-opt is-active" data-lang-opt="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="zh">CN</span>
+              </button>
               <span class="clock" id="js-clock">02:17:00</span>
               <button class="menu-btn" type="button" data-open-menu>MENU</button>
             </div>
@@ -345,7 +388,12 @@ void main() {
         <div class="menu-drawer-panel" role="dialog" aria-label="Site Directory">
           <div class="md-top">
             <span>&gt; fo9c // GLOBAL COMMAND DIRECTORY</span>
-            <button type="button" class="md-close" data-close-menu>CLOSE ✕</button>
+            <div class="md-top-actions">
+              <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+                <span class="lang-opt is-active" data-lang-opt="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="zh">CN</span>
+              </button>
+              <button type="button" class="md-close" data-close-menu>CLOSE ✕</button>
+            </div>
           </div>
           <div class="md-grid">
             <nav class="md-nav-list">
@@ -355,24 +403,24 @@ void main() {
                     <span class="md-idx">${item.idx}</span>
                     <span class="md-title">${item.label}</span>
                   </span>
-                  <span class="md-desc">${item.desc} ↗</span>
+                  <span class="md-desc" data-i18n-en="${item.desc} ↗" data-i18n-zh="${item.descZh} ↗">${item.desc} ↗</span>
                 </a>
               `).join('')}
             </nav>
             <div class="md-meta-box">
               <div class="md-meta-row">
-                <small>POSITIONING // IDENTITY</small>
-                <p>Creative Technologist &amp; Product Engineer — building interactive systems, spatial 3D worlds, and tactile AI products.</p>
+                <small>IDENTITY</small>
+                <p data-i18n-en="Agentic Product Architect — focusing on product architecture, visual restraint, and tactile web interfaces." data-i18n-zh="Agentic 产品架构师 — 专注产品架构、视觉分寸与交互手感，用 Agentic 工作流把想法落成真实软件。">Agentic Product Architect — focusing on product architecture, visual restraint, and tactile web interfaces.</p>
               </div>
               <div class="md-meta-row">
-                <small>CURRENT SIGNAL // UTC+8</small>
-                <p>Open to select frontier engineering roles &amp; creative collaborations · <span id="js-drawer-clock">02:17:00</span></p>
+                <small>UTC+8</small>
+                <p><span data-i18n-en="Open to thoughtful collaborations" data-i18n-zh="开放精选项目合作与交流">Open to thoughtful collaborations</span> · <span id="js-drawer-clock">02:17:00</span></p>
               </div>
               <div class="md-actions">
-                <button type="button" class="md-chip" data-copy-email="hello@fo9c.dev">COPY EMAIL</button>
+                <button type="button" class="md-chip" data-copy-email="me@fo9c.cn">COPY EMAIL</button>
                 <a href="./about.html#resume" class="md-chip">RESUME / CV ↗</a>
-                <a href="https://github.com" target="_blank" rel="noreferrer" class="md-chip">GITHUB ↗</a>
-                <a href="https://x.com" target="_blank" rel="noreferrer" class="md-chip">X / TWITTER ↗</a>
+                <a href="https://github.com/fo9c" target="_blank" rel="noreferrer" class="md-chip">GITHUB ↗</a>
+                <a href="https://x.com/fo9c_3a" target="_blank" rel="noreferrer" class="md-chip">X / TWITTER ↗</a>
               </div>
             </div>
           </div>
@@ -387,6 +435,18 @@ void main() {
     }
 
     document.addEventListener('click', e => {
+      const langBtn = e.target.closest('[data-lang-toggle]');
+      if (langBtn) {
+        e.preventDefault();
+        const opt = e.target.closest('[data-lang-opt]');
+        const clickedLang = opt ? opt.getAttribute('data-lang-opt') : null;
+        if (clickedLang && clickedLang !== currentLang) {
+          setSiteLang(clickedLang);
+        } else {
+          setSiteLang(currentLang === 'en' ? 'zh' : 'en');
+        }
+        return;
+      }
       if (e.target.closest('[data-open-menu]')) {
         e.preventDefault();
         setDrawerOpen(true);
@@ -398,11 +458,11 @@ void main() {
       }
       const copyBtn = e.target.closest('[data-copy-email]');
       if (copyBtn) {
-        const email = copyBtn.getAttribute('data-copy-email') || 'hello@fo9c.dev';
+        const email = copyBtn.getAttribute('data-copy-email') || 'me@fo9c.cn';
         navigator.clipboard?.writeText(email);
         const orig = copyBtn.dataset.origLabel || copyBtn.textContent;
         copyBtn.dataset.origLabel = orig;
-        copyBtn.textContent = 'COPIED ✓';
+        copyBtn.textContent = 'COPIED';
         copyBtn.classList.add('is-copied');
         setTimeout(() => {
           copyBtn.textContent = orig;
@@ -792,13 +852,13 @@ void main() {
   }
 
   function triggerCopyToken(btn, email, copiedLabel) {
-    const targetEmail = email || 'hello@fo9c.dev';
+    const targetEmail = email || 'me@fo9c.cn';
     navigator.clipboard?.writeText(targetEmail);
     const liveEl = btn.querySelector('[data-ft-live]') || btn;
     const orig = btn.dataset.origLabel || liveEl.textContent;
     btn.dataset.origLabel = orig;
     btn.classList.add('is-copied');
-    morphFooterText(btn, copiedLabel || 'copied ✓', null, 720);
+    morphFooterText(btn, copiedLabel || 'copied.', null, 720);
     clearTimeout(btn._copyResetTimer);
     btn._copyResetTimer = setTimeout(() => {
       morphFooterText(btn, orig, () => btn.classList.remove('is-copied'), 720);
@@ -808,27 +868,13 @@ void main() {
   // =========================================================
   // LUSION-INSPIRED INCOMPRESSIBLE 2D NAVIER-STOKES FLUID ENGINE
   // - True multi-pass GPU fluid solver: Splat -> Curl -> Vorticity Confinement ->
-  //   Divergence -> 12x Jacobi Pressure Projection -> Gradient Subtraction -> Semi-Lagrangian Advection
-  // - Tight, speed-gated directional jet (low startup footprint, curls into silky liquid folds, zero circular puff)
-  // - Lusion-style RGB chromatic dispersion along fluid shear + distinct interior (obsidian oil) vs border (glass prism)
-  // - Strictly masked 100% inside full-DPR hollow letterforms + zero-shift randomized click morph
+  //   Divergence -> 16x Jacobi Pressure Projection -> Gradient Subtraction -> Semi-Lagrangian Advection
+  // - Tight, speed-gated directional jet (low startup footprint, curls into silky liquid folds)
+  // - Strictly masked 100% inside full-DPR hollow letterforms + multi-concurrent click fluid sweeps
   // =========================================================
-  const FT_MORPH_POOL = ['0', '1', '/', '+', '×', '◇', '△', '≡'];
-  const FT_MATH_POOL = ['λ', 'ø', '∑', '0', '1', '≠', '÷', '×'];
-  const FT_PHASE_POOL = ['◈', '0', '1', '╱', '┼', '≠', '◇', '/'];
-  const FT_FLUID_STORAGE_KEY = 'fo9c-ft-code-fx-v1';
-
-  const FT_CODE_FX = [
-    { id: 0, num: '01', label: '矢量解构' },
-    { id: 1, num: '02', label: '光栅重绘' },
-    { id: 2, num: '03', label: '坐标涟漪' },
-    { id: 3, num: '04', label: '镜像折叠' },
-    { id: 4, num: '05', label: '离散矩阵' }
-  ];
 
   // Finalized locked darkroom fluid & typography configuration (user calibrated)
   const FT_FLUID_DEFAULTS = {
-    codeFx: 0,    // 0=矢量解构, 1=光栅重绘, 2=坐标涟漪, 3=镜像折叠, 4=离散矩阵
     pattern: 0,   // locked: 0=液膜
     palette: 0,   // locked: 0=棱镜
     intensity: 38,// locked: 38%
@@ -837,16 +883,6 @@ void main() {
     curl: 10,     // locked: 10%
     prism: 50     // locked: 50%
   };
-
-  function clampFluidCfg(raw) {
-    const src = raw && typeof raw === 'object' ? raw : {};
-    const v = Number(src.codeFx);
-    const codeFx = Number.isFinite(v) ? Math.max(0, Math.min(FT_CODE_FX.length - 1, Math.round(v))) : FT_FLUID_DEFAULTS.codeFx;
-    return {
-      ...FT_FLUID_DEFAULTS,
-      codeFx
-    };
-  }
 
   function deriveFluidPhysics(cfg) {
     const f = cfg.fade / 100;  // 0=slowest fade (0.993), 1=fastest fade (0.946)
@@ -1130,7 +1166,6 @@ void main() {
     uniform sampler2D uDye;
     uniform sampler2D uVelocity;
     uniform sampler2D uMask;
-    uniform sampler2D uMorph;
     uniform vec2 uDyeTexel;
     uniform float uTime;
     uniform int uPattern;
@@ -1241,11 +1276,9 @@ void main() {
       float sG = texture2D(uMask, refractUv).g;
       float sB = texture2D(uMask, clamp(refractUv - chromaShift, vec2(0.001), vec2(0.999))).g;
       float strokeAny = max(restStrokeM, max(sR, max(sG, sB)));
-      vec3 morphSample = texture2D(uMorph, maskUv).rgb;
-      float morphM = max(morphSample.r, max(morphSample.g, morphSample.b));
 
       // Mode 02: strictly hard-clipped 100% inside hollow letterforms & refracted strokes
-      if (fillM < 0.004 && strokeAny < 0.004 && morphM < 0.004) {
+      if (fillM < 0.004 && strokeAny < 0.004) {
         gl_FragColor = vec4(0.0);
         return;
       }
@@ -1372,7 +1405,7 @@ void main() {
 
       // 1) Solid emerald punctuation circle (.) with tactile phosphor flare on hover/click sweep
       if (isDot > 0.5 && (fillM > 0.004 || strokeAny > 0.004)) {
-        float dotReact = smoothstep(0.014, 0.26, dens * 1.15 + slope * 2.8 + speed * 0.22 + morphSample.g * 0.65);
+        float dotReact = smoothstep(0.014, 0.26, dens * 1.15 + slope * 2.8 + speed * 0.22);
         vec3 emeraldBase = vec3(0.133, 0.773, 0.369);
         vec3 emeraldFlare = mix(vec3(0.46, 0.96, 0.66), vec3(0.94, 1.00, 0.96), dotReact * 0.72);
         vec3 dotCol = mix(emeraldBase, emeraldFlare, dotReact);
@@ -1408,21 +1441,6 @@ void main() {
           outCol = nextA > 0.0001 ? (finalStrokeCol * activeA + outCol * outAlpha * (1.0 - activeA)) / nextA : finalStrokeCol;
           outAlpha = nextA;
         }
-      }
-
-      // 4) Ultra-fine hairline code-glyph click animation layer:
-      // R = platinum hairline glyph, G = emerald/prism active code accent, B = delicate CAD drafting / hex annotations
-      if (morphM > 0.004 && isDot < 0.5) {
-        vec3 scanAccent = mix(vec3(0.133, 0.773, 0.369), sampleSpectrum(fract(vUv.x * 0.85 + uTime * 0.22), uPalette), 0.42);
-        vec3 primaryCol = mix(vec3(0.957, 0.949, 0.933), mix(scanAccent, vec3(0.95, 0.98, 0.96), 0.36), clamp(morphSample.g * 1.15, 0.0, 1.0));
-        vec3 draftCol = mix(vec3(0.76, 0.78, 0.82), vec3(0.24, 0.84, 0.48), 0.28);
-        float mLineA = clamp(max(morphSample.r, morphSample.g) * 0.86, 0.0, 0.92);
-        float mDraftA = morphSample.b * 0.58;
-        float mA = max(mLineA, mDraftA);
-        vec3 mCol = mLineA >= mDraftA ? primaryCol : draftCol;
-        float nextA = mA + outAlpha * (1.0 - mA);
-        outCol = nextA > 0.0001 ? (mCol * mA + outCol * outAlpha * (1.0 - mA)) / nextA : mCol;
-        outAlpha = nextA;
       }
 
       // Interleaved Gradient Noise (IGN) dither eliminates dark-gradient 8-bit banding
@@ -1514,15 +1532,13 @@ void main() {
       press: createProg(FT_NS_PRESSURE_FRAG, ['uPressure', 'uDivergence', 'uTexel', 'uPacked']),
       grad: createProg(FT_NS_GRAD_SUB_FRAG, ['uPressure', 'uVelocity', 'uTexel', 'uPacked']),
       advect: createProg(FT_NS_ADVECT_FRAG, ['uVelocity', 'uSource', 'uDt', 'uDissipation', 'uVelPacked', 'uSrcPacked', 'uDecayBias']),
-      display: createProg(FT_NS_DISPLAY_FRAG, ['uDye', 'uVelocity', 'uMask', 'uMorph', 'uDyeTexel', 'uTime', 'uPattern', 'uPalette', 'uPrism', 'uIntensity', 'uAmpVis', 'uVelPacked'])
+      display: createProg(FT_NS_DISPLAY_FRAG, ['uDye', 'uVelocity', 'uMask', 'uDyeTexel', 'uTime', 'uPattern', 'uPalette', 'uPrism', 'uIntensity', 'uAmpVis', 'uVelPacked'])
     };
     if (Object.values(progs).some(p => !p)) return;
 
     const maskCanvas = document.createElement('canvas');
     const maskCtx = maskCanvas.getContext('2d');
-    const morphCanvas = document.createElement('canvas');
-    const morphCtx = morphCanvas.getContext('2d');
-    if (!maskCtx || !morphCtx) return;
+    if (!maskCtx) return;
 
     const quadBuf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
@@ -1624,7 +1640,6 @@ void main() {
     }
 
     const maskTex = createMaskTexture();
-    const morphTex = createMaskTexture();
 
     function blit(target, progObj) {
       if (target) {
@@ -1692,23 +1707,15 @@ void main() {
     let stageH = 1;
     let dpr = 1;
     let masksDirty = true;
-    let morphDirty = true;
     let rafId = 0;
 
-    let fluidCfg = clampFluidCfg(FT_FLUID_DEFAULTS);
-    try {
-      const savedRaw = localStorage.getItem(FT_FLUID_STORAGE_KEY);
-      if (savedRaw) fluidCfg = clampFluidCfg(JSON.parse(savedRaw));
-    } catch {}
-    let fluidPhys = deriveFluidPhysics(fluidCfg);
+    const fluidCfg = { ...FT_FLUID_DEFAULTS };
+    const fluidPhys = deriveFluidPhysics(fluidCfg);
 
-    function saveFluidCfg() {
-      fluidPhys = deriveFluidPhysics(fluidCfg);
-      try { localStorage.setItem(FT_FLUID_STORAGE_KEY, JSON.stringify(fluidCfg)); } catch {}
-    }
-
-    // Queued pointer splats (consumed cleanly inside the simulation step)
+    // Queued pointer & concurrent click-sweep splats (consumed inside the simulation step)
     const splatQueue = [];
+    const activeSweeps = [];
+    let sweepSeq = 0;
     let simEnergy = 0;
     let lastClientX = 0;
     let lastClientY = 0;
@@ -1716,8 +1723,6 @@ void main() {
     let lastFrameTime = performance.now();
     let ampVis = 0.56;
     let isStageVisible = true;
-    let previewTimers = [];
-    let sliderPreviewTimer = 0;
 
     function getMode() {
       return fluidPhys;
@@ -1747,7 +1752,7 @@ void main() {
         phase: phaseSeed * 0.85 * scale,
         radius
       });
-      if (splatQueue.length > 12) splatQueue.shift();
+      if (splatQueue.length > 36) splatQueue.shift();
       simEnergy = 1.0;
       ensureLoop();
     }
@@ -1766,7 +1771,7 @@ void main() {
 
       const cw = Math.round(stageW * dpr);
       const ch = Math.round(stageH * dpr);
-      [canvas, maskCanvas, morphCanvas].forEach(c => {
+      [canvas, maskCanvas].forEach(c => {
         if (c.width !== cw || c.height !== ch) {
           c.width = cw;
           c.height = ch;
@@ -1774,7 +1779,6 @@ void main() {
       });
 
       maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      morphCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const poleBounds = {};
       ['l', 'r'].forEach(key => {
@@ -1827,22 +1831,14 @@ void main() {
           ? Math.max(2, Math.min(stageW - measured.totalW - 2, boxRight - measured.totalW))
           : Math.max(2, boxLeft);
 
-        const prevSlots = w.slots;
-        w.slots = measured.items.map((it, idx) => {
-          const prev = prevSlots[idx];
-          return {
-            ch: it.ch,
-            kind: it.kind,
-            fSize: it.fSize,
-            weight: it.weight,
-            cx: startX + it.offsetX,
-            baselineY,
-            morphStart: prev ? prev.morphStart : 0,
-            morphEnd: prev ? prev.morphEnd : 0,
-            nextFlip: prev ? prev.nextFlip : 0,
-            glyph: prev ? prev.glyph : it.ch
-          };
-        });
+        w.slots = measured.items.map(it => ({
+          ch: it.ch,
+          kind: it.kind,
+          fSize: it.fSize,
+          weight: it.weight,
+          cx: startX + it.offsetX,
+          baselineY
+        }));
 
         poleBounds[key] = {
           left: startX,
@@ -1863,357 +1859,94 @@ void main() {
       const midX = stageW * 0.5;
       const midY = (poleBounds.l.top + poleBounds.r.bottom) * 0.5;
       const ampBaselineY = midY + (ampAscent - ampDescent) * 0.5;
-      const prevAmp = ampW.slots[0];
       ampW.slots = [{
         ch: '&',
         kind: 'amp',
         fSize: ampSize,
         weight: 700,
         cx: midX,
-        baselineY: ampBaselineY,
-        morphStart: prevAmp ? prevAmp.morphStart : 0,
-        morphEnd: prevAmp ? prevAmp.morphEnd : 0,
-        nextFlip: prevAmp ? prevAmp.nextFlip : 0,
-        glyph: prevAmp ? prevAmp.glyph : '&'
+        baselineY: ampBaselineY
       }];
 
       masksDirty = true;
-      morphDirty = true;
     }
 
-    function uploadMaskTextures(now) {
-      if (masksDirty) {
-        maskCtx.globalCompositeOperation = 'source-over';
-        maskCtx.fillStyle = '#000000';
-        maskCtx.fillRect(0, 0, stageW, stageH);
-        maskCtx.globalCompositeOperation = 'lighten';
-        maskCtx.textAlign = 'center';
-        maskCtx.textBaseline = 'alphabetic';
-        maskCtx.lineJoin = 'round';
-        maskCtx.lineCap = 'round';
+    function uploadMaskTextures() {
+      if (!masksDirty) return;
+      maskCtx.globalCompositeOperation = 'source-over';
+      maskCtx.fillStyle = '#000000';
+      maskCtx.fillRect(0, 0, stageW, stageH);
+      maskCtx.globalCompositeOperation = 'lighten';
+      maskCtx.textAlign = 'center';
+      maskCtx.textBaseline = 'alphabetic';
+      maskCtx.lineJoin = 'round';
+      maskCtx.lineCap = 'round';
 
-        const slotHidesBase = (s) => {
-          if (s.kind === 'dot') return false;
-          return now >= s.morphStart && now < s.morphEnd;
-        };
+      const drawDotMark = (s, isPunch) => {
+        const x = s.cx;
+        const r = Math.max(3.2, s.fSize * 0.088);
+        const cy = s.baselineY - r * 0.96;
+        maskCtx.beginPath();
+        maskCtx.arc(x, cy, r, 0, Math.PI * 2);
+        maskCtx.fillStyle = isPunch ? '#000000' : '#FF00FF';
+        maskCtx.fill();
+        maskCtx.strokeStyle = isPunch ? '#000000' : '#00FFFF';
+        maskCtx.lineWidth = isPunch ? 2.8 : 1.3;
+        maskCtx.stroke();
+      };
 
-        const drawDotMark = (s, isPunch) => {
-          const x = s.cx;
-          const r = Math.max(3.2, s.fSize * 0.088);
-          const cy = s.baselineY - r * 0.96;
-          maskCtx.beginPath();
-          maskCtx.arc(x, cy, r, 0, Math.PI * 2);
-          maskCtx.fillStyle = isPunch ? '#000000' : '#FF00FF';
-          maskCtx.fill();
-          maskCtx.strokeStyle = isPunch ? '#000000' : '#00FFFF';
-          maskCtx.lineWidth = isPunch ? 2.8 : 1.3;
-          maskCtx.stroke();
-        };
-
-        const drawMaskWord = (word, punchFirst) => {
-          if (punchFirst) {
-            // Punch out background & wherever foreground letters overlap on compact viewports
-            maskCtx.globalCompositeOperation = 'source-over';
-            maskCtx.fillStyle = '#000000';
-            maskCtx.strokeStyle = '#000000';
-            for (let i = 0; i < word.slots.length; i++) {
-              const s = word.slots[i];
-              if (slotHidesBase(s)) continue;
-              if (s.kind === 'dot') {
-                drawDotMark(s, true);
-              } else {
-                maskCtx.font = fontStr(s.fSize, s.weight, false);
-                maskCtx.lineWidth = s.kind === 'ext' ? 2.2 : 2.6;
-                maskCtx.fillText(s.ch, s.cx, s.baselineY);
-                maskCtx.strokeText(s.ch, s.cx, s.baselineY);
-              }
-            }
-            maskCtx.globalCompositeOperation = 'lighten';
-          }
-
+      const drawMaskWord = (word, punchFirst) => {
+        if (punchFirst) {
+          // Punch out background & wherever foreground letters overlap on compact viewports
+          maskCtx.globalCompositeOperation = 'source-over';
+          maskCtx.fillStyle = '#000000';
+          maskCtx.strokeStyle = '#000000';
           for (let i = 0; i < word.slots.length; i++) {
             const s = word.slots[i];
-            if (slotHidesBase(s)) continue;
             if (s.kind === 'dot') {
-              drawDotMark(s, false);
-              continue;
-            }
-            maskCtx.font = fontStr(s.fSize, s.weight, false);
-            const x = s.cx;
-            const y = s.baselineY;
-
-            // Component-wise max ('lighten') encodes role cleanly in B without fill+stroke doubling:
-            // stem=00, ext=40 (0.25), amp=8C (0.55), dot=FF (1.00)
-            const roleHex = s.kind === 'amp' ? '8C' : (s.kind === 'ext' ? '40' : '00');
-            maskCtx.fillStyle = `#FF00${roleHex}`;
-            maskCtx.fillText(s.ch, x, y);
-
-            maskCtx.strokeStyle = `#00FF${roleHex}`;
-            maskCtx.lineWidth = s.kind === 'amp' ? 1.65 : (s.kind === 'ext' ? 1.5 : 1.75);
-            maskCtx.strokeText(s.ch, x, y);
-          }
-        };
-
-        drawMaskWord(WORDS.amp, false);
-        drawMaskWord(WORDS.l, true);
-        drawMaskWord(WORDS.r, true);
-        maskCtx.globalCompositeOperation = 'source-over';
-
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.bindTexture(gl.TEXTURE_2D, maskTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maskCanvas);
-        masksDirty = false;
-      }
-
-      if (morphDirty) {
-        morphCtx.globalCompositeOperation = 'source-over';
-        morphCtx.fillStyle = '#000000';
-        morphCtx.fillRect(0, 0, stageW, stageH);
-        morphCtx.globalCompositeOperation = 'lighten';
-        morphCtx.textAlign = 'center';
-        morphCtx.textBaseline = 'alphabetic';
-        morphCtx.lineJoin = 'round';
-        morphCtx.lineCap = 'round';
-
-        const drawBrackets = (cx, topY, botY, halfW, pad, armLen, bVal) => {
-          if (bVal < 4) return;
-          const x0 = cx - halfW - pad;
-          const x1 = cx + halfW + pad;
-          const y0 = topY - pad;
-          const y1 = botY + pad;
-          morphCtx.strokeStyle = `rgb(0,0,${bVal})`;
-          morphCtx.lineWidth = 1.05;
-          morphCtx.beginPath();
-          // Top-left
-          morphCtx.moveTo(x0, y0 + armLen); morphCtx.lineTo(x0, y0); morphCtx.lineTo(x0 + armLen, y0);
-          // Top-right
-          morphCtx.moveTo(x1 - armLen, y0); morphCtx.lineTo(x1, y0); morphCtx.lineTo(x1, y0 + armLen);
-          // Bottom-left
-          morphCtx.moveTo(x0, y1 - armLen); morphCtx.lineTo(x0, y1); morphCtx.lineTo(x0 + armLen, y1);
-          // Bottom-right
-          morphCtx.moveTo(x1 - armLen, y1); morphCtx.lineTo(x1, y1); morphCtx.lineTo(x1, y1 - armLen);
-          morphCtx.stroke();
-        };
-
-        const drawMorphWord = (word) => {
-          for (let i = 0; i < word.slots.length; i++) {
-            const s = word.slots[i];
-            if (!(now >= s.morphStart && now < s.morphEnd)) continue;
-            const dur = Math.max(1, s.morphEnd - s.morphStart);
-            const p = Math.max(0, Math.min(1, (now - s.morphStart) / dur));
-            const bell = Math.pow(Math.sin(p * Math.PI), 1.15);
-
-            if (s.kind === 'dot') {
-              const r = Math.max(3.2, s.fSize * 0.088);
-              const cy = s.baselineY - r * 0.96;
-              const gVal = Math.round(255 * bell);
-              morphCtx.beginPath();
-              morphCtx.arc(s.cx, cy, r * 1.12, 0, Math.PI * 2);
-              morphCtx.fillStyle = `rgb(0,${gVal},0)`;
-              morphCtx.fill();
-              continue;
-            }
-
-            const fx = s.morphMode;
-            const lw = s.kind === 'ext' ? 1.2 : 1.35;
-            const halfW = s.fSize * 0.31;
-            const topY = s.baselineY - s.fSize * 0.72;
-            const botY = s.baselineY + s.fSize * 0.04;
-            const midY = (topY + botY) * 0.5;
-
-            if (fx === 0) {
-              // 01 矢量解构: CAD drafting corner brackets + center ticks + hollow wireframe code cross-fade
-              const easeOut = 1 - Math.pow(1 - p, 3);
-              const pad = (1 - easeOut) * Math.max(6, s.fSize * 0.09);
-              const arm = Math.max(5, s.fSize * 0.085);
-              drawBrackets(s.cx, topY, botY, halfW, pad, arm, Math.round(240 * bell));
-
-              // Subtle hairline center crosshair
-              const tick = Math.max(3.5, s.fSize * 0.045);
-              const tickB = Math.round(180 * bell);
-              morphCtx.strokeStyle = `rgb(0,0,${tickB})`;
-              morphCtx.lineWidth = 1.0;
-              morphCtx.beginPath();
-              morphCtx.moveTo(s.cx - tick, midY); morphCtx.lineTo(s.cx + tick, midY);
-              morphCtx.moveTo(s.cx, midY - tick); morphCtx.lineTo(s.cx, midY + tick);
-              morphCtx.stroke();
-
-              // Cross-fade: hollow code symbol (0..0.72) -> resolved hairline letter (0.58..1.0)
-              const codeA = p < 0.74 ? Math.sin((p / 0.74) * Math.PI) : 0;
-              const origA = p > 0.56 ? Math.min(1, (p - 0.56) / 0.44) : 0;
-              if (codeA > 0.02) {
-                morphCtx.font = fontStr(s.fSize * 0.78, 400, true);
-                morphCtx.strokeStyle = `rgb(${Math.round(190 * codeA)},${Math.round(235 * codeA)},0)`;
-                morphCtx.lineWidth = lw;
-                morphCtx.strokeText(s.glyph, s.cx, s.baselineY - s.fSize * 0.03);
-              }
-              if (origA > 0.02) {
-                morphCtx.font = fontStr(s.fSize, s.weight, false);
-                morphCtx.strokeStyle = `rgb(${Math.round(225 * origA)},${Math.round(145 * (1 - origA) * origA * 4)},0)`;
-                morphCtx.lineWidth = s.kind === 'ext' ? 1.45 : 1.65;
-                morphCtx.strokeText(s.ch, s.cx, s.baselineY);
-              }
-            } else if (fx === 1) {
-              // 02 光栅重绘: horizontal laser plotter beam compiling hollow code (below) into letterform (above)
-              const scanEase = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) * 0.5;
-              const scanY = topY - 4 + (botY - topY + 8) * scanEase;
-              const clipW = s.fSize * 1.1;
-
-              // Below scanline: hollow hairline code symbol
-              morphCtx.save();
-              morphCtx.beginPath();
-              morphCtx.rect(s.cx - clipW * 0.5, scanY, clipW, botY - scanY + s.fSize * 0.35);
-              morphCtx.clip();
-              morphCtx.font = fontStr(s.fSize * 0.78, 400, true);
-              morphCtx.strokeStyle = `rgb(${Math.round(165 * (1 - p * 0.45))},${Math.round(235 * (1 - p * 0.35))},0)`;
-              morphCtx.lineWidth = lw;
-              morphCtx.strokeText(s.glyph, s.cx, s.baselineY - s.fSize * 0.03);
-              morphCtx.restore();
-
-              // Above scanline: freshly compiled original hairline letter
-              morphCtx.save();
-              morphCtx.beginPath();
-              morphCtx.rect(s.cx - clipW * 0.5, topY - s.fSize * 0.3, clipW, scanY - (topY - s.fSize * 0.3));
-              morphCtx.clip();
-              morphCtx.font = fontStr(s.fSize, s.weight, false);
-              morphCtx.strokeStyle = `rgb(${Math.round(230 * (0.55 + 0.45 * bell))},${Math.round(160 * bell)},0)`;
-              morphCtx.lineWidth = s.kind === 'ext' ? 1.45 : 1.65;
-              morphCtx.strokeText(s.ch, s.cx, s.baselineY);
-              morphCtx.restore();
-
-              // Crisp horizontal laser aperture beam right on scanY
-              const beamW = halfW * 1.32;
-              const beamA = Math.sin(p * Math.PI);
-              morphCtx.strokeStyle = `rgb(${Math.round(220 * beamA)},${Math.round(255 * beamA)},${Math.round(220 * beamA)})`;
-              morphCtx.lineWidth = 1.15;
-              morphCtx.beginPath();
-              morphCtx.moveTo(s.cx - beamW, scanY);
-              morphCtx.lineTo(s.cx + beamW, scanY);
-              morphCtx.stroke();
-            } else if (fx === 2) {
-              // 03 坐标涟漪: phase-split twin wireframe double-exposure (code ghost + letter ghost converging into lock)
-              const shift = Math.sin(p * Math.PI) * Math.max(7, s.fSize * 0.095);
-              const ghostA = Math.sin(p * Math.PI);
-
-              // Phase-shifted hollow abstract code glyph
-              morphCtx.font = fontStr(s.fSize * 0.78, 400, true);
-              morphCtx.strokeStyle = `rgb(${Math.round(140 * ghostA)},${Math.round(240 * ghostA)},0)`;
-              morphCtx.lineWidth = 1.15;
-              morphCtx.strokeText(s.glyph, s.cx - shift, s.baselineY - s.fSize * 0.03);
-
-              // Counter-shifted original hairline letter gliding into exact alignment
-              const mainA = 0.42 + 0.58 * Math.pow(p, 0.75);
-              morphCtx.font = fontStr(s.fSize, s.weight, false);
-              morphCtx.strokeStyle = `rgb(${Math.round(228 * mainA)},${Math.round(120 * ghostA)},0)`;
-              morphCtx.lineWidth = s.kind === 'ext' ? 1.4 : 1.6;
-              morphCtx.strokeText(s.ch, s.cx + shift * 0.65, s.baselineY);
-
-              // Delicate orbital calibration baseline rule + end ticks
-              const bVal = Math.round(210 * ghostA);
-              const ruleY = botY + Math.max(4, s.fSize * 0.055);
-              morphCtx.strokeStyle = `rgb(0,0,${bVal})`;
-              morphCtx.lineWidth = 1.0;
-              morphCtx.beginPath();
-              morphCtx.moveTo(s.cx - halfW, ruleY);
-              morphCtx.lineTo(s.cx + halfW, ruleY);
-              morphCtx.moveTo(s.cx - shift, ruleY - 3);
-              morphCtx.lineTo(s.cx - shift, ruleY + 3);
-              morphCtx.moveTo(s.cx + shift * 0.65, ruleY - 3);
-              morphCtx.lineTo(s.cx + shift * 0.65, ruleY + 3);
-              morphCtx.stroke();
-            } else if (fx === 3) {
-              // 04 镜像折叠: 3D vertical-axis wireframe fold into abstract math/code glyph + true ASCII hex index tag
-              const angle = p * Math.PI * 2;
-              const cosA = Math.cos(angle);
-              const scaleX = Math.max(0.035, Math.abs(cosA));
-              const showCode = cosA < 0;
-
-              morphCtx.save();
-              morphCtx.translate(s.cx, 0);
-              morphCtx.scale(scaleX, 1);
-              if (showCode) {
-                morphCtx.font = fontStr(s.fSize * 0.78, 400, true);
-                morphCtx.strokeStyle = `rgb(${Math.round(175 * scaleX)},${Math.round(245 * scaleX)},0)`;
-                morphCtx.lineWidth = lw / Math.max(0.45, Math.sqrt(scaleX));
-                morphCtx.strokeText(s.glyph, 0, s.baselineY - s.fSize * 0.03);
-              } else {
-                morphCtx.font = fontStr(s.fSize, s.weight, false);
-                const lum = 0.55 + 0.45 * scaleX;
-                morphCtx.strokeStyle = `rgb(${Math.round(225 * lum)},${Math.round(110 * bell)},0)`;
-                morphCtx.lineWidth = (s.kind === 'ext' ? 1.45 : 1.65) / Math.max(0.45, Math.sqrt(scaleX));
-                morphCtx.strokeText(s.ch, 0, s.baselineY);
-              }
-              morphCtx.restore();
-
-              // Floating real ASCII hex byte tag (e.g. 0x66 for 'f') right above the folding letter
-              if (s.fSize >= 36 && bell > 0.12) {
-                const hexStr = '0x' + s.ch.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0');
-                const tagSize = Math.max(9, Math.min(11.5, s.fSize * 0.082));
-                const bVal = Math.round(235 * bell);
-                morphCtx.font = fontStr(tagSize, 500, true);
-                morphCtx.fillStyle = `rgb(0,0,${bVal})`;
-                morphCtx.fillText(hexStr, s.cx, topY - Math.max(5, s.fSize * 0.06));
-              }
+              drawDotMark(s, true);
             } else {
-              // 05 离散矩阵: stochastic 3x4 architectural micro-crosshair matrix dissolving back into hairline glyph
-              const gridAlpha = p < 0.76 ? Math.sin((p / 0.76) * Math.PI) : 0;
-              const origAlpha = p > 0.58 ? Math.min(1, (p - 0.58) / 0.42) : 0;
-
-              if (gridAlpha > 0.03) {
-                const cols = 3;
-                const rows = 4;
-                const bVal = Math.round(235 * gridAlpha);
-                const tick = Math.max(2.2, s.fSize * 0.026);
-                morphCtx.strokeStyle = `rgb(0,0,${bVal})`;
-                morphCtx.lineWidth = 1.0;
-                morphCtx.beginPath();
-                for (let gy = 0; gy < rows; gy++) {
-                  const py = topY + ((botY - topY) * (gy + 0.5)) / rows;
-                  for (let gx = 0; gx < cols; gx++) {
-                    const px = s.cx - halfW + (halfW * 2 * (gx + 0.5)) / cols;
-                    // Subtle deterministic collapse toward center as p progresses
-                    const pull = p * 0.18;
-                    const cxp = px + (s.cx - px) * pull;
-                    const cyp = py + (midY - py) * pull;
-                    if ((gx + gy + i) % 3 === 0) {
-                      morphCtx.rect(cxp - tick * 0.7, cyp - tick * 0.7, tick * 1.4, tick * 1.4);
-                    } else {
-                      morphCtx.moveTo(cxp - tick, cyp); morphCtx.lineTo(cxp + tick, cyp);
-                      morphCtx.moveTo(cxp, cyp - tick); morphCtx.lineTo(cxp, cyp + tick);
-                    }
-                  }
-                }
-                morphCtx.stroke();
-
-                // Center ultra-fine hollow code symbol inside the matrix
-                morphCtx.font = fontStr(s.fSize * 0.74, 400, true);
-                morphCtx.strokeStyle = `rgb(${Math.round(170 * gridAlpha)},${Math.round(240 * gridAlpha)},0)`;
-                morphCtx.lineWidth = lw;
-                morphCtx.strokeText(s.glyph, s.cx, s.baselineY - s.fSize * 0.03);
-              }
-
-              if (origAlpha > 0.02) {
-                morphCtx.font = fontStr(s.fSize, s.weight, false);
-                morphCtx.strokeStyle = `rgb(${Math.round(230 * origAlpha)},${Math.round(150 * (1 - origAlpha) * origAlpha * 4)},0)`;
-                morphCtx.lineWidth = s.kind === 'ext' ? 1.45 : 1.65;
-                morphCtx.strokeText(s.ch, s.cx, s.baselineY);
-              }
+              maskCtx.font = fontStr(s.fSize, s.weight, false);
+              maskCtx.lineWidth = s.kind === 'ext' ? 2.2 : 2.6;
+              maskCtx.fillText(s.ch, s.cx, s.baselineY);
+              maskCtx.strokeText(s.ch, s.cx, s.baselineY);
             }
           }
-        };
+          maskCtx.globalCompositeOperation = 'lighten';
+        }
 
-        drawMorphWord(WORDS.amp);
-        drawMorphWord(WORDS.l);
-        drawMorphWord(WORDS.r);
-        morphCtx.globalCompositeOperation = 'source-over';
+        for (let i = 0; i < word.slots.length; i++) {
+          const s = word.slots[i];
+          if (s.kind === 'dot') {
+            drawDotMark(s, false);
+            continue;
+          }
+          maskCtx.font = fontStr(s.fSize, s.weight, false);
+          const x = s.cx;
+          const y = s.baselineY;
 
-        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-        gl.bindTexture(gl.TEXTURE_2D, morphTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, morphCanvas);
-        morphDirty = false;
-      }
+          // Component-wise max ('lighten') encodes role cleanly in B without fill+stroke doubling:
+          // stem=00, ext=40 (0.25), amp=8C (0.55), dot=FF (1.00)
+          const roleHex = s.kind === 'amp' ? '8C' : (s.kind === 'ext' ? '40' : '00');
+          maskCtx.fillStyle = `#FF00${roleHex}`;
+          maskCtx.fillText(s.ch, x, y);
+
+          maskCtx.strokeStyle = `#00FF${roleHex}`;
+          maskCtx.lineWidth = s.kind === 'amp' ? 1.65 : (s.kind === 'ext' ? 1.5 : 1.75);
+          maskCtx.strokeText(s.ch, x, y);
+        }
+      };
+
+      drawMaskWord(WORDS.amp, false);
+      drawMaskWord(WORDS.l, true);
+      drawMaskWord(WORDS.r, true);
+      maskCtx.globalCompositeOperation = 'source-over';
+
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.bindTexture(gl.TEXTURE_2D, maskTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maskCanvas);
+      masksDirty = false;
     }
 
     function stepNavierStokes(dt) {
@@ -2341,123 +2074,132 @@ void main() {
       dye.swap();
     }
 
-    function triggerRandomMorph(wordKey, delayBase, originX, originY) {
-      const w = WORDS[wordKey];
-      if (!w || !w.slots.length) return;
-      const now = performance.now();
-      const base = delayBase || 0;
-      const count = w.slots.length;
-      const fx = fluidCfg.codeFx;
+    // Continuous 3-segment parallel fluid-sweep trajectory:
+    // Row 1 (fo9c.us left -> right) -> seamless Bezier bridge through center (&) -> Row 2 (alstarg.3a left -> right).
+    // Every click spawns an independent concurrent sweep in `activeSweeps` without resetting previous sweeps.
+    function getSweepWaypoints() {
+      const clamp01 = (val, lo, hi) => Math.max(lo, Math.min(hi, val));
+      const lSlots = WORDS.l.slots;
+      const rSlots = WORDS.r.slots;
+      const aSlots = WORDS.amp.slots;
 
-      const first = w.slots[0];
-      const last = w.slots[count - 1];
-      const midX = (first.cx + last.cx) * 0.5;
-      const ox = Number.isFinite(originX) ? originX : midX;
-      const oy = Number.isFinite(originY) ? originY : first.baselineY;
-      const span = Math.max(1, Math.abs(last.cx - first.cx));
-
-      // Non-linear choreographed timings per variant (never plain mechanical left-to-right)
-      const order = Array.from({ length: count }, (_, idx) => idx);
-      if (fx === 4) {
-        for (let k = order.length - 1; k > 0; k--) {
-          const j = Math.floor(Math.random() * (k + 1));
-          const tmp = order[k]; order[k] = order[j]; order[j] = tmp;
-        }
+      let uL0 = 0.04, uL1 = 0.56, vL = 0.72;
+      if (lSlots.length) {
+        const s0 = lSlots[0];
+        const s1 = lSlots[lSlots.length - 1];
+        uL0 = clamp01((s0.cx - s0.fSize * 0.42) / Math.max(1, stageW), 0.02, 0.96);
+        uL1 = clamp01((s1.cx + s1.fSize * 0.42) / Math.max(1, stageW), 0.04, 0.98);
+        vL = clamp01(1 - (s0.baselineY - s0.fSize * 0.34) / Math.max(1, stageH), 0.08, 0.94);
       }
 
-      const pool = fx === 3 ? FT_MATH_POOL : (fx === 2 ? FT_PHASE_POOL : FT_MORPH_POOL);
-      const dur = fx === 3 ? 680 : (fx === 1 ? 640 : (fx === 2 ? 620 : 580));
-
-      for (let i = 0; i < count; i++) {
-        const s = w.slots[i];
-        let delay = 0;
-        if (count > 1) {
-          if (fx === 0 || fx === 2) {
-            // Radiate outward from exact click coordinates
-            const dNorm = Math.hypot(s.cx - ox, (s.baselineY - oy) * 0.4) / Math.max(80, span);
-            delay = Math.min(280, dNorm * 240);
-          } else if (fx === 1) {
-            // Symmetrical center-out bloom
-            const cDist = Math.abs(i - (count - 1) * 0.5) / Math.max(1, (count - 1) * 0.5);
-            delay = cDist * 220;
-          } else if (fx === 3) {
-            // Alternating odd/even kinetic weave
-            delay = (i % 2) * 140 + Math.floor(i / 2) * 52;
-          } else {
-            // Stochastic organic burst
-            delay = order[i] * 58 + Math.random() * 24;
-          }
-        }
-
-        s.morphMode = fx;
-        s.morphStart = now + base + delay;
-        s.morphEnd = s.morphStart + dur;
-        s._morphEntered = false;
-        s.nextFlip = s.morphStart + 135;
-        s.glyph = pool[(i + Math.floor(Math.random() * pool.length)) % pool.length];
+      let uR0 = 0.34, uR1 = 0.96, vR = 0.28;
+      if (rSlots.length) {
+        const s0 = rSlots[0];
+        const s1 = rSlots[rSlots.length - 1];
+        uR0 = clamp01((s0.cx - s0.fSize * 0.42) / Math.max(1, stageW), 0.02, 0.96);
+        uR1 = clamp01((s1.cx + s1.fSize * 0.42) / Math.max(1, stageW), 0.04, 0.98);
+        vR = clamp01(1 - (s0.baselineY - s0.fSize * 0.34) / Math.max(1, stageH), 0.06, 0.92);
       }
-      masksDirty = true;
-      morphDirty = true;
 
-      // Synchronized restrained laminar fluid whisper across the clicked word
-      if (!reduced) {
-        const u0 = Math.max(0.05, Math.min(0.95, (first.cx - 12) / Math.max(1, stageW)));
-        const u1 = Math.max(0.05, Math.min(0.95, (last.cx + 12) / Math.max(1, stageW)));
-        const cy = 1 - (first.baselineY - first.fSize * 0.34) / Math.max(1, stageH);
-        const v0 = Math.max(0.05, Math.min(0.95, cy - 0.015));
-        const v1 = Math.max(0.05, Math.min(0.95, cy + 0.015));
-        enqueueFluidJet(u0, v0, u1, v1, 18, 0.58);
+      let uAmp = 0.50, vAmp = (vL + vR) * 0.5;
+      if (aSlots.length) {
+        const a0 = aSlots[0];
+        uAmp = clamp01(a0.cx / Math.max(1, stageW), 0.12, 0.88);
+        vAmp = clamp01(1 - (a0.baselineY - a0.fSize * 0.34) / Math.max(1, stageH), 0.12, 0.88);
       }
+
+      return { uL0, uL1, vL, uAmp, vAmp, uR0, uR1, vR };
+    }
+
+    function evalSweepPoint(t, wp, yJitter) {
+      const clampedT = Math.max(0, Math.min(1, t));
+      const vTop = Math.max(0.05, Math.min(0.95, wp.vL + yJitter));
+      const vBot = Math.max(0.05, Math.min(0.95, wp.vR + yJitter));
+
+      if (clampedT <= 0.37) {
+        // Segment 1: parallel left-to-right glide across Row 1 (fo9c.us)
+        const s = clampedT / 0.37;
+        return {
+          u: wp.uL0 + (wp.uL1 - wp.uL0) * s,
+          v: vTop + Math.sin(s * Math.PI) * 0.011
+        };
+      }
+
+      if (clampedT <= 0.56) {
+        // Segment 2: continuous quadratic Bezier passing directly through center `&`
+        const s = (clampedT - 0.37) / 0.19;
+        const inv = 1 - s;
+        const p0u = wp.uL1;
+        const p0v = vTop;
+        const p2u = wp.uR0;
+        const p2v = vBot;
+        const pcu = 2 * wp.uAmp - 0.5 * (p0u + p2u);
+        const pcv = 2 * wp.vAmp - 0.5 * (p0v + p2v);
+        return {
+          u: inv * inv * p0u + 2 * inv * s * pcu + s * s * p2u,
+          v: inv * inv * p0v + 2 * inv * s * pcv + s * s * p2v
+        };
+      }
+
+      // Segment 3: parallel left-to-right glide across Row 2 (alstarg.3a)
+      const s = (clampedT - 0.56) / 0.44;
+      return {
+        u: wp.uR0 + (wp.uR1 - wp.uR0) * s,
+        v: vBot - Math.sin(s * Math.PI) * 0.011
+      };
+    }
+
+    function spawnClickSweep(gainOverride) {
+      if (reduced) return;
+      const wp = getSweepWaypoints();
+      const yJitter = ((sweepSeq % 3) - 1) * 0.015;
+      sweepSeq += 1;
+      const startPt = evalSweepPoint(0, wp, yJitter);
+      activeSweeps.push({
+        startTime: performance.now(),
+        duration: 1220,
+        lastT: 0,
+        lastU: startPt.u,
+        lastV: startPt.v,
+        yJitter,
+        gain: typeof gainOverride === 'number' ? gainOverride : 0.92
+      });
+      if (activeSweeps.length > 12) activeSweeps.shift();
       ensureLoop();
     }
 
-    function updateMorphs(now) {
-      let active = false;
-      let maskNeedsRedraw = false;
-      let morphNeedsRedraw = false;
-      ['l', 'r', 'amp'].forEach(key => {
-        const slots = WORDS[key].slots;
-        for (let i = 0; i < slots.length; i++) {
-          const s = slots[i];
-          if (s.morphEnd > 0 && now < s.morphEnd) {
-            active = true;
-            if (now >= s.morphStart) {
-              morphNeedsRedraw = true;
-              if (!s._morphEntered) {
-                s._morphEntered = true;
-                maskNeedsRedraw = true;
-              }
-              // Calm deliberate code glyph step (only 2-3 unhurried transitions per slot)
-              if (now >= s.nextFlip && s.morphMode !== 3) {
-                const pool = s.morphMode === 2 ? FT_PHASE_POOL : FT_MORPH_POOL;
-                const prevIdx = pool.indexOf(s.glyph);
-                const nextIdx = (prevIdx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
-                s.glyph = pool[nextIdx];
-                s.nextFlip = now + 150;
-              }
-            }
-          } else if (s.morphEnd > 0) {
-            s.morphStart = 0;
-            s.morphEnd = 0;
-            s._morphEntered = false;
-            s.glyph = s.ch;
-            maskNeedsRedraw = true;
-            morphNeedsRedraw = true;
+    function stepActiveSweeps(now) {
+      if (!activeSweeps.length) return false;
+      const wp = getSweepWaypoints();
+      for (let i = activeSweeps.length - 1; i >= 0; i--) {
+        const sw = activeSweeps[i];
+        const nextT = Math.min(1, Math.max(sw.lastT, (now - sw.startTime) / sw.duration));
+        const deltaT = nextT - sw.lastT;
+        if (deltaT > 0.0005) {
+          const subSteps = Math.max(1, Math.min(4, Math.ceil(deltaT / 0.014)));
+          for (let k = 1; k <= subSteps; k++) {
+            const subT = sw.lastT + (deltaT * k) / subSteps;
+            const pt = evalSweepPoint(subT, wp, sw.yJitter);
+            const distPx = Math.hypot((pt.u - sw.lastU) * stageW, (pt.v - sw.lastV) * stageH);
+            enqueueFluidJet(sw.lastU, sw.lastV, pt.u, pt.v, Math.max(12, distPx), sw.gain);
+            sw.lastU = pt.u;
+            sw.lastV = pt.v;
           }
+          sw.lastT = nextT;
         }
-      });
-      if (maskNeedsRedraw) masksDirty = true;
-      if (morphNeedsRedraw) morphDirty = true;
-      return active;
+        if (nextT >= 1) {
+          activeSweeps.splice(i, 1);
+        }
+      }
+      return activeSweeps.length > 0;
     }
 
     function renderFrame(now) {
       const dt = Math.min(0.033, Math.max(0.008, (now - lastFrameTime) * 0.001));
       lastFrameTime = now;
 
-      const morphActive = updateMorphs(now);
+      const sweepsActive = stepActiveSweeps(now);
       const tSec = now * 0.001;
-      const mode = getMode();
 
       // Centered `&` permanently uses calm 9-second breathing (zero mouse parallax)
       let ampBreathing = false;
@@ -2466,7 +2208,7 @@ void main() {
         if (isStageVisible) ampBreathing = true;
       }
 
-      uploadMaskTextures(now);
+      uploadMaskTextures();
 
       if (!reduced && (simEnergy > 0.003 || splatQueue.length > 0)) {
         stepNavierStokes(dt);
@@ -2485,11 +2227,9 @@ void main() {
       bindTex(0, dye.read.tex);
       bindTex(1, velocity.read.tex);
       bindTex(2, maskTex);
-      bindTex(3, morphTex);
       gl.uniform1i(progs.display.u.uDye, 0);
       gl.uniform1i(progs.display.u.uVelocity, 1);
       gl.uniform1i(progs.display.u.uMask, 2);
-      gl.uniform1i(progs.display.u.uMorph, 3);
       gl.uniform2f(progs.display.u.uDyeTexel, dye.texelX, dye.texelY);
       gl.uniform1f(progs.display.u.uTime, tSec);
       gl.uniform1i(progs.display.u.uPattern, fluidCfg.pattern);
@@ -2500,7 +2240,7 @@ void main() {
       gl.uniform1f(progs.display.u.uVelPacked, packedSigned);
       blit(null, progs.display);
 
-      if (morphActive || simEnergy > 0.003 || splatQueue.length > 0 || ampBreathing) {
+      if (sweepsActive || simEnergy > 0.003 || splatQueue.length > 0 || ampBreathing) {
         rafId = requestAnimationFrame(renderFrame);
       } else {
         rafId = 0;
@@ -2514,66 +2254,16 @@ void main() {
       }
     }
 
-    function clearPreviewTimers() {
-      previewTimers.forEach(id => clearTimeout(id));
-      previewTimers = [];
-    }
-
-    // Restrained sweeping S-curve Navier-Stokes ripple suitable for a calm darkroom footer
-    function runFluidPreview() {
-      if (reduced) return;
-      clearPreviewTimers();
-      clearFluidBuffers();
-      splatQueue.length = 0;
-      const steps = 20;
-      let pU = 0.08;
-      let pV = 0.68;
-      for (let i = 1; i <= steps; i++) {
-        const tid = setTimeout(() => {
-          const t = i / steps;
-          const u = 0.08 + t * 0.84;
-          const v = 0.68 - t * 0.42 + Math.sin(t * Math.PI * 2.2) * 0.095;
-          const speedPx = 24 + Math.sin(t * Math.PI) * 16;
-          enqueueFluidJet(pU, pV, u, v, speedPx, 0.72);
-          pU = u;
-          pV = v;
-        }, i * 22);
-        previewTimers.push(tid);
-      }
-    }
-
-    // Bind click-origin hairline code morphs
-    const clickOrigin = e => {
-      const r = stage.getBoundingClientRect();
-      return [
-        e && Number.isFinite(e.clientX) ? e.clientX - r.left : undefined,
-        e && Number.isFinite(e.clientY) ? e.clientY - r.top : undefined
-      ];
-    };
-
-    poleL.addEventListener('click', e => {
-      const [ox, oy] = clickOrigin(e);
-      triggerRandomMorph('l', 0, ox, oy);
-      triggerRandomMorph('amp', 50, ox, oy);
+    // Every click on the signature stage stacks a fresh continuous Row 1 -> & -> Row 2 fluid sweep
+    // without cancelling or resetting any sweep already in motion.
+    stage.addEventListener('click', e => {
+      if (e.target && e.target.closest && e.target.closest('a, [data-ft-copy]')) return;
+      spawnClickSweep();
     });
 
-    poleR.addEventListener('click', e => {
-      const [ox, oy] = clickOrigin(e);
-      triggerRandomMorph('r', 0, ox, oy);
-      triggerRandomMorph('amp', 50, ox, oy);
-    });
-
-    ampBtn.addEventListener('click', e => {
-      const [ox, oy] = clickOrigin(e);
-      triggerRandomMorph('amp', 0, ox, oy);
-      triggerRandomMorph('l', 60, ox, oy);
-      triggerRandomMorph('r', 120, ox, oy);
-    });
-
-    // Bind continuous velocity-gated Navier-Stokes fluid jet
+    // Bind continuous velocity-gated Navier-Stokes fluid jet (coexists seamlessly with click sweeps)
     stage.addEventListener('pointermove', e => {
       if (reduced) return;
-      clearPreviewTimers();
       const rect = stage.getBoundingClientRect();
       const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
       const v = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / Math.max(1, rect.height)));
@@ -2604,53 +2294,10 @@ void main() {
       hasLastPointer = false;
     });
 
-    // Bind inline hairline code-fx switcher in footer colophon
-    const codeFxBtns = Array.from(footer.querySelectorAll('[data-ft-code-fx]'));
-
-    function syncCodeFxUI() {
-      codeFxBtns.forEach(btn => {
-        const idx = parseInt(btn.getAttribute('data-ft-code-fx') || '0', 10);
-        const on = idx === fluidCfg.codeFx;
-        btn.classList.toggle('is-active', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-    syncCodeFxUI();
-
-    codeFxBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-ft-code-fx') || '0', 10);
-        if (isNaN(idx)) return;
-        fluidCfg = clampFluidCfg({ ...fluidCfg, codeFx: idx });
-        saveFluidCfg();
-        syncCodeFxUI();
-        triggerRandomMorph('l', 0);
-        triggerRandomMorph('r', 130);
-      });
-    });
-
-    // Runtime API for quick switching or testing
+    // Runtime helper
     window.fo9cFluid = {
       get: () => ({ ...fluidCfg }),
-      set: patch => {
-        fluidCfg = clampFluidCfg({ ...fluidCfg, ...(patch || {}) });
-        saveFluidCfg();
-        syncCodeFxUI();
-        triggerRandomMorph('l', 0);
-        triggerRandomMorph('r', 130);
-        return { ...fluidCfg };
-      },
-      reset: () => {
-        fluidCfg = clampFluidCfg(FT_FLUID_DEFAULTS);
-        saveFluidCfg();
-        syncCodeFxUI();
-        triggerRandomMorph('l', 0);
-        return { ...fluidCfg };
-      },
-      replay: () => {
-        triggerRandomMorph('l', 0);
-        triggerRandomMorph('r', 130);
-      }
+      sweep: () => spawnClickSweep()
     };
 
     function syncAndDraw() {
@@ -2679,7 +2326,7 @@ void main() {
         if (vis) {
           if (!didIntro) {
             didIntro = true;
-            runFluidPreview();
+            spawnClickSweep(0.76);
           } else {
             ensureLoop();
           }
@@ -2868,11 +2515,11 @@ void main() {
     }
 
     function ampBtnMarkup() {
-      return `<button type="button" class="ft-sig-amp" data-ft-amp aria-label="Transform fo9c.us &amp; alstarg.3a">&amp;</button>`;
+      return `<button type="button" class="ft-sig-amp" data-ft-amp aria-label="Sweep fluid across fo9c.us &amp; alstarg.3a">&amp;</button>`;
     }
 
     function emailBtnMarkup() {
-      return `<button type="button" class="ft-copy-btn ft-email" data-ft-copy="hello@fo9c.dev"><span class="ft-lock-ghost" aria-hidden="true">hello@fo9c.dev</span><span class="ft-lock-live" data-ft-live>hello@fo9c.dev</span></button>`;
+      return `<button type="button" class="ft-copy-btn ft-email" data-ft-copy="me@fo9c.cn"><span class="ft-lock-ghost" aria-hidden="true">me@fo9c.cn</span><span class="ft-lock-live" data-ft-live>me@fo9c.cn</span></button>`;
     }
 
     const navMarkup = `
@@ -2886,13 +2533,158 @@ void main() {
 
     const socialMarkup = `
       <div class="ft-inline-nav">
-        <a class="ft-link" href="https://github.com" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="ft-link" href="https://x.com" target="_blank" rel="noreferrer">X ↗</a>
-        <a class="ft-link" href="./about.html#resume">Resume ↗</a>
+        <a class="ft-link" href="https://github.com/fo9c" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="ft-link" href="https://x.com/fo9c_3a" target="_blank" rel="noreferrer">X</a>
+        <a class="ft-link" href="./about.html#resume">Resume</a>
       </div>
     `;
 
-    const leadText = 'Personal archive of fo9c — building AI systems &amp; Web interfaces with engineering craft.';
+    const leadText = 'Want to explore more of what I build? Browse Works, Lab, Notes, or About below.';
+
+    const FT_COPY_STATES = [
+      'Copyright © 2026 fo9c.us&alstarg.3a. All rights reserved.',
+      'Copyleft ↺ 2026 — built with AI. Feel free to remix it.'
+    ];
+
+    function mountCopyrightEasterEgg(footer) {
+      const wrap = footer.querySelector('[data-ft-copy-egg]');
+      const liveEl = footer.querySelector('[data-ft-copy-live]');
+      if (!wrap || !liveEl) return;
+
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function renderCopyLine(str, showCaret) {
+        liveEl.textContent = '';
+        let buf = '';
+        const flushBuf = () => {
+          if (buf) {
+            liveEl.appendChild(document.createTextNode(buf));
+            buf = '';
+          }
+        };
+        for (let i = 0; i < str.length; i++) {
+          const ch = str[i];
+          if (ch === '©' || ch === '↺') {
+            flushBuf();
+            const sp = document.createElement('span');
+            sp.className = ch === '↺' ? 'ft-copy-sym is-copyleft' : 'ft-copy-sym';
+            sp.textContent = ch;
+            liveEl.appendChild(sp);
+          } else {
+            buf += ch;
+          }
+        }
+        flushBuf();
+        if (showCaret) {
+          const caret = document.createElement('span');
+          caret.className = 'ft-copy-caret';
+          caret.setAttribute('aria-hidden', 'true');
+          liveEl.appendChild(caret);
+        }
+      }
+
+      let stateIdx = 0;
+      let isHovered = false;
+      let isVisible = true;
+      let animRaf = 0;
+      let cycleTimer = 0;
+
+      renderCopyLine(FT_COPY_STATES[stateIdx], false);
+
+      function hasSelectionInside() {
+        try {
+          const sel = window.getSelection && window.getSelection();
+          if (!sel || sel.isCollapsed) return false;
+          return wrap.contains(sel.anchorNode) || wrap.contains(sel.focusNode);
+        } catch {
+          return false;
+        }
+      }
+
+      function scheduleNext(delayMs) {
+        clearTimeout(cycleTimer);
+        if (reduced) return;
+        cycleTimer = setTimeout(() => {
+          if (!isVisible || isHovered || hasSelectionInside()) {
+            scheduleNext(1600);
+            return;
+          }
+          transitionTo(1 - stateIdx);
+        }, delayMs || 5500);
+      }
+
+      function transitionTo(nextIdx) {
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
+        const fromStr = FT_COPY_STATES[stateIdx];
+        const toStr = FT_COPY_STATES[nextIdx];
+        stateIdx = nextIdx;
+
+        if (reduced) {
+          renderCopyLine(toStr, false);
+          return;
+        }
+
+        const startTime = performance.now();
+        const dur = 1120;
+
+        // Shared prefix ('Copy') stays anchored while the suffix backspaces & retypes
+        let sharedPrefix = 0;
+        while (sharedPrefix < fromStr.length && sharedPrefix < toStr.length && fromStr[sharedPrefix] === toStr[sharedPrefix]) {
+          sharedPrefix++;
+        }
+
+        function step(now) {
+          const p = Math.min(1, (now - startTime) / dur);
+
+          if (p >= 1) {
+            animRaf = 0;
+            renderCopyLine(toStr, false);
+            scheduleNext(5500);
+            return;
+          }
+
+          let visibleStr;
+          if (p < 0.34) {
+            const ep = p / 0.34;
+            const eraseCount = Math.floor((fromStr.length - sharedPrefix) * ep);
+            visibleStr = fromStr.slice(0, Math.max(sharedPrefix, fromStr.length - eraseCount));
+          } else if (p < 0.40) {
+            visibleStr = fromStr.slice(0, sharedPrefix);
+          } else {
+            const tp = (p - 0.40) / 0.60;
+            const typedLen = sharedPrefix + Math.floor((toStr.length - sharedPrefix) * tp);
+            visibleStr = toStr.slice(0, typedLen);
+          }
+
+          renderCopyLine(visibleStr, true);
+          animRaf = requestAnimationFrame(step);
+        }
+
+        animRaf = requestAnimationFrame(step);
+      }
+
+      wrap.addEventListener('pointerenter', () => { isHovered = true; });
+      wrap.addEventListener('pointerleave', () => { isHovered = false; });
+      wrap.addEventListener('click', () => {
+        if (hasSelectionInside()) return;
+        clearTimeout(cycleTimer);
+        transitionTo(1 - stateIdx);
+      });
+
+      if (typeof IntersectionObserver !== 'undefined') {
+        const io = new IntersectionObserver(entries => {
+          isVisible = entries.some(en => en.isIntersecting);
+          if (isVisible && !animRaf && !cycleTimer) {
+            scheduleNext(5200);
+          }
+        }, { threshold: 0.1 });
+        io.observe(wrap);
+      }
+      scheduleNext(5500);
+    }
 
     document.querySelectorAll('[data-fo9c-footer]').forEach(footer => {
       if (footer.dataset.mounted === '1') return;
@@ -2914,7 +2706,7 @@ void main() {
               ${socialMarkup}
             </div>
             <div class="ft-v3-aside-l">
-              <p class="ft-lead">${leadText}</p>
+              <p class="ft-lead" data-i18n-en="Want to explore more of what I build? Browse Works, Lab, Notes, or About below." data-i18n-zh="想更深入了解我做的东西，可以从下面的 Works、Lab、Notes 或 About 逛起。">${leadText}</p>
               ${navMarkup}
             </div>
             <div class="ft-v3-pole-bot">
@@ -2923,15 +2715,12 @@ void main() {
           </div>
 
           <div class="ft-k-colophon">
-            <span class="ft-copyright">Copyright <span class="ft-copy-sym">&copy;</span> 2026 fo9c.us&amp;alstarg.3a. All rights reserved.</span>
-            <div class="ft-code-fx-bar" role="group" aria-label="极细线码动效版本">
-              ${FT_CODE_FX.map((fx, idx) =>
-                `<button type="button" class="ft-tuner-opt${idx === 0 ? ' is-active' : ''}" data-ft-code-fx="${fx.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}"><span class="ft-fx-num">${fx.num}</span><span>${fx.label}</span></button>`
-              ).join('<span class="ft-colophon-sep" aria-hidden="true">/</span>')}
-            </div>
+            <span class="ft-copyright" data-ft-copy-egg title="Click to toggle">
+              <span class="ft-copy-ghost" aria-hidden="true">Copyright <span class="ft-copy-sym">&copy;</span> 2026 fo9c.us&amp;alstarg.3a. All rights reserved.</span>
+              <span class="ft-copy-live" data-ft-copy-live>Copyright <span class="ft-copy-sym">&copy;</span> 2026 fo9c.us&amp;alstarg.3a. All rights reserved.</span>
+            </span>
             <div class="ft-colophon-right">
               <a class="ft-icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer noopener">赣ICP备2024028968号</a>
-              <span class="ft-colophon-sep" aria-hidden="true">·</span>
               <span class="ft-tabular ft-muted">UTC+8 <span data-ft-clock>00:00:00</span></span>
             </div>
           </div>
@@ -2939,12 +2728,13 @@ void main() {
       `;
 
       mountFooterSignatures(footer);
+      mountCopyrightEasterEgg(footer);
 
       // Bind email copy trigger
       footer.querySelectorAll('[data-ft-copy]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const email = btn.getAttribute('data-ft-copy') || 'hello@fo9c.dev';
-          triggerCopyToken(btn, email, 'copied ✓');
+          const email = btn.getAttribute('data-ft-copy') || 'me@fo9c.cn';
+          triggerCopyToken(btn, email, 'copied.');
         });
       });
     });
@@ -2963,18 +2753,22 @@ void main() {
 
   window.FO9C = {
     createWaveShaderRenderer,
-    hexToRgbVec
+    hexToRgbVec,
+    getLang: getSiteLang,
+    setLang: setSiteLang,
+    applyLang: () => applySiteLang(currentLang)
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      initHeaderAndDrawer();
-      initWallsAndFooter();
-      initBoundaries();
-    });
-  } else {
+  function bootCore() {
     initHeaderAndDrawer();
     initWallsAndFooter();
     initBoundaries();
+    applySiteLang(currentLang);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootCore);
+  } else {
+    bootCore();
   }
 })();
