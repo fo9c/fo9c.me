@@ -39,6 +39,7 @@ export default defineConfig(() => {
           main: path.resolve(import.meta.dirname, 'index.html'),
           works: path.resolve(import.meta.dirname, 'works.html'),
           lab: path.resolve(import.meta.dirname, 'lab.html'),
+          labH3: path.resolve(import.meta.dirname, 'lab-h3.html'),
           notes: path.resolve(import.meta.dirname, 'notes.html'),
           about: path.resolve(import.meta.dirname, 'about.html'),
         },

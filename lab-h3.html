@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>fo9c — Lab Hero · H3 3D Hardware</title>
+  <meta name="description" content="Interactive 360-degree 3D hardware prototype for fo9c Lab — full orbital inspection, exploded assembly, and tactile controls." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=35" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #131519;
+      color: #F4F2EE;
+      font-family: var(--font-sans, 'Inter', sans-serif);
+    }
+
+    .h3-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #131519;
+      isolation: isolate;
+    }
+
+    .h3-canvas-host {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .h3-canvas-host canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+      touch-action: none;
+    }
+
+    .h3-canvas-host canvas.is-grabbing {
+      cursor: grabbing !important;
+    }
+
+    /* Minimal Top-Left Header + Page Switcher (Unobstructed Viewport Center) */
+    .h3-hud-top {
+      position: absolute;
+      top: clamp(86px, 10vh, 108px);
+      left: clamp(20px, 3.8vw, 52px);
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .h3-page-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 8px;
+      background: rgba(15, 17, 21, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .h3-switch-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: rgba(244, 242, 238, 0.68);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .h3-switch-link:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .h3-switch-link.is-active {
+      background: #F4F2EE;
+      color: #111317;
+      font-weight: 600;
+    }
+
+    .h3-title-block {
+      max-width: 340px;
+    }
+
+    .h3-kicker {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4ADE80;
+      margin-bottom: 6px;
+    }
+
+    .h3-title-block h1 {
+      margin: 0 0 6px;
+      font-family: var(--font-display, 'Space Grotesk', sans-serif);
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: rgba(244, 242, 238, 0.96);
+    }
+
+    .h3-sub {
+      margin: 0;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      line-height: 1.55;
+      color: rgba(244, 242, 238, 0.54);
+    }
+
+    .h3-interact-hint {
+      position: absolute;
+      left: 50%;
+      top: clamp(86px, 10vh, 108px);
+      transform: translateX(-50%);
+      z-index: 8;
+      pointer-events: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(14, 16, 20, 0.94);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: #BBF7D0;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+
+    .h3-interact-hint.is-visible {
+      opacity: 1;
+    }
+
+    /* Unified Collapsible Bottom Control Dock (Zero backdrop-filter over WebGL) */
+    .h3-dock {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      max-width: min(940px, calc(100vw - 24px));
+    }
+
+    .h3-dock-toggle {
+      height: 26px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(15, 17, 21, 0.94);
+      color: rgba(244, 242, 238, 0.72);
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 10.5px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .h3-dock-toggle:hover {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+      background: rgba(24, 27, 33, 0.96);
+    }
+
+    .h3-dock-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(15, 17, 21, 0.95);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.62);
+      max-width: 100%;
+      max-height: 160px;
+      overflow: hidden;
+      transition: opacity 0.22s ease, transform 0.22s ease, max-height 0.22s ease, padding 0.22s ease, border-color 0.22s ease;
+    }
+
+    .h3-dock.is-collapsed .h3-dock-panel {
+      max-height: 0;
+      opacity: 0;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-color: transparent;
+      pointer-events: none;
+      transform: translateY(12px);
+    }
+
+    .h3-dock-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .h3-dock-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+
+    .h3-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(244, 242, 238, 0.74);
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .h3-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .h3-btn.is-active {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.48);
+      color: #86EFAC;
+      font-weight: 500;
+    }
+
+    .h3-slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 8px;
+      height: 30px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 11px;
+      color: rgba(244, 242, 238, 0.76);
+    }
+
+    .h3-slider-wrap input[type="range"] {
+      width: 88px;
+      accent-color: #22C55E;
+      cursor: pointer;
+    }
+
+    .h3-slider-val {
+      min-width: 32px;
+      text-align: right;
+      color: #86EFAC;
+    }
+
+    @media (max-width: 720px) {
+      .h3-hud-top {
+        top: 78px;
+        left: 16px;
+        right: 16px;
+      }
+      .h3-sub {
+        display: none;
+      }
+      .h3-dock-sep {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="morph-header" id="morph-header" data-header-mode="pill" data-active-nav="lab"></header>
+
+  <main class="h3-stage" aria-label="Interactive 360-Degree H3 Hardware 3D Stage">
+    <div class="h3-canvas-host" id="h3-canvas-host"></div>
+
+    <div class="h3-hud-top">
+      <nav class="h3-page-switch" aria-label="Lab Page Switcher">
+        <a href="./lab-h3.html" class="h3-switch-link is-active" aria-current="page">01 · H3 3D 首页</a>
+        <a href="./lab.html" class="h3-switch-link">02 · Lab 实验场 →</a>
+      </nav>
+      <div class="h3-title-block">
+        <div class="h3-kicker">LABS HERO · UNIT 4 / H3 PROTOTYPE</div>
+        <h1>H3 模块化实机 · 360° 自由旋转</h1>
+        <p class="h3-sub">左键拖拽 360° 任意旋转 · 滚轮缩放 · 右键平移 · 可直接点击正面按键、旋钮、红盒拨钮与磁带舱</p>
+      </div>
+    </div>
+
+    <div class="h3-interact-hint" id="js-h3-hint" aria-live="polite"></div>
+
+    <div class="h3-dock" id="js-h3-dock">
+      <button type="button" class="h3-dock-toggle" id="js-h3-dock-toggle" aria-expanded="true">▾ 收起控制栏 [H]</button>
+      <div class="h3-dock-panel">
+        <div class="h3-dock-group" role="group" aria-label="快速观察角度">
+          <button type="button" class="h3-btn is-active" data-h3-preset="iso">3/4 自由</button>
+          <button type="button" class="h3-btn" data-h3-preset="front">正视</button>
+          <button type="button" class="h3-btn" data-h3-preset="right">右侧</button>
+          <button type="button" class="h3-btn" data-h3-preset="back">背视</button>
+          <button type="button" class="h3-btn" data-h3-preset="left">左侧</button>
+          <button type="button" class="h3-btn" data-h3-preset="top">俯视</button>
+        </div>
+
+        <span class="h3-dock-sep" aria-hidden="true"></span>
+
+        <label class="h3-slider-wrap">
+          <span>拆解</span>
+          <input type="range" id="js-h3-explode" min="0" max="100" step="1" value="0" />
+          <span class="h3-slider-val" id="js-h3-explode-val">0%</span>
+        </label>
+
+        <span class="h3-dock-sep" aria-hidden="true"></span>
+
+        <div class="h3-dock-group">
+          <button type="button" class="h3-btn" id="js-h3-screen">点亮屏幕</button>
+          <button type="button" class="h3-btn" id="js-h3-tape">磁带转动</button>
+          <button type="button" class="h3-btn" id="js-h3-spin">自动旋转</button>
+          <button type="button" class="h3-btn" id="js-h3-reset">重置</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="./fo9c-core.js?v=35"></script>
+  <script type="module">
+    import { mountH3ModelViewer } from '/src/h3-model-3d.ts';
+
+    const host = document.getElementById('h3-canvas-host');
+    const hintEl = document.getElementById('js-h3-hint');
+    const dockEl = document.getElementById('js-h3-dock');
+    const dockToggle = document.getElementById('js-h3-dock-toggle');
+    const presetBtns = Array.from(document.querySelectorAll('[data-h3-preset]'));
+    const explodeInput = document.getElementById('js-h3-explode');
+    const explodeVal = document.getElementById('js-h3-explode-val');
+    const screenBtn = document.getElementById('js-h3-screen');
+    const tapeBtn = document.getElementById('js-h3-tape');
+    const spinBtn = document.getElementById('js-h3-spin');
+    const resetBtn = document.getElementById('js-h3-reset');
+
+    let curScreenMode = 'glass';
+    let curAutoRotate = false;
+
+    const viewer = mountH3ModelViewer({
+      host,
+      initialPreset: 'iso',
+      onInteractHint(label) {
+        if (label) {
+          hintEl.textContent = label;
+          hintEl.classList.add('is-visible');
+        } else {
+          hintEl.classList.remove('is-visible');
+        }
+      },
+      onStatusChange(status) {
+        curScreenMode = status.screenMode;
+        curAutoRotate = status.autoRotate;
+        presetBtns.forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.h3Preset === status.preset);
+        });
+        const pct = Math.round(status.exploded * 100);
+        explodeInput.value = String(pct);
+        explodeVal.textContent = `${pct}%`;
+        screenBtn.classList.toggle('is-active', status.screenMode === 'terminal');
+        screenBtn.textContent = status.screenMode === 'terminal' ? '暗黑玻璃' : '点亮屏幕';
+        tapeBtn.classList.toggle('is-active', status.tapePlaying);
+        spinBtn.classList.toggle('is-active', status.autoRotate);
+      },
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewer.setPreset(btn.dataset.h3Preset);
+      });
+    });
+
+    explodeInput.addEventListener('input', () => {
+      viewer.setExploded(Number(explodeInput.value) / 100);
+    });
+
+    screenBtn.addEventListener('click', () => {
+      viewer.setScreenMode(curScreenMode === 'glass' ? 'terminal' : 'glass');
+    });
+
+    tapeBtn.addEventListener('click', () => {
+      viewer.toggleTape();
+    });
+
+    spinBtn.addEventListener('click', () => {
+      viewer.setAutoRotate(!curAutoRotate);
+    });
+
+    resetBtn.addEventListener('click', () => {
+      viewer.resetView();
+    });
+
+    const toggleDock = () => {
+      const collapsed = dockEl.classList.toggle('is-collapsed');
+      dockToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      dockToggle.textContent = collapsed ? '▴ 展开控制栏 [H]' : '▾ 收起控制栏 [H]';
+    };
+    dockToggle.addEventListener('click', toggleDock);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'h' || e.key === 'H') toggleDock();
+    });
+  </script>
+</body>
+</html>

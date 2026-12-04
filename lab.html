@@ -34,7 +34,7 @@
       height: 100%;
       display: block;
       cursor: grab;
-      touch-action: pan-y;
+      touch-action: none;
     }
 
     .lab-3d-host canvas.is-grabbing {
@@ -960,18 +960,24 @@
       background: rgba(52, 211, 153, 0.12);
     }
 
-    /* Unified Single-Elevation Studio Controls Bar */
+    /* Site-Cohesive Optical Lighting Schemes Deck */
     .pw-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 16px 18px 18px;
+      border-radius: 12px;
+      background: #1B1D22;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .pw-toolbar-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px 24px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: #1B1D22;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 24px;
+      gap: 12px 20px;
     }
 
     .pw-control-group {
@@ -984,81 +990,223 @@
     .pw-control-label {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: rgba(244, 242, 238, 0.54);
-      letter-spacing: 0.04em;
+      color: rgba(244, 242, 238, 0.72);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       white-space: nowrap;
     }
 
-    .pw-seg {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px;
-      border-radius: 8px;
-      background: #111216;
+    .pw-schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pw-scheme-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      padding: 13px 13px 12px;
+      border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .pw-seg-btn {
-      height: 28px;
-      padding: 0 11px;
-      border-radius: 6px;
-      border: 0;
-      background: transparent;
-      color: rgba(244, 242, 238, 0.7);
-      font-family: var(--font-mono);
-      font-size: 11px;
+      background: #13151A;
+      color: rgba(244, 242, 238, 0.78);
+      text-align: left;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
+      overflow: hidden;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease;
     }
 
-    .pw-seg-btn:hover {
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.06);
+    .pw-scheme-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--scheme-swatch, #22C55E);
+      opacity: 0.72;
+      transition: opacity 0.18s ease;
     }
 
-    .pw-seg-btn.is-active {
-      background: #F4F2EE;
-      color: #111214;
-      font-weight: 600;
+    .pw-scheme-card:hover {
+      background: #171A21;
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
     }
 
-    .pw-slider-inline {
-      display: inline-flex;
+    .pw-scheme-card:hover::before {
+      opacity: 1;
+    }
+
+    .pw-scheme-card.is-active {
+      background: #191D24;
+      border-color: rgba(244, 242, 238, 0.48);
+      box-shadow: 0 0 0 1px rgba(244, 242, 238, 0.14);
+    }
+
+    .pw-scheme-card.is-active::before {
+      opacity: 1;
+    }
+
+    .pw-scheme-top {
+      width: 100%;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: rgba(244, 242, 238, 0.72);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: rgba(244, 242, 238, 0.45);
     }
 
-    .pw-slider-inline input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 78px;
-      height: 3px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      cursor: pointer;
-    }
-
-    .pw-slider-inline input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 12px;
-      height: 12px;
+    .pw-scheme-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background: #4ADE80;
-      border: 2px solid #111216;
+      background: var(--scheme-dot, #22C55E);
+      box-shadow: 0 0 8px var(--scheme-dot, #22C55E);
+      opacity: 0.55;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .pw-scheme-card.is-active .pw-scheme-dot {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+
+    .pw-scheme-name {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #F4F2EE;
+    }
+
+    .pw-scheme-desc {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: rgba(244, 242, 238, 0.48);
+    }
+
+    .pw-scheme-card.is-active .pw-scheme-desc {
+      color: rgba(244, 242, 238, 0.7);
+    }
+
+    /* Dedicated Standalone Real-Time Parameter Tuning Panel */
+    .pw-tuner-panel {
+      margin-bottom: 24px;
+      padding: 16px 18px 18px;
+      border-radius: 12px;
+      background: #15171C;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pw-tuner-panel.is-collapsed {
+      display: none;
+    }
+
+    .pw-tuner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .pw-tuner-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 238, 0.86);
+    }
+
+    .pw-tuner-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(244, 242, 238, 0.46);
+    }
+
+    .pw-tuner-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pw-tuner-item {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 11px 13px 12px;
+      border-radius: 9px;
+      background: #1B1E24;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.15s ease;
+    }
+
+    .pw-tuner-item:hover {
+      border-color: rgba(255, 162, 92, 0.34);
+    }
+
+    .pw-tuner-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(244, 242, 238, 0.8);
+    }
+
+    .pw-tuner-val {
+      color: #FFB25C;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .pw-tuner-item input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
       cursor: pointer;
     }
 
-    .pw-slider-val {
-      color: #8CF5C0;
-      font-variant-numeric: tabular-nums;
-      min-width: 30px;
-      text-align: right;
+    .pw-tuner-item input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FF9442;
+      border: 2px solid #15171C;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .pw-tuner-item input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+      background: #FFB66B;
+    }
+
+    .pw-tuner-item input[type="range"]::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FF9442;
+      border: 2px solid #15171C;
+      cursor: pointer;
     }
 
     /* Asymmetric 12-Col Editorial Grid for 5 Distinct Pixel-Wave Archetypes */
@@ -1168,6 +1316,7 @@
       position: relative;
       flex: none;
       overflow: hidden;
+      cursor: pointer;
       transform-origin: 50% 82%;
       transition: transform 0.52s cubic-bezier(0.3, 1.45, 0.5, 1), box-shadow 0.3s ease;
       box-shadow:
@@ -1176,8 +1325,8 @@
     }
 
     .pw-shell[data-press] {
-      transform: scale(0.98);
-      transition: transform 0.12s cubic-bezier(0.3, 0.7, 0.4, 1);
+      transform: scale(0.985);
+      transition: transform 0.11s cubic-bezier(0.3, 0.7, 0.4, 1);
     }
 
     .pw-shell canvas {
@@ -1214,7 +1363,6 @@
       max-width: 100%;
       height: 232px;
       border-radius: 22px;
-      cursor: crosshair;
     }
 
     .pw-shell--disc {
@@ -1222,10 +1370,9 @@
       height: 264px;
       border-radius: 50%;
       transform-origin: 50% 50%;
-      cursor: crosshair;
     }
 
-    /* Real Crisp On-Top Interactive Pill Buttons (wave erupts cleanly from behind/around them!) */
+    /* Crisp unobstructed HTML buttons floating cleanly ON TOP of the pixel wave */
     .pw-pill-btn {
       position: absolute;
       z-index: 4;
@@ -1239,24 +1386,25 @@
       letter-spacing: -0.01em;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
       transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
     }
 
     .pw-pill-btn:hover {
-      background: #F0F1F4;
+      background: #F4F5F8;
     }
 
     .pw-pill-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.975);
     }
 
-    .pw-pill-btn:focus-visible {
+    .pw-pill-btn:focus-visible,
+    .pw-rocker-btn:focus-visible,
+    .pw-disc-btn:focus-visible {
       outline: 2px solid #FFB25C;
       outline-offset: 2px;
     }
 
-    /* Style 01 Check-in card bottom white pill (identical geometry to reference!) */
     .pw-pill-btn--card {
       left: 16px;
       right: 16px;
@@ -1265,14 +1413,13 @@
     }
 
     .pw-shell--card[data-state="1"] .pw-pill-btn--card {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(72, 72, 78, 0.88);
       color: #F6F7FA;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
     }
 
-    /* Style 02 Hardware bar right-aligned pill CTA */
     .pw-pill-btn--bar {
       right: 18px;
       top: 50%;
@@ -1287,12 +1434,11 @@
     }
 
     .pw-shell--bar[data-state="1"] .pw-pill-btn--bar {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(72, 72, 78, 0.88);
       color: #F6F7FA;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
     }
 
-    /* Style 03 Industrial Rocker Toggle Switch */
     .pw-rocker-btn {
       position: absolute;
       right: 24px;
@@ -1330,16 +1476,20 @@
       background: #FFB25C;
     }
 
-    /* Style 04 Console bottom full-width pill */
     .pw-pill-btn--console {
-      left: 20px;
-      right: 20px;
+      left: 22px;
+      right: 22px;
       bottom: 16px;
       height: 38px;
       font-size: 13px;
     }
 
-    /* Style 05 Circular center play puck */
+    .pw-shell--console[data-state="1"] .pw-pill-btn--console {
+      background: rgba(72, 72, 78, 0.88);
+      color: #F6F7FA;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
     .pw-disc-btn {
       position: absolute;
       left: 50%;
@@ -1358,11 +1508,7 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
-      transition: transform 0.16s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .pw-disc-btn:hover {
-      transform: translate(-50%, -50%) scale(1.06);
+      transition: transform 0.16s ease, background 0.2s ease;
     }
 
     .pw-disc-btn:active {
@@ -1400,14 +1546,59 @@
       color: rgba(244, 242, 238, 0.6);
     }
 
+    .pw-scrubber-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: #141519;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(244, 242, 238, 0.68);
+    }
+
+    .pw-scrubber-bar input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+    }
+
+    .pw-scrubber-bar input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #FF9442;
+      border: 2px solid #141519;
+      cursor: pointer;
+    }
+
+    .pw-mini-btn.is-active {
+      background: #FF9442;
+      color: #111214;
+      border-color: #FF9442;
+      font-weight: 600;
+    }
+
     @media (max-width: 1180px) {
       .pw-span-4 { grid-column: span 6; }
+      .pw-schemes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pw-tuner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 820px) {
       .pw-span-6,
       .pw-span-4 {
         grid-column: span 12;
+      }
+      .pw-schemes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .pw-card-tray {
         padding: 18px;
@@ -1416,109 +1607,997 @@
         height: 368px;
       }
     }
+
+    @media (max-width: 560px) {
+      .pw-schemes-grid,
+      .pw-tuner-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================
+       LAB HERO BASE REFERENCE GALLERY (4 GENERATED MEDIUMS)
+       ========================================================= */
+    /* H3 3D HERO PAGE SWITCHER & COMPACT DOCK EXTRAS */
+    .lab-h3-switch {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      background: rgba(15, 17, 21, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .lab-h3-switch-link {
+      display: inline-flex;
+      align-items: center;
+      height: 29px;
+      padding: 0 11px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: rgba(244, 242, 238, 0.72);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .lab-h3-switch-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .lab-h3-switch-link.is-active {
+      background: #F4F2EE;
+      color: #111317;
+      font-weight: 600;
+    }
+
+    .lab-h3-explode {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 29px;
+      padding: 0 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(244, 242, 238, 0.76);
+    }
+
+    .lab-h3-explode input[type="range"] {
+      width: 82px;
+      accent-color: #22C55E;
+      cursor: pointer;
+    }
+
+    .lab-h3-explode-val {
+      min-width: 32px;
+      text-align: right;
+      color: #8CF5C0;
+    }
+
+    .lab-refs-sec {
+      background: #0B0C0E;
+      color: #F4F2EE;
+      padding: 88px clamp(24px, 4.5vw, 64px) 44px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .lab-refs-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .lab-refs-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .lab-refs-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .lab-refs-sub {
+      font-size: 13.5px;
+      color: rgba(244, 242, 238, 0.58);
+      line-height: 1.55;
+    }
+
+    .lab-refs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .lab-refs-sec.is-collapsed .lab-refs-grid {
+      display: none;
+    }
+
+    .lab-refs-sec.is-collapsed {
+      padding-bottom: 20px;
+    }
+
+    .lab-ref-card {
+      background: #14161A;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .lab-ref-card:hover {
+      border-color: rgba(34, 197, 94, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .lab-ref-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .lab-ref-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #08090B;
+      overflow: hidden;
+    }
+
+    .lab-ref-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lab-ref-meta {
+      padding: 13px 16px 15px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .lab-ref-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      color: #F4F2EE;
+    }
+
+    .lab-ref-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(244, 242, 238, 0.52);
+    }
+
+    .lab-ref-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(6, 7, 9, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lab-ref-lightbox.is-open {
+      display: flex;
+    }
+
+    .lab-ref-lb-inner {
+      width: min(1280px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lab-ref-lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(244, 242, 238, 0.84);
+    }
+
+    .lab-ref-lb-inner img {
+      width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #000;
+    }
+
+    @media (max-width: 820px) {
+      .lab-refs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Visual Archive additions */
+    .lab-refs-group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 238, 0.56);
+      margin: 26px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lab-refs-group-label:first-child {
+      margin-top: 0;
+    }
+
+    .lab-refs-grid--orig {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .lab-refs-grid--orig .lab-ref-media {
+      aspect-ratio: 3 / 4;
+      background: #0D0F12;
+    }
+
+    .lab-refs-grid--orig .lab-ref-media img {
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    .lab-refs-sec.is-collapsed .lab-refs-body {
+      display: none;
+    }
+
+    .lab-refs-toggle {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #14161A;
+      color: #F4F2EE;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .lab-refs-toggle:hover {
+      border-color: rgba(34, 197, 94, 0.6);
+      background: #1A1E24;
+    }
+
+    @media (max-width: 820px) {
+      .lab-refs-grid--orig {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       CURATED 5×5 INDIE CREATIVE LAB EXHIBITION (#lab-curated-25)
+    ===================================================================== */
+    .c25-sec {
+      background: #0B0C0E;
+      color: #F4F2EE;
+      padding: 96px clamp(24px, 4.5vw, 64px) 112px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .c25-wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    .c25-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+
+    .c25-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .c25-top-row h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.6vw, 46px);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #FFFFFF;
+      margin: 0 0 10px;
+    }
+
+    .c25-lead {
+      max-width: 720px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: rgba(244, 242, 238, 0.66);
+      margin: 0;
+    }
+
+    .c25-utilities {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .c25-util-btn {
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #14161A;
+      color: rgba(244, 242, 238, 0.84);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+    }
+
+    .c25-util-btn:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+    }
+
+    .c25-util-btn.is-active {
+      border-color: rgba(34, 197, 94, 0.65);
+      background: rgba(34, 197, 94, 0.12);
+      color: #8CF5C0;
+    }
+
+    /* 5-Theme Segmented Bar */
+    .c25-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .c25-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #121418;
+      color: rgba(244, 242, 238, 0.68);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .c25-tab:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #F4F2EE;
+    }
+
+    .c25-tab.is-active {
+      border-color: rgba(34, 197, 94, 0.72);
+      background: #161C19;
+      color: #FFFFFF;
+    }
+
+    .c25-tab-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(244, 242, 238, 0.42);
+      flex-shrink: 0;
+    }
+
+    .c25-tab.is-active .c25-tab-num {
+      color: var(--green);
+    }
+
+    .c25-tab-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .c25-tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(244, 242, 238, 0.36);
+      flex-shrink: 0;
+    }
+
+    /* Full 25-Item Index Drawer */
+    .c25-directory {
+      display: none;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      padding: 20px;
+      margin-bottom: 28px;
+      background: #121418;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .c25-directory.is-open {
+      display: grid;
+    }
+
+    .c25-dir-heading {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--green);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .c25-dir-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .c25-dir-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 8px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: rgba(244, 242, 238, 0.76);
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .c25-dir-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      color: #FFFFFF;
+    }
+
+    .c25-dir-code {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(244, 242, 238, 0.42);
+      flex-shrink: 0;
+    }
+
+    /* Active Theme Header */
+    .c25-theme-head {
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      background: #111317;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+
+    .c25-theme-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .c25-theme-index {
+      color: var(--green);
+    }
+
+    .c25-theme-en {
+      color: rgba(244, 242, 238, 0.45);
+    }
+
+    .c25-theme-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .c25-theme-title-row h3 {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .c25-theme-qty {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(244, 242, 238, 0.52);
+    }
+
+    .c25-theme-summary {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(244, 242, 238, 0.64);
+      margin: 0;
+    }
+
+    /* 5-Card Gallery Grid */
+    .c25-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .c25-card {
+      background: #14161A;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+
+    .c25-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .c25-card.is-highlighted {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.45);
+    }
+
+    .c25-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .c25-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: #111317;
+    }
+
+    .c25-card-lineage {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(244, 242, 238, 0.56);
+      min-width: 0;
+    }
+
+    .c25-card-code {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .c25-card-sep {
+      color: rgba(244, 242, 238, 0.28);
+    }
+
+    .c25-card-insp {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .c25-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .c25-card-btn {
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+      color: rgba(244, 242, 238, 0.74);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+
+    .c25-card-btn:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+    }
+
+    .c25-card-btn--primary {
+      border-color: rgba(34, 197, 94, 0.42);
+      color: #8CF5C0;
+    }
+
+    .c25-card-btn--primary:hover {
+      border-color: rgba(34, 197, 94, 0.85);
+      background: rgba(34, 197, 94, 0.12);
+      color: #C7FCE0;
+    }
+
+    .c25-stage {
+      position: relative;
+      width: 100%;
+      height: 368px;
+      background: #0D0F13;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .c25-card--wide .c25-stage {
+      height: 410px;
+    }
+
+    .c25-card-bottom {
+      padding: 16px 18px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .c25-card-titles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .c25-card-titles h4 {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .c25-card-en {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(244, 242, 238, 0.44);
+    }
+
+    .c25-card-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(244, 242, 238, 0.64);
+      margin: 0;
+    }
+
+    .c25-card-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: rgba(140, 245, 192, 0.78);
+      margin-top: 4px;
+    }
+
+    /* Fullscreen Exhibit Inspect Modal */
+    .c25-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 640;
+      background: rgba(5, 6, 8, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 32px);
+    }
+
+    .c25-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .c25-modal-panel {
+      width: min(1160px, 100%);
+      max-height: 92vh;
+      background: #111317;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .c25-modal-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .c25-modal-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .c25-modal-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .c25-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .c25-modal-stage {
+      width: 100%;
+      height: min(64vh, 580px);
+      min-height: 360px;
+      background: #0B0C0E;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .c25-modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(244, 242, 238, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1120px) {
+      .c25-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .c25-directory {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .c25-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .c25-grid {
+        grid-template-columns: 1fr;
+      }
+      .c25-directory {
+        grid-template-columns: 1fr;
+      }
+      .c25-stage,
+      .c25-card--wide .c25-stage {
+        height: 330px;
+      }
+    }
   </style>
 </head>
 <body>
   <header class="morph-header" id="morph-header" data-header-mode="pill" data-active-nav="lab"></header>
 
   <main>
-    <!-- PHOTOREALISTIC 3D OPTICAL CRT TERMINAL HERO (Sculpted 3D Depth + Custom GLSL + Live Curved Phosphor) -->
-    <section class="lab-terminal-hero" id="lab-terminal-hero" aria-label="Interactive Photorealistic 3D CRT Lab Terminal">
-      <div class="lab-3d-host" id="lab-3d-canvas-host"></div>
+    <!-- FULL 360-DEGREE INTERACTIVE H3 3D HARDWARE HERO (Replaces Fixed-Angle Images) -->
+    <section class="lab-terminal-hero" id="lab-h3-hero" style="background:#131519;" aria-label="Interactive 360-Degree H3 Hardware 3D Hero">
+      <div class="lab-3d-host" id="lab-h3-canvas-host"></div>
       <div class="lab-hero-vignette" aria-hidden="true"></div>
-      <div class="crt-key-tip" id="js-crt-key-tip" aria-hidden="true"></div>
+      <div class="crt-key-tip" id="js-h3-key-tip" aria-live="polite" style="top: clamp(92px, 11vh, 118px); left: 50%; transform: translateX(-50%);"></div>
 
       <div class="lab-hero-title">
-        <div class="lab-hero-kicker" id="js-hw-kicker">02 · 8MM 鱼眼光学终端 · SYS-001</div>
-        <h1 id="js-hw-title">工业终端主机 SYS-001</h1>
-        <p class="lab-hero-hint" id="js-hw-hint">移动光标感受 3D 曲面玻璃折射 · 拖拽透视检视 · 点击机身实体键 [01–06 / PWR / EXE]</p>
+        <nav class="lab-h3-switch" aria-label="Lab Page Switcher">
+          <a href="./lab-h3.html" class="lab-h3-switch-link">01 · H3 3D 独立首页 ↗</a>
+          <a href="./lab.html" class="lab-h3-switch-link is-active" aria-current="page">02 · Lab 实验场</a>
+        </nav>
+        <div class="lab-hero-kicker">LABS HERO · UNIT 4 / H3 PROTOTYPE</div>
+        <h1>H3 模块化实机 · 360° 自由旋转</h1>
+        <p class="lab-hero-hint">左键拖拽 360° 完全旋转 · 滚轮缩放 · 右键平移 · 点击按键/旋钮/红盒拨钮/磁带舱可交互</p>
       </div>
 
-      <div class="crt-dock" id="js-crt-dock">
-        <div class="crt-tuner-drawer" id="js-crt-tuner" aria-label="Real-time 3D & Optical Parameters">
-          <div class="crt-tuner-head">
-            <span class="crt-tuner-title" data-i18n-en="REAL-TIME 3D RELIEF &amp; OPTICAL SHADER TUNER" data-i18n-zh="实时 3D 浮雕与光学着色器调参">实时 3D 浮雕与光学着色器调参</span>
-            <button type="button" class="crt-tuner-reset" id="js-crt-tuner-reset" data-i18n-en="Reset" data-i18n-zh="重置默认">重置默认</button>
-          </div>
-          <div class="crt-tuner-grid">
-            <label class="crt-tuner-item">
-              <span class="crt-tuner-row">
-                <span data-i18n-en="3D Relief Depth" data-i18n-zh="3D 立体深度">3D 立体深度</span>
-                <span class="crt-tuner-val" data-tuner-val="depth">1.00</span>
-              </span>
-              <input type="range" data-tuner-param="depth" min="0" max="2.2" step="0.02" value="1.00" />
-            </label>
-            <label class="crt-tuner-item">
-              <span class="crt-tuner-row">
-                <span data-i18n-en="Fisheye Curvature" data-i18n-zh="鱼眼屏幕曲率">鱼眼屏幕曲率</span>
-                <span class="crt-tuner-val" data-tuner-val="barrel">0.09</span>
-              </span>
-              <input type="range" data-tuner-param="barrel" min="0" max="0.24" step="0.01" value="0.09" />
-            </label>
-            <label class="crt-tuner-item">
-              <span class="crt-tuner-row">
-                <span data-i18n-en="Glass Parallax" data-i18n-zh="厚玻璃视差">厚玻璃视差</span>
-                <span class="crt-tuner-val" data-tuner-val="parallax">0.07</span>
-              </span>
-              <input type="range" data-tuner-param="parallax" min="0" max="0.18" step="0.01" value="0.07" />
-            </label>
-            <label class="crt-tuner-item">
-              <span class="crt-tuner-row">
-                <span data-i18n-en="Phosphor Bloom" data-i18n-zh="荧光辉光">荧光辉光</span>
-                <span class="crt-tuner-val" data-tuner-val="bloom">0.55</span>
-              </span>
-              <input type="range" data-tuner-param="bloom" min="0" max="1.4" step="0.02" value="0.55" />
-            </label>
-            <label class="crt-tuner-item">
-              <span class="crt-tuner-row">
-                <span data-i18n-en="RGB / Scanlines" data-i18n-zh="色散 / 扫描线">色散 / 扫描线</span>
-                <span class="crt-tuner-val" data-tuner-val="grain">1.00</span>
-              </span>
-              <input type="range" data-tuner-param="grain" min="0" max="2.0" step="0.05" value="1.00" />
-            </label>
-            <label class="crt-tuner-item">
-              <span class="crt-tuner-row">
-                <span data-i18n-en="Metal Specular" data-i18n-zh="金属实时反光">金属实时反光</span>
-                <span class="crt-tuner-val" data-tuner-val="spec">0.26</span>
-              </span>
-              <input type="range" data-tuner-param="spec" min="0" max="0.9" step="0.02" value="0.26" />
-            </label>
-          </div>
-        </div>
-
-        <button type="button" class="crt-dock-toggle" id="js-crt-hud-toggle" aria-expanded="true">▾ 隐藏控制台</button>
-        <div class="crt-dock-panel">
-          <div class="crt-dock-row crt-dock-row--variants" role="tablist" aria-label="Optical Display Modes">
-            <button type="button" class="crt-dock-btn crt-dock-btn--variant is-active" data-hw-grade="original" aria-pressed="true" data-i18n-en="01 Original CRT" data-i18n-zh="01 工业原片">01 工业原片</button>
-            <button type="button" class="crt-dock-btn crt-dock-btn--variant" data-hw-grade="modern" aria-pressed="false" data-i18n-en="02 Modern Titanium" data-i18n-zh="02 现代冷钛">02 现代冷钛</button>
-            <button type="button" class="crt-dock-btn crt-dock-btn--variant" data-hw-grade="amber" aria-pressed="false" data-i18n-en="03 Amber Darkroom" data-i18n-zh="03 琥珀暗房">03 琥珀暗房</button>
+      <div class="crt-dock" id="js-h3-lab-dock">
+        <button type="button" class="crt-dock-toggle" id="js-h3-lab-hud-toggle" aria-expanded="true">▾ 收起控制栏</button>
+        <div class="crt-dock-panel" style="max-height:130px;">
+          <div class="crt-dock-row crt-dock-row--variants" role="group" aria-label="360 Camera Angles">
+            <button type="button" class="crt-dock-btn crt-dock-btn--variant is-active" data-h3-preset="iso">3/4 自由</button>
+            <button type="button" class="crt-dock-btn crt-dock-btn--variant" data-h3-preset="front">正视</button>
+            <button type="button" class="crt-dock-btn crt-dock-btn--variant" data-h3-preset="right">右侧</button>
+            <button type="button" class="crt-dock-btn crt-dock-btn--variant" data-h3-preset="back">背视</button>
+            <button type="button" class="crt-dock-btn crt-dock-btn--variant" data-h3-preset="left">左侧</button>
+            <button type="button" class="crt-dock-btn crt-dock-btn--variant" data-h3-preset="top">俯视</button>
             <span class="crt-dock-sep" aria-hidden="true"></span>
-            <button type="button" class="crt-dock-btn" id="js-crt-tuner-btn" aria-pressed="false" data-i18n-en="Tune Optics" data-i18n-zh="参数调校">参数调校</button>
+            <label class="lab-h3-explode">
+              <span>拆解</span>
+              <input type="range" id="js-h3-lab-explode" min="0" max="100" step="1" value="0" />
+              <span class="lab-h3-explode-val" id="js-h3-lab-explode-val">0%</span>
+            </label>
           </div>
-          <div class="crt-dock-row" role="toolbar" aria-label="Camera & CRT Controls">
-            <button type="button" class="crt-dock-btn is-active" data-cam-preset="macro" aria-pressed="true" data-i18n-en="8mm Macro" data-i18n-zh="8mm 微距">8mm 微距</button>
-            <button type="button" class="crt-dock-btn" data-cam-preset="studio" aria-pressed="false" data-i18n-en="3D Perspective" data-i18n-zh="3D 透视">3D 透视</button>
-            <button type="button" class="crt-dock-btn" data-cam-preset="keys" aria-pressed="false" data-i18n-en="Keypad Zoom" data-i18n-zh="按键特写">按键特写</button>
+          <div class="crt-dock-row" role="toolbar" aria-label="Hardware & Navigation Controls">
+            <button type="button" class="crt-dock-btn" id="js-h3-lab-screen">点亮屏幕</button>
+            <button type="button" class="crt-dock-btn" id="js-h3-lab-tape">磁带转动</button>
+            <button type="button" class="crt-dock-btn" id="js-h3-lab-spin">自动旋转</button>
+            <button type="button" class="crt-dock-btn" id="js-h3-lab-reset">重置</button>
             <span class="crt-dock-sep" aria-hidden="true"></span>
-            <button type="button" class="crt-dock-btn" id="js-crt-degauss" data-i18n-en="Degauss" data-i18n-zh="消磁波纹">消磁波纹</button>
-            <button type="button" class="crt-dock-btn" id="js-crt-power" data-i18n-en="Power" data-i18n-zh="开关电源">开关电源</button>
-            <button type="button" class="crt-dock-btn" id="js-crt-reboot" data-i18n-en="Reboot" data-i18n-zh="重启自检">重启自检</button>
-            <button type="button" class="crt-dock-btn crt-dock-btn--accent" id="js-jump-pixel-wave" data-i18n-en="Pixel Wave ↓" data-i18n-zh="像素波浪实验室 ↓">像素波浪实验室 ↓</button>
-            <button type="button" class="crt-dock-btn" id="js-crt-scroll-down" data-i18n-en="More Labs ↓" data-i18n-zh="更多沙盒 ↓">更多沙盒 ↓</button>
+            <a href="./lab-h3.html" class="crt-dock-btn crt-dock-btn--accent" style="display:inline-flex;align-items:center;text-decoration:none;">独立全屏 3D 页 ↗</a>
+            <button type="button" class="crt-dock-btn" id="js-jump-archive">原图 &amp; 三视图 ↓</button>
+            <button type="button" class="crt-dock-btn" id="js-jump-pixel-wave">像素波浪 ↓</button>
+            <button type="button" class="crt-dock-btn" id="js-jump-curated-25">25 件展陈 ↓</button>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- RESTORED VISUAL ARCHIVE: USER'S 3 ORIGINAL REFERENCES & H3 ORTHOGRAPHIC 3-VIEW TURNAROUND -->
+    <section class="lab-refs-sec" id="lab-visual-archive" aria-label="Original Mechanical References and H3 3-View Turnaround Archive">
+      <div class="sec-wrap">
+        <div class="lab-refs-head">
+          <div>
+            <div class="lab-refs-kicker">VISUAL ARCHIVE · 原始灵感参考 &amp; H3 三视图工程设定</div>
+            <h2>原始机械参考图与 H3 正交三视图</h2>
+            <p class="lab-refs-sub">
+              保留你的 3 张原始机械设定参考图与 H3 原型机正/侧/背/俯正交三视图档案（上方 360° 实机模型即据此完全建模还原）；点击任意图片可全屏放大核对细节。
+            </p>
+          </div>
+          <button type="button" class="lab-refs-toggle" id="js-archive-toggle" aria-expanded="true">收起视觉档案 ▴</button>
+        </div>
+
+        <div class="lab-refs-body">
+          <div class="lab-refs-group-label">
+            <span>01 · 你的原始参考图 · USER ORIGINALS</span>
+            <span>3 FRAMES · CLICK TO ZOOM</span>
+          </div>
+          <div class="lab-refs-grid--orig">
+            <figure class="lab-ref-card" data-archive-src="/assets/aistudio/________________CRT___IF____________7693563034178780774_1_33584b7a.jpg" data-archive-caption="原始参考 01 · CRT 多屏机能堆叠与彩色跳线走线基准">
+              <div class="lab-ref-media">
+                <img src="/assets/aistudio/________________CRT___IF____________7693563034178780774_1_33584b7a.jpg" alt="原始机械参考图 01" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="lab-ref-meta">
+                <span class="lab-ref-title">原始参考 01 · 多屏机能结构</span>
+                <span class="lab-ref-tag">CRT / CABLES</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lab-ref-card" data-archive-src="/assets/aistudio/________________CRT___IF____________7693563034178780774_2_6549b6a9.jpg" data-archive-caption="原始参考 02 · 紧凑仪器机壳与局部拼接语言">
+              <div class="lab-ref-media">
+                <img src="/assets/aistudio/________________CRT___IF____________7693563034178780774_2_6549b6a9.jpg" alt="原始机械参考图 02" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="lab-ref-meta">
+                <span class="lab-ref-title">原始参考 02 · 机壳拼接细节</span>
+                <span class="lab-ref-tag">KITBASH / DETAIL</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lab-ref-card" data-archive-src="/assets/aistudio/________________CRT___IF____________7693563034178780774_3_056bfcc1.jpg" data-archive-caption="原始参考 03 · 便携拉杆天线、QR 识别窗与彩色线束">
+              <div class="lab-ref-media">
+                <img src="/assets/aistudio/________________CRT___IF____________7693563034178780774_3_056bfcc1.jpg" alt="原始机械参考图 03" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="lab-ref-meta">
+                <span class="lab-ref-title">原始参考 03 · 便携终端与 QR 模块</span>
+                <span class="lab-ref-tag">WHIP ANTENNA / QR</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lab-refs-group-label">
+            <span>02 · H3 正交三视图与材质基准 · H3 ORTHOGRAPHIC TURNAROUND</span>
+            <span>4 SHEETS · CLICK TO ZOOM</span>
+          </div>
+          <div class="lab-refs-grid">
+            <figure class="lab-ref-card lab-ref-card--wide" data-archive-src="/src/assets/images/h3_dark_turnaround_sheet_1796379856974.jpg" data-archive-caption="H3 正 / 侧 / 背正交三视图总览（黑灰影棚）">
+              <div class="lab-ref-media">
+                <img src="/src/assets/images/h3_dark_turnaround_sheet_1796379856974.jpg" alt="H3 正侧背三视图总览" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="lab-ref-meta">
+                <span class="lab-ref-title">H3 正 / 侧 / 背正交三视图总览</span>
+                <span class="lab-ref-tag">ORTHOGRAPHIC SHEET · FRONT / SIDE / BACK</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lab-ref-card" data-archive-src="/src/assets/images/h3_dark_view_top_1796379864296.jpg" data-archive-caption="H3 90° 俯视图（顶面磁带舱、红盒拨钮与双层绿板走线）">
+              <div class="lab-ref-media">
+                <img src="/src/assets/images/h3_dark_view_top_1796379864296.jpg" alt="H3 90度俯视图" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="lab-ref-meta">
+                <span class="lab-ref-title">H3 90° 俯视图</span>
+                <span class="lab-ref-tag">TOP VIEW · 90°</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lab-ref-card" data-archive-src="/src/assets/images/h3_dark_view_front_1796379859856.jpg" data-archive-caption="H3 黑灰影棚正面标准视图">
+              <div class="lab-ref-media">
+                <img src="/src/assets/images/h3_dark_view_front_1796379859856.jpg" alt="H3 黑灰正面视图" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="lab-ref-meta">
+                <span class="lab-ref-title">H3 黑灰单机正面视图</span>
+                <span class="lab-ref-tag">FRONT ELEVATION</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lab-ref-card lab-ref-card--wide" data-archive-src="/src/assets/images/lab_hybrid_warm_aluminum_1796373046298.jpg" data-archive-caption="H3 暖灰棚拍原案（拉丝铝壳、砖红仪表盒与彩线色彩基准）">
+              <div class="lab-ref-media">
+                <img src="/src/assets/images/lab_hybrid_warm_aluminum_1796373046298.jpg" alt="H3 暖灰棚拍原案" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="lab-ref-meta">
+                <span class="lab-ref-title">H3 暖灰棚拍原案 · 材质色彩基准</span>
+                <span class="lab-ref-tag">STUDIO MATERIAL KEY</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHIVE FULLSCREEN LIGHTBOX -->
+    <div class="lab-ref-lightbox" id="js-archive-lightbox" aria-hidden="true">
+      <div class="lab-ref-lb-inner" role="dialog" aria-modal="true" aria-label="Image Zoom Preview">
+        <div class="lab-ref-lb-bar">
+          <span id="js-archive-lb-caption">Image Preview</span>
+          <button type="button" class="lab-refs-toggle" id="js-archive-lb-close">关闭 ✕</button>
+        </div>
+        <img id="js-archive-lb-img" src="" alt="" referrerpolicy="no-referrer" />
+      </div>
+    </div>
 
     <!-- PIXEL ART UI · ELECTRONIC PIXEL-WAVE BORDER CRASH STUDIO (5 DISTINCT ARCHETYPES) -->
     <section class="pw-section" id="pixel-wave-lab" aria-label="Electronic Pixel Wave Border Crash Studio">
       <div class="sec-wrap">
         <div class="pw-header">
           <div>
-            <div class="pw-kicker" data-i18n-en="01 · ELECTRONIC PIXEL WAVE · 5 ARCHETYPES" data-i18n-zh="01 · 电子像素浪涌实验 · 5 套独立形态">01 · 电子像素浪涌实验 · 5 套独立形态</div>
-            <h2 data-i18n-en="Pixel Wave — Border Crash &amp; Chromatic Mosaic" data-i18n-zh="Pixel Wave · 海浪拍岸像素波（5 种交互形态）">Pixel Wave · 海浪拍岸像素波（5 种交互形态）</h2>
-            <p class="pw-lead" data-i18n-en="Built directly from the crisp ~4.6px square micro-LED mosaic aesthetic: waves surge cleanly out of controls with no fake particle gathering, crash and splash into Bayer-dithered pixel spray along rounded bezels, and tear underlying UI typography into vivid RGB prism refraction across 5 distinct hardware/UI forms." data-i18n-zh="完整对齐真实像素浪涌质感：去掉多余粒子汇聚，采用约 4.6px 清晰方格像素网格、4×4 Bayer 棋盘格飞溅与强 RGB 文字色散折射；波浪直接从控件背后涌出并像海浪一样拍打扩散到圆角边框上。以下提供 5 种结构与波浪形态完全不同的电子组件供对比。">
-              完整对齐真实像素浪涌质感：去掉多余粒子汇聚，采用约 4.6px 清晰方格像素网格、4×4 Bayer 棋盘格飞溅与强 RGB 文字色散折射；波浪直接从控件背后涌出并像海浪一样拍打扩散到圆角边框上。以下提供 5 种结构与波浪形态完全不同的电子组件供对比。
+            <div class="pw-kicker" data-i18n-en="01 · BUTTON-COUPLED GATHER &amp; EDGE WAVE · 5 ARCHETYPES" data-i18n-zh="01 · 启动聚拢与强边缘像素波 · 5 套独立形态">01 · 启动聚拢与强边缘像素波 · 5 套独立形态</div>
+            <h2 data-i18n-en="Pixel Wave — Gather Pinch, Wave &amp; Edge Glow" data-i18n-zh="Pixel Wave · 启动聚拢、波浪扩散与强边缘消散">Pixel Wave · 启动聚拢、波浪扩散与强边缘消散</h2>
+            <p class="pw-lead" data-i18n-en="Zero hover activation. Clicking triggers a button-coupled origin (anchored to the control and subtly biased toward your click): an inward gravitational gather pinch bends typography in 4 spectral RGB bands while keeping the crisp white button unobstructed on top, followed by an outward wave ring and amplified perimeter edge lobes that smoothly dissipate." data-i18n-zh="悬停绝不误触；点击后以按钮为中心并结合点击位置偏移作为原点，先触发向按钮方向的“聚拢”引力拉伸与四阶彩虹色散（按钮本身始终纯净浮于最上层不被遮挡），随后像素浪环向外辐射并在卡片四周边框激发出更强的边缘光晕与像素浪瓣，最后平滑自然消散。">
+              悬停绝不误触；点击后以按钮为中心并结合点击位置偏移作为原点，先触发向按钮方向的“聚拢”引力拉伸与四阶彩虹色散（按钮本身始终纯净浮于最上层不被遮挡），随后像素浪环向外辐射并在卡片四周边框激发出更强的边缘光晕与像素浪瓣，最后平滑自然消散。
             </p>
           </div>
           <div class="pw-header-actions">
@@ -1528,42 +2607,160 @@
           </div>
         </div>
 
-        <div class="pw-toolbar" role="region" aria-label="Pixel Wave Parameters">
-          <div class="pw-control-group">
-            <span class="pw-control-label" data-i18n-en="Spectrum" data-i18n-zh="浪涌光谱">浪涌光谱</span>
-            <div class="pw-seg" role="tablist" aria-label="Wave Spectrum">
-              <button type="button" class="pw-seg-btn is-active" data-pw-spectrum="sunset" aria-pressed="true">Sunset Fire</button>
-              <button type="button" class="pw-seg-btn" data-pw-spectrum="classic" aria-pressed="false">Prism Amber</button>
-              <button type="button" class="pw-seg-btn" data-pw-spectrum="cyan" aria-pressed="false">Electric Cyan</button>
-              <button type="button" class="pw-seg-btn" data-pw-spectrum="orchid" aria-pressed="false">Ultraviolet</button>
-              <button type="button" class="pw-seg-btn" data-pw-spectrum="acid" aria-pressed="false">Phosphor Lime</button>
+        <div class="pw-toolbar" role="region" aria-label="fo9c Site-Cohesive Lighting Schemes">
+          <div class="pw-toolbar-head">
+            <span class="pw-control-label" data-i18n-en="SITE LIGHTING SCHEMES · 5 FO9C-NATIVE OPTICAL PRESETS" data-i18n-zh="贴合本站视觉的 5 套光效方案 · 点击即刻切换并联动下方参数">贴合本站视觉的 5 套光效方案 · 点击即刻切换并联动下方参数</span>
+            <div class="pw-control-group">
+              <button type="button" class="pw-ghost-btn is-active" id="pw-tuner-toggle" aria-expanded="true" aria-controls="pw-tuner-panel">▾ 收起参数面板</button>
+              <button type="button" class="pw-ghost-btn" id="pw-tuner-reset" data-i18n-en="Reset Scheme" data-i18n-zh="重置当前方案">重置当前方案</button>
             </div>
           </div>
 
-          <div class="pw-control-group">
-            <label class="pw-slider-inline">
-              <span data-i18n-en="Pixel" data-i18n-zh="像素格">像素格</span>
-              <input type="range" id="pw-px-input" min="3.0" max="7.0" step="0.2" value="4.6" />
-              <span class="pw-slider-val" id="pw-px-val">4.6px</span>
+          <div class="pw-schemes-grid" role="tablist" aria-label="Lighting Schemes">
+            <button
+              type="button"
+              class="pw-scheme-card is-active"
+              data-pw-scheme="emerald"
+              aria-pressed="true"
+              style="--scheme-swatch: linear-gradient(90deg, #0A542E, #22C55E, #8CF5C0, #F3F1EC); --scheme-dot: #22C55E;"
+            >
+              <span class="pw-scheme-top"><span>01 · FO9C SIGNATURE</span><span class="pw-scheme-dot" aria-hidden="true"></span></span>
+              <span class="pw-scheme-name" data-i18n-en="Terminal Phosphor" data-i18n-zh="终端荧光绿">终端荧光绿</span>
+              <span class="pw-scheme-desc" data-i18n-en="Site #22C55E · CRT scanline bloom" data-i18n-zh="呼应全站 #22C55E 绿与 CRT 原片">呼应全站 #22C55E 绿与 CRT 原片</span>
+            </button>
+
+            <button
+              type="button"
+              class="pw-scheme-card"
+              data-pw-scheme="paper"
+              aria-pressed="false"
+              style="--scheme-swatch: linear-gradient(90deg, #4B4F47, #D1B58A, #F3F1EC, #FFFFFF); --scheme-dot: #E5D4B3;"
+            >
+              <span class="pw-scheme-top"><span>02 · EDITORIAL</span><span class="pw-scheme-dot" aria-hidden="true"></span></span>
+              <span class="pw-scheme-name" data-i18n-en="Warm Paper &amp; Brass" data-i18n-zh="暖纸黄铜">暖纸黄铜</span>
+              <span class="pw-scheme-desc" data-i18n-en="Warm Paper #F3F1EC · low-chroma film" data-i18n-zh="呼应暖纸 #F3F1EC · 克制低色散光膜">呼应暖纸 #F3F1EC · 克制低色散光膜</span>
+            </button>
+
+            <button
+              type="button"
+              class="pw-scheme-card"
+              data-pw-scheme="titanium"
+              aria-pressed="false"
+              style="--scheme-swatch: linear-gradient(90deg, #3A4352, #8F9FB3, #E6EEF8, #22C55E); --scheme-dot: #CBD5E1;"
+            >
+              <span class="pw-scheme-top"><span>03 · SYS-001 METAL</span><span class="pw-scheme-dot" aria-hidden="true"></span></span>
+              <span class="pw-scheme-name" data-i18n-en="Cold Titanium Halide" data-i18n-zh="冷钛银盐">冷钛银盐</span>
+              <span class="pw-scheme-desc" data-i18n-en="Fine 3.4px silver glint + emerald dot" data-i18n-zh="呼应现代冷钛 · 细格高光点缀荧光绿">呼应现代冷钛 · 细格高光点缀荧光绿</span>
+            </button>
+
+            <button
+              type="button"
+              class="pw-scheme-card"
+              data-pw-scheme="amber"
+              aria-pressed="false"
+              style="--scheme-swatch: linear-gradient(90deg, #A82328, #F56129, #FFB84D, #FFF0D6); --scheme-dot: #FF9442;"
+            >
+              <span class="pw-scheme-top"><span>04 · DARKROOM</span><span class="pw-scheme-dot" aria-hidden="true"></span></span>
+              <span class="pw-scheme-name" data-i18n-en="Amber Darkroom" data-i18n-zh="琥珀暗房">琥珀暗房</span>
+              <span class="pw-scheme-desc" data-i18n-en="Safelight halo · strong gather pinch" data-i18n-zh="呼应琥珀暗房 · 浓郁胶片安全灯光晕">呼应琥珀暗房 · 浓郁胶片安全灯光晕</span>
+            </button>
+
+            <button
+              type="button"
+              class="pw-scheme-card"
+              data-pw-scheme="prism"
+              aria-pressed="false"
+              style="--scheme-swatch: linear-gradient(90deg, #2842F5, #05D9FC, #FF6B17, #FA1F3D); --scheme-dot: #38BDF8;"
+            >
+              <span class="pw-scheme-top"><span>05 · FOOTER FLUID</span><span class="pw-scheme-dot" aria-hidden="true"></span></span>
+              <span class="pw-scheme-name" data-i18n-en="Optical Prism" data-i18n-zh="棱镜流体">棱镜流体</span>
+              <span class="pw-scheme-desc" data-i18n-en="Matches footer fluid · vivid prism rim" data-i18n-zh="呼应页脚流体签名 · 全彩高色散棱镜">呼应页脚流体签名 · 全彩高色散棱镜</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pw-tuner-panel" id="pw-tuner-panel" role="region" aria-label="Pixel Wave Shader Parameter Tuning Panel">
+          <div class="pw-tuner-head">
+            <span class="pw-tuner-title" data-i18n-en="REAL-TIME SHADER PARAMETER PANEL · ALL 5 SURFACES" data-i18n-zh="实时光学与像素波参数面板 · 同步作用于全部 5 款组件">实时光学与像素波参数面板 · 同步作用于全部 5 款组件</span>
+            <span class="pw-tuner-hint" data-i18n-en="Drag any slider live · Use Card 01 keyframe buttons below to inspect frozen frames" data-i18n-zh="拖动滑块实时生效 · 配合下方「聚拢 10% / 边缘 62%」定格键可精细微调">拖动滑块实时生效 · 配合下方「聚拢 10% / 边缘 62%」定格键可精细微调</span>
+          </div>
+          <div class="pw-tuner-grid">
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="Pixel Pitch" data-i18n-zh="像素格尺寸">像素格尺寸</span>
+                <span class="pw-tuner-val" data-pw-val="pixelSize">4.4px</span>
+              </span>
+              <input type="range" data-pw-param="pixelSize" min="2.6" max="7.0" step="0.2" value="4.4" />
             </label>
 
-            <label class="pw-slider-inline">
-              <span data-i18n-en="Speed" data-i18n-zh="波速">波速</span>
-              <input type="range" id="pw-speed-input" min="0.5" max="1.8" step="0.1" value="1.0" />
-              <span class="pw-slider-val" id="pw-speed-val">1.0×</span>
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="Wave Speed" data-i18n-zh="扩散波速">扩散波速</span>
+                <span class="pw-tuner-val" data-pw-val="speed">1.0×</span>
+              </span>
+              <input type="range" data-pw-param="speed" min="0.3" max="2.0" step="0.1" value="1.0" />
+            </label>
+
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="Gather Pinch" data-i18n-zh="启动聚拢强度">启动聚拢强度</span>
+                <span class="pw-tuner-val" data-pw-val="gatherStrength">1.00</span>
+              </span>
+              <input type="range" data-pw-param="gatherStrength" min="0.0" max="2.0" step="0.05" value="1.00" />
+            </label>
+
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="RGB Dispersion" data-i18n-zh="RGB 彩虹色散">RGB 彩虹色散</span>
+                <span class="pw-tuner-val" data-pw-val="chromaStrength">1.00</span>
+              </span>
+              <input type="range" data-pw-param="chromaStrength" min="0.0" max="2.0" step="0.05" value="1.00" />
+            </label>
+
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="Edge Thickness" data-i18n-zh="边缘厚度">边缘厚度</span>
+                <span class="pw-tuner-val" data-pw-val="edgeThickness">1.00</span>
+              </span>
+              <input type="range" data-pw-param="edgeThickness" min="0.0" max="2.0" step="0.05" value="1.00" />
+            </label>
+
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="OLED Halo Bloom" data-i18n-zh="OLED 光晕强度">OLED 光晕强度</span>
+                <span class="pw-tuner-val" data-pw-val="haloGain">1.00</span>
+              </span>
+              <input type="range" data-pw-param="haloGain" min="0.0" max="2.0" step="0.05" value="1.00" />
+            </label>
+
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="Wave Bandwidth" data-i18n-zh="浪峰带宽">浪峰带宽</span>
+                <span class="pw-tuner-val" data-pw-val="waveWidth">1.00</span>
+              </span>
+              <input type="range" data-pw-param="waveWidth" min="0.4" max="1.8" step="0.05" value="1.00" />
+            </label>
+
+            <label class="pw-tuner-item">
+              <span class="pw-tuner-row">
+                <span data-i18n-en="Ghost Sub-Pixels" data-i18n-zh="幽灵微点密度">幽灵微点密度</span>
+                <span class="pw-tuner-val" data-pw-val="ghostDensity">0.75</span>
+              </span>
+              <input type="range" data-pw-param="ghostDensity" min="0.0" max="1.5" step="0.05" value="0.75" />
             </label>
           </div>
         </div>
 
         <div class="pw-grid">
-          <!-- STYLE 01: EXACT BORDER-CRASH CHECK-IN CARD (Matches Reference Screenshot 1:1) -->
+          <!-- STYLE 01: BOARDING PASS <-> $12 PRO CARD -->
           <article class="pw-card pw-span-6" id="pw-v1">
             <div class="pw-card-head">
-              <span class="pw-card-meta">01 · Crashing Border Card · Pill Surge &amp; RGB Tear</span>
+              <span class="pw-card-meta">01 · Check-In &amp; $12 Pro · Gather + Edge Effect</span>
               <div class="pw-card-tools">
-                <button type="button" class="pw-mini-btn" data-pw-action="trigger" data-pw-target="card" data-i18n-en="Crash Wave" data-i18n-zh="触发拍岸波">触发拍岸波</button>
+                <button type="button" class="pw-mini-btn is-active" data-pw-card-tpl="boarding" aria-pressed="true">Check-In</button>
+                <button type="button" class="pw-mini-btn" data-pw-card-tpl="pricing" aria-pressed="false">$12 Pro</button>
+                <button type="button" class="pw-mini-btn" data-pw-action="trigger" data-pw-target="card" data-i18n-en="Pulse" data-i18n-zh="触发">触发</button>
                 <button type="button" class="pw-mini-btn" data-pw-action="png" data-pw-target="card">PNG</button>
-                <button type="button" class="pw-mini-btn" data-pw-action="json" data-pw-target="card">JSON</button>
               </div>
             </div>
             <div class="pw-stage">
@@ -1574,22 +2771,31 @@
                 </div>
               </div>
             </div>
+            <div class="pw-scrubber-bar" aria-label="4-Stage Physics Inspector">
+              <button type="button" class="pw-mini-btn is-active" data-pw-frame="live" aria-pressed="true">Live</button>
+              <button type="button" class="pw-mini-btn" data-pw-frame="0.10" aria-pressed="false">聚拢 10%</button>
+              <button type="button" class="pw-mini-btn" data-pw-frame="0.34" aria-pressed="false">浪峰 34%</button>
+              <button type="button" class="pw-mini-btn" data-pw-frame="0.62" aria-pressed="false">边缘 62%</button>
+              <button type="button" class="pw-mini-btn" data-pw-frame="0.84" aria-pressed="false">消散 84%</button>
+              <input type="range" id="pw-scrub-input" min="0" max="1" step="0.01" value="0" aria-label="Scrub wave timeline" />
+              <span class="pw-slider-val" id="pw-scrub-val">Live</span>
+            </div>
             <div class="pw-card-foot">
               <div>
-                <h3 data-i18n-en="01. Border-Crash Check-In Card" data-i18n-zh="01. 经典拍岸浪涌卡（对齐原图）">01. 经典拍岸浪涌卡（对齐原图）</h3>
-                <p data-i18n-en="Pure white pill button floats crisply on top while a fiery pixel wave surges upward from behind it, slamming into the rounded corners with Bayer checkerboard spray and tearing the flight rows into vivid R/G/B mosaic dispersion." data-i18n-zh="纯白胶囊按钮悬浮在顶层，点击后像素波直接从按钮周围涌出，向上猛拍圆角边框并炸开炽热棋盘格水花，同时将中部信息行扭曲为清晰方格马赛克与红绿蓝三色色散。">
-                  纯白胶囊按钮悬浮在顶层，点击后像素波直接从按钮周围涌出，向上猛拍圆角边框并炸开炽热棋盘格水花，同时将中部信息行扭曲为清晰方格马赛克与红绿蓝三色色散。
+                <h3 data-i18n-en="01. Check-In &amp; $12 Pro Card (Gather → Edge → Fade)" data-i18n-zh="01. 登机牌 &amp; $12 Pro 主卡（启动聚拢 → 强边缘 → 消散）">01. 登机牌 &amp; $12 Pro 主卡（启动聚拢 → 强边缘 → 消散）</h3>
+                <p data-i18n-en="Click Check-In or $12 Pro above (auto-pairs with Sunset Fire / Prism Spectrum). Inspect Gather 10% for inward rainbow pinch behind the unobstructed white pill, and Edge 62% for the amplified perimeter lobes before clean dissipation." data-i18n-zh="上方可一键切换 Check-In（Sunset Fire）与 $12 Pro（Prism 彩虹边缘）；点按「聚拢 10%」可查看文字向按钮聚拢弯曲与四阶彩虹色散（按钮纯净不遮挡），点按「边缘 62%」可查看卡片四周边框强化的像素边缘效应。">
+                  上方可一键切换 Check-In（Sunset Fire）与 $12 Pro（Prism 彩虹边缘）；点按「聚拢 10%」可查看文字向按钮聚拢弯曲与四阶彩虹色散（按钮纯净不遮挡），点按「边缘 62%」可查看卡片四周边框强化的像素边缘效应。
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- STYLE 04: CONTINUOUS AI THINKING OCEAN CONSOLE -->
+          <!-- STYLE 02: MULTI-ORIGIN TELEMETRY CONSOLE -->
           <article class="pw-card pw-span-6" id="pw-v4">
             <div class="pw-card-head">
-              <span class="pw-card-meta">02 · Live Ocean Console · Continuous Surf &amp; Cursor Reef</span>
+              <span class="pw-card-meta">02 · Neural Console · Button-Coupled Gather &amp; Edge</span>
               <div class="pw-card-tools">
-                <button type="button" class="pw-mini-btn" data-pw-action="trigger" data-pw-target="console" data-i18n-en="Shockwave" data-i18n-zh="释放冲击">释放冲击</button>
+                <button type="button" class="pw-mini-btn" data-pw-action="trigger" data-pw-target="console" data-i18n-en="Pulse" data-i18n-zh="释放冲击">释放冲击</button>
                 <button type="button" class="pw-mini-btn" data-pw-action="png" data-pw-target="console">PNG</button>
                 <button type="button" class="pw-mini-btn" data-pw-action="json" data-pw-target="console">JSON</button>
               </div>
@@ -1602,18 +2808,18 @@
             </div>
             <div class="pw-card-foot">
               <div>
-                <h3 data-i18n-en="02. Living AI Thinking Ocean Console" data-i18n-zh="02. 永动海浪思考终端（光标干涉）">02. 永动海浪思考终端（光标干涉）</h3>
-                <p data-i18n-en="Always-alive border surf breathing continuously along all four walls. Move your cursor across the glass to create a magnetic reef ring, or click anywhere to detonate a full-frame pixel shockwave." data-i18n-zh="四周边框始终有呼吸起伏的动态像素海浪在持续拍岸。光标划过玻璃面时会形成环形波纹礁石实时折射文字，点击画面任意位置或按钮均可释放全屏状态切换冲击波。">
-                  四周边框始终有呼吸起伏的动态像素海浪在持续拍岸。光标划过玻璃面时会形成环形波纹礁石实时折射文字，点击画面任意位置或按钮均可释放全屏状态切换冲击波。
+                <h3 data-i18n-en="02. Neural Telemetry Console" data-i18n-zh="02. 神经遥测终端（按钮耦合辐射）">02. 神经遥测终端（按钮耦合辐射）</h3>
+                <p data-i18n-en="Zero idle flicker and zero hover activation: clicking pulls metrics briefly toward the unobstructed bottom pill, then launches a wave ring that amplifies along the four rounded walls and dissipates cleanly." data-i18n-zh="悬停不误触：点击后三组指标先向纯净底部按钮聚拢并产生彩虹色散，随后波环向外扩散并在四周边框激发出强烈像素边缘光晕后自然消散。">
+                  悬停不误触：点击后三组指标先向纯净底部按钮聚拢并产生彩虹色散，随后波环向外扩散并在四周边框激发出强烈像素边缘光晕后自然消散。
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- STYLE 02: WIDE HORIZONTAL HARDWARE ACTION BAR -->
+          <!-- STYLE 03: WIDE HORIZONTAL DEPLOY BAR -->
           <article class="pw-card pw-span-4" id="pw-v2">
             <div class="pw-card-head">
-              <span class="pw-card-meta">03 · Horizontal Bar · Hover Crest &amp; Dual Collision</span>
+              <span class="pw-card-meta">03 · Horizontal Bar · Right-Button Coupled</span>
               <div class="pw-card-tools">
                 <button type="button" class="pw-mini-btn" data-pw-action="trigger" data-pw-target="bar" data-i18n-en="Trigger" data-i18n-zh="触发">触发</button>
                 <button type="button" class="pw-mini-btn" data-pw-action="png" data-pw-target="bar">PNG</button>
@@ -1628,17 +2834,17 @@
             <div class="pw-card-foot">
               <div>
                 <h3 data-i18n-en="03. Horizontal Action Bar" data-i18n-zh="03. 横向硬件指令条">03. 横向硬件指令条</h3>
-                <p data-i18n-en="Wide low-profile hardware strip: hovering sends a luminous pixel surf tracking your cursor along the edge; clicking sweeps a horizontal wave outward to both endcaps." data-i18n-zh="扁平横向指令栏形态：悬停时边缘像素波会跟随光标横向游走，点击后像素浪花从中心向左右两端高速平推并翻转发布状态。">
-                  扁平横向指令栏形态：悬停时边缘像素波会跟随光标横向游走，点击后像素浪花从中心向左右两端高速平推并翻转发布状态。
+                <p data-i18n-en="No hover trigger. Pressing the unobstructed Ship Now pill pulls typography briefly rightward toward the button, then sweeps a wave across the strip with bright endcap edge glow before dissipating." data-i18n-zh="悬停不触发：点击纯净的右侧按钮后文字先向按钮微幅聚拢，随后像素波向左横扫并在上下左右圆角边沿激发边缘效应后平滑退去。">
+                  悬停不触发：点击纯净的右侧按钮后文字先向按钮微幅聚拢，随后像素波向左横扫并在上下左右圆角边沿激发边缘效应后平滑退去。
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- STYLE 03: DAY & NIGHT HARDWARE ROCKER SWITCH -->
+          <!-- STYLE 04: DAY & NIGHT ROCKER SWITCH -->
           <article class="pw-card pw-span-4" id="pw-v3">
             <div class="pw-card-head">
-              <span class="pw-card-meta">04 · Rocker Switch · Polarity-Flip Tsunami</span>
+              <span class="pw-card-meta">04 · Rocker Switch · Polarity Flip Wave</span>
               <div class="pw-card-tools">
                 <button type="button" class="pw-mini-btn" data-pw-action="trigger" data-pw-target="switch" data-i18n-en="Flip" data-i18n-zh="切换">切换</button>
                 <button type="button" class="pw-mini-btn" data-pw-action="png" data-pw-target="switch">PNG</button>
@@ -1655,17 +2861,17 @@
             <div class="pw-card-foot">
               <div>
                 <h3 data-i18n-en="04. Day &amp; Night Rocker Switch" data-i18n-zh="04. 昼夜极性翻转开关">04. 昼夜极性翻转开关</h3>
-                <p data-i18n-en="Industrial sliding toggle knob: flipping launches a circular pixel tsunami directly from the knob position, inverting both the panel and its stage between Obsidian Dark and Daylight Paper." data-i18n-zh="实体拨动开关形态：拨动滑块后像素波以旋钮为圆心炸开，一边拍击四周边框一边把整块面板与外部舞台在暗夜/日光之间彻底反转。">
-                  实体拨动开关形态：拨动滑块后像素波以旋钮为圆心炸开，一边拍击四周边框一边把整块面板与外部舞台在暗夜/日光之间彻底反转。
+                <p data-i18n-en="Flip the floating rocker switch to gather and radiate a button-coupled pixel wave that inverts both panel and stage between Obsidian Dark and Daylight Paper, flaring along the edges before fading out." data-i18n-zh="拨动浮于顶层的实体开关后，像素波以开关为耦合原点先聚拢再扩散，翻转面板与舞台昼夜极性并在四边呈现边缘效应后自然消散。">
+                  拨动浮于顶层的实体开关后，像素波以开关为耦合原点先聚拢再扩散，翻转面板与舞台昼夜极性并在四边呈现边缘效应后自然消散。
                 </p>
               </div>
             </div>
           </article>
 
-          <!-- STYLE 05: CIRCULAR POLAR AUDIO DECK -->
+          <!-- STYLE 05: CIRCULAR POLAR AUDIO DISC -->
           <article class="pw-card pw-span-4" id="pw-v5">
             <div class="pw-card-head">
-              <span class="pw-card-meta">05 · Circular Audio Deck · Polar Rim Splash</span>
+              <span class="pw-card-meta">05 · Circular Audio Deck · 360° Rim Effect</span>
               <div class="pw-card-tools">
                 <button type="button" class="pw-mini-btn" data-pw-action="trigger" data-pw-target="disc" data-i18n-en="Pulse" data-i18n-zh="脉冲">脉冲</button>
                 <button type="button" class="pw-mini-btn" data-pw-action="png" data-pw-target="disc">PNG</button>
@@ -1674,14 +2880,14 @@
             <div class="pw-stage pw-stage--compact">
               <div class="pw-shell pw-shell--disc" id="pw-shell-disc" data-state="0">
                 <canvas id="pw-canvas-disc"></canvas>
-                <button type="button" class="pw-disc-btn" id="pw-btn-disc" aria-label="Play rhythmic polar wave">▶</button>
+                <button type="button" class="pw-disc-btn" id="pw-btn-disc" aria-label="Play polar pulse">▶</button>
               </div>
             </div>
             <div class="pw-card-foot">
               <div>
-                <h3 data-i18n-en="05. Circular Polar Audio Disc" data-i18n-zh="05. 圆形声波唱盘（任意点溅射）">05. 圆形声波唱盘（任意点溅射）</h3>
-                <p data-i18n-en="Pure circular glass hardware deck: press Play for rhythmic beats crashing symmetrically around the 360° rim, or click anywhere on the disc to trigger off-center splashes." data-i18n-zh="纯圆形电子硬件唱盘：按下中央播放键后按节拍向外循环发射极坐标像素波并拍击 360° 圆形玻璃边沿，也支持点击盘面任意位置触发偏心浪花。">
-                  纯圆形电子硬件唱盘：按下中央播放键后按节拍向外循环发射极坐标像素波并拍击 360° 圆形玻璃边沿，也支持点击盘面任意位置触发偏心浪花。
+                <h3 data-i18n-en="05. Circular Polar Audio Disc" data-i18n-zh="05. 圆形声波唱盘（360° 环形边缘）">05. 圆形声波唱盘（360° 环形边缘）</h3>
+                <p data-i18n-en="Press the unobstructed center play puck for rhythmic gather-and-radiate waves flaring symmetrically around the 360° circular rim before dissipating." data-i18n-zh="按下浮于中心的纯净播放键，声波先聚拢再向 360° 辐射并在圆形玻璃边沿激发出强烈的环形像素边缘后自然退散。">
+                  按下浮于中心的纯净播放键，声波先聚拢再向 360° 辐射并在圆形玻璃边沿激发出强烈的环形像素边缘后自然退散。
                 </p>
               </div>
             </div>
@@ -1690,1056 +2896,140 @@
       </div>
     </section>
 
-    <section class="lab-room" id="lab-sandbox">
-      <div class="ambient-type-wall"></div>
-      <div class="sec-wrap">
-        <div class="eyebrow-mono">02 · EXPERIMENTAL SANDBOX</div>
-        <h2>Fragments, Shaders &amp; Toys.</h2>
-        <p class="lab-subtitle">
-          不求成为完整商业产品的试验田——用来验证物理阻尼手感、流体着色器、3D 线框结构与突发奇想的微交互。
-        </p>
-
-        <div class="lab-filter-bar">
-          <div class="tag-pills" role="tablist" aria-label="Filter experiments by discipline">
-            <button type="button" class="tag-pill is-active" data-tag="all">All <span class="count">[06]</span></button>
-            <button type="button" class="tag-pill" data-tag="Shaders">Shaders</button>
-            <button type="button" class="tag-pill" data-tag="Physics">Physics</button>
-            <button type="button" class="tag-pill" data-tag="3D Space">3D Space</button>
-            <button type="button" class="tag-pill" data-tag="Typography">Typography</button>
+    <!-- CURATED 5 THEMES × 5 EXHIBITS (25 INTERACTIVE INDIE CREATIVE-DEV PIECES) -->
+    <section class="c25-sec" id="lab-curated-25" aria-label="Curated 5 Themes x 5 Interactive Indie Lab Exhibits">
+      <div class="c25-wrap">
+        <div class="c25-eyebrow">02 · CURATED INDIE CREATIVE LAB · 5 THEMES × 5 EXHIBITS</div>
+        <div class="c25-top-row">
+          <div>
+            <h2>独立创意交互展陈 · 25 件实机标本</h2>
+            <p class="c25-lead">
+              摒弃常规模板化 Shader 演示，参考 Vercel Ship、Basement Studio、Teenage Engineering、Rauno Freiberg、Emil Kowalski 与 Magnum 暗房等顶级独立站谱系，拆解为 5 大美学主题、每主题 5 套完全可拖拽、可撕扯、可拨动并带程序合成触觉音效的实机交互标本。
+            </p>
           </div>
-          <div class="lab-status" id="lab-filter-status">06 ACTIVE EXPERIMENTS // REAL-TIME CANVAS2D</div>
+          <div class="c25-utilities">
+            <button type="button" class="c25-util-btn" id="js-c25-dir-toggle" aria-expanded="false">25 件总目录 ▾</button>
+            <button type="button" class="c25-util-btn is-active" id="js-c25-sound" aria-pressed="true">触觉音效 · 开</button>
+          </div>
         </div>
 
-        <div class="bento-grid" id="bento-grid">
-          <!-- #exp-01: Karman Vortex Glyph Field (7 cols) -->
-          <article class="exp-card exp-span-7" id="exp-01" data-tag="Shaders">
-            <div class="exp-hud-top">
-              <span class="exp-tag">EXP-01 // SHADERS</span>
-              <span class="exp-live-badge" data-fps-for="exp-01">60 FPS · INTERACTIVE</span>
-            </div>
-            <div class="exp-stage">
-              <canvas id="canvas-exp-01"></canvas>
-              <div class="exp-stage-hint">MOVE CURSOR TO SHED KARMAN VORTICES</div>
-            </div>
-            <div class="exp-bottom">
-              <div class="exp-meta">
-                <h3>Karman Vortex Glyph Field</h3>
-                <p>光标扫过字符矩阵时产生交错卡门涡街旋度，高剪切边缘以终端翠绿点亮。</p>
-              </div>
-              <button type="button" class="tune-btn" data-tune="exp-01">TUNE PARAMETERS ↗</button>
-            </div>
-          </article>
+        <div class="c25-tabs" id="js-c25-tabs" role="tablist" aria-label="5 Curated Lab Themes"></div>
 
-          <!-- #exp-02: Ferrofluid Magnetic Peaks (5 cols) -->
-          <article class="exp-card exp-span-5" id="exp-02" data-tag="Shaders">
-            <div class="exp-hud-top">
-              <span class="exp-tag">EXP-02 // SHADERS</span>
-              <span class="exp-live-badge" data-fps-for="exp-02">60 FPS · INTERACTIVE</span>
-            </div>
-            <div class="exp-stage">
-              <canvas id="canvas-exp-02"></canvas>
-              <div class="exp-stage-hint">CURSOR = MAGNETIC POLE</div>
-            </div>
-            <div class="exp-bottom">
-              <div class="exp-meta">
-                <h3>Ferrofluid Magnetic Peaks</h3>
-                <p>模拟磁流体在磁极牵引下的同心波峰与锐利高光镜面反射。</p>
-              </div>
-              <button type="button" class="tune-btn" data-tune="exp-02">TUNE PARAMETERS ↗</button>
-            </div>
-          </article>
+        <div class="c25-directory" id="js-c25-directory" aria-label="Complete 25-Exhibit Directory"></div>
 
-          <!-- #exp-03: Brutalist Megascaffold 3D (4 cols) -->
-          <article class="exp-card exp-span-4" id="exp-03" data-tag="3D Space">
-            <div class="exp-hud-top">
-              <span class="exp-tag">EXP-03 // 3D SPACE</span>
-              <span class="exp-live-badge" data-fps-for="exp-03">60 FPS · INTERACTIVE</span>
-            </div>
-            <div class="exp-stage">
-              <canvas id="canvas-exp-03"></canvas>
-              <div class="exp-stage-hint">DRAG TO ORBIT 3D WIREFRAME</div>
-            </div>
-            <div class="exp-bottom">
-              <div class="exp-meta">
-                <h3>Brutalist Megascaffold 3D</h3>
-                <p>拖拽旋转 3D 粗野主义巨构塔楼线框与实时高程标尺准星。</p>
-              </div>
-              <button type="button" class="tune-btn" data-tune="exp-03">TUNE PARAMETERS ↗</button>
-            </div>
-          </article>
+        <div class="c25-theme-head" id="js-c25-theme-head"></div>
 
-          <!-- #exp-04: Jerk-Limited C2 Spring Lab (4 cols) -->
-          <article class="exp-card exp-span-4" id="exp-04" data-tag="Physics">
-            <div class="exp-hud-top">
-              <span class="exp-tag">EXP-04 // PHYSICS</span>
-              <span class="exp-live-badge" data-fps-for="exp-04">60 FPS · INTERACTIVE</span>
-            </div>
-            <div class="exp-stage">
-              <canvas id="canvas-exp-04"></canvas>
-              <div class="exp-stage-hint">CLICK ANYWHERE TO MOVE TARGET</div>
-            </div>
-            <div class="exp-bottom">
-              <div class="exp-meta">
-                <h3>Jerk-Limited C2 Spring Lab</h3>
-                <p>点击设定目标锚点，实时对比线性、标准弹簧与 C2 加加速度限制曲线。</p>
-              </div>
-              <button type="button" class="tune-btn" data-tune="exp-04">TUNE PARAMETERS ↗</button>
-            </div>
-          </article>
-
-          <!-- #exp-05: Optical Halftone Dispersion (4 cols) -->
-          <article class="exp-card exp-span-4" id="exp-05" data-tag="Typography">
-            <div class="exp-hud-top">
-              <span class="exp-tag">EXP-05 // TYPOGRAPHY</span>
-              <span class="exp-live-badge" data-fps-for="exp-05">60 FPS · INTERACTIVE</span>
-            </div>
-            <div class="exp-stage">
-              <canvas id="canvas-exp-05"></canvas>
-              <div class="exp-stage-hint">MOVE REFRACTIVE LENS OVER FO9C</div>
-            </div>
-            <div class="exp-bottom">
-              <div class="exp-meta">
-                <h3>Optical Halftone Dispersion</h3>
-                <p>折射透镜扫过 FO9C 粗体字形，解构为高反差半调微点与翠绿衍射边。</p>
-              </div>
-              <button type="button" class="tune-btn" data-tune="exp-05">TUNE PARAMETERS ↗</button>
-            </div>
-          </article>
-
-          <!-- #exp-06: OASIS Topographic Isolines (12 cols) -->
-          <article class="exp-card exp-span-12" id="exp-06" data-tag="3D Space">
-            <div class="exp-hud-top">
-              <span class="exp-tag">EXP-06 // 3D SPACE</span>
-              <span class="exp-live-badge" data-fps-for="exp-06">60 FPS · INTERACTIVE</span>
-            </div>
-            <div class="exp-stage">
-              <canvas id="canvas-exp-06"></canvas>
-              <div class="exp-stage-hint" id="exp-06-elev-hint">ELEV: 1,420M · GRADIENT: 0.00</div>
-            </div>
-            <div class="exp-bottom">
-              <div class="exp-meta">
-                <h3>OASIS Topographic Isolines</h3>
-                <p>极北冻土带 FBM 高程等高线地形场，指针悬停实时探测海拔与坡度梯度。</p>
-              </div>
-              <button type="button" class="tune-btn" data-tune="exp-06">TUNE PARAMETERS ↗</button>
-            </div>
-          </article>
-        </div>
+        <div class="c25-grid" id="js-c25-grid"></div>
       </div>
     </section>
   </main>
 
-  <!-- INTERACTIVE FULLSCREEN SANDBOX MODAL (#lab-modal) -->
-  <div class="lab-modal-backdrop" id="lab-modal" aria-hidden="true">
-    <div class="lab-modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-exp-title">
-      <div class="modal-top">
-        <div class="modal-title-group">
-          <small id="modal-exp-eyebrow">EXP-01 // SANDBOX TUNER</small>
-          <h2 id="modal-exp-title">Karman Vortex Glyph Field</h2>
+  <!-- FULLSCREEN INTERACTIVE EXHIBIT INSPECT MODAL -->
+  <div class="c25-modal-backdrop" id="js-c25-modal" aria-hidden="true">
+    <div class="c25-modal-panel" role="dialog" aria-modal="true" aria-labelledby="js-c25-modal-title">
+      <div class="c25-modal-top">
+        <div>
+          <div class="c25-modal-meta" id="js-c25-modal-meta">01-1</div>
+          <h2 class="c25-modal-title" id="js-c25-modal-title">Exhibit Preview</h2>
         </div>
-        <div class="modal-actions">
-          <button type="button" class="modal-btn" id="modal-reset-btn">RESET</button>
-          <button type="button" class="modal-btn" id="modal-close-btn">CLOSE ✕</button>
+        <div class="c25-modal-actions">
+          <button type="button" class="c25-util-btn" id="js-c25-modal-prev">← 上一件</button>
+          <button type="button" class="c25-util-btn" id="js-c25-modal-next">下一件 →</button>
+          <button type="button" class="c25-util-btn" id="js-c25-modal-reset">重置画布</button>
+          <button type="button" class="c25-util-btn" id="js-c25-modal-close">关闭 ✕</button>
         </div>
       </div>
-
-      <div class="modal-stage-wrap">
-        <canvas id="modal-canvas"></canvas>
-      </div>
-
-      <div class="modal-controls">
-        <div class="slider-group">
-          <div class="slider-label-row">
-            <span id="slider-label-0">Intensity / Speed</span>
-            <span class="slider-val" id="slider-val-0">0.55</span>
-          </div>
-          <input type="range" id="slider-input-0" min="0" max="1" step="0.01" value="0.55" />
-        </div>
-        <div class="slider-group">
-          <div class="slider-label-row">
-            <span id="slider-label-1">Scale / Density</span>
-            <span class="slider-val" id="slider-val-1">0.50</span>
-          </div>
-          <input type="range" id="slider-input-1" min="0" max="1" step="0.01" value="0.50" />
-        </div>
-        <div class="slider-group">
-          <div class="slider-label-row">
-            <span id="slider-label-2">Damping / Twist</span>
-            <span class="slider-val" id="slider-val-2">0.50</span>
-          </div>
-          <input type="range" id="slider-input-2" min="0" max="1" step="0.01" value="0.50" />
-        </div>
+      <div class="c25-modal-stage" id="js-c25-modal-stage"></div>
+      <div class="c25-modal-foot">
+        <span id="js-c25-modal-hint">操作提示</span>
+        <span>快捷键：← / → 切换全库 25 件 · ESC 退出</span>
       </div>
     </div>
   </div>
 
-  <footer data-fo9c-footer data-cta="Have an experimental interface, shader, or spatial prototype in mind?"></footer>
+  <footer data-fo9c-footer data-cta="Have an experimental interface, tactile object, or spatial prototype in mind?"></footer>
 
   <script src="./fo9c-core.js?v=35"></script>
-  <script>
-    (function () {
-      'use strict';
+  <script type="module" src="/src/lab-curated-hub.ts"></script>
+  <script type="module">
+    import { mountH3ModelViewer } from '/src/h3-model-3d.ts';
 
-      // =========================================================
-      // SHARED MATH & FBM HELPERS
-      // =========================================================
-      function hash2(x, y) {
-        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
-        return s - Math.floor(s);
-      }
+    const host = document.getElementById('lab-h3-canvas-host');
+    const tip = document.getElementById('js-h3-key-tip');
+    const dock = document.getElementById('js-h3-lab-dock');
+    const hudToggle = document.getElementById('js-h3-lab-hud-toggle');
+    const presetBtns = Array.from(document.querySelectorAll('#lab-h3-hero [data-h3-preset]'));
+    const explodeInput = document.getElementById('js-h3-lab-explode');
+    const explodeVal = document.getElementById('js-h3-lab-explode-val');
+    const screenBtn = document.getElementById('js-h3-lab-screen');
+    const tapeBtn = document.getElementById('js-h3-lab-tape');
+    const spinBtn = document.getElementById('js-h3-lab-spin');
+    const resetBtn = document.getElementById('js-h3-lab-reset');
+    const jumpPwBtn = document.getElementById('js-jump-pixel-wave');
 
-      function valueNoise(x, y) {
-        const ix = Math.floor(x), iy = Math.floor(y);
-        const fx = x - ix, fy = y - iy;
-        const ux = fx * fx * (3 - 2 * fx);
-        const uy = fy * fy * (3 - 2 * fy);
-        const a = hash2(ix, iy);
-        const b = hash2(ix + 1, iy);
-        const c = hash2(ix, iy + 1);
-        const d = hash2(ix + 1, iy + 1);
-        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
-      }
+    if (host) {
+      let curScreenMode = 'glass';
+      let curAutoRotate = false;
 
-      function fbm(x, y) {
-        let v = 0, amp = 0.5, freq = 1;
-        for (let i = 0; i < 4; i++) {
-          v += amp * valueNoise(x * freq, y * freq);
-          freq *= 2.02;
-          amp *= 0.5;
-        }
-        return v;
-      }
-
-      // =========================================================
-      // EXPERIMENT REGISTRY & PARAMETER STATE
-      // =========================================================
-      const EXPERIMENTS = {
-        'exp-01': {
-          id: 'exp-01',
-          code: 'EXP-01 // SHADERS',
-          title: 'Karman Vortex Glyph Field',
-          defaults: [0.55, 0.50, 0.58],
-          params: [0.55, 0.50, 0.58],
-          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
-          state: {
-            mx: 0.45, my: 0.5, pmx: 0.45, pmy: 0.5, inside: false,
-            vortices: []
+      const viewer = mountH3ModelViewer({
+        host,
+        initialPreset: 'iso',
+        onInteractHint(label) {
+          if (!tip) return;
+          if (label) {
+            tip.textContent = label;
+            tip.classList.add('is-visible');
+          } else {
+            tip.classList.remove('is-visible');
           }
         },
-        'exp-02': {
-          id: 'exp-02',
-          code: 'EXP-02 // SHADERS',
-          title: 'Ferrofluid Magnetic Peaks',
-          defaults: [0.60, 0.52, 0.45],
-          params: [0.60, 0.52, 0.45],
-          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
-          state: { mx: 0.5, my: 0.5, tx: 0.5, ty: 0.5, inside: false }
-        },
-        'exp-03': {
-          id: 'exp-03',
-          code: 'EXP-03 // 3D SPACE',
-          title: 'Brutalist Megascaffold 3D',
-          defaults: [0.40, 0.55, 0.25],
-          params: [0.40, 0.55, 0.25],
-          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
-          state: { yaw: 0.65, pitch: 0.34, dragging: false, lx: 0, ly: 0 }
-        },
-        'exp-04': {
-          id: 'exp-04',
-          code: 'EXP-04 // PHYSICS',
-          title: 'Jerk-Limited C2 Spring Lab',
-          defaults: [0.55, 0.50, 0.62],
-          params: [0.55, 0.50, 0.62],
-          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
-          state: {
-            targetX: 0.74, targetY: 0.36,
-            linX: 0.22, linY: 0.5,
-            sprX: 0.22, sprY: 0.5, sprVx: 0, sprVy: 0,
-            c2X: 0.22, c2Y: 0.5, c2Vx: 0, c2Vy: 0, c2Ax: 0, c2Ay: 0,
-            history: []
-          }
-        },
-        'exp-05': {
-          id: 'exp-05',
-          code: 'EXP-05 // TYPOGRAPHY',
-          title: 'Optical Halftone Dispersion',
-          defaults: [0.62, 0.48, 0.55],
-          params: [0.62, 0.48, 0.55],
-          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
-          state: { mx: 0.5, my: 0.5, tx: 0.5, ty: 0.5, inside: false, maskCanvas: null }
-        },
-        'exp-06': {
-          id: 'exp-06',
-          code: 'EXP-06 // 3D SPACE',
-          title: 'OASIS Topographic Isolines',
-          defaults: [0.42, 0.54, 0.50],
-          params: [0.42, 0.54, 0.50],
-          labels: ['Intensity / Speed', 'Scale / Density', 'Damping / Twist'],
-          state: { mx: 0.52, my: 0.48, inside: false }
-        }
-      };
-
-      // =========================================================
-      // INDIVIDUAL RENDERERS (Used by both Bento Card & Modal)
-      // =========================================================
-      const GLYPHS = ['f', 'o', '9', 'c', '+', ':', '█'];
-
-      function renderExp01(ctx, w, h, t, dt, exp) {
-        const [pSpeed, pScale, pTwist] = exp.params;
-        const st = exp.state;
-        if (!st.inside) {
-          st.pmx = st.mx;
-          st.pmy = st.my;
-          st.mx = 0.5 + Math.cos(t * (0.4 + pSpeed * 0.8)) * 0.28;
-          st.my = 0.5 + Math.sin(t * (0.65 + pSpeed * 0.9)) * 0.22;
-        }
-        const vx = (st.mx - st.pmx) * w;
-        const vy = (st.my - st.pmy) * h;
-        const speedMag = Math.hypot(vx, vy);
-        if (speedMag > 2.2 || (!st.inside && st.vortices.length < 6)) {
-          const sign = st.vortices.length % 2 === 0 ? 1 : -1;
-          st.vortices.push({
-            x: st.mx * w,
-            y: st.my * h,
-            vx: vx * 0.28 + 38 * (0.4 + pSpeed),
-            vy: vy * 0.28 + sign * 14,
-            spin: sign * (1.2 + pTwist * 2.4),
-            life: 1.0
+        onStatusChange(status) {
+          curScreenMode = status.screenMode;
+          curAutoRotate = status.autoRotate;
+          presetBtns.forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.h3Preset === status.preset);
           });
-          if (st.vortices.length > 14) st.vortices.shift();
-        }
-        st.pmx = st.mx;
-        st.pmy = st.my;
-
-        for (let i = st.vortices.length - 1; i >= 0; i--) {
-          const v = st.vortices[i];
-          v.x += v.vx * dt;
-          v.y += v.vy * dt;
-          v.life -= dt * (0.42 + (1 - pTwist) * 0.35);
-          if (v.life <= 0) st.vortices.splice(i, 1);
-        }
-
-        ctx.fillStyle = '#111214';
-        ctx.fillRect(0, 0, w, h);
-
-        const step = Math.round(22 - pScale * 10);
-        ctx.font = `500 ${Math.max(9, step - 3)}px "JetBrains Mono", monospace`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        for (let y = step * 0.5; y < h; y += step) {
-          for (let x = step * 0.5; x < w; x += step) {
-            let curl = 0;
-            let dxTotal = 0;
-            let dyTotal = 0;
-            for (let k = 0; k < st.vortices.length; k++) {
-              const v = st.vortices[k];
-              const dx = x - v.x;
-              const dy = y - v.y;
-              const r2 = dx * dx + dy * dy + 680;
-              const strength = (v.life * v.spin * 1800) / r2;
-              curl += Math.abs(strength);
-              dxTotal += -dy * strength * 0.08;
-              dyTotal += dx * strength * 0.08;
-            }
-            const baseWave = 0.22 + 0.16 * Math.sin(x * 0.024 - t * (1.4 + pSpeed * 2) + Math.cos(y * 0.03));
-            const energy = Math.min(1, baseWave + curl * 0.58);
-            const idx = Math.min(GLYPHS.length - 1, Math.floor(energy * GLYPHS.length));
-            const ch = GLYPHS[idx];
-
-            if (curl > 0.36) {
-              ctx.fillStyle = `rgba(34, 197, 94, ${Math.min(1, 0.35 + curl * 0.65).toFixed(2)})`;
-            } else {
-              ctx.fillStyle = `rgba(243, 241, 236, ${(0.12 + energy * 0.45).toFixed(2)})`;
-            }
-            ctx.fillText(ch, x + Math.max(-5, Math.min(5, dxTotal)), y + Math.max(-5, Math.min(5, dyTotal)));
+          const pct = Math.round(status.exploded * 100);
+          if (explodeInput) explodeInput.value = String(pct);
+          if (explodeVal) explodeVal.textContent = `${pct}%`;
+          if (screenBtn) {
+            screenBtn.classList.toggle('is-active', status.screenMode === 'terminal');
+            screenBtn.textContent = status.screenMode === 'terminal' ? '暗黑玻璃' : '点亮屏幕';
           }
-        }
-      }
-
-      function renderExp02(ctx, w, h, t, dt, exp) {
-        const [pStrength, pFreq, pTwist] = exp.params;
-        const st = exp.state;
-        if (!st.inside) {
-          st.tx = 0.5 + Math.cos(t * 0.7) * 0.22;
-          st.ty = 0.5 + Math.sin(t * 0.9) * 0.18;
-        }
-        st.mx += (st.tx - st.mx) * 0.12;
-        st.my += (st.ty - st.my) * 0.12;
-
-        ctx.fillStyle = '#111214';
-        ctx.fillRect(0, 0, w, h);
-
-        const poleX = st.mx * w;
-        const poleY = st.my * h;
-        const step = 7;
-        const freq = 0.045 + pFreq * 0.085;
-        const amp = 0.45 + pStrength * 1.1;
-
-        for (let y = step * 0.5; y < h; y += step) {
-          for (let x = step * 0.5; x < w; x += step) {
-            const dx = x - poleX;
-            const dy = y - poleY;
-            const d = Math.hypot(dx, dy);
-            const ang = Math.atan2(dy, dx);
-            const falloff = Math.exp(-d * 0.0055);
-            const ridges = Math.sin(d * freq - t * (2.5 + pStrength * 3) + Math.sin(ang * (4 + Math.round(pTwist * 6)) + t) * (1.2 + pTwist * 2));
-            const height = (0.5 + 0.5 * ridges) * falloff * amp + 0.12 * Math.sin(x * 0.02 + y * 0.02 + t);
-
-            if (height > 0.18) {
-              const r = Math.min(3.3, Math.max(0.6, height * 2.6));
-              const spec = Math.pow(Math.min(1, height), 3.0);
-              if (spec > 0.55) {
-                ctx.fillStyle = `rgba(34, 197, 94, ${Math.min(1, spec).toFixed(2)})`;
-              } else {
-                const lum = Math.round(115 + Math.min(1, height) * 130);
-                ctx.fillStyle = `rgba(${lum}, ${lum - 2}, ${lum - 5}, ${(0.25 + height * 0.65).toFixed(2)})`;
-              }
-              ctx.beginPath();
-              ctx.arc(x, y, r, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          }
-        }
-
-        // Magnetic pole ring
-        ctx.strokeStyle = 'rgba(34, 197, 94, 0.55)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(poleX, poleY, 16 + Math.sin(t * 4) * 2, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      function renderExp03(ctx, w, h, t, dt, exp) {
-        const [pSpin, pScale, pTwist] = exp.params;
-        const st = exp.state;
-        if (!st.dragging) {
-          st.yaw += dt * (0.15 + pSpin * 0.9);
-        }
-
-        ctx.fillStyle = '#111214';
-        ctx.fillRect(0, 0, w, h);
-
-        // Background architectural elevation lines
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-        ctx.lineWidth = 1;
-        for (let gy = 32; gy < h; gy += 32) {
-          ctx.beginPath();
-          ctx.moveTo(0, gy);
-          ctx.lineTo(w, gy);
-          ctx.stroke();
-        }
-
-        const fov = 260 + pScale * 260;
-        const camZ = 4.2;
-        const floors = 7 + Math.round(pScale * 6);
-        const cy = Math.cos(st.yaw), sy = Math.sin(st.yaw);
-        const cp = Math.cos(st.pitch), sp = Math.sin(st.pitch);
-
-        function project(x, y, z) {
-          const x1 = x * cy - z * sy;
-          const z1 = x * sy + z * cy;
-          const y2 = y * cp - z1 * sp;
-          const z2 = y * sp + z1 * cp + camZ;
-          const s = fov / Math.max(0.6, z2);
-          return { x: w * 0.5 + x1 * s, y: h * 0.52 + y2 * s, z: z2 };
-        }
-
-        const rings = [];
-        for (let i = 0; i <= floors; i++) {
-          const f = i / floors;
-          const y = (f - 0.5) * 2.4;
-          const radius = (i % 3 === 0 ? 0.92 : 0.72) * (1.05 - f * 0.25);
-          const twist = f * pTwist * 2.1;
-          const pts = [];
-          for (let c = 0; c < 4; c++) {
-            const a = twist + (c * Math.PI) / 2 + Math.PI / 4;
-            pts.push(project(Math.cos(a) * radius, y, Math.sin(a) * radius));
-          }
-          rings.push(pts);
-        }
-
-        // Draw vertical struts
-        ctx.lineWidth = 1;
-        for (let c = 0; c < 4; c++) {
-          ctx.beginPath();
-          for (let i = 0; i < rings.length; i++) {
-            const p = rings[i][c];
-            if (i === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          }
-          ctx.strokeStyle = c % 2 === 0 ? 'rgba(34, 197, 94, 0.58)' : 'rgba(243, 241, 236, 0.34)';
-          ctx.stroke();
-        }
-
-        // Draw horizontal slab rings + diagonal bracing
-        for (let i = 0; i < rings.length; i++) {
-          const r = rings[i];
-          ctx.beginPath();
-          for (let c = 0; c < 4; c++) {
-            const p = r[c];
-            if (c === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          }
-          ctx.closePath();
-          ctx.strokeStyle = i % 3 === 0 ? 'rgba(243, 241, 236, 0.72)' : 'rgba(243, 241, 236, 0.24)';
-          ctx.stroke();
-
-          if (i < rings.length - 1) {
-            ctx.beginPath();
-            ctx.moveTo(r[0].x, r[0].y);
-            ctx.lineTo(rings[i + 1][1].x, rings[i + 1][1].y);
-            ctx.moveTo(r[2].x, r[2].y);
-            ctx.lineTo(rings[i + 1][3].x, rings[i + 1][3].y);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-            ctx.stroke();
-          }
-        }
-
-        // Elevation crosshair
-        ctx.strokeStyle = 'rgba(34, 197, 94, 0.45)';
-        ctx.setLineDash([3, 4]);
-        ctx.beginPath();
-        ctx.moveTo(w * 0.5 - 16, h * 0.52);
-        ctx.lineTo(w * 0.5 + 16, h * 0.52);
-        ctx.moveTo(w * 0.5, h * 0.52 - 16);
-        ctx.lineTo(w * 0.5, h * 0.52 + 16);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      function renderExp04(ctx, w, h, t, dt, exp) {
-        const [pStiff, pWin, pDamp] = exp.params;
-        const st = exp.state;
-        const omega = 5 + pStiff * 14;
-        const zeta = 0.28 + pDamp * 0.85;
-
-        // 1. Linear follower
-        const linSpeed = 1.6 + pStiff * 3.5;
-        st.linX += (st.targetX - st.linX) * Math.min(1, dt * linSpeed);
-        st.linY += (st.targetY - st.linY) * Math.min(1, dt * linSpeed);
-
-        // 2. Standard 2nd-order Spring
-        const ax = (st.targetX - st.sprX) * omega * omega - 2 * zeta * omega * st.sprVx;
-        const ay = (st.targetY - st.sprY) * omega * omega - 2 * zeta * omega * st.sprVy;
-        st.sprVx += ax * dt;
-        st.sprVy += ay * dt;
-        st.sprX += st.sprVx * dt;
-        st.sprY += st.sprVy * dt;
-
-        // 3. Jerk-Limited C2 Spring (3rd-order smoothed acceleration)
-        const desiredAx = (st.targetX - st.c2X) * omega * omega - 2 * Math.max(0.7, zeta) * omega * st.c2Vx;
-        const desiredAy = (st.targetY - st.c2Y) * omega * omega - 2 * Math.max(0.7, zeta) * omega * st.c2Vy;
-        const jerkRate = 18 + pDamp * 28;
-        st.c2Ax += (desiredAx - st.c2Ax) * Math.min(1, dt * jerkRate);
-        st.c2Ay += (desiredAy - st.c2Ay) * Math.min(1, dt * jerkRate);
-        st.c2Vx += st.c2Ax * dt;
-        st.c2Vy += st.c2Ay * dt;
-        st.c2X += st.c2Vx * dt;
-        st.c2Y += st.c2Vy * dt;
-
-        const maxHist = Math.round(70 + pWin * 120);
-        st.history.push({ lin: st.linX, spr: st.sprX, c2: st.c2X, tgt: st.targetX });
-        while (st.history.length > maxHist) st.history.shift();
-
-        ctx.fillStyle = '#111214';
-        ctx.fillRect(0, 0, w, h);
-
-        // Top arena area (60% height)
-        const arenaH = h * 0.58;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-        ctx.beginPath();
-        ctx.moveTo(0, arenaH);
-        ctx.lineTo(w, arenaH);
-        ctx.stroke();
-
-        const tx = st.targetX * w;
-        const ty = st.targetY * arenaH;
-
-        // Target anchor crosshair
-        ctx.strokeStyle = 'rgba(34, 197, 94, 0.75)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(tx, ty, 12, 0, Math.PI * 2);
-        ctx.moveTo(tx - 18, ty); ctx.lineTo(tx + 18, ty);
-        ctx.moveTo(tx, ty - 18); ctx.lineTo(tx, ty + 18);
-        ctx.stroke();
-
-        // Draw 3 pucks
-        const pucks = [
-          { x: st.linX * w, y: st.linY * arenaH - 18, color: 'rgba(243, 241, 236, 0.42)', label: 'LINEAR' },
-          { x: st.sprX * w, y: st.sprY * arenaH, color: '#F3F1EC', label: 'SPRING' },
-          { x: st.c2X * w, y: st.c2Y * arenaH + 18, color: '#22C55E', label: 'C2 JERK' }
-        ];
-        pucks.forEach(p => {
-          ctx.strokeStyle = p.color;
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(tx, ty);
-          ctx.globalAlpha = 0.25;
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-
-          ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.font = '500 9px "JetBrains Mono", monospace';
-          ctx.fillText(p.label, p.x + 10, p.y + 3);
-        });
-
-        // Bottom live waveform comparator
-        const waveTop = arenaH + 14;
-        const waveH = h - waveTop - 28;
-        if (st.history.length > 2 && waveH > 20) {
-          const drawWave = (key, color, dashed) => {
-            ctx.save();
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1.5;
-            if (dashed) ctx.setLineDash([4, 4]);
-            ctx.beginPath();
-            for (let i = 0; i < st.history.length; i++) {
-              const px = (i / Math.max(1, maxHist - 1)) * (w - 32) + 16;
-              const py = waveTop + (1 - st.history[i][key]) * waveH;
-              if (i === 0) ctx.moveTo(px, py);
-              else ctx.lineTo(px, py);
-            }
-            ctx.stroke();
-            ctx.restore();
-          };
-          drawWave('tgt', 'rgba(255,255,255,0.16)', true);
-          drawWave('lin', 'rgba(243, 241, 236, 0.4)', false);
-          drawWave('spr', '#F3F1EC', false);
-          drawWave('c2', '#22C55E', false);
-        }
-      }
-
-      function ensureTextMask(st, w, h) {
-        const mw = 220, mh = 120;
-        if (!st.maskCanvas) {
-          st.maskCanvas = document.createElement('canvas');
-          st.maskCanvas.width = mw;
-          st.maskCanvas.height = mh;
-        }
-        const mctx = st.maskCanvas.getContext('2d');
-        mctx.clearRect(0, 0, mw, mh);
-        mctx.fillStyle = '#FFFFFF';
-        mctx.font = '700 66px "Space Grotesk", sans-serif';
-        mctx.textAlign = 'center';
-        mctx.textBaseline = 'middle';
-        mctx.fillText('FO9C', mw * 0.5, mh * 0.52);
-        return mctx.getImageData(0, 0, mw, mh);
-      }
-
-      function renderExp05(ctx, w, h, t, dt, exp) {
-        const [pPower, pPitch, pSplit] = exp.params;
-        const st = exp.state;
-        if (!st.inside) {
-          st.tx = 0.5 + Math.cos(t * 0.65) * 0.24;
-          st.ty = 0.5 + Math.sin(t * 0.85) * 0.16;
-        }
-        st.mx += (st.tx - st.mx) * 0.14;
-        st.my += (st.ty - st.my) * 0.14;
-
-        ctx.fillStyle = '#111214';
-        ctx.fillRect(0, 0, w, h);
-
-        const img = ensureTextMask(st, w, h);
-        const mw = img.width, mh = img.height, data = img.data;
-        const lx = st.mx * w, ly = st.my * h;
-        const lensR = Math.min(w, h) * (0.24 + pPower * 0.18);
-        const step = Math.max(5, Math.round(10 - pPitch * 4));
-
-        for (let y = step * 0.5; y < h; y += step) {
-          for (let x = step * 0.5; x < w; x += step) {
-            const dx = x - lx, dy = y - ly;
-            const d = Math.hypot(dx, dy);
-            const inLens = d < lensR;
-            const disp = inLens ? (1 - d / lensR) * (12 + pSplit * 22) : 0;
-            const ang = Math.atan2(dy, dx);
-
-            const sampleAt = (ox, oy) => {
-              const sx = Math.floor(((x + ox) / w) * mw);
-              const sy = Math.floor(((y + oy) / h) * mh);
-              if (sx < 0 || sx >= mw || sy < 0 || sy >= mh) return 0;
-              return data[(sy * mw + sx) * 4 + 3] / 255;
-            };
-
-            const aBase = sampleAt(0, 0);
-            if (inLens) {
-              const shiftX = Math.cos(ang) * disp;
-              const shiftY = Math.sin(ang) * disp;
-              const aPaper = sampleAt(shiftX * 0.55, shiftY * 0.55);
-              const aGreen = sampleAt(-shiftX * 0.85, -shiftY * 0.85);
-              if (aPaper > 0.2) {
-                ctx.fillStyle = 'rgba(243, 241, 236, 0.9)';
-                ctx.beginPath();
-                ctx.arc(x, y, step * 0.36 * aPaper, 0, Math.PI * 2);
-                ctx.fill();
-              }
-              if (aGreen > 0.2) {
-                ctx.fillStyle = 'rgba(34, 197, 94, 0.85)';
-                ctx.beginPath();
-                ctx.arc(x + 1.8, y - 1.2, step * 0.3 * aGreen, 0, Math.PI * 2);
-                ctx.fill();
-              }
-            } else if (aBase > 0.2) {
-              ctx.fillStyle = 'rgba(243, 241, 236, 0.86)';
-              ctx.beginPath();
-              ctx.arc(x, y, step * 0.34 * aBase, 0, Math.PI * 2);
-              ctx.fill();
-            } else if ((Math.round(x / step) + Math.round(y / step)) % 4 === 0) {
-              ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
-              ctx.fillRect(x - 0.5, y - 0.5, 1, 1);
-            }
-          }
-        }
-
-        // Optical lens ring
-        ctx.strokeStyle = 'rgba(34, 197, 94, 0.72)';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(lx, ly, lensR, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      function renderExp06(ctx, w, h, t, dt, exp, isModal) {
-        const [pDrift, pScale, pRelief] = exp.params;
-        const st = exp.state;
-        const drift = t * (0.06 + pDrift * 0.25);
-        const scale = 2.2 + pScale * 3.8;
-        const levels = 7 + Math.round(pRelief * 9);
-
-        ctx.fillStyle = '#111214';
-        ctx.fillRect(0, 0, w, h);
-
-        const cell = 10;
-        const cols = Math.ceil(w / cell) + 1;
-        const rows = Math.ceil(h / cell) + 1;
-        const grid = new Float32Array(cols * rows);
-
-        for (let j = 0; j < rows; j++) {
-          for (let i = 0; i < cols; i++) {
-            const nx = (i / cols) * scale + drift;
-            const ny = (j / rows) * (scale * (h / Math.max(1, w))) + drift * 0.45;
-            grid[j * cols + i] = fbm(nx, ny);
-          }
-        }
-
-        // Draw marching-contour line segments (clean crisp isolines)
-        for (let lv = 1; lv < levels; lv++) {
-          const threshold = lv / levels;
-          const isMajor = lv % 3 === 0;
-          ctx.strokeStyle = isMajor ? 'rgba(34, 197, 94, 0.62)' : 'rgba(243, 241, 236, 0.2)';
-          ctx.lineWidth = isMajor ? 1.35 : 0.85;
-          ctx.beginPath();
-
-          for (let j = 0; j < rows - 1; j++) {
-            for (let i = 0; i < cols - 1; i++) {
-              const v0 = grid[j * cols + i];
-              const v1 = grid[j * cols + i + 1];
-              const v2 = grid[(j + 1) * cols + i + 1];
-              const v3 = grid[(j + 1) * cols + i];
-
-              const pts = [];
-              if ((v0 < threshold) !== (v1 < threshold)) {
-                const f = (threshold - v0) / (v1 - v0 || 1e-5);
-                pts.push([(i + f) * cell, j * cell]);
-              }
-              if ((v1 < threshold) !== (v2 < threshold)) {
-                const f = (threshold - v1) / (v2 - v1 || 1e-5);
-                pts.push([(i + 1) * cell, (j + f) * cell]);
-              }
-              if ((v2 < threshold) !== (v3 < threshold)) {
-                const f = (threshold - v2) / (v3 - v2 || 1e-5);
-                pts.push([(i + 1 - f) * cell, (j + 1) * cell]);
-              }
-              if ((v3 < threshold) !== (v0 < threshold)) {
-                const f = (threshold - v3) / (v0 - v3 || 1e-5);
-                pts.push([i * cell, (j + 1 - f) * cell]);
-              }
-              if (pts.length >= 2) {
-                ctx.moveTo(pts[0][0], pts[0][1]);
-                ctx.lineTo(pts[1][0], pts[1][1]);
-              }
-            }
-          }
-          ctx.stroke();
-        }
-
-        // Cursor altitude & gradient probe
-        const px = st.mx * w;
-        const py = st.my * h;
-        const nx = st.mx * scale + drift;
-        const ny = st.my * (scale * (h / Math.max(1, w))) + drift * 0.45;
-        const elevVal = fbm(nx, ny);
-        const gradX = (fbm(nx + 0.05, ny) - elevVal) / 0.05;
-        const gradY = (fbm(nx, ny + 0.05) - elevVal) / 0.05;
-        const gradMag = Math.hypot(gradX, gradY);
-        const meters = Math.round(400 + elevVal * 2200);
-
-        ctx.save();
-        ctx.strokeStyle = 'rgba(34, 197, 94, 0.78)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(px, 0); ctx.lineTo(px, h);
-        ctx.moveTo(0, py); ctx.lineTo(w, py);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = '#22C55E';
-        ctx.beginPath();
-        ctx.arc(px, py, 4, 0, Math.PI * 2);
-        ctx.fill();
-
-        const label = `ELEV: ${meters.toLocaleString()}M · GRAD: ${gradMag.toFixed(2)}`;
-        ctx.fillStyle = 'rgba(11, 12, 14, 0.84)';
-        ctx.fillRect(Math.min(w - 196, px + 10), Math.max(12, py - 26), 184, 20);
-        ctx.fillStyle = '#22C55E';
-        ctx.font = '500 10px "JetBrains Mono", monospace';
-        ctx.fillText(label, Math.min(w - 190, px + 16), Math.max(25, py - 13));
-        ctx.restore();
-
-        if (!isModal) {
-          const hint = document.getElementById('exp-06-elev-hint');
-          if (hint) hint.textContent = label;
-        }
-      }
-
-      const RENDERERS = {
-        'exp-01': renderExp01,
-        'exp-02': renderExp02,
-        'exp-03': renderExp03,
-        'exp-04': renderExp04,
-        'exp-05': renderExp05,
-        'exp-06': renderExp06
-      };
-
-      // =========================================================
-      // ATTACH CANVAS INTERACTION HANDLERS (Shared Card & Modal)
-      // =========================================================
-      function bindCanvasEvents(canvas, getExpId) {
-        canvas.addEventListener('mousemove', e => {
-          const id = getExpId();
-          const exp = EXPERIMENTS[id];
-          if (!exp) return;
-          const r = canvas.getBoundingClientRect();
-          const nx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-          const ny = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
-          const st = exp.state;
-          if (id === 'exp-01' || id === 'exp-06') {
-            st.mx = nx; st.my = ny; st.inside = true;
-          } else if (id === 'exp-02' || id === 'exp-05') {
-            st.tx = nx; st.ty = ny; st.inside = true;
-          } else if (id === 'exp-03' && st.dragging) {
-            st.yaw += (e.clientX - st.lx) * 0.01;
-            st.pitch = Math.max(-1.1, Math.min(1.1, st.pitch + (e.clientY - st.ly) * 0.01));
-            st.lx = e.clientX;
-            st.ly = e.clientY;
-          }
-        });
-
-        canvas.addEventListener('mousedown', e => {
-          const id = getExpId();
-          const exp = EXPERIMENTS[id];
-          if (!exp) return;
-          const r = canvas.getBoundingClientRect();
-          const nx = Math.max(0.06, Math.min(0.94, (e.clientX - r.left) / Math.max(1, r.width)));
-          const ny = Math.max(0.12, Math.min(0.88, (e.clientY - r.top) / Math.max(1, r.height)));
-          if (id === 'exp-03') {
-            exp.state.dragging = true;
-            exp.state.lx = e.clientX;
-            exp.state.ly = e.clientY;
-          } else if (id === 'exp-04') {
-            exp.state.targetX = nx;
-            exp.state.targetY = Math.max(0.15, Math.min(0.85, (e.clientY - r.top) / Math.max(1, r.height * 0.58)));
-          }
-        });
-
-        canvas.addEventListener('mouseleave', () => {
-          const id = getExpId();
-          const exp = EXPERIMENTS[id];
-          if (!exp) return;
-          exp.state.inside = false;
-        });
-      }
-
-      window.addEventListener('mouseup', () => {
-        EXPERIMENTS['exp-03'].state.dragging = false;
+          if (tapeBtn) tapeBtn.classList.toggle('is-active', status.tapePlaying);
+          if (spinBtn) spinBtn.classList.toggle('is-active', status.autoRotate);
+        },
       });
 
-      Object.keys(EXPERIMENTS).forEach(id => {
-        const c = document.getElementById(`canvas-${id}`);
-        if (c) bindCanvasEvents(c, () => id);
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => viewer.setPreset(btn.dataset.h3Preset));
       });
-
-      // =========================================================
-      // LIVE TAG FILTERING
-      // =========================================================
-      const tagPills = Array.from(document.querySelectorAll('.tag-pill'));
-      const bentoGrid = document.getElementById('bento-grid');
-      const expCards = Array.from(document.querySelectorAll('.exp-card'));
-      const labStatus = document.getElementById('lab-filter-status');
-
-      tagPills.forEach(pill => {
-        pill.addEventListener('click', () => {
-          const tag = pill.dataset.tag || 'all';
-          tagPills.forEach(p => p.classList.toggle('is-active', p === pill));
-          let visibleCount = 0;
-          expCards.forEach(card => {
-            const match = tag === 'all' || card.dataset.tag === tag;
-            card.classList.toggle('is-hidden', !match);
-            if (match) visibleCount++;
-          });
-          bentoGrid.classList.toggle('is-single-result', visibleCount === 1);
-          if (labStatus) {
-            labStatus.textContent = `${String(visibleCount).padStart(2, '0')} ACTIVE EXPERIMENTS // ${tag === 'all' ? 'REAL-TIME CANVAS2D' : tag.toUpperCase()}`;
-          }
-        });
+      explodeInput?.addEventListener('input', () => {
+        viewer.setExploded(Number(explodeInput.value) / 100);
       });
-
-      // =========================================================
-      // FULLSCREEN SANDBOX MODAL (#lab-modal)
-      // =========================================================
-      const modalBackdrop = document.getElementById('lab-modal');
-      const modalCanvas = document.getElementById('modal-canvas');
-      const modalEyebrow = document.getElementById('modal-exp-eyebrow');
-      const modalTitle = document.getElementById('modal-exp-title');
-      const modalCloseBtn = document.getElementById('modal-close-btn');
-      const modalResetBtn = document.getElementById('modal-reset-btn');
-      const sliderInputs = [0, 1, 2].map(i => document.getElementById(`slider-input-${i}`));
-      const sliderLabels = [0, 1, 2].map(i => document.getElementById(`slider-label-${i}`));
-      const sliderVals = [0, 1, 2].map(i => document.getElementById(`slider-val-${i}`));
-
-      let activeModalId = null;
-
-      if (modalCanvas) {
-        bindCanvasEvents(modalCanvas, () => activeModalId);
-      }
-
-      function syncModalSliders(exp) {
-        for (let i = 0; i < 3; i++) {
-          sliderLabels[i].textContent = exp.labels[i];
-          sliderInputs[i].value = exp.params[i].toFixed(2);
-          sliderVals[i].textContent = exp.params[i].toFixed(2);
-        }
-      }
-
-      function openLabModal(expId) {
-        const exp = EXPERIMENTS[expId];
-        if (!exp) return;
-        activeModalId = expId;
-        modalEyebrow.textContent = `${exp.code} // INTERACTIVE PARAMETER SANDBOX`;
-        modalTitle.textContent = exp.title;
-        syncModalSliders(exp);
-        modalBackdrop.classList.add('is-open');
-        modalBackdrop.setAttribute('aria-hidden', 'false');
-      }
-
-      function closeLabModal() {
-        activeModalId = null;
-        modalBackdrop.classList.remove('is-open');
-        modalBackdrop.setAttribute('aria-hidden', 'true');
-      }
-
-      document.querySelectorAll('[data-tune]').forEach(btn => {
-        btn.addEventListener('click', () => openLabModal(btn.getAttribute('data-tune')));
+      screenBtn?.addEventListener('click', () => {
+        viewer.setScreenMode(curScreenMode === 'glass' ? 'terminal' : 'glass');
       });
-
-      sliderInputs.forEach((input, idx) => {
-        input.addEventListener('input', () => {
-          if (!activeModalId) return;
-          const val = parseFloat(input.value);
-          EXPERIMENTS[activeModalId].params[idx] = val;
-          sliderVals[idx].textContent = val.toFixed(2);
-        });
+      tapeBtn?.addEventListener('click', () => viewer.toggleTape());
+      spinBtn?.addEventListener('click', () => viewer.setAutoRotate(!curAutoRotate));
+      resetBtn?.addEventListener('click', () => viewer.resetView());
+      hudToggle?.addEventListener('click', () => {
+        if (!dock) return;
+        const collapsed = dock.classList.toggle('is-collapsed');
+        hudToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+        hudToggle.textContent = collapsed ? '▴ 展开控制栏' : '▾ 收起控制栏';
       });
-
-      modalResetBtn.addEventListener('click', () => {
-        if (!activeModalId) return;
-        const exp = EXPERIMENTS[activeModalId];
-        exp.params = exp.defaults.slice();
-        syncModalSliders(exp);
+      jumpPwBtn?.addEventListener('click', () => {
+        document.getElementById('pixel-wave-lab')?.scrollIntoView({ behavior: 'smooth' });
       });
-
-      modalCloseBtn.addEventListener('click', closeLabModal);
-      modalBackdrop.addEventListener('click', e => {
-        if (e.target === modalBackdrop) closeLabModal();
+      document.getElementById('js-jump-archive')?.addEventListener('click', () => {
+        document.getElementById('lab-visual-archive')?.scrollIntoView({ behavior: 'smooth' });
       });
-      window.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
-          closeLabModal();
-        }
+      document.getElementById('js-jump-curated-25')?.addEventListener('click', () => {
+        document.getElementById('lab-curated-25')?.scrollIntoView({ behavior: 'smooth' });
       });
-
-      // =========================================================
-      // UNIFIED 60FPS ANIMATION LOOP
-      // =========================================================
-      let lastTime = performance.now();
-      let fpsSmooth = 60;
-      let fpsTimer = 0;
-
-      function tick(now) {
-        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
-        lastTime = now;
-        const t = now * 0.001;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-
-        fpsSmooth += ((1 / dt) - fpsSmooth) * 0.08;
-        fpsTimer += dt;
-        const updateFpsText = fpsTimer > 0.45;
-        if (updateFpsText) fpsTimer = 0;
-
-        const sandboxEl = document.getElementById('lab-sandbox');
-        const sandboxInView = !sandboxEl || sandboxEl.getBoundingClientRect().top < window.innerHeight + 260;
-
-        if (sandboxInView) {
-          Object.keys(EXPERIMENTS).forEach(id => {
-            const exp = EXPERIMENTS[id];
-            const card = document.getElementById(id);
-            const canvas = document.getElementById(`canvas-${id}`);
-            if (!card || !canvas || card.classList.contains('is-hidden')) return;
-
-            // Only render Bento canvas when modal isn't covering it or when it's not active modal
-            const w = canvas.clientWidth || 360;
-            const h = canvas.clientHeight || 310;
-            const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
-            if (canvas.width !== pw || canvas.height !== ph) {
-              canvas.width = pw;
-              canvas.height = ph;
-            }
-            const ctx = canvas.getContext('2d');
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            RENDERERS[id](ctx, w, h, t, dt, exp, false);
-
-            if (updateFpsText) {
-              const badge = document.querySelector(`[data-fps-for="${id}"]`);
-              if (badge) badge.textContent = `${Math.min(120, Math.max(30, Math.round(fpsSmooth)))} FPS · INTERACTIVE`;
-            }
-          });
-        }
-
-        if (activeModalId && modalCanvas) {
-          const mw = modalCanvas.clientWidth || 900;
-          const mh = modalCanvas.clientHeight || 520;
-          const mpw = Math.round(mw * dpr), mph = Math.round(mh * dpr);
-          if (modalCanvas.width !== mpw || modalCanvas.height !== mph) {
-            modalCanvas.width = mpw;
-            modalCanvas.height = mph;
-          }
-          const mctx = modalCanvas.getContext('2d');
-          mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          RENDERERS[activeModalId](mctx, mw, mh, t, dt, EXPERIMENTS[activeModalId], true);
-        }
-
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    })();
+    }
   </script>
-  <script type="module" src="/src/lab-terminal-3d.ts"></script>
   <script type="module" src="/src/lab-pixel-wave.ts"></script>
 </body>
 </html>

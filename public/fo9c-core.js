@@ -2553,7 +2553,13 @@ void main() {
 
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      let lastRenderedStr = null;
+      let lastRenderedCaret = null;
+
       function renderCopyLine(str, showCaret) {
+        if (str === lastRenderedStr && showCaret === lastRenderedCaret) return;
+        lastRenderedStr = str;
+        lastRenderedCaret = showCaret;
         liveEl.textContent = '';
         let buf = '';
         const flushBuf = () => {
