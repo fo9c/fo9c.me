@@ -183,6 +183,19 @@
     .hero-colophon-btn.is-live {
       color: var(--green-deep);
     }
+    .hero-colophon-index {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: rgba(17, 18, 20, 0.34);
+      margin-right: 10px;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.2s ease;
+    }
+    .hero-colophon-btn:hover .hero-colophon-index,
+    .hero-colophon-btn.is-live .hero-colophon-index {
+      color: var(--green-deep);
+    }
     .hero-colophon-title {
       position: relative;
       display: inline-flex;
@@ -1747,7 +1760,8 @@
     </div>
 
     <div class="hero-dock-br" id="hero-caption-br">
-      <button type="button" class="hero-colophon-btn" id="hero-colophon-btn" title="Switch artwork">
+      <button type="button" class="hero-colophon-btn" id="hero-colophon-btn" title="Click or press ← / → to switch classical artwork">
+        <span class="hero-colophon-index" id="hero-colophon-index">01/05</span>
         <span class="hero-colophon-title" id="hero-colophon-title">Creation of Adam</span>
       </button>
     </div>
@@ -2087,7 +2101,7 @@
       {
         id: 'creation-of-adam',
         kind: 'hands',
-        title: 'first_contact',
+        title: 'Creation of Adam',
         metricKey: 'gap',
         labHref: './lab.html#exp-01',
         src: './assets/creation-hands.jpg',
@@ -2108,48 +2122,108 @@
         }
       },
       {
-        id: 'oasis-monolith',
-        kind: 'monolith',
-        title: 'oasis_monolith',
-        metricKey: 'elev',
-        labHref: './lab.html#exp-03',
-        src: './assets/oasis.jpg',
+        id: 'orbital-docking',
+        kind: 'kinetic',
+        splitMode: 'vertical',
+        title: 'Orbital Docking',
+        metricKey: 'dock',
+        labHref: './lab.html#exp-01',
+        src: '/src/assets/images/hero_orbital_docking_1796432369309.jpg',
+        maskThreshold: 16,
+        shadowGamma: 0.78,
+        contactGapCells: 0.9,
         params: {
-          restScale: 1.06,
-          restPosX: 0.50,
-          restPosY: 0.46,
-          peakZoom: 1.88,
+          restScale: 1.05,
+          restPosX: 0.52,
+          restPosY: 0.48,
+          peakZoom: 1.84,
           zoomTargetX: 0.50,
-          zoomTargetY: 0.26,
-          holdDuration: 1.85,
-          launchEnd: 0.09,
+          zoomTargetY: 0.46,
+          holdDuration: 1.95,
+          launchEnd: 0.08,
           cruiseSpan: 0.22,
-          decelPower: 3.0,
-          tideWavelengthK: 0.034,
-          tideOmega: 4.80,
+          decelPower: 3.2,
+          tideWavelengthK: 0.036,
+          tideOmega: 5.40,
           cursorBreathSec: 1.80
         }
       },
       {
-        id: 'torus-field',
-        kind: 'torus',
-        title: 'torus_field',
-        metricKey: 'phase',
+        id: 'the-keystone',
+        kind: 'kinetic',
+        splitMode: 'keystone',
+        title: 'The Keystone',
+        metricKey: 'lock',
         labHref: './lab.html#exp-02',
-        src: null,
+        src: '/src/assets/images/hero_keystone_arch_1796432371145.jpg',
+        maskThreshold: 18,
+        shadowGamma: 0.74,
         params: {
-          restScale: 1.00,
+          restScale: 1.02,
+          restPosX: 0.53,
+          restPosY: 0.51,
+          peakZoom: 1.76,
+          zoomTargetX: 0.51,
+          zoomTargetY: 0.44,
+          holdDuration: 1.95,
+          launchEnd: 0.08,
+          cruiseSpan: 0.22,
+          decelPower: 3.3,
+          tideWavelengthK: 0.038,
+          tideOmega: 5.00,
+          cursorBreathSec: 1.80
+        }
+      },
+      {
+        id: 'turing-mirror',
+        kind: 'kinetic',
+        splitMode: 'vertical',
+        title: 'Turing Mirror',
+        metricKey: 'gaze',
+        labHref: './lab.html#exp-03',
+        src: '/src/assets/images/hero_turing_mirror_1796432373876.jpg',
+        maskThreshold: 18,
+        shadowGamma: 0.84,
+        contactGapCells: 1.35,
+        params: {
+          restScale: 1.06,
           restPosX: 0.52,
-          restPosY: 0.47,
-          peakZoom: 1.56,
+          restPosY: 0.49,
+          peakZoom: 1.88,
           zoomTargetX: 0.50,
           zoomTargetY: 0.46,
-          holdDuration: 1.80,
-          launchEnd: 0.09,
-          cruiseSpan: 0.22,
-          decelPower: 3.0,
-          tideWavelengthK: 0.042,
+          holdDuration: 1.95,
+          launchEnd: 0.08,
+          cruiseSpan: 0.21,
+          decelPower: 3.2,
+          tideWavelengthK: 0.036,
           tideOmega: 5.20,
+          cursorBreathSec: 1.80
+        }
+      },
+      {
+        id: 'eclipse-syzygy',
+        kind: 'kinetic',
+        splitMode: 'eclipse',
+        title: 'Eclipse Syzygy',
+        metricKey: 'syzygy',
+        labHref: './lab.html#exp-04',
+        src: '/src/assets/images/hero_eclipse_syzygy_1796432373666.jpg',
+        maskThreshold: 15,
+        shadowGamma: 0.82,
+        params: {
+          restScale: 1.04,
+          restPosX: 0.52,
+          restPosY: 0.48,
+          peakZoom: 1.66,
+          zoomTargetX: 0.51,
+          zoomTargetY: 0.46,
+          holdDuration: 2.00,
+          launchEnd: 0.08,
+          cruiseSpan: 0.22,
+          decelPower: 3.2,
+          tideWavelengthK: 0.040,
+          tideOmega: 5.60,
           cursorBreathSec: 1.80
         }
       }
@@ -2167,75 +2241,10 @@
     const heroAnchor = document.getElementById('hero-anchor');
     const heroCaptionBr = document.getElementById('hero-caption-br');
     const heroColophonBtn = document.getElementById('hero-colophon-btn');
+    const heroColophonIndex = document.getElementById('hero-colophon-index');
     const heroColophonTitle = document.getElementById('hero-colophon-title');
     let cursorClientX = window.innerWidth * 0.5;
     let cursorClientY = window.innerHeight * 0.5;
-
-    // Scene 03 Procedural 3D Torus Offscreen Z-Buffer
-    const TW = 148, TH = 88;
-    const torusZBuf = new Float32Array(TW * TH);
-    const torusLumBuf = new Float32Array(TW * TH);
-    const torusEdgeBuf = new Float32Array(TW * TH);
-
-    function rasterizeTorusField(tSec, approachVal, mxOff, myOff) {
-      torusZBuf.fill(-1e9);
-      torusLumBuf.fill(0);
-      torusEdgeBuf.fill(0);
-
-      const R = 1.18;
-      const rTube = 0.44 + 0.06 * Math.sin(tSec * 1.4 + approachVal * 3.14);
-      const rotA = tSec * 0.42 + myOff * 0.9 + approachVal * 1.15;
-      const rotB = tSec * 0.28 + mxOff * 1.2;
-      const cosA = Math.cos(rotA), sinA = Math.sin(rotA);
-      const cosB = Math.cos(rotB), sinB = Math.sin(rotB);
-      const K2 = 3.65;
-      const K1x = TW * 0.62;
-      const K1y = TH * 1.02;
-
-      const uSteps = 78;
-      const vSteps = 38;
-      for (let iu = 0; iu < uSteps; iu++) {
-        const theta = (iu / uSteps) * Math.PI * 2;
-        const ct = Math.cos(theta), st = Math.sin(theta);
-        for (let iv = 0; iv < vSteps; iv++) {
-          const phi = (iv / vSteps) * Math.PI * 2;
-          const cp = Math.cos(phi), sp = Math.sin(phi);
-          const harmonic = 1.0 + approachVal * 0.14 * Math.sin(theta * 3.0 + phi * 2.0 - tSec * 3.5);
-          const cx = (R + rTube * harmonic * cp) * ct;
-          const cy = (R + rTube * harmonic * cp) * st;
-          const cz = rTube * harmonic * sp;
-
-          // Rotate around X (rotA) then Z/Y (rotB)
-          const y1 = cy * cosA - cz * sinA;
-          const z1 = cy * sinA + cz * cosA;
-          const x2 = cx * cosB - z1 * sinB;
-          const z2 = cx * sinB + z1 * cosB;
-          const y2 = y1;
-
-          const nx0 = cp * ct, ny0 = cp * st, nz0 = sp;
-          const ny1 = ny0 * cosA - nz0 * sinA;
-          const nz1 = ny0 * sinA + nz0 * cosA;
-          const nx2 = nx0 * cosB - nz1 * sinB;
-          const nz2 = nx0 * sinB + nz1 * cosB;
-          const ny2 = ny1;
-
-          const invZ = 1.0 / (K2 + z2);
-          const sx = Math.round(TW * 0.5 + x2 * K1x * invZ);
-          const sy = Math.round(TH * 0.5 - y2 * K1y * invZ);
-          if (sx < 1 || sx >= TW - 1 || sy < 1 || sy >= TH - 1) continue;
-
-          const idx = sy * TW + sx;
-          if (invZ > torusZBuf[idx]) {
-            torusZBuf[idx] = invZ;
-            const light = nx2 * -0.45 + ny2 * 0.62 + nz2 * -0.64;
-            const lum = Math.max(0.08, Math.min(1.0, 0.44 + light * 0.56));
-            const rim = Math.pow(Math.max(0, 1.0 - Math.abs(nz2)), 1.9);
-            torusLumBuf[idx] = lum;
-            torusEdgeBuf[idx] = rim;
-          }
-        }
-      }
-    }
 
     let activeSceneIndex = 0;
     let activeScene = HERO_SCENES[activeSceneIndex];
@@ -2252,62 +2261,251 @@
     const maskBuf = new Uint8Array(SW * SH);
     let handsReady = false;
 
-    // Scene 02 Offscreen Buffer (OASIS Brutalist Monolith — upper canyon cropped clean of poster title)
-    const OW = 560, OH = 340;
-    const oasisLumBuf = new Float32Array(OW * OH);
-    const oasisEdgeBuf = new Float32Array(OW * OH);
-    let oasisReady = false;
+    // Scenes 02..05 Cross-Domain Decomposable Multi-Part Kinetic Offscreen Buffers
+    const kineticBuffers = new Map();
 
-    function processOffscreenOasis(off) {
-      const octx = off.getContext('2d', { willReadFrequently: true });
-      const data = octx.getImageData(0, 0, OW, OH).data;
-      for (let i = 0; i < OW * OH; i++) {
-        const p = i * 4;
-        const gray = (data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114) / 255.0;
-        oasisLumBuf[i] = gray;
-      }
-      for (let y = 1; y < OH - 1; y++) {
-        for (let x = 1; x < OW - 1; x++) {
-          const idx = y * OW + x;
-          const tl = oasisLumBuf[(y - 1) * OW + (x - 1)], tc = oasisLumBuf[(y - 1) * OW + x], tr = oasisLumBuf[(y - 1) * OW + (x + 1)];
-          const ml = oasisLumBuf[y * OW + (x - 1)],                                            mr = oasisLumBuf[y * OW + (x + 1)];
-          const bl = oasisLumBuf[(y + 1) * OW + (x - 1)], bc = oasisLumBuf[(y + 1) * OW + x], br = oasisLumBuf[(y + 1) * OW + (x + 1)];
-          const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
-          const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
-          oasisEdgeBuf[idx] = Math.min(1.0, Math.hypot(gx, gy) * 1.45);
+    function loadDecomposableScene(sceneDef) {
+      const buf = {
+        lum: new Float32Array(SW * SH),
+        edge: new Float32Array(SW * SH),
+        mask: new Uint8Array(SW * SH),
+        part: new Uint8Array(SW * SH),
+        tipAU: 0.44, tipAV: 0.50,
+        tipBU: 0.56, tipBV: 0.50,
+        centerU: 0.50, centerV: 0.50,
+        lockDropU: 0, lockDropV: 0.055,
+        lockInLU: 0.045, lockInRU: -0.045,
+        ready: false
+      };
+      kineticBuffers.set(sceneDef.id, buf);
+
+      const img = new Image();
+      img.onload = () => {
+        const off = document.createElement('canvas');
+        off.width = SW;
+        off.height = SH;
+        const octx = off.getContext('2d', { willReadFrequently: true });
+        octx.drawImage(img, 0, 0, SW, SH);
+        const data = octx.getImageData(0, 0, SW, SH).data;
+        const thresh = sceneDef.maskThreshold || 18;
+
+        const rawLum = new Float32Array(SW * SH);
+        const hist = new Uint32Array(256);
+        let fgCount = 0;
+
+        for (let i = 0; i < SW * SH; i++) {
+          const p = i * 4;
+          const gray = data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
+          if (gray > thresh) {
+            buf.mask[i] = 1;
+            rawLum[i] = gray / 255.0;
+            hist[Math.min(255, gray | 0)]++;
+            fgCount++;
+          }
         }
-      }
-      oasisReady = true;
+
+        // Reject isolated 1px speckles outside primary forms
+        for (let y = 1; y < SH - 1; y++) {
+          for (let x = 1; x < SW - 1; x++) {
+            const idx = y * SW + x;
+            if (!buf.mask[idx]) continue;
+            const n = buf.mask[idx - 1] + buf.mask[idx + 1] + buf.mask[idx - SW] + buf.mask[idx + SW];
+            if (n <= 1) {
+              buf.mask[idx] = 0;
+              rawLum[idx] = 0;
+            }
+          }
+        }
+
+        // Percentile auto-levels (p4..p96 -> 0.05..0.98) for razor-sharp tonal hierarchy
+        let pLo = 0.08, pHi = 0.94;
+        if (fgCount > 200) {
+          let acc = 0;
+          const loTarget = fgCount * 0.04;
+          const hiTarget = fgCount * 0.96;
+          for (let b = 0; b < 256; b++) {
+            acc += hist[b];
+            if (acc >= loTarget) { pLo = b / 255.0; break; }
+          }
+          acc = 0;
+          for (let b = 0; b < 256; b++) {
+            acc += hist[b];
+            if (acc >= hiTarget) { pHi = b / 255.0; break; }
+          }
+        }
+        const span = Math.max(0.25, pHi - pLo);
+
+        // 3x3 masked Gaussian smoothing eliminates surface micro-noise while keeping macro geometry crisp
+        for (let y = 1; y < SH - 1; y++) {
+          for (let x = 1; x < SW - 1; x++) {
+            const idx = y * SW + x;
+            if (!buf.mask[idx]) continue;
+            let wSum = 0, lSum = 0;
+            for (let oy = -1; oy <= 1; oy++) {
+              const rowOff = (y + oy) * SW;
+              for (let ox = -1; ox <= 1; ox++) {
+                const nIdx = rowOff + (x + ox);
+                if (!buf.mask[nIdx]) continue;
+                const w = (ox === 0 && oy === 0) ? 4 : ((ox === 0 || oy === 0) ? 2 : 1);
+                wSum += w;
+                lSum += rawLum[nIdx] * w;
+              }
+            }
+            const smoothed = wSum > 0 ? (lSum / wSum) : rawLum[idx];
+            const norm = Math.max(0.0, Math.min(1.0, (smoothed - pLo) / span));
+            const sCurved = norm * norm * (3.0 - 2.0 * norm);
+            buf.lum[idx] = 0.05 + (norm * 0.55 + sCurved * 0.45) * 0.93;
+          }
+        }
+
+        // Compute clean macro Sobel ridges + crisp 2px outer silhouette rim so high-key forms read clearly on Warm Paper
+        for (let y = 2; y < SH - 2; y++) {
+          for (let x = 2; x < SW - 2; x++) {
+            const idx = y * SW + x;
+            if (!buf.mask[idx]) continue;
+            const tl = buf.lum[(y - 1) * SW + (x - 1)], tc = buf.lum[(y - 1) * SW + x], tr = buf.lum[(y - 1) * SW + (x + 1)];
+            const ml = buf.lum[y * SW + (x - 1)],                                       mr = buf.lum[y * SW + (x + 1)];
+            const bl = buf.lum[(y + 1) * SW + (x - 1)], bc = buf.lum[(y + 1) * SW + x], br = buf.lum[(y + 1) * SW + (x + 1)];
+            const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+            const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+            const grad = Math.hypot(gx, gy);
+            const cleanGrad = grad > 0.14 ? Math.min(1.0, (grad - 0.14) * 1.40) : 0.0;
+            const isOuter1 = (!buf.mask[idx - 1] || !buf.mask[idx + 1] || !buf.mask[idx - SW] || !buf.mask[idx + SW]);
+            const isOuter2 = (!buf.mask[idx - 2] || !buf.mask[idx + 2] || !buf.mask[idx - SW * 2] || !buf.mask[idx + SW * 2]);
+            const rim = isOuter1 ? 0.56 : (isOuter2 ? 0.32 : 0.0);
+            buf.edge[idx] = Math.max(cleanGrad, rim);
+          }
+        }
+
+        // Automatic spatial part segmentation + exact kinetic anchor detection
+        if (sceneDef.splitMode === 'vertical') {
+          let bestX = SW >> 1, minColCount = Infinity;
+          for (let x = Math.floor(SW * 0.38); x <= Math.floor(SW * 0.62); x++) {
+            let cnt = 0;
+            for (let y = 0; y < SH; y++) cnt += buf.mask[y * SW + x];
+            if (cnt < minColCount) { minColCount = cnt; bestX = x; }
+          }
+          let maxLX = 0, sumLY = 0, cntL = 0;
+          let minRX = SW, sumRY = 0, cntR = 0;
+          for (let y = 0; y < SH; y++) {
+            for (let x = 0; x < SW; x++) {
+              const idx = y * SW + x;
+              if (!buf.mask[idx]) continue;
+              const pId = x < bestX ? 0 : 1;
+              buf.part[idx] = pId;
+              if (y >= SH * 0.25 && y <= SH * 0.75) {
+                if (pId === 0) {
+                  if (x > maxLX) { maxLX = x; sumLY = y; cntL = 1; }
+                  else if (x === maxLX) { sumLY += y; cntL++; }
+                } else {
+                  if (x < minRX) { minRX = x; sumRY = y; cntR = 1; }
+                  else if (x === minRX) { sumRY += y; cntR++; }
+                }
+              }
+            }
+          }
+          buf.tipAU = (maxLX || bestX - 24) / SW;
+          buf.tipAV = cntL > 0 ? (sumLY / cntL) / SH : 0.50;
+          buf.tipBU = (minRX < SW ? minRX : bestX + 24) / SW;
+          buf.tipBV = cntR > 0 ? (sumRY / cntR) / SH : 0.50;
+        } else if (sceneDef.splitMode === 'eclipse') {
+          let bestX = SW >> 1, minColCount = Infinity;
+          for (let x = Math.floor(SW * 0.40); x <= Math.floor(SW * 0.60); x++) {
+            let cnt = 0;
+            for (let y = 0; y < SH; y++) cnt += buf.mask[y * SW + x];
+            if (cnt < minColCount) { minColCount = cnt; bestX = x; }
+          }
+          // Compute exact bounding-box centers of Moon (part 0) & Solar Corona Ring (part 1)
+          let lMinX = SW, lMaxX = 0, lMinY = SH, lMaxY = 0;
+          let rMinX = SW, rMaxX = 0, rMinY = SH, rMaxY = 0;
+          for (let y = 0; y < SH; y++) {
+            for (let x = 0; x < SW; x++) {
+              const idx = y * SW + x;
+              if (!buf.mask[idx]) continue;
+              if (x < bestX) {
+                buf.part[idx] = 0;
+                if (x < lMinX) lMinX = x; if (x > lMaxX) lMaxX = x;
+                if (y < lMinY) lMinY = y; if (y > lMaxY) lMaxY = y;
+              } else {
+                buf.part[idx] = 1;
+                if (x < rMinX) rMinX = x; if (x > rMaxX) rMaxX = x;
+                if (y < rMinY) rMinY = y; if (y > rMaxY) rMaxY = y;
+              }
+            }
+          }
+          buf.tipAU = ((lMinX + lMaxX) * 0.5) / SW;
+          buf.tipAV = ((lMinY + lMaxY) * 0.5) / SH;
+          buf.tipBU = ((rMinX + rMaxX) * 0.5) / SW;
+          buf.tipBV = ((rMinY + rMaxY) * 0.5) / SH;
+        } else {
+          // 3-Part Connected-Component Labeling for The Keystone (Part 0: Floating Keystone, Part 1: Left Arch, Part 2: Right Arch)
+          const labels = new Int32Array(SW * SH);
+          const comps = [];
+          const queue = new Int32Array(SW * SH);
+          let nextLabel = 1;
+          for (let i = 0; i < SW * SH; i++) {
+            if (!buf.mask[i] || labels[i]) continue;
+            const lbl = nextLabel++;
+            let qh = 0, qt = 0;
+            queue[qt++] = i;
+            labels[i] = lbl;
+            let count = 0, sumX = 0, sumY = 0;
+            let minX = SW, maxX = 0, minY = SH, maxY = 0;
+            while (qh < qt) {
+              const cur = queue[qh++];
+              const cx = cur % SW, cy = (cur / SW) | 0;
+              count++;
+              sumX += cx; sumY += cy;
+              if (cx < minX) minX = cx; if (cx > maxX) maxX = cx;
+              if (cy < minY) minY = cy; if (cy > maxY) maxY = cy;
+              if (cx > 0 && buf.mask[cur - 1] && !labels[cur - 1]) { labels[cur - 1] = lbl; queue[qt++] = cur - 1; }
+              if (cx < SW - 1 && buf.mask[cur + 1] && !labels[cur + 1]) { labels[cur + 1] = lbl; queue[qt++] = cur + 1; }
+              if (cy > 0 && buf.mask[cur - SW] && !labels[cur - SW]) { labels[cur - SW] = lbl; queue[qt++] = cur - SW; }
+              if (cy < SH - 1 && buf.mask[cur + SW] && !labels[cur + SW]) { labels[cur + SW] = lbl; queue[qt++] = cur + SW; }
+            }
+            if (count > 250) {
+              comps.push({ lbl, count, avgX: sumX / count, avgY: sumY / count, minX, maxX, minY, maxY });
+            }
+          }
+          comps.sort((a, b) => b.count - a.count);
+          const top3 = comps.slice(0, 3);
+          if (top3.length === 3) {
+            // Highest centroid (smallest avgY) is the floating Keystone; remaining two are Left & Right Arch wings
+            top3.sort((a, b) => a.avgY - b.avgY);
+            const keyComp = top3[0];
+            const wings = [top3[1], top3[2]].sort((a, b) => a.avgX - b.avgX);
+            const leftComp = wings[0], rightComp = wings[1];
+            const mapLbl = new Map([[keyComp.lbl, 0], [leftComp.lbl, 1], [rightComp.lbl, 2]]);
+            for (let i = 0; i < SW * SH; i++) {
+              const mapped = mapLbl.get(labels[i]);
+              if (mapped !== undefined) buf.part[i] = mapped;
+              else buf.mask[i] = 0;
+            }
+            const archTopY = (leftComp.minY + rightComp.minY) * 0.5;
+            buf.centerU = ((leftComp.minX + rightComp.maxX) * 0.5) / SW;
+            buf.centerV = ((keyComp.minY + Math.max(leftComp.maxY, rightComp.maxY)) * 0.44) / SH;
+            // Exact geometric lock vectors: wings close inward & Keystone drops cleanly into the semicircular bevel
+            buf.lockInLU = Math.max(0.025, ((keyComp.minX - leftComp.maxX) * 0.96) / SW);
+            buf.lockInRU = -Math.max(0.025, ((rightComp.minX - keyComp.maxX) * 0.96) / SW);
+            buf.lockDropV = Math.max(0.035, ((archTopY - keyComp.minY) * 0.72) / SH);
+          } else {
+            // Fallback geometric split if component count differs
+            for (let y = 0; y < SH; y++) {
+              for (let x = 0; x < SW; x++) {
+                const idx = y * SW + x;
+                if (!buf.mask[idx]) continue;
+                buf.part[idx] = (x > SW * 0.39 && x < SW * 0.61 && y < SH * 0.45) ? 0 : (x < SW * 0.5 ? 1 : 2);
+              }
+            }
+          }
+        }
+
+        buf.ready = true;
+      };
+      img.src = sceneDef.src;
     }
 
-    function buildProceduralFallbackOasis() {
-      const off = document.createElement('canvas');
-      off.width = OW; off.height = OH;
-      const octx = off.getContext('2d', { willReadFrequently: true });
-      octx.fillStyle = '#E8E6E0';
-      octx.fillRect(0, 0, OW, OH);
-      octx.fillStyle = '#1C1E22';
-      octx.fillRect(0, 0, OW * 0.34, OH);
-      octx.fillRect(OW * 0.66, 0, OW * 0.34, OH);
-      octx.fillStyle = '#2B2E34';
-      octx.fillRect(OW * 0.41, OH * 0.12, OW * 0.18, OH * 0.88);
-      octx.fillStyle = '#565A62';
-      octx.fillRect(OW * 0.45, OH * 0.28, OW * 0.10, OH * 0.72);
-      processOffscreenOasis(off);
-    }
-
-    const oasisImg = new Image();
-    oasisImg.onload = () => {
-      const off = document.createElement('canvas');
-      off.width = OW; off.height = OH;
-      const octx = off.getContext('2d', { willReadFrequently: true });
-      // Sample top 76% of oasis.jpg so monumental towers fill cleanly without bottom poster typography
-      octx.drawImage(oasisImg, 0, 0, oasisImg.naturalWidth, oasisImg.naturalHeight * 0.76, 0, 0, OW, OH);
-      processOffscreenOasis(off);
-    };
-    oasisImg.onerror = () => buildProceduralFallbackOasis();
-    const oasisSceneDef = HERO_SCENES.find(s => s.id === 'oasis-monolith');
-    oasisImg.src = oasisSceneDef ? oasisSceneDef.src : './assets/oasis.jpg';
+    HERO_SCENES.filter(s => s.kind === 'kinetic').forEach(loadDecomposableScene);
 
     function processOffscreenHands(off) {
       const octx = off.getContext('2d', { willReadFrequently: true });
@@ -2545,11 +2743,7 @@
     let previewPressStart = 0;
     let previewHeldLong = false;
 
-    const ARTWORK_TITLES = [
-      'Creation of Adam',
-      'OASIS Monolith',
-      'Torus Field'
-    ];
+    const ARTWORK_TITLES = HERO_SCENES.map(s => s.title);
     const DENSITY_GLYPHS = ['·', ':', '+', '=', '#'];
     let colophonRafId = 0;
     let currentColophonText = ARTWORK_TITLES[0];
@@ -2628,6 +2822,9 @@
 
     function syncSceneDockUI(animate = false) {
       const nextTitle = ARTWORK_TITLES[activeSceneIndex] || ARTWORK_TITLES[0];
+      if (heroColophonIndex) {
+        heroColophonIndex.textContent = `${String(activeSceneIndex + 1).padStart(2, '0')}/${String(HERO_SCENES.length).padStart(2, '0')}`;
+      }
       morphColophonTitle(nextTitle, animate);
     }
     syncSceneDockUI(false);
@@ -2719,6 +2916,8 @@
         beginHold();
       } else if (e.code === 'ArrowRight' && !e.repeat) {
         switchHeroScene(1);
+      } else if (e.code === 'ArrowLeft' && !e.repeat) {
+        switchHeroScene(-1);
       }
     });
     window.addEventListener('keyup', e => {
@@ -3120,258 +3319,262 @@
             gctx.fillText(ch, px, py);
           }
         }
-      } else if (activeScene.kind === 'monolith' && oasisReady) {
-        // Scene 02: Pure-Glyph OASIS Brutalist Megascaffold
-        const idleTick = Math.floor(t * 3.0);
-        const slowFlowTick = Math.floor(metabPhase);
-        const lyricFlowTick = Math.floor(lyricPhase);
-        const morphEdge = sceneMorph < 0.999 ? (sceneMorphDir > 0 ? sceneMorph : 1.0 - sceneMorph) : -1;
+      } else if (activeScene.kind === 'kinetic') {
+        // Scenes 02..05: Cross-Domain Allegorical Multi-Part Kinetic ASCII Assemblies
+        const kBuf = kineticBuffers.get(activeScene.id);
+        if (kBuf && kBuf.ready) {
+          const idleTick = Math.floor(t * 3.0);
+          const slowFlowTick = Math.floor(metabPhase);
+          const lyricFlowTick = Math.floor(lyricPhase);
+          const morphEdge = sceneMorph < 0.999 ? (sceneMorphDir > 0 ? sceneMorph : 1.0 - sceneMorph) : -1;
+          const mode = activeScene.splitMode;
 
-        const mBaseW = Math.max(vw * 1.02, vh * 1.62) * effScale;
-        const mBaseH = mBaseW * (OH / OW);
-        const mCenterX = vw * (0.50 - pxNorm * 0.022 * parallaxScale);
-        const mCenterY = vh * (0.50 + (0.14 * approach) - pyNorm * 0.018 * parallaxScale);
-        const mOriginX = mCenterX - mBaseW * 0.5;
-        const mOriginY = mCenterY - mBaseH * 0.5;
-        const spireX = gridFocalX;
-        const spireY = gridFocalY;
+          // Bold macro scale so contours & tonal planes stay razor-sharp in monochrome ASCII
+          const sBaseW = (mode === 'keystone'
+            ? Math.max(vw * 0.96, vh * 1.54)
+            : Math.max(vw * 1.02, vh * 1.64)) * effScale;
+          const sBaseH = sBaseW * (SH / SW);
+          const shadowGamma = activeScene.shadowGamma || 0.84;
 
-        for (let r = 0; r < maxVisibleRow; r++) {
-          const py = r * CH + CH * 0.5;
-          for (let c = 0; c < cols; c++) {
-            if (contactEnv > 0.35 && c === nexusCol && r === liveNexusRow) continue;
-            const px = c * CW + CW * 0.5;
+          let sOriginX, sOriginY;
+          let partCount = 2;
+          const pShiftX = [0, 0, 0];
+          const pShiftY = [0, 0, 0];
+          let nexusDistX = focalX, nexusDistY = focalY;
 
-            let morphAlpha = 1.0;
-            let morphSpark = false;
-            if (morphEdge >= 0) {
-              const uNorm = px / Math.max(1, vw);
-              const dMorph = sceneMorphDir > 0 ? (morphEdge - uNorm) : (uNorm - morphEdge);
-              if (dMorph < -0.06) continue;
-              if (dMorph < 0.08) {
-                morphAlpha = Math.max(0.15, (dMorph + 0.06) / 0.14);
-                morphSpark = Math.abs(dMorph) < 0.025;
-              }
-            }
+          if (mode === 'vertical') {
+            // Horizontal convergence: Orbital Docking (spacecraft <-> station) & Turing Mirror (human <-> android)
+            const midU = (kBuf.tipAU + kBuf.tipBU) * 0.5;
+            const midV = (kBuf.tipAV + kBuf.tipBV) * 0.5;
+            sOriginX = focalX - midU * sBaseW;
+            sOriginY = focalY - midV * sBaseH;
+            const rawAX = sOriginX + kBuf.tipAU * sBaseW, rawAY = sOriginY + kBuf.tipAV * sBaseH;
+            const rawBX = sOriginX + kBuf.tipBU * sBaseW, rawBY = sOriginY + kBuf.tipBV * sBaseH;
 
-            // Protect bare bottom-left statement & bare bottom-right code lines on Warm Paper
-            let clearFade = 1.0;
-            if (uiAlpha > 0.05 && px < 530 && py > vh - 340) {
-              const nx = Math.max(0, (px - 44) / 486);
-              const ny = Math.max(0, ((vh - 46) - py) / 294);
-              const d = Math.hypot(nx, ny);
-              if (d < 1.0) clearFade = Math.min(clearFade, 1.0 - (1.0 - Math.pow(d, 2.4)) * uiAlpha);
-            }
-            if (scrollTextFade > 0.05 && px > vw - 390 && py > vh - 165) {
-              const nx = Math.max(0, ((vw - 38) - px) / 352);
-              const ny = Math.max(0, ((vh - 38) - py) / 127);
-              const d = Math.hypot(nx, ny);
-              if (d < 1.0) clearFade = Math.min(clearFade, 1.0 - (1.0 - Math.pow(d, 2.3)) * scrollTextFade);
-            }
-            if (clearFade < 0.06) continue;
+            const sepX = Math.max(24, vw * 0.022) * effScale;
+            const idleAX = -sepX - pxNorm * 14 * parallaxScale;
+            const idleAY = -pyNorm * 10 * parallaxScale + Math.sin(t * 1.15) * 2.4 * (1 - approach);
+            const idleBX = sepX - pxNorm * 28 * parallaxScale;
+            const idleBY = -pyNorm * 16 * parallaxScale + Math.cos(t * 1.15 + 0.7) * 2.8 * (1 - approach);
 
-            const fx = Math.min(FW - 1, Math.max(0, (px / vw * FW) | 0));
-            const fy = Math.min(FH - 1, Math.max(0, (py / vh * FH) | 0));
-            const fIdx = fy * FW + fx;
-            let dispX = fluidVX[fIdx] * 1.5;
-            let dispY = fluidVY[fIdx] * 1.5;
-            const heat = wakeHeat[fIdx];
+            const gapCells = activeScene.contactGapCells || 1.2;
+            const contactAX = (focalX - CW * gapCells) - rawAX;
+            const contactAY = focalY - rawAY;
+            const contactBX = (focalX + CW * gapCells) - rawBX;
+            const contactBY = focalY - rawBY;
 
-            const distToApex = Math.hypot(px - spireX, py - spireY);
-            const ang = Math.atan2(py - spireY, px - spireX);
-            let waveCompression = 0;
-            let waveEmerald = 0;
+            pShiftX[0] = idleAX + (contactAX - idleAX) * approach;
+            pShiftY[0] = idleAY + (contactAY - idleAY) * approach;
+            pShiftX[1] = idleBX + (contactBX - idleBX) * approach;
+            pShiftY[1] = idleBY + (contactBY - idleBY) * approach;
+            nexusDistX = ((rawAX + pShiftX[0]) + (rawBX + pShiftX[1])) * 0.5;
+            nexusDistY = ((rawAY + pShiftY[0]) + (rawBY + pShiftY[1])) * 0.5;
+          } else if (mode === 'eclipse') {
+            // Concentric celestial syzygy: Moon (part 0) glides smoothly over Solar Corona Ring (part 1)
+            const midU = (kBuf.tipAU + kBuf.tipBU) * 0.5;
+            const midV = (kBuf.tipAV + kBuf.tipBV) * 0.5;
+            sOriginX = focalX - midU * sBaseW;
+            sOriginY = focalY - midV * sBaseH;
+            const rawAX = sOriginX + kBuf.tipAU * sBaseW, rawAY = sOriginY + kBuf.tipAV * sBaseH;
+            const rawBX = sOriginX + kBuf.tipBU * sBaseW, rawBY = sOriginY + kBuf.tipBV * sBaseH;
 
-            for (let k = 0; k < impactRings.length; k++) {
-              const rg = impactRings[k];
-              if (rg.r <= 0) continue;
-              const diff = distToApex - rg.r;
-              if (Math.abs(diff) < rg.width) {
-                const env = Math.cos((diff / rg.width) * Math.PI * 0.5) * rg.amp * Math.exp(-rg.r / (vw * 0.85));
-                waveCompression += env * 0.36;
-                waveEmerald = Math.max(waveEmerald, env);
-                dispX += Math.cos(ang) * env * 9.0;
-                dispY += Math.sin(ang) * env * 9.0;
-              }
-            }
+            const sepX = Math.max(18, vw * 0.016) * effScale;
+            const idleAX = -sepX - pxNorm * 26 * parallaxScale + Math.cos(t * 0.9) * 3.0 * (1 - approach);
+            const idleAY = -pyNorm * 16 * parallaxScale + Math.sin(t * 1.15) * 4.2 * (1 - approach);
+            const idleBX = sepX - pxNorm * 12 * parallaxScale;
+            const idleBY = -pyNorm * 9 * parallaxScale + Math.cos(t * 1.15 + 0.6) * 3.2 * (1 - approach);
 
-            if (contactEnv > 0.01) {
-              const rise = Math.sin(py * P.tideWavelengthK + t * P.tideOmega) * 0.24 * contactEnv;
-              waveCompression += rise;
-            }
+            const contactAX = focalX - rawAX;
+            const contactAY = focalY - rawAY;
+            const contactBX = focalX - rawBX;
+            const contactBY = focalY - rawBY;
 
-            const u = (px - dispX - mOriginX) / mBaseW;
-            const v = (py - dispY - mOriginY) / mBaseH;
-            if (u <= 0.002 || u >= 0.998 || v <= 0.002 || v >= 0.998) continue;
+            pShiftX[0] = idleAX + (contactAX - idleAX) * approach;
+            pShiftY[0] = idleAY + (contactAY - idleAY) * approach;
+            pShiftX[1] = idleBX + (contactBX - idleBX) * approach;
+            pShiftY[1] = idleBY + (contactBY - idleBY) * approach;
+            nexusDistX = ((rawAX + pShiftX[0]) + (rawBX + pShiftX[1])) * 0.5;
+            nexusDistY = ((rawAY + pShiftY[0]) + (rawBY + pShiftY[1])) * 0.5;
+          } else {
+            // 3-Part Architectural Lock (The Keystone): Part 0 = Floating Keystone, Part 1 = Left Arch, Part 2 = Right Arch
+            partCount = 3;
+            sOriginX = focalX - kBuf.centerU * sBaseW;
+            sOriginY = focalY - kBuf.centerV * sBaseH;
 
-            const ix = (u * OW) | 0;
-            const iy = (v * OH) | 0;
-            const oIdx = iy * OW + ix;
-            const L = oasisLumBuf[oIdx];
-            const E = oasisEdgeBuf[oIdx];
-            // Keep sky shaft crisp warm paper; render brutalist concrete in structured monochrome ink
-            if (L > 0.72 && E < 0.14) continue;
+            const sepX = Math.max(16, vw * 0.014) * effScale;
+            const sepY = Math.max(22, vh * 0.028) * effScale;
 
-            const shadowWeight = Math.max(0, 1.0 - L * 1.18);
-            let ink = Math.min(1.0, shadowWeight * 0.78 + E * 0.52 + waveCompression);
-            ink = ink * clearFade * morphAlpha;
-            if (ink < 0.11) continue;
+            const idle0X = -pxNorm * 28 * parallaxScale + Math.sin(t * 0.95) * 2.2 * (1 - approach);
+            const idle0Y = -sepY * 1.15 - pyNorm * 18 * parallaxScale + Math.sin(t * 1.35) * 4.6 * (1 - approach);
+            const idle1X = -sepX - pxNorm * 12 * parallaxScale;
+            const idle1Y = -pyNorm * 8 * parallaxScale;
+            const idle2X = sepX - pxNorm * 14 * parallaxScale;
+            const idle2Y = -pyNorm * 8 * parallaxScale;
 
-            const cellJit = pseudo(c * 17.3 + r * 31.1);
-            const isMetab = cellJit < (0.06 + approach * 0.14 + contactEnv * 0.18);
-            const lyricCh = HAMILTON_STREAM[(c + r * 11 + lyricFlowTick) % streamLen];
+            const contact0X = 0;
+            const contact0Y = kBuf.lockDropV * sBaseH;
+            const contact1X = kBuf.lockInLU * sBaseW;
+            const contact1Y = 0;
+            const contact2X = kBuf.lockInRU * sBaseW;
+            const contact2Y = 0;
 
-            let ch;
-            if (heat > 0.28 || morphSpark) {
-              ch = SYNTAX_CHARS[(c + r + slowFlowTick) % SYNTAX_CHARS.length];
-            } else if (ink > 0.72) {
-              ch = ((c + r) % 5 === 0) ? (lyricCh === ' ' ? '#' : lyricCh) : HEAVY_GLYPHS[(c * 2 + r + (isMetab ? idleTick : 0)) % HEAVY_GLYPHS.length];
-            } else if (ink > 0.42) {
-              ch = SYNTAX_CHARS[(c + r * 3 + (isMetab ? slowFlowTick : 0)) % SYNTAX_CHARS.length];
-            } else {
-              if (((c + r) % 2) !== 0 && E < 0.24) continue;
-              ch = LIGHT_TICKS[(c + r) % LIGHT_TICKS.length];
-            }
-
-            if (
-              morphSpark ||
-              (heat > 0.28 && E > 0.18) ||
-              (waveEmerald > 0.42 && ((c + r) % 2 === 0))
-            ) {
-              gctx.fillStyle = `rgba(${HERO_ENGINE_CONFIG.accentDeepRgb}, 0.92)`;
-            } else if (ink > 0.70) {
-              gctx.fillStyle = `rgba(15, 16, 19, ${(0.76 + (ink - 0.70) * 0.65).toFixed(2)})`;
-            } else if (ink > 0.40) {
-              gctx.fillStyle = `rgba(24, 26, 30, ${(0.40 + (ink - 0.40) * 1.05).toFixed(2)})`;
-            } else {
-              gctx.fillStyle = 'rgba(72, 70, 64, 0.28)';
-            }
-
-            gctx.fillText(ch, px, py);
+            pShiftX[0] = idle0X + (contact0X - idle0X) * approach;
+            pShiftY[0] = idle0Y + (contact0Y - idle0Y) * approach;
+            pShiftX[1] = idle1X + (contact1X - idle1X) * approach;
+            pShiftY[1] = idle1Y + (contact1Y - idle1Y) * approach;
+            pShiftX[2] = idle2X + (contact2X - idle2X) * approach;
+            pShiftY[2] = idle2Y + (contact2Y - idle2Y) * approach;
           }
-        }
-      } else if (activeScene.kind === 'torus') {
-        // Scene 03: Pure Procedural 3D Mathematical Torus Manifold
-        rasterizeTorusField(t, approach, pxNorm * parallaxScale, pyNorm * parallaxScale);
-        const idleTick = Math.floor(t * 3.2);
-        const slowFlowTick = Math.floor(metabPhase);
-        const lyricFlowTick = Math.floor(lyricPhase);
-        const morphEdge = sceneMorph < 0.999 ? sceneMorph : -1;
 
-        const tScale = Math.min(vw * 0.92, vh * 1.48) * effScale;
-        const tBaseW = tScale;
-        const tBaseH = tBaseW * (TH / TW);
-        const tOriginX = vw * P.restPosX - tBaseW * 0.5;
-        const tOriginY = vh * P.restPosY - tBaseH * 0.5;
+          const DARK_GLYPHS = ['█', '▓', '#', '@', '%'];
+          const MID_GLYPHS = ['&', '#', '=', '+', '*', '{', '}'];
+          const SOFT_GLYPHS = ['/', '\\', ';', ':', '-', '~', '(', ')'];
 
-        for (let r = 0; r < maxVisibleRow; r++) {
-          const py = r * CH + CH * 0.5;
-          for (let c = 0; c < cols; c++) {
-            if (contactEnv > 0.35 && c === nexusCol && r === liveNexusRow) continue;
-            const px = c * CW + CW * 0.5;
+          for (let r = 0; r < maxVisibleRow; r++) {
+            const py = r * CH + CH * 0.5;
+            for (let c = 0; c < cols; c++) {
+              if (contactEnv > 0.35 && c === nexusCol && r === liveNexusRow) continue;
+              const px = c * CW + CW * 0.5;
 
-            let morphAlpha = 1.0;
-            let morphSpark = false;
-            if (morphEdge >= 0) {
-              const uNorm = px / Math.max(1, vw);
-              const dMorph = morphEdge - uNorm;
-              if (dMorph < -0.06) continue;
-              if (dMorph < 0.08) {
-                morphAlpha = Math.max(0.15, (dMorph + 0.06) / 0.14);
-                morphSpark = Math.abs(dMorph) < 0.025;
+              let morphAlpha = 1.0;
+              let morphSpark = false;
+              if (morphEdge >= 0) {
+                const uNorm = px / Math.max(1, vw);
+                const dMorph = sceneMorphDir > 0 ? (morphEdge - uNorm) : (uNorm - morphEdge);
+                if (dMorph < -0.06) continue;
+                if (dMorph < 0.08) {
+                  morphAlpha = Math.max(0.15, (dMorph + 0.06) / 0.14);
+                  morphSpark = Math.abs(dMorph) < 0.025;
+                }
               }
-            }
 
-            let clearFade = 1.0;
-            if (uiAlpha > 0.05 && px < 500 && py > vh - 330) {
-              const nx = Math.max(0, (px - 44) / 456);
-              const ny = Math.max(0, ((vh - 46) - py) / 284);
-              const d = Math.hypot(nx, ny);
-              if (d < 1.0) clearFade = Math.min(clearFade, 1.0 - (1.0 - Math.pow(d, 2.4)) * uiAlpha);
-            }
-            if (scrollTextFade > 0.05 && px > vw - 330 && py > vh - 135) {
-              const nx = Math.max(0, ((vw - 38) - px) / 292);
-              const ny = Math.max(0, ((vh - 38) - py) / 97);
-              const d = Math.hypot(nx, ny);
-              if (d < 1.0) clearFade = Math.min(clearFade, 1.0 - (1.0 - Math.pow(d, 2.3)) * scrollTextFade);
-            }
-            if (clearFade < 0.06) continue;
-
-            const fx = Math.min(FW - 1, Math.max(0, (px / vw * FW) | 0));
-            const fy = Math.min(FH - 1, Math.max(0, (py / vh * FH) | 0));
-            const fIdx = fy * FW + fx;
-            let dispX = fluidVX[fIdx] * 1.55;
-            let dispY = fluidVY[fIdx] * 1.55;
-            const heat = wakeHeat[fIdx];
-
-            const distToCenter = Math.hypot(px - gridFocalX, py - gridFocalY);
-            const ang = Math.atan2(py - gridFocalY, px - gridFocalX);
-            let waveCompression = 0;
-            let waveEmerald = 0;
-
-            for (let k = 0; k < impactRings.length; k++) {
-              const rg = impactRings[k];
-              if (rg.r <= 0) continue;
-              const diff = distToCenter - rg.r;
-              if (Math.abs(diff) < rg.width) {
-                const env = Math.cos((diff / rg.width) * Math.PI * 0.5) * rg.amp * Math.exp(-rg.r / (vw * 0.82));
-                waveCompression += env * 0.40;
-                waveEmerald = Math.max(waveEmerald, env);
-                dispX += Math.cos(ang) * env * 10.0;
-                dispY += Math.sin(ang) * env * 10.0;
+              // Keep bottom-left typographic anchor & bottom-right colophon crisp and readable
+              let clearFade = 1.0;
+              if (uiAlpha > 0.05 && px < 500 && py > vh - 340) {
+                const nx = Math.max(0, (px - 44) / 456);
+                const ny = Math.max(0, ((vh - 48) - py) / 292);
+                const d = Math.hypot(nx, ny);
+                if (d < 1.0) clearFade = Math.min(clearFade, 1.0 - (1.0 - Math.pow(d, 2.7)) * uiAlpha);
               }
+              if (scrollTextFade > 0.05 && px > vw - 340 && py > vh - 128) {
+                const nx = Math.max(0, ((vw - 38) - px) / 302);
+                const ny = Math.max(0, ((vh - 38) - py) / 90);
+                const d = Math.hypot(nx, ny);
+                if (d < 1.0) clearFade = Math.min(clearFade, 1.0 - (1.0 - Math.pow(d, 2.4)) * scrollTextFade);
+              }
+              if (clearFade < 0.06) continue;
+
+              const fx = Math.min(FW - 1, Math.max(0, (px / vw * FW) | 0));
+              const fy = Math.min(FH - 1, Math.max(0, (py / vh * FH) | 0));
+              const fIdx = fy * FW + fx;
+              let dispX = fluidVX[fIdx] * 1.65;
+              let dispY = fluidVY[fIdx] * 1.65;
+              const heat = wakeHeat[fIdx];
+
+              const distToFocal = Math.hypot(px - nexusDistX, py - nexusDistY);
+              const ang = Math.atan2(py - nexusDistY, px - nexusDistX);
+              let waveCompression = 0;
+              let waveEmerald = 0;
+
+              for (let k = 0; k < impactRings.length; k++) {
+                const rg = impactRings[k];
+                if (rg.r <= 0) continue;
+                const diff = distToFocal - rg.r;
+                if (Math.abs(diff) < rg.width) {
+                  const env = Math.cos((diff / rg.width) * Math.PI * 0.5) * rg.amp * Math.exp(-rg.r / (vw * 0.84));
+                  waveCompression += env * 0.42;
+                  waveEmerald = Math.max(waveEmerald, env);
+                  dispX += Math.cos(ang) * env * 10.5;
+                  dispY += Math.sin(ang) * env * 10.5;
+                }
+              }
+
+              if (contactEnv > 0.01) {
+                const sustainEnv = contactEnv * Math.min(1.0, (contactDuration + Math.max(0, waveScrollUv) * 0.8 + 0.35) * 2.0) * Math.exp(-distToFocal / (vw * 0.70));
+                const dirSign = mode === 'vertical' ? (px < nexusDistX ? 1 : -1) : 1;
+                const tide = Math.sin(distToFocal * P.tideWavelengthK - t * P.tideOmega * dirSign);
+                waveCompression += tide * 0.26 * sustainEnv;
+                dispX += Math.cos(ang) * tide * 2.3 * sustainEnv;
+                dispY += Math.sin(ang) * tide * 2.3 * sustainEnv;
+              }
+
+              if (contactEnv < 0.95 && (holdApproach > 0.02 || act1 > 0.05)) {
+                const chg = Math.max(holdApproach, act1) * (1.0 - contactEnv);
+                const preWave = Math.sin(t * 9.2 - distToFocal * 0.044) * chg * Math.exp(-distToFocal / ((95 + chg * 150) * effScale));
+                waveCompression += preWave * 0.17;
+              }
+
+              const samplePX = px - dispX;
+              const samplePY = py - dispY;
+
+              // Sample decomposed parts independently with exact part ownership (Part 0 has front Z-priority for Eclipse occlusion)
+              let bIdx = -1;
+              let hitPart = 0;
+              for (let p = 0; p < partCount; p++) {
+                const u = (samplePX - pShiftX[p] - sOriginX) / sBaseW;
+                const v = (samplePY - pShiftY[p] - sOriginY) / sBaseH;
+                if (u <= 0.004 || u >= 0.996 || v <= 0.006 || v >= 0.994) continue;
+                const ix = (u * SW) | 0;
+                const iy = (v * SH) | 0;
+                const candidate = iy * SW + ix;
+                if (kBuf.mask[candidate] && kBuf.part[candidate] === p) {
+                  bIdx = candidate;
+                  hitPart = p;
+                  break;
+                }
+              }
+              if (bIdx < 0) continue;
+
+              const L = kBuf.lum[bIdx];
+              const E = kBuf.edge[bIdx];
+
+              // Crisp 4-tier value mapping (high-key lit surfaces breathe with Warm Paper, edges & shadows stay sharp)
+              const shadowWeight = 1.0 - Math.pow(Math.max(0, (L - 0.05) / 0.95), shadowGamma);
+              let ink = Math.min(1.0, shadowWeight * 0.84 + E * (0.48 + shadowWeight * 0.26) + waveCompression);
+              ink = Math.max(0.11, ink) * clearFade * morphAlpha;
+              if (ink < 0.09) continue;
+
+              const cellJit = pseudo(c * 13.7 + r * 29.3);
+              const nearFocus = Math.exp(-distToFocal / (170 * effScale));
+              const metabRate = 0.055 + Math.max(holdApproach, act1) * nearFocus * 0.30 + contactEnv * (0.18 + nearFocus * 0.06);
+              const isMetab = cellJit < metabRate;
+
+              let ch;
+              if (heat > 0.30 || morphSpark) {
+                ch = SYNTAX_CHARS[(c + r + slowFlowTick) % SYNTAX_CHARS.length];
+              } else if (contactEnv > 0.35 && ((c + r) % 3 === 0) && ink > 0.34) {
+                const lyricIdx = ((hitPart === 0 ? c : (cols - c)) + r * 13 + lyricFlowTick) % streamLen;
+                const lch = HAMILTON_STREAM[lyricIdx];
+                ch = lch === ' ' ? SYNTAX_CHARS[(c + r) % SYNTAX_CHARS.length] : lch;
+              } else if (ink > 0.78) {
+                ch = DARK_GLYPHS[(c * 3 + r + (isMetab ? (idleTick % 2) : 0)) % DARK_GLYPHS.length];
+              } else if (ink > 0.54) {
+                ch = MID_GLYPHS[(c + r * 3 + (isMetab ? slowFlowTick : 0)) % MID_GLYPHS.length];
+              } else if (ink > 0.31) {
+                ch = SOFT_GLYPHS[(c + r * 2 + (isMetab ? slowFlowTick : 0)) % SOFT_GLYPHS.length];
+              } else {
+                if (((c + r + (cellJit > 0.94 ? idleTick : 0)) % 2) !== 0 && E < 0.18) continue;
+                ch = ink > 0.21 ? ':' : LIGHT_TICKS[3 + ((c + r) % 2)];
+              }
+
+              if (
+                morphSpark ||
+                (heat > 0.30 && E > 0.18) ||
+                (waveEmerald > 0.40 && ((c + r) % 2 === 0))
+              ) {
+                gctx.fillStyle = `rgba(${HERO_ENGINE_CONFIG.accentDeepRgb}, 0.92)`;
+              } else if (ink > 0.78) {
+                gctx.fillStyle = `rgba(14, 15, 18, ${(0.86 + (ink - 0.78) * 0.55).toFixed(2)})`;
+              } else if (ink > 0.54) {
+                gctx.fillStyle = `rgba(22, 24, 28, ${(0.56 + (ink - 0.54) * 1.05).toFixed(2)})`;
+              } else if (ink > 0.31) {
+                gctx.fillStyle = `rgba(54, 52, 47, ${(0.32 + (ink - 0.31) * 0.95).toFixed(2)})`;
+              } else {
+                gctx.fillStyle = 'rgba(96, 92, 85, 0.25)';
+              }
+
+              gctx.fillText(ch, px, py);
             }
-
-            if (contactEnv > 0.01) {
-              waveCompression += Math.sin(distToCenter * P.tideWavelengthK - t * P.tideOmega) * 0.26 * contactEnv;
-            }
-
-            const u = (px - dispX - tOriginX) / tBaseW;
-            const v = (py - dispY - tOriginY) / tBaseH;
-            if (u <= 0.002 || u >= 0.998 || v <= 0.002 || v >= 0.998) continue;
-
-            const ix = (u * TW) | 0;
-            const iy = (v * TH) | 0;
-            const tIdx = iy * TW + ix;
-            if (torusZBuf[tIdx] < -1e5) continue;
-
-            const L = torusLumBuf[tIdx];
-            const E = torusEdgeBuf[tIdx];
-            const shadowWeight = 1.0 - Math.pow(L, 0.85);
-            let ink = Math.min(1.0, shadowWeight * 0.85 + E * 0.42 + waveCompression);
-            ink = Math.max(0.14, ink) * clearFade * morphAlpha;
-            if (ink < 0.11) continue;
-
-            const cellJit = pseudo(c * 19.1 + r * 23.7);
-            const isMetab = cellJit < (0.08 + approach * 0.22 + contactEnv * 0.20);
-            const lyricCh = HAMILTON_STREAM[(c + r * 9 + lyricFlowTick) % streamLen];
-
-            let ch;
-            if (heat > 0.28 || morphSpark) {
-              ch = SYNTAX_CHARS[(c + r + slowFlowTick) % SYNTAX_CHARS.length];
-            } else if (ink > 0.72) {
-              ch = ((c + r) % 4 === 0) ? (lyricCh === ' ' ? '#' : lyricCh) : HEAVY_GLYPHS[(c * 3 + r + (isMetab ? idleTick : 0)) % HEAVY_GLYPHS.length];
-            } else if (ink > 0.42) {
-              ch = SYNTAX_CHARS[(c + r * 5 + (isMetab ? slowFlowTick : 0)) % SYNTAX_CHARS.length];
-            } else {
-              ch = LIGHT_TICKS[(c + r) % LIGHT_TICKS.length];
-            }
-
-            if (
-              morphSpark ||
-              (heat > 0.28 && E > 0.16) ||
-              (waveEmerald > 0.42 && ((c + r) % 2 === 0))
-            ) {
-              gctx.fillStyle = `rgba(${HERO_ENGINE_CONFIG.accentDeepRgb}, 0.92)`;
-            } else if (ink > 0.72) {
-              gctx.fillStyle = `rgba(15, 16, 19, ${(0.80 + (ink - 0.72) * 0.65).toFixed(2)})`;
-            } else if (ink > 0.42) {
-              gctx.fillStyle = `rgba(22, 24, 28, ${(0.44 + (ink - 0.42) * 1.1).toFixed(2)})`;
-            } else {
-              gctx.fillStyle = 'rgba(72, 70, 64, 0.28)';
-            }
-
-            gctx.fillText(ch, px, py);
           }
         }
       }
