@@ -8,26 +8,27 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=46" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=51" />
+  <script>try{var l=localStorage.getItem('fo9c-lang-v1');document.documentElement.dataset.lang=l==='zh'?'zh':'en';}catch(e){}</script>
   <style>
     /* =========================================================================
-       FO9C ABOUT MONOGRAPH — ARCHITECTURAL PURE BLACK (#000000) <-> PURE WHITE (#FFFFFF)
+       FO9C ABOUT MONOGRAPH — LAMA LAMA CHARCOAL (#16171A) <-> PAPER (#FFFFFF)
        Typography: Space Grotesk (Display) + Inter (Prose) + JetBrains Mono (Index/Tabular)
-       Accent: #22C55E (Strictly Functional Signal Only)
        ========================================================================= */
     :root {
-      --ab-black: #000000;
+      --ab-black: var(--dark-room, #16171A);
+      --ab-surface: var(--dark-elevated, #1D1F24);
       --ab-white: #FFFFFF;
-      --ab-ink: #000000;
-      --ab-ink-body: rgba(0, 0, 0, 0.78);
-      --ab-ink-muted: rgba(0, 0, 0, 0.48);
-      --ab-ink-line: rgba(0, 0, 0, 0.11);
-      --ab-ink-line-strong: rgba(0, 0, 0, 0.24);
-      --ab-dark-ink: #FFFFFF;
-      --ab-dark-body: rgba(255, 255, 255, 0.72);
-      --ab-dark-muted: rgba(255, 255, 255, 0.44);
-      --ab-dark-line: rgba(255, 255, 255, 0.13);
-      --ab-dark-line-strong: rgba(255, 255, 255, 0.28);
+      --ab-ink: #16171A;
+      --ab-ink-body: rgba(22, 23, 26, 0.78);
+      --ab-ink-muted: rgba(22, 23, 26, 0.50);
+      --ab-ink-line: rgba(22, 23, 26, 0.11);
+      --ab-ink-line-strong: rgba(22, 23, 26, 0.24);
+      --ab-dark-ink: #F4F2EE;
+      --ab-dark-body: rgba(244, 242, 238, 0.74);
+      --ab-dark-muted: rgba(244, 242, 238, 0.48);
+      --ab-dark-line: rgba(244, 242, 238, 0.13);
+      --ab-dark-line-strong: rgba(244, 242, 238, 0.26);
       --ab-accent: #22C55E;
       --ab-font-display: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
       --ab-font-body: 'Inter', 'PingFang SC', -apple-system, sans-serif;
@@ -323,88 +324,439 @@
       border-bottom-color: var(--ab-white);
     }
 
-    /* Right Column: Real-Time Optical Plate */
-    .ab-optical-frame {
+    /* Right Column: Lama Lama Architectural Dossier & Specification Sheet (Zero-Lag) */
+    .ab-dossier {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       border: 1px solid var(--ab-dark-line);
-      background: var(--ab-black);
+      background: var(--ab-surface);
     }
 
-    .ab-optical-viewport {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: clamp(360px, 46vh, 540px);
-      background: var(--ab-black);
-      overflow: hidden;
-    }
-
-    #about-optical-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-    }
-
-    .ab-optical-footer {
+    .ab-dossier-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 13px 16px;
-      border-top: 1px solid var(--ab-dark-line);
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--ab-dark-line);
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+    }
+
+    .ab-dossier-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ab-dark-ink);
+    }
+
+    .ab-dossier-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ab-accent);
+      flex-shrink: 0;
+    }
+
+    .ab-dossier-specs {
+      margin: 0;
+      padding: 8px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ab-dossier-row {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 16px;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(244, 242, 238, 0.08);
+    }
+
+    .ab-dossier-row:last-child {
+      border-bottom: none;
+    }
+
+    .ab-dossier-row dt {
       font-family: var(--ab-font-mono);
       font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 238, 0.42);
+    }
+
+    .ab-dossier-row dd {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ab-dark-ink);
+    }
+
+    .ab-dossier-principles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--ab-dark-line);
+      background: rgba(244, 242, 238, 0.08);
+      gap: 1px;
+    }
+
+    .ab-dossier-cell {
+      background: #22252B;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .ab-dossier-cell:hover {
+      background: #272B33;
+    }
+
+    .ab-dossier-idx {
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: rgba(244, 242, 238, 0.44);
+    }
+
+    .ab-dossier-cell strong {
+      font-family: var(--ab-font-display);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ab-dark-ink);
+    }
+
+    .ab-dossier-cell span {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ab-dark-muted);
+    }
+
+    .ab-dossier-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 15px 24px;
+      border-top: 1px solid var(--ab-dark-line);
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
       letter-spacing: 0.06em;
       color: var(--ab-dark-muted);
     }
 
-    .ab-optical-caption {
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
-    }
-
-    .ab-optical-modes {
+    .ab-dossier-channels {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .ab-opt-btn {
+    .ab-dossier-channels a {
+      color: rgba(244, 242, 238, 0.72);
+      text-decoration: none;
+      transition: color 0.16s ease;
+    }
+
+    .ab-dossier-channels a:hover {
+      color: var(--ab-accent);
+    }
+
+    @media (max-width: 640px) {
+      .ab-dossier-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .ab-dossier-principles {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =========================================================================
+       ACT I (LOWER) — WONDERFUL TOOLS MAKE WONDERFUL CRAFTS (6x4 CARD WALL)
+       ========================================================================= */
+    .ab-tools-wall {
+      margin-top: clamp(72px, 8.5vw, 118px);
+      padding-top: clamp(44px, 5vw, 68px);
+      border-top: 1px solid var(--ab-dark-line);
+    }
+
+    .ab-tools-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 36px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .ab-tools-kicker {
+      display: block;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 238, 0.42);
+      margin-bottom: 10px;
+    }
+
+    .ab-tools-heading {
+      margin: 0;
+      font-family: var(--ab-font-display);
+      font-size: clamp(1.35rem, 2.15vw, 1.95rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ab-dark-ink);
+    }
+
+    .ab-tools-heading-sub {
+      color: rgba(244, 242, 238, 0.48);
+      font-weight: 400;
+    }
+
+    .ab-tools-filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .ab-tools-filter {
       appearance: none;
       background: none;
       border: none;
-      padding: 0 0 2px;
+      padding: 0 0 6px;
       font-family: var(--ab-font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ab-dark-muted);
+      color: rgba(244, 242, 238, 0.46);
       cursor: pointer;
-      border-bottom: 1px solid transparent;
-      transition: color 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      transition: color 0.18s ease;
     }
 
-    .ab-opt-btn:hover {
-      color: rgba(255, 255, 255, 0.85);
+    .ab-tools-filter::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--ab-dark-ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ab-opt-btn.is-active {
-      color: var(--ab-white);
-      border-bottom-color: var(--ab-accent);
+    .ab-tools-filter:hover {
+      color: rgba(244, 242, 238, 0.84);
     }
 
-    .ab-optical-telemetry {
+    .ab-tools-filter.is-active {
+      color: var(--ab-dark-ink);
+    }
+
+    .ab-tools-filter.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .ab-tools-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ab-tool-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 114px;
+      padding: 18px 14px;
+      background: #1A1C21;
+      border: 1px solid rgba(244, 242, 238, 0.12);
+      border-radius: 2px;
+      color: rgba(244, 242, 238, 0.78);
+      text-align: center;
+      cursor: default;
+      outline: none;
+      transition:
+        background 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.22s ease,
+        opacity 0.26s ease,
+        transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ab-tool-card::after {
+      content: '';
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--ab-accent);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ab-tool-card:hover,
+    .ab-tool-card:focus-visible,
+    .ab-tool-card.is-inspected {
+      background: #21242B;
+      border-color: rgba(244, 242, 238, 0.34);
+      color: #F4F2EE;
+    }
+
+    .ab-tool-card:hover::after,
+    .ab-tool-card:focus-visible::after,
+    .ab-tool-card.is-inspected::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .ab-tool-card.is-dimmed {
+      opacity: 0.20;
+      border-color: rgba(244, 242, 238, 0.07);
+    }
+
+    .ab-tool-card.is-dimmed:hover,
+    .ab-tool-card.is-dimmed:focus-visible {
+      opacity: 0.92;
+      border-color: rgba(244, 242, 238, 0.28);
+    }
+
+    .ab-tool-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      max-width: 100%;
+    }
+
+    .ab-tool-mark {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: block;
+      color: currentColor;
+      opacity: 0.92;
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+
+    .ab-tool-card:hover .ab-tool-mark,
+    .ab-tool-card:focus-visible .ab-tool-mark {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .ab-tool-name {
+      font-family: var(--ab-font-display);
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ab-tool-name.is-mono {
+      font-family: var(--ab-font-mono);
+      font-size: 13.5px;
+      letter-spacing: 0.04em;
+    }
+
+    .ab-tool-name.is-caps {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .ab-tool-name.is-serif {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 16.5px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .ab-tools-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding: 13px 16px;
+      background: #1B1D23;
+      border: 1px solid rgba(244, 242, 238, 0.10);
       font-family: var(--ab-font-mono);
-      font-size: 10px;
-      letter-spacing: 0.05em;
-      color: rgba(255, 255, 255, 0.36);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: rgba(244, 242, 238, 0.56);
+      min-height: 46px;
+    }
+
+    .ab-tools-bar-main {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ab-tools-bar-name {
+      color: var(--ab-dark-ink);
+      font-weight: 500;
+    }
+
+    .ab-tools-bar-cat {
+      color: var(--ab-accent);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ab-tools-bar-note {
+      font-family: var(--ab-font-body);
+      font-size: 12.5px;
+      color: rgba(244, 242, 238, 0.68);
+    }
+
+    .ab-tools-bar-count {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 242, 238, 0.36);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1140px) {
+      .ab-tools-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .ab-tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .ab-tool-card {
+        min-height: 92px;
+        padding: 14px 10px;
+      }
     }
 
     /* =========================================================================
@@ -473,7 +825,7 @@
 
     .ab-plate-img-wrap {
       overflow: hidden;
-      background: #000000;
+      background: var(--ab-surface);
       border: 1px solid var(--ab-ink-line);
     }
 
@@ -1473,7 +1825,34 @@
   </style>
 </head>
 <body>
-  <header class="morph-header" id="morph-header" data-header-mode="morph-links" data-active-nav="about"></header>
+  <header class="morph-header is-bar-links" id="morph-header" data-header-mode="morph-links" data-active-nav="about">
+    <div class="h-pill-shadow"></div>
+    <div class="h-shell">
+      <div class="h-bar-line"></div>
+      <div class="h-pill-ring"></div>
+      <div class="h-content-row">
+        <a href="./index.html" class="nav-brand">
+          <span class="brand-prompt">&gt;</span><span class="brand-name">fo9c</span><span class="brand-cursor"></span>
+        </a>
+        <div class="header-center-slot">
+          <nav class="nav-links" id="h-links">
+            <a href="./index.html">Home</a>
+            <a href="./works.html">Works</a>
+            <a href="./lab.html">Lab</a>
+            <a href="./notes.html">Notes</a>
+            <a href="./about.html" class="active" aria-current="page">About</a>
+          </nav>
+        </div>
+        <div class="nav-right">
+          <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+            <span class="lang-opt" data-lang-opt="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="zh">CN</span>
+          </button>
+          <span class="clock" id="js-clock">&nbsp;</span>
+          <button class="menu-btn" type="button" data-open-menu>MENU</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <main>
     <!-- =======================================================================
@@ -1531,31 +1910,99 @@
             </div>
           </div>
 
-          <!-- Right Column: Real-Time WebGL Monochrome Optical Interference Plate -->
-          <figure class="ab-optical-frame" style="margin: 0;">
-            <div class="ab-optical-viewport">
-              <canvas id="about-optical-canvas" aria-label="Interactive monochrome optical interference field"></canvas>
+          <!-- Right Column: Architectural Specification Dossier (Zero-Lag Matte Charcoal) -->
+          <aside class="ab-dossier" aria-label="Profile specification sheet">
+            <div class="ab-dossier-head">
+              <span data-i18n-en="DOSSIER — 2026" data-i18n-zh="档案规格 — 2026">DOSSIER — 2026</span>
+              <span class="ab-dossier-status">
+                <span class="ab-dossier-dot" aria-hidden="true"></span>
+                <span data-i18n-en="Open to Select Work" data-i18n-zh="开放精选项目合作">Open to Select Work</span>
+              </span>
             </div>
-            <div class="ab-optical-footer">
-              <span class="ab-optical-caption">FIG. 00 — INTERFERENCE OPTICS</span>
-              <div class="ab-optical-modes" role="group" aria-label="Optical rendering mode">
-                <button type="button" class="ab-opt-btn is-active" data-optical-mode="caustic" aria-pressed="true">Caustic</button>
-                <button type="button" class="ab-opt-btn" data-optical-mode="contour" aria-pressed="false">Contour</button>
-                <button type="button" class="ab-opt-btn" data-optical-mode="waveguide" aria-pressed="false">Waveguide</button>
+
+            <dl class="ab-dossier-specs">
+              <div class="ab-dossier-row">
+                <dt data-i18n-en="Role" data-i18n-zh="角色定位">Role</dt>
+                <dd data-i18n-en="Agentic Product Architect &amp; Creative Engineer" data-i18n-zh="Agentic 产品架构师 · 创意技术工程师">Agentic Product Architect &amp; Creative Engineer</dd>
+              </div>
+              <div class="ab-dossier-row">
+                <dt data-i18n-en="Base" data-i18n-zh="所在时区">Base</dt>
+                <dd data-i18n-en="China (UTC+8) · Remote Worldwide" data-i18n-zh="中国（UTC+8）· 支持全球远程协作">China (UTC+8) · Remote Worldwide</dd>
+              </div>
+              <div class="ab-dossier-row">
+                <dt data-i18n-en="Focus" data-i18n-zh="核心方向">Focus</dt>
+                <dd data-i18n-en="Spatial AI Interfaces · WebGL2 · Tactile Design Systems" data-i18n-zh="空间化 AI 界面 · WebGL2 实时图形 · 物理交互体系">Spatial AI Interfaces · WebGL2 · Tactile Design Systems</dd>
+              </div>
+              <div class="ab-dossier-row">
+                <dt data-i18n-en="Archive" data-i18n-zh="作品沉淀">Archive</dt>
+                <dd class="tabular" data-i18n-en="06 Case Studies · 25 Lab Prototypes · 05 Technical Notes" data-i18n-zh="06 个完整案例 · 25 项实验原型 · 05 篇工程手记">06 Case Studies · 25 Lab Prototypes · 05 Technical Notes</dd>
+              </div>
+            </dl>
+
+            <div class="ab-dossier-principles">
+              <div class="ab-dossier-cell">
+                <div class="ab-dossier-idx">01</div>
+                <strong data-i18n-en="Architecture First" data-i18n-zh="先定架构秩序">Architecture First</strong>
+                <span data-i18n-en="Structure governs every visual decision." data-i18n-zh="用清晰结构统摄所有视觉分寸。">Structure governs every visual decision.</span>
+              </div>
+              <div class="ab-dossier-cell">
+                <div class="ab-dossier-idx">02</div>
+                <strong data-i18n-en="Damped Motion" data-i18n-zh="临界阻尼手感">Damped Motion</strong>
+                <span data-i18n-en="60fps interruptible physics over rigid easing." data-i18n-zh="以随时可打断的真实物理替代生硬缓动。">60fps interruptible physics over rigid easing.</span>
+              </div>
+              <div class="ab-dossier-cell">
+                <div class="ab-dossier-idx">03</div>
+                <strong data-i18n-en="Quiet Restraint" data-i18n-zh="克制胜于堆砌">Quiet Restraint</strong>
+                <span data-i18n-en="Remove noise until only signal remains." data-i18n-zh="持续删去冗余，直至只剩必要信号。">Remove noise until only signal remains.</span>
               </div>
             </div>
-            <div class="ab-optical-telemetry tabular">
-              <span data-i18n-en="Move to refract · Click to pulse" data-i18n-zh="移动折射光场 · 点击触发脉冲">Move to refract · Click to pulse</span>
-              <span id="optical-readout">ϕ 0.00 rad · λ 540 nm</span>
+
+            <div class="ab-dossier-foot">
+              <span>FO9C.CN</span>
+              <div class="ab-dossier-channels">
+                <a href="https://github.com/fo9c" target="_blank" rel="noreferrer">GitHub ↗</a>
+                <a href="https://x.com/fo9c_3a" target="_blank" rel="noreferrer">X / Twitter ↗</a>
+              </div>
             </div>
-          </figure>
+          </aside>
+        </div>
+
+        <!-- Wonderful Tools Make Wonderful Crafts — 6x4 Architectural Instrument Wall -->
+        <div class="ab-tools-wall" aria-label="Tools and craft instruments">
+          <div class="ab-tools-head">
+            <div>
+              <span class="ab-tools-kicker" data-i18n-en="CRAFT INSTRUMENTS — STACK &amp; APPLICATIONS" data-i18n-zh="器物与工具墙 — 技术与创意应用">CRAFT INSTRUMENTS — STACK &amp; APPLICATIONS</span>
+              <h2 class="ab-tools-heading">
+                <span data-i18n-en="Wonderful tools make wonderful crafts." data-i18n-zh="好工具造就好作品。">Wonderful tools make wonderful crafts.</span>
+                <span class="ab-tools-heading-sub" data-i18n-en=" Instruments in active rotation." data-i18n-zh=" 组成日常创作管线的 24 件趁手之器。"> Instruments in active rotation.</span>
+              </h2>
+            </div>
+
+            <div class="ab-tools-filters" role="tablist" aria-label="Filter craft instruments">
+              <button type="button" class="ab-tools-filter is-active" role="tab" aria-selected="true" data-tool-filter="all" data-i18n-en="All (24)" data-i18n-zh="全部 (24)">All (24)</button>
+              <button type="button" class="ab-tools-filter" role="tab" aria-selected="false" data-tool-filter="ai" data-i18n-en="Agentic &amp; AI" data-i18n-zh="Agentic 与 AI">Agentic &amp; AI</button>
+              <button type="button" class="ab-tools-filter" role="tab" aria-selected="false" data-tool-filter="graphics" data-i18n-en="3D &amp; Design" data-i18n-zh="三维与设计">3D &amp; Design</button>
+              <button type="button" class="ab-tools-filter" role="tab" aria-selected="false" data-tool-filter="engineering" data-i18n-en="Engineering" data-i18n-zh="工程底座">Engineering</button>
+            </div>
+          </div>
+
+          <div class="ab-tools-grid" id="about-tools-grid"></div>
+
+          <div class="ab-tools-bar" id="about-tools-bar" aria-live="polite">
+            <div class="ab-tools-bar-main">
+              <span class="ab-tools-bar-name" id="tool-bar-name">Wonderful Tools</span>
+              <span class="ab-tools-bar-cat" id="tool-bar-cat">WORKFLOW</span>
+              <span class="ab-tools-bar-note" id="tool-bar-note">Hover any instrument to inspect how it shapes real software and visual craft.</span>
+            </div>
+            <span class="ab-tools-bar-count tabular" id="tool-bar-count">24 / 24 ACTIVE</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- WAVE BOUNDARY: PURE BLACK -> PURE WHITE -->
+    <!-- WAVE BOUNDARY: DARK CHARCOAL -> PAPER -->
     <div class="section-boundary">
-      <canvas class="boundary-canvas" data-from="#000000" data-to="#FFFFFF"></canvas>
+      <canvas class="boundary-canvas" data-from="#16171A" data-to="#FFFFFF"></canvas>
     </div>
 
     <!-- =======================================================================
@@ -1740,9 +2187,9 @@
       </div>
     </section>
 
-    <!-- WAVE BOUNDARY: PURE WHITE -> PURE BLACK -->
+    <!-- WAVE BOUNDARY: PAPER -> DARK CHARCOAL -->
     <div class="section-boundary">
-      <canvas class="boundary-canvas" data-from="#FFFFFF" data-to="#000000"></canvas>
+      <canvas class="boundary-canvas" data-from="#FFFFFF" data-to="#16171A"></canvas>
     </div>
 
     <!-- =======================================================================
@@ -1954,7 +2401,7 @@
     </div>
   </div>
 
-  <script src="./fo9c-core.js?v=46"></script>
+  <script src="./fo9c-core.js?v=51"></script>
   <script type="module" src="/src/about-page.ts"></script>
 </body>
 </html>

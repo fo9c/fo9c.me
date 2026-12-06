@@ -12,7 +12,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=46" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=51" />
+  <script>try{var l=localStorage.getItem('fo9c-lang-v1');document.documentElement.dataset.lang=l==='zh'?'zh':'en';}catch(e){}</script>
   <style>
     :root {
       --spacer-h: 138dvh;
@@ -244,7 +245,18 @@
       position: relative;
       padding-top: clamp(20px, 3vh, 44px);
       padding-bottom: clamp(88px, 12vh, 144px);
-      border-bottom: 1px solid var(--line-dark);
+    }
+    .preface-block::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--line-dark);
+      transform-origin: left center;
+      transform: scaleX(1);
+      transition: transform 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.24s;
     }
     .preface-panel {
       animation: prefaceFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
@@ -274,6 +286,7 @@
       color: rgba(244, 242, 238, 0.34);
       font-variant-numeric: tabular-nums;
       pointer-events: none;
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.78s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .preface-v1-lead {
       font-family: var(--font-display);
@@ -285,6 +298,11 @@
       text-wrap: balance;
       max-width: 22ch;
       text-indent: clamp(46px, 6vw, 98px);
+      will-change: transform, opacity, clip-path;
+      transition:
+        opacity 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
+        transform 1.04s cubic-bezier(0.16, 1, 0.3, 1) 0.04s,
+        clip-path 1.04s cubic-bezier(0.16, 1, 0.3, 1) 0.04s;
     }
     .preface-v1-lead.is-zh {
       font-family: var(--font-body);
@@ -296,7 +314,10 @@
       text-indent: clamp(42px, 5vw, 82px);
     }
     .preface-v1-lead .v1-chunk {
-      transition: color 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      transition:
+        color 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.76s cubic-bezier(0.16, 1, 0.3, 1) calc(80ms + var(--chunk-i, 0) * 52ms),
+        filter 0.76s cubic-bezier(0.16, 1, 0.3, 1) calc(80ms + var(--chunk-i, 0) * 52ms);
     }
     .preface-v1-lead .v1-em {
       color: rgba(244, 242, 238, 0.96);
@@ -325,6 +346,11 @@
       line-height: 1.74;
       color: rgba(244, 242, 238, 0.56);
       width: 100%;
+      will-change: transform, opacity, clip-path;
+      transition:
+        opacity 0.88s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+        transform 0.96s cubic-bezier(0.16, 1, 0.3, 1) 0.22s,
+        clip-path 0.96s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
     }
     .preface-v1-note.is-zh {
       line-height: 1.84;
@@ -340,11 +366,66 @@
       padding-bottom: 4px;
       border-bottom: 1px solid rgba(244, 242, 238, 0.26);
       white-space: nowrap;
-      transition: color 0.18s ease, border-color 0.18s ease;
+      transition:
+        color 0.18s ease,
+        border-color 0.18s ease,
+        opacity 0.76s cubic-bezier(0.16, 1, 0.3, 1) 0.38s,
+        transform 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.38s;
     }
     .preface-link:hover {
       color: var(--green);
       border-bottom-color: var(--green);
+    }
+
+    /* First-Scroll Bottom-to-Top Unfurl Reveal States */
+    .preface-block.is-reveal-armed:not(.is-revealed)::after {
+      transform: scaleX(0);
+    }
+    .preface-block.is-reveal-armed:not(.is-revealed) .pf-monograph-kicker {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+    .preface-block.is-reveal-armed:not(.is-revealed) .preface-v1-lead {
+      opacity: 0;
+      transform: translate3d(0, 44px, 0);
+      clip-path: inset(0 0 100% 0);
+    }
+    .preface-block.is-reveal-armed:not(.is-revealed) .preface-v1-lead .v1-chunk {
+      opacity: 0;
+      filter: blur(4px);
+    }
+    .preface-block.is-reveal-armed:not(.is-revealed) .preface-v1-note {
+      opacity: 0;
+      transform: translate3d(0, 34px, 0);
+      clip-path: inset(0 0 100% 0);
+    }
+    .preface-block.is-reveal-armed:not(.is-revealed) .preface-link {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+    }
+    .preface-block.is-revealed .preface-v1-lead,
+    .preface-block.is-revealed .preface-v1-note {
+      clip-path: inset(0 0 -14% 0);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .preface-block.is-revealed .preface-v1-lead .v1-chunk {
+      opacity: 1;
+      filter: blur(0px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .preface-block::after,
+      .pf-monograph-kicker,
+      .preface-v1-lead,
+      .preface-v1-lead .v1-chunk,
+      .preface-v1-note,
+      .preface-link {
+        transition: none !important;
+        clip-path: none !important;
+        filter: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
     }
 
     /* Section Headers & Action Links */
@@ -436,20 +517,6 @@
       z-index: 1;
       background: linear-gradient(180deg, rgba(16, 17, 20, 0.32) 0%, rgba(16, 17, 20, 0.14) 45%, rgba(12, 13, 16, 0.88) 100%);
       pointer-events: none;
-    }
-    :root[data-dark="black"] .shutter-blade {
-      background: #000000;
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-    :root[data-dark="black"] .blade-scrim {
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.14) 45%, rgba(0, 0, 0, 0.92) 100%);
-    }
-    :root[data-dark="black"] .lm-chassis {
-      background: linear-gradient(180deg, #161616 0%, #050505 100%);
-    }
-    :root[data-dark="black"] .lm-chassis-glass,
-    :root[data-dark="black"] .ab-slice-mask {
-      background: #000000;
     }
     .blade-top,
     .blade-bot {
@@ -1748,8 +1815,45 @@
 </head>
 <body>
 
-  <!-- SHARED SINGLE-SHELL MORPH HEADER & GLOBAL MENU DRAWER (Injected by fo9c-core.js) -->
-  <header class="morph-header" id="morph-header" data-header-mode="morph" data-active-nav="home"></header>
+  <!-- SHARED SINGLE-SHELL MORPH HEADER (Pre-rendered for zero-flicker Frame-0 paint) -->
+  <header class="morph-header" id="morph-header" data-header-mode="morph" data-active-nav="home">
+    <div class="h-pill-shadow"></div>
+    <div class="h-shell">
+      <div class="h-bar-line"></div>
+      <div class="h-pill-ring"></div>
+      <div class="h-content-row">
+        <a href="./index.html" class="nav-brand">
+          <span class="brand-prompt">&gt;</span><span class="brand-name">fo9c</span><span class="brand-cursor"></span>
+        </a>
+        <div class="header-center-slot">
+          <div class="header-ticker" id="h-ticker">
+            <div class="ticker-track">
+              <span>“How do you code like you're running out of time?”</span><span class="ticker-sep">//</span>
+              <span>“Code day and night like you're running out of time?”</span><span class="ticker-sep">//</span>
+              <span>fo9c — where pure syntax touches physical reality</span><span class="ticker-sep">//</span>
+              <span>“How do you code like you're running out of time?”</span><span class="ticker-sep">//</span>
+              <span>“Code day and night like you're running out of time?”</span><span class="ticker-sep">//</span>
+              <span>fo9c — where pure syntax touches physical reality</span><span class="ticker-sep">//</span>
+            </div>
+          </div>
+          <nav class="nav-links" id="h-links">
+            <a href="./index.html" class="active" aria-current="page">Home</a>
+            <a href="./works.html">Works</a>
+            <a href="./lab.html">Lab</a>
+            <a href="./notes.html">Notes</a>
+            <a href="./about.html">About</a>
+          </nav>
+        </div>
+        <div class="nav-right">
+          <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+            <span class="lang-opt" data-lang-opt="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="zh">CN</span>
+          </button>
+          <span class="clock" id="js-clock">&nbsp;</span>
+          <button class="menu-btn" type="button" data-open-menu>MENU</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <!-- =========================================================
        ACT 1: PLUGGABLE MULTI-SCENE HERO STAGE
@@ -2093,7 +2197,7 @@
     <footer data-fo9c-footer data-cta="Looking for an engineer who obsesses over both architecture and visual soul?"></footer>
   </main>
 
-  <script src="./fo9c-core.js?v=46"></script>
+  <script src="./fo9c-core.js?v=51"></script>
   <script>
     // =========================================================================
     // CENTRALIZED HERO & SCENE CAROUSEL CONFIGURATION
@@ -3646,7 +3750,13 @@
       b.addEventListener('click', e => {
         if (e.target.closest('a')) return;
         const href = b.getAttribute('data-href');
-        if (href) window.location.href = href;
+        if (href) {
+          if (window.FO9C && typeof window.FO9C.navigate === 'function') {
+            window.FO9C.navigate(href);
+          } else {
+            window.location.href = href;
+          }
+        }
       });
     });
 
@@ -4862,7 +4972,7 @@
     })();
 
     // =========================================================================
-    // BLOCK 1: EDITORIAL PREFACE SCROLL LUMINANCE REVEAL (GLOBAL EN / CN SYNC)
+    // BLOCK 1: EDITORIAL PREFACE FIRST-SCROLL BOTTOM-UP UNFURL + LUMINANCE REVEAL
     // =========================================================================
     (function initPrefaceManifesto() {
       const block = document.getElementById('js-preface-block');
@@ -4870,6 +4980,41 @@
       const panels = Array.from(block.querySelectorAll('[data-lang-panel]'));
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let scrollRaf = 0;
+      let hasRevealed = false;
+
+      // Assign staggered index to every word/phrase chunk across both EN & CN panels
+      panels.forEach(panel => {
+        panel.querySelectorAll('.v1-chunk').forEach((ch, idx) => {
+          ch.style.setProperty('--chunk-i', String(idx));
+        });
+      });
+
+      function triggerUnfurlReveal() {
+        if (hasRevealed) return;
+        hasRevealed = true;
+        block.classList.add('is-revealed');
+      }
+
+      if (reduced) {
+        triggerUnfurlReveal();
+      } else {
+        block.classList.add('is-reveal-armed');
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                triggerUnfurlReveal();
+                io.disconnect();
+                break;
+              }
+            }
+          }, {
+            threshold: 0.14,
+            rootMargin: '0px 0px -6% 0px'
+          });
+          io.observe(block);
+        }
+      }
 
       function getActiveLead() {
         const activePanel = panels.find(p => !p.hidden);
@@ -4886,6 +5031,9 @@
         }
         const rect = lead.getBoundingClientRect();
         const vh = window.innerHeight || 900;
+        if (!hasRevealed && rect.top < vh * 0.88 && rect.bottom > 0) {
+          triggerUnfurlReveal();
+        }
         const progress = Math.max(0, Math.min(1, (vh * 0.88 - rect.top) / (vh * 0.44)));
         chunks.forEach((ch, idx) => {
           const threshold = idx / Math.max(1, chunks.length);

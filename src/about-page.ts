@@ -5,8 +5,18 @@
  */
 
 type Lang = 'en' | 'zh';
-type OpticalMode = 'caustic' | 'contour' | 'waveguide';
 type BioDepth = 'brief' | 'standard' | 'midnight';
+type ToolCategory = 'all' | 'ai' | 'graphics' | 'engineering';
+
+interface CraftTool {
+  id: string;
+  name: string;
+  nameClass?: 'is-mono' | 'is-caps' | 'is-serif';
+  category: Exclude<ToolCategory, 'all'>;
+  categoryLabel: BilingualText;
+  craftNote: BilingualText;
+  svg: string;
+}
 
 interface BilingualText {
   en: string;
@@ -245,376 +255,7 @@ function getCurrentLang(): Lang {
 }
 
 /* ============================================================================
-   1. REAL-TIME WEBGL2 MONOCHROME OPTICAL INTERFERENCE & CAUSTIC ENGINE
-   ============================================================================ */
-function initOpticalStage(): void {
-  const canvas = document.getElementById('about-optical-canvas') as HTMLCanvasElement | null;
-  if (!canvas) return;
-
-  const readoutEl = document.getElementById('optical-readout');
-  const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-optical-mode]'));
-
-  let activeMode: OpticalMode = 'caustic';
-  const modeIndexMap: Record<OpticalMode, number> = {
-    caustic: 0,
-    contour: 1,
-    waveguide: 2,
-  };
-
-  const pointer = { x: 0.56, y: 0.46, tx: 0.56, ty: 0.46, energy: 0, targetEnergy: 0 };
-  const pulse = { x: 0.5, y: 0.5, age: 10.0 };
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = btn.dataset.opticalMode as OpticalMode | undefined;
-      if (!m || !(m in modeIndexMap)) return;
-      activeMode = m;
-      modeBtns.forEach((b) => {
-        const isAct = b.dataset.opticalMode === m;
-        b.classList.toggle('is-active', isAct);
-        b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
-      });
-    });
-  });
-
-  canvas.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pointer.tx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-    pointer.ty = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / Math.max(1, r.height)));
-    pointer.targetEnergy = 1.0;
-  });
-
-  canvas.addEventListener('pointerleave', () => {
-    pointer.targetEnergy = 0.0;
-    pointer.tx = 0.56;
-    pointer.ty = 0.46;
-  });
-
-  canvas.addEventListener('pointerdown', (e) => {
-    const r = canvas.getBoundingClientRect();
-    pulse.x = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-    pulse.y = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / Math.max(1, r.height)));
-    pulse.age = 0.0;
-  });
-
-  const gl = canvas.getContext('webgl', {
-    alpha: false,
-    antialias: true,
-    powerPreference: 'high-performance',
-  });
-
-  if (!gl) {
-    initOpticalFallback2D(canvas, () => activeMode, pointer, pulse, readoutEl);
-    return;
-  }
-
-  const vsSource = `
-    attribute vec2 aPos;
-    varying vec2 vUv;
-    void main() {
-      vUv = aPos * 0.5 + 0.5;
-      gl_Position = vec4(aPos, 0.0, 1.0);
-    }
-  `;
-
-  const fsSource = `
-    precision highp float;
-    varying vec2 vUv;
-
-    uniform vec2 uRes;
-    uniform float uTime;
-    uniform vec2 uPointer;
-    uniform float uPointerEnergy;
-    uniform vec3 uPulse; // xy pos, z age
-    uniform float uMode; // 0 caustic, 1 contour, 2 waveguide
-
-    float hash(vec2 p) {
-      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-    }
-
-    float noise(vec2 p) {
-      vec2 i = floor(p);
-      vec2 f = fract(p);
-      vec2 u = f * f * (3.0 - 2.0 * f);
-      return mix(
-        mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
-        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
-        u.y
-      );
-    }
-
-    float fbm(vec2 p) {
-      float v = 0.0;
-      float a = 0.5;
-      mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
-      for (int i = 0; i < 4; i++) {
-        v += a * noise(p);
-        p = rot * p * 2.02;
-        a *= 0.5;
-      }
-      return v;
-    }
-
-    // Optical phase height field
-    float opticalField(vec2 p, vec2 mp, float t) {
-      vec2 d = p - mp;
-      float dist = length(d);
-      // Smooth refractive lens dip around cursor
-      float lens = exp(-dist * dist * 5.2) * (0.48 + 0.52 * uPointerEnergy);
-
-      // Click impulse ring
-      float pDist = length(p - (uPulse.xy - 0.5) * vec2(uRes.x / max(uRes.y, 1.0), 1.0));
-      float waveFront = uPulse.z * 0.72;
-      float ring = sin((pDist - waveFront) * 34.0) * exp(-abs(pDist - waveFront) * 9.5) * exp(-uPulse.z * 1.45);
-
-      // Domain-warped subtle optical surface
-      vec2 q = vec2(
-        fbm(p * 1.75 + vec2(t * 0.14, -t * 0.10)),
-        fbm(p * 1.75 + vec2(-t * 0.11, t * 0.16) + vec2(3.4, 1.9))
-      );
-      float base = fbm(p * 2.35 + q * 1.35 + vec2(0.0, t * 0.08));
-
-      // Diagonal architectural light beam bias
-      float diag = exp(-pow((p.x * 0.78 - p.y * 0.62 - 0.04), 2.0) * 6.5) * 0.42;
-
-      return base + lens * 0.62 + diag + ring * 0.28;
-    }
-
-    void main() {
-      float aspect = uRes.x / max(uRes.y, 1.0);
-      vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
-      vec2 mp = (uPointer - 0.5) * vec2(aspect, 1.0);
-      float t = uTime;
-
-      float eps = 0.0045;
-      float f0 = opticalField(p, mp, t);
-      float fx = opticalField(p + vec2(eps, 0.0), mp, t) - f0;
-      float fy = opticalField(p + vec2(0.0, eps), mp, t) - f0;
-      vec2 grad = vec2(fx, fy) / eps;
-      float gradMag = length(grad);
-
-      // Subtle architectural micro-reticle grid in pure black void
-      vec2 gUv = abs(fract(p * 9.0 - 0.5) - 0.5) / 0.02;
-      float microGrid = (1.0 - min(min(gUv.x, gUv.y), 1.0)) * 0.045;
-
-      float lum = 0.0;
-
-      if (uMode < 0.5) {
-        // MODE 0: CAUSTIC REFRACTION FILAMENTS
-        // Second derivative convergence approximates real optical caustics
-        float fxx = opticalField(p + vec2(eps, 0.0), mp, t) - 2.0 * f0 + opticalField(p - vec2(eps, 0.0), mp, t);
-        float fyy = opticalField(p + vec2(0.0, eps), mp, t) - 2.0 * f0 + opticalField(p - vec2(0.0, eps), mp, t);
-        float lap = abs(fxx + fyy) / (eps * eps);
-
-        float causticRidge = smoothstep(0.75, 4.2, lap) * 0.72;
-        float razorFilament = pow(clamp(1.0 - abs(fract(f0 * 4.5) - 0.5) * 2.0, 0.0, 1.0), 14.0);
-        float specSheen = smoothstep(0.35, 1.75, gradMag) * 0.24;
-
-        // Crisp refractive beam slice
-        float beam = exp(-pow(dot(p, vec2(0.76, -0.65)) - (f0 - 0.65) * 0.32, 2.0) * 52.0);
-
-        lum = causticRidge * 0.45 + razorFilament * 0.78 + specSheen + beam * 0.65 + microGrid;
-      } else if (uMode < 1.5) {
-        // MODE 1: TOPOGRAPHIC INTERFERENCE CONTOURS
-        float freq = 14.0;
-        float v = f0 * freq;
-        float line = abs(fract(v - 0.5) - 0.5) / max(0.025, length(grad) * freq * 0.011);
-        float contour = 1.0 - smoothstep(0.0, 1.15, line);
-
-        float majorV = f0 * 3.5;
-        float majorLine = abs(fract(majorV - 0.5) - 0.5) / max(0.02, length(grad) * 3.5 * 0.014);
-        float majorContour = 1.0 - smoothstep(0.0, 1.25, majorLine);
-
-        lum = contour * 0.42 + majorContour * 0.68 + microGrid * 1.2;
-      } else {
-        // MODE 2: COHERENT DUAL-SOURCE WAVEGUIDE INTERFERENCE
-        vec2 s1 = mp;
-        vec2 s2 = vec2(-0.24 * aspect, -0.14) + vec2(sin(t * 0.35) * 0.08, cos(t * 0.28) * 0.06);
-        float r1 = length(p - s1);
-        float r2 = length(p - s2);
-        float w1 = sin(r1 * 46.0 - t * 2.4) / (1.0 + r1 * 1.8);
-        float w2 = sin(r2 * 42.0 - t * 2.1 + f0 * 3.0) / (1.0 + r2 * 1.6);
-        float interference = w1 + w2;
-        float fringe = pow(abs(interference) * 0.58, 1.85);
-        float nodal = pow(clamp(1.0 - abs(interference) * 2.4, 0.0, 1.0), 8.0) * 0.35;
-
-        lum = fringe * 0.92 + nodal + microGrid;
-      }
-
-      // Soft architectural vignette so edges dissolve cleanly into #000000
-      float vig = smoothstep(1.08, 0.24, length(p * vec2(0.82, 1.02)));
-      lum *= (0.28 + 0.72 * vig);
-
-      // Pure monochrome silver-gelatin film grain (very restrained)
-      float grain = (hash(gl_FragCoord.xy + fract(t) * 100.0) - 0.5) * 0.032;
-      lum = clamp(lum + grain, 0.0, 1.0);
-
-      // Subtle emerald signal strictly at optical focal reticle when pointer is active
-      float focalDist = length(p - mp);
-      float focalRing = smoothstep(0.004, 0.0, abs(focalDist - 0.036)) * uPointerEnergy;
-      float focalDot = smoothstep(0.0055, 0.001, focalDist) * uPointerEnergy;
-
-      vec3 col = vec3(lum);
-      col = mix(col, vec3(0.133, 0.773, 0.369), clamp(focalDot * 0.95 + focalRing * 0.55, 0.0, 0.95));
-
-      gl_FragColor = vec4(col, 1.0);
-    }
-  `;
-
-  function compile(type: number, src: string): WebGLShader | null {
-    const sh = gl!.createShader(type);
-    if (!sh) return null;
-    gl!.shaderSource(sh, src);
-    gl!.compileShader(sh);
-    if (!gl!.getShaderParameter(sh, gl!.COMPILE_STATUS)) {
-      gl!.deleteShader(sh);
-      return null;
-    }
-    return sh;
-  }
-
-  const vs = compile(gl.VERTEX_SHADER, vsSource);
-  const fs = compile(gl.FRAGMENT_SHADER, fsSource);
-  if (!vs || !fs) {
-    initOpticalFallback2D(canvas, () => activeMode, pointer, pulse, readoutEl);
-    return;
-  }
-
-  const prog = gl.createProgram();
-  if (!prog) return;
-  gl.attachShader(prog, vs);
-  gl.attachShader(prog, fs);
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    initOpticalFallback2D(canvas, () => activeMode, pointer, pulse, readoutEl);
-    return;
-  }
-
-  gl.useProgram(prog);
-  const buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-
-  const aPos = gl.getAttribLocation(prog, 'aPos');
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-  const uRes = gl.getUniformLocation(prog, 'uRes');
-  const uTime = gl.getUniformLocation(prog, 'uTime');
-  const uPointer = gl.getUniformLocation(prog, 'uPointer');
-  const uPointerEnergy = gl.getUniformLocation(prog, 'uPointerEnergy');
-  const uPulse = gl.getUniformLocation(prog, 'uPulse');
-  const uMode = gl.getUniformLocation(prog, 'uMode');
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lastNow = performance.now();
-  let accumTime = 0;
-
-  function render(now: number): void {
-    const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
-    lastNow = now;
-    if (!prefersReduced) {
-      accumTime += dt;
-      pulse.age = Math.min(10.0, pulse.age + dt);
-    }
-
-    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 8.5);
-    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 8.5);
-    pointer.energy += (pointer.targetEnergy - pointer.energy) * Math.min(1, dt * 6.0);
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(canvas!.clientWidth * dpr));
-    const h = Math.max(1, Math.round(canvas!.clientHeight * dpr));
-    if (canvas!.width !== w || canvas!.height !== h) {
-      canvas!.width = w;
-      canvas!.height = h;
-      gl!.viewport(0, 0, w, h);
-    }
-
-    gl!.uniform2f(uRes, w, h);
-    gl!.uniform1f(uTime, accumTime);
-    gl!.uniform2f(uPointer, pointer.x, pointer.y);
-    gl!.uniform1f(uPointerEnergy, pointer.energy);
-    gl!.uniform3f(uPulse, pulse.x, pulse.y, pulse.age);
-    gl!.uniform1f(uMode, modeIndexMap[activeMode]);
-
-    gl!.drawArrays(gl!.TRIANGLE_STRIP, 0, 4);
-
-    if (readoutEl) {
-      const phi = ((pointer.x - 0.5) * Math.PI).toFixed(2);
-      const lambda = Math.round(480 + pointer.y * 140);
-      readoutEl.textContent = `ϕ ${phi} rad · λ ${lambda} nm`;
-    }
-
-    requestAnimationFrame(render);
-  }
-
-  requestAnimationFrame(render);
-}
-
-function initOpticalFallback2D(
-  canvas: HTMLCanvasElement,
-  getMode: () => OpticalMode,
-  pointer: { x: number; y: number; tx: number; ty: number; energy: number; targetEnergy: number },
-  pulse: { x: number; y: number; age: number },
-  readoutEl: HTMLElement | null
-): void {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  function draw(now: number): void {
-    const t = now * 0.001;
-    pointer.x += (pointer.tx - pointer.x) * 0.08;
-    pointer.y += (pointer.ty - pointer.y) * 0.08;
-    pulse.age = Math.min(10, pulse.age + 0.016);
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const w = canvas.clientWidth || 600;
-    const h = canvas.clientHeight || 480;
-    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-    }
-
-    ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx!.fillStyle = '#000000';
-    ctx!.fillRect(0, 0, w, h);
-
-    const mode = getMode();
-    const cx = pointer.x * w;
-    const cy = (1 - pointer.y) * h;
-
-    ctx!.lineWidth = 1;
-    const count = mode === 'contour' ? 28 : 22;
-    for (let i = 0; i < count; i++) {
-      const ratio = i / count;
-      ctx!.strokeStyle = `rgba(255, 255, 255, ${(0.08 + Math.sin(ratio * Math.PI) * 0.36).toFixed(3)})`;
-      ctx!.beginPath();
-      for (let x = 0; x <= w; x += 12) {
-        const dx = x - cx;
-        const baseY = ratio * h;
-        const dy = baseY - cy;
-        const dist = Math.hypot(dx, dy);
-        const warp = Math.exp(-(dist * dist) / 22000) * 38;
-        const wave = Math.sin(x * 0.015 + t * 0.9 + i * 0.45) * 14;
-        const y = baseY + wave + (dy >= 0 ? warp : -warp);
-        if (x === 0) ctx!.moveTo(x, y);
-        else ctx!.lineTo(x, y);
-      }
-      ctx!.stroke();
-    }
-
-    if (readoutEl) {
-      readoutEl.textContent = `ϕ ${((pointer.x - 0.5) * Math.PI).toFixed(2)} rad · λ ${Math.round(480 + pointer.y * 140)} nm`;
-    }
-
-    requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
-}
-
-/* ============================================================================
-   2. LIVE CHINA UTC+8 CLOCK
+   1. LIVE CHINA UTC+8 CLOCK
    ============================================================================ */
 function initLiveClock(): void {
   const clockEl = document.getElementById('about-live-clock');
@@ -1239,12 +880,395 @@ function initUtilityActions(): void {
 }
 
 /* ============================================================================
+   7. WONDERFUL TOOLS MAKE WONDERFUL CRAFTS — 6x4 ARCHITECTURAL WALL
+   ============================================================================ */
+const CRAFT_TOOLS: CraftTool[] = [
+  // Row 1 — Agentic Intelligence & Frontier Product Stack
+  {
+    id: 'cursor',
+    name: 'CURSOR',
+    nameClass: 'is-caps',
+    category: 'ai',
+    categoryLabel: { en: 'AGENTIC IDE', zh: 'AGENTIC 编辑器' },
+    craftNote: {
+      en: 'Primary daily cockpit for multi-file architecture refactors and tight code-to-visual iteration loops.',
+      zh: '主力日常编程舱，用于跨文件架构重构与高密度「代码—视觉」快速迭代。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L20.5 7.4V16.6L12 21.5L3.5 16.6V7.4L12 2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5V12M20.5 7.4L12 12L3.5 7.4" stroke="currentColor" stroke-width="1.4" opacity="0.65"/><path d="M12 12L20.5 16.6L12 21.5V12Z" fill="currentColor" opacity="0.88"/></svg>',
+  },
+  {
+    id: 'claude',
+    name: 'Claude',
+    nameClass: 'is-serif',
+    category: 'ai',
+    categoryLabel: { en: 'REASONING ENGINE', zh: '深度推理引擎' },
+    craftNote: {
+      en: 'Long-horizon system architecture partner for state machines, shader math, and clean TypeScript design.',
+      zh: '长链路系统架构搭档，用于状态机推演、着色器数学推导与清晰 TypeScript 结构设计。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5V21.5M2.5 12H21.5M5.3 5.3L18.7 18.7M18.7 5.3L5.3 18.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#1A1C21"/></svg>',
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    category: 'ai',
+    categoryLabel: { en: 'MULTIMODAL CORE', zh: '多模态核心' },
+    craftNote: {
+      en: 'Native multimodal intelligence powering visual critique, audio/spatial prototypes, and long-context agents.',
+      zh: '原生多模态推理底座，支撑视觉理解、音视频原型与超长上下文 Agent 实验。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5C12.7 8.1 15.9 11.3 21.5 12C15.9 12.7 12.7 15.9 12 21.5C11.3 15.9 8.1 12.7 2.5 12C8.1 11.3 11.3 8.1 12 2.5Z" fill="currentColor"/></svg>',
+  },
+  {
+    id: 'vercel',
+    name: 'Vercel',
+    category: 'engineering',
+    categoryLabel: { en: 'EDGE DELIVERY', zh: '边缘交付' },
+    craftNote: {
+      en: 'Zero-friction preview deployments and global edge routing so live prototypes replace static slide decks.',
+      zh: '零摩擦预览部署与全球边缘路由，让团队直接评审可运行原型而非静态 PPT。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4L21 19.5H3L12 4Z" fill="currentColor"/></svg>',
+  },
+  {
+    id: 'nextjs',
+    name: 'NEXT.js',
+    nameClass: 'is-mono',
+    category: 'engineering',
+    categoryLabel: { en: 'WEB FRAMEWORK', zh: '全栈框架' },
+    craftNote: {
+      en: 'Production React architecture for content-dense applications, streaming AI routes, and server actions.',
+      zh: '面向生产级应用的 React 架构底座，支撑流式 AI 路由、SSR 与高密度产品界面。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 16V8L16.5 18.2M15.5 8V13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+  {
+    id: 'linear',
+    name: 'Linear',
+    category: 'graphics',
+    categoryLabel: { en: 'CRAFT BENCHMARK', zh: '交互手感标杆' },
+    craftNote: {
+      en: 'Daily sprint tracker and timeless reference for keyboard-first speed, quiet surfaces, and precision.',
+      zh: '日常研发排期工具，也是键盘优先速度、克制暗灰层次与细节精度的长期参照。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 15.2L8.8 18.4M4.3 11.4L12.6 19.7M6.3 7.6L16.4 17.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  },
+
+  // Row 2 — Creative AI, Sandboxes & Frontier Compute
+  {
+    id: 'e2b',
+    name: 'E2B',
+    nameClass: 'is-caps',
+    category: 'ai',
+    categoryLabel: { en: 'AGENT SANDBOX', zh: 'AGENT 沙盒' },
+    craftNote: {
+      en: 'Isolated cloud code-execution sandboxes for safe, observable multi-agent tool runs.',
+      zh: '安全隔离的云端代码执行沙盒，支撑可观测的多 Agent 工具调用与实时验证。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 10H12.5M7.5 14H16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+  },
+  {
+    id: 'modal',
+    name: 'Modal',
+    category: 'ai',
+    categoryLabel: { en: 'SERVERLESS GPU', zh: '无服务器算力' },
+    craftNote: {
+      en: 'On-demand serverless GPU endpoints for custom vision pipelines, audio models, and fast batch inference.',
+      zh: '秒级冷启动的无服务器 GPU 算力层，用于部署自定义视觉管线与生成式推理服务。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5L7.5 6.5H10.5L12 11.2L13.5 6.5H16.5L20.5 17.5H16.8L15 11.8L13.2 17.5H10.8L9 11.8L7.2 17.5H3.5Z" fill="currentColor"/></svg>',
+  },
+  {
+    id: 'elevenlabs',
+    name: 'ElevenLabs',
+    category: 'ai',
+    categoryLabel: { en: 'NEURAL AUDIO', zh: '神经音频合成' },
+    craftNote: {
+      en: 'Expressive voice synthesis and tactile sound-design sketches for conversational & spatial prototypes.',
+      zh: '高表现力语音与环境音效原型工具，为对话式及空间交互作品补全听觉维度。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="4.5" width="2.6" height="15" fill="currentColor"/><rect x="13.4" y="4.5" width="2.6" height="15" fill="currentColor"/></svg>',
+  },
+  {
+    id: 'bfl',
+    name: 'Black Forest',
+    category: 'ai',
+    categoryLabel: { en: 'VISUAL MODELS', zh: '视觉生成模型' },
+    craftNote: {
+      en: 'High-discipline monochrome plate, texture, and material study generation with exact lighting control.',
+      zh: '用于生成建筑级黑白摄影样张、材质贴图与克制光影实验的前沿视觉模型。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5L20 19.5H4L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 19.5L14 9.5L17.5 19.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+  },
+  {
+    id: 'krea',
+    name: 'KREA',
+    nameClass: 'is-caps',
+    category: 'ai',
+    categoryLabel: { en: 'REAL-TIME CANVAS', zh: '实时生成画布' },
+    craftNote: {
+      en: 'Live visual exploration canvas for silhouette composition, surface sheen, and art-direction sprints.',
+      zh: '实时交互式视觉探索画布，用于快速推敲轮廓比例、表面质感与美术方向。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="7.5" r="2.8" fill="currentColor"/><circle cx="8" cy="16.5" r="2.8" fill="currentColor"/><path d="M13 6.5L18.5 12L13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+  {
+    id: 'worldlabs',
+    name: 'World Labs',
+    category: 'ai',
+    categoryLabel: { en: 'SPATIAL MODELS', zh: '空间世界模型' },
+    craftNote: {
+      en: 'Spatial intelligence exploration for turning single architectural references into navigable 3D scenes.',
+      zh: '空间智能前沿探索工具，用于研究如何从单帧建筑意象推演可漫游三维空间。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 7.5L8 16.5L12 9.5L16 16.5L20.5 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+
+  // Row 3 — Real-Time Graphics, 3D & Interface Design
+  {
+    id: 'threejs',
+    name: 'Three.js',
+    category: 'graphics',
+    categoryLabel: { en: 'REAL-TIME 3D', zh: '实时三维引擎' },
+    craftNote: {
+      en: 'Scene graph & camera optics backbone behind OASIS and interactive hardware orbital prototypes.',
+      zh: 'OASIS 建筑空间与 3D 硬件原型背后的实时场景图与相机光学渲染底座。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5L19.5 9.2L8.5 19.5L4.5 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.1L14 14.3L6.5 12.2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+  },
+  {
+    id: 'webgl2',
+    name: 'WebGL2 / GLSL',
+    nameClass: 'is-mono',
+    category: 'graphics',
+    categoryLabel: { en: 'SHADER PIPELINE', zh: '着色器管线' },
+    craftNote: {
+      en: 'Hand-written fragment shaders for domain-warped boundary waves, volumetric fog, and fluid vorticity trails.',
+      zh: '手写 GLSL 片元着色器，驱动全站微点阵波浪边界、体积雾与尾页流体涡度尾迹。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" stroke="currentColor" stroke-width="1.4"/><path d="M4 12H20M12 4V20M4 16L16 4M8 20L20 8" stroke="currentColor" stroke-width="1.15" opacity="0.72"/></svg>',
+  },
+  {
+    id: 'blender',
+    name: 'Blender',
+    category: 'graphics',
+    categoryLabel: { en: '3D AUTHORING', zh: '三维建模与烘焙' },
+    craftNote: {
+      en: 'Brutalist concrete massing, Cycles GI lightmap baking, and Draco/KTX2 optimization under 2.7MB.',
+      zh: '粗野主义建筑体量塑形、Cycles 全局光照烘焙与 2.7MB 极限 Draco/KTX2 轻量化管线。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="13.5" cy="13.5" r="5" stroke="currentColor" stroke-width="1.6"/><circle cx="13.5" cy="13.5" r="1.8" fill="currentColor"/><path d="M4 11H9.5M6 7.5L11.5 9.8M6.5 17L10 15.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  },
+  {
+    id: 'figma',
+    name: 'Figma',
+    category: 'graphics',
+    categoryLabel: { en: 'INTERFACE DESIGN', zh: '界面与系统设计' },
+    craftNote: {
+      en: 'Swiss typographic grids, component proportion systems, and surgical spacing audits before code.',
+      zh: '在写代码之前用来锁定瑞士排版网格、组件比例关系与留白节奏的设计工作台。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 4.5H12V9.5H9.5A2.5 2.5 0 0 1 9.5 4.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 4.5H14.5A2.5 2.5 0 0 1 14.5 9.5H12V4.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.5H12V14.5H9.5A2.5 2.5 0 0 1 9.5 9.5Z" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 14.5H12V17A2.5 2.5 0 1 1 9.5 14.5Z" stroke="currentColor" stroke-width="1.5"/></svg>',
+  },
+  {
+    id: 'spline',
+    name: 'Spline',
+    category: 'graphics',
+    categoryLabel: { en: 'SPATIAL SKETCH', zh: '交互三维草图' },
+    craftNote: {
+      en: 'Rapid interactive lighting, glass-material studies, and spatial micro-interaction sketches.',
+      zh: '用于快速验证三维光学材质、玻璃折射与微交互空间阻尼的轻量草图台。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="7.5" ry="3.2" transform="rotate(-28 12 12)" stroke="currentColor" stroke-width="1.3"/></svg>',
+  },
+  {
+    id: 'rive',
+    name: 'RIVE',
+    nameClass: 'is-caps',
+    category: 'graphics',
+    categoryLabel: { en: 'STATE MOTION', zh: '状态机动效' },
+    craftNote: {
+      en: 'Interruptible vector state machines that react continuously to pointer velocity rather than fixed timelines.',
+      zh: '脱离死板时间轴、可随指针速度实时响应的轻量矢量状态机动效工具。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 5.5H13.5C15.8 5.5 17.5 7 17.5 9.2C17.5 11.4 15.8 12.8 13.5 12.8H9.5M12.5 12.8L17.8 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+
+  // Row 4 — Engineering Foundation & Daily Desk
+  {
+    id: 'typescript',
+    name: 'TypeScript',
+    category: 'engineering',
+    categoryLabel: { en: 'TYPE DISCIPLINE', zh: '类型工程规范' },
+    craftNote: {
+      en: 'Strict contracts for physics engines, interactive canvases, and zero-reflow state machines.',
+      zh: '用严格类型契约守住物理弹簧引擎、交互画布与零重排状态机的长期稳定性。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 11H13M10.25 11V17M14.5 15.7C15 16.4 15.8 16.8 16.8 16.8C17.9 16.8 18.6 16.2 18.6 15.4C18.6 14.5 17.9 14.2 16.6 13.8C15.4 13.4 14.7 13 14.7 12.1C14.7 11.3 15.4 10.7 16.5 10.7C17.4 10.7 18 11 18.5 11.6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>',
+  },
+  {
+    id: 'vite',
+    name: 'Vite',
+    category: 'engineering',
+    categoryLabel: { en: 'BUILD TOOLING', zh: '构建管线' },
+    craftNote: {
+      en: 'Sub-second builds and crisp multi-page ES module bundling that keep creative momentum unbroken.',
+      zh: '毫秒级热构建与干净的多页 ES 模块打包管线，让创作心流不被编译打断。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 6L12 19.5L19.5 6L12 8.2L4.5 6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 4.5L10.5 11.5H13.5L11.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  },
+  {
+    id: 'tailwind',
+    name: 'Tailwind',
+    category: 'engineering',
+    categoryLabel: { en: 'TOKEN SYSTEM', zh: '样式令牌体系' },
+    craftNote: {
+      en: 'Disciplined spacing scale and restrained dark-charcoal surface tokens without CSS bloat.',
+      zh: '以克制的间距刻度与暗炭灰表面令牌系统维持界面一致性，拒绝样式冗余。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 11.2C7.3 8.4 9 7.2 11.4 7.8C13.2 8.2 14.1 9.5 15.4 9.8C16.7 10.1 17.8 9.4 18.5 8.2C17.7 11 16 12.2 13.6 11.6C11.8 11.2 10.9 9.9 9.6 9.6C8.3 9.3 7.2 10 6.5 11.2ZM5.5 16.2C6.3 13.4 8 12.2 10.4 12.8C12.2 13.2 13.1 14.5 14.4 14.8C15.7 15.1 16.8 14.4 17.5 13.2C16.7 16 15 17.2 12.6 16.6C10.8 16.2 9.9 14.9 8.6 14.6C7.3 14.3 6.2 15 5.5 16.2Z" fill="currentColor"/></svg>',
+  },
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare',
+    category: 'engineering',
+    categoryLabel: { en: 'EDGE NETWORK', zh: '全球边缘网络' },
+    craftNote: {
+      en: 'Workers, R2 asset buckets, and ultra-low-latency global delivery for heavy 3D & media plates.',
+      zh: '借助 Workers 与 R2 对象存储，为高分辨率视觉样张与 3D 资产提供全球低延迟分发。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.8 16.5H17.8C19.3 16.5 20.5 15.4 20.5 14C20.5 12.7 19.5 11.6 18.2 11.5C17.9 8.9 15.7 7 13 7C10.8 7 8.9 8.3 8.1 10.2C7.8 10.1 7.4 10 7 10C5.1 10 3.5 11.5 3.5 13.3C3.5 15.1 5 16.5 6.8 16.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  },
+  {
+    id: 'raycast',
+    name: 'Raycast',
+    category: 'engineering',
+    categoryLabel: { en: 'COMMAND LAYER', zh: '键盘命令层' },
+    craftNote: {
+      en: 'Custom scripts, color pickers, and instant clipboard pipelines keeping both hands on the keyboard.',
+      zh: '自定义脚本、取色与剪贴板工作流中枢，让双手始终留在键盘上保持专注。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 14.5L4 12L12 4L20 12L17.5 14.5M9.5 17.5L12 20L14.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.5L15.5 12L12 15.5L8.5 12L12 8.5Z" fill="currentColor"/></svg>',
+  },
+  {
+    id: 'github',
+    name: 'GitHub',
+    category: 'engineering',
+    categoryLabel: { en: 'SOURCE ARCHIVE', zh: '代码与版本档案' },
+    craftNote: {
+      en: 'Clean commit history, automated checks, and open-source laboratory archives.',
+      zh: '清晰的提交脉络、自动化构建检查与开源实验室作品档案库。',
+    },
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="9.5" r="1.4" fill="currentColor"/><circle cx="14.5" cy="9.5" r="1.4" fill="currentColor"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/><path d="M9.5 10.9V12.5C9.5 13.8 10.6 14.5 12 14.5C13.4 14.5 14.5 13.8 14.5 12.5V10.9" stroke="currentColor" stroke-width="1.35"/></svg>',
+  },
+];
+
+function initToolsWall(): () => void {
+  const grid = document.getElementById('about-tools-grid');
+  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tool-filter]'));
+  const barName = document.getElementById('tool-bar-name');
+  const barCat = document.getElementById('tool-bar-cat');
+  const barNote = document.getElementById('tool-bar-note');
+  const barCount = document.getElementById('tool-bar-count');
+
+  let activeFilter: ToolCategory = 'all';
+  let inspectedId: string | null = null;
+
+  if (!grid) return () => {};
+
+  grid.innerHTML = CRAFT_TOOLS.map(
+    (t) => `
+      <div class="ab-tool-card" tabindex="0" data-tool-id="${t.id}" data-tool-cat="${t.category}">
+        <div class="ab-tool-lockup">
+          ${t.svg}
+          <span class="ab-tool-name${t.nameClass ? ` ${t.nameClass}` : ''}">${t.name}</span>
+        </div>
+      </div>
+    `
+  ).join('');
+
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>('.ab-tool-card'));
+
+  const syncBar = () => {
+    const lang = getCurrentLang();
+    const visibleCount = activeFilter === 'all'
+      ? CRAFT_TOOLS.length
+      : CRAFT_TOOLS.filter((t) => t.category === activeFilter).length;
+
+    if (barCount) {
+      barCount.textContent = lang === 'zh'
+        ? `${String(visibleCount).padStart(2, '0')} / ${CRAFT_TOOLS.length} 件工具`
+        : `${String(visibleCount).padStart(2, '0')} / ${CRAFT_TOOLS.length} ACTIVE`;
+    }
+
+    const activeTool = inspectedId ? CRAFT_TOOLS.find((t) => t.id === inspectedId) : null;
+    if (activeTool) {
+      if (barName) barName.textContent = activeTool.name;
+      if (barCat) barCat.textContent = activeTool.categoryLabel[lang];
+      if (barNote) barNote.textContent = activeTool.craftNote[lang];
+    } else {
+      if (barName) barName.textContent = lang === 'zh' ? '好工具造就好作品' : 'Wonderful Tools';
+      if (barCat) barCat.textContent = lang === 'zh' ? '创作管线' : 'WORKFLOW';
+      if (barNote) {
+        barNote.textContent = lang === 'zh'
+          ? '悬停或点击任意工具卡片，查看它在日常设计与工程工作流中的真实用途。'
+          : 'Hover or select any instrument to inspect how it shapes real software and visual craft.';
+      }
+    }
+  };
+
+  const applyFilter = (cat: ToolCategory) => {
+    activeFilter = cat;
+    filterBtns.forEach((b) => {
+      const match = b.dataset.toolFilter === cat;
+      b.classList.toggle('is-active', match);
+      b.setAttribute('aria-selected', match ? 'true' : 'false');
+    });
+    cards.forEach((card) => {
+      const cardCat = card.dataset.toolCat;
+      const dimmed = cat !== 'all' && cardCat !== cat;
+      card.classList.toggle('is-dimmed', dimmed);
+    });
+    syncBar();
+  };
+
+  const setInspected = (id: string | null) => {
+    inspectedId = id;
+    cards.forEach((card) => {
+      card.classList.toggle('is-inspected', Boolean(id && card.dataset.toolId === id));
+    });
+    syncBar();
+  };
+
+  cards.forEach((card) => {
+    const id = card.dataset.toolId || null;
+    card.addEventListener('pointerenter', () => setInspected(id));
+    card.addEventListener('focus', () => setInspected(id));
+    card.addEventListener('click', () => setInspected(inspectedId === id ? null : id));
+  });
+
+  grid.addEventListener('pointerleave', () => {
+    setInspected(null);
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.toolFilter as ToolCategory | undefined;
+      if (cat) applyFilter(cat);
+    });
+  });
+
+  applyFilter('all');
+  return syncBar;
+}
+
+/* ============================================================================
    8. BOOTSTRAP
    ============================================================================ */
 function boot(): void {
-  initOpticalStage();
   initLiveClock();
   const syncBio = initBioDepthSwitcher();
+  const syncTools = initToolsWall();
   const syncSpring = initSpringOscilloscope();
   const syncCoord = initCoordinateInstrument();
   const syncDiet = initMentalDiet();
@@ -1252,6 +1276,7 @@ function boot(): void {
 
   window.addEventListener('fo9c:langchange', () => {
     syncBio();
+    syncTools();
     syncSpring();
     syncCoord();
     syncDiet();

@@ -1,26 +1,26 @@
 /* =========================================================================
    fo9c — SHARED DESIGN SYSTEM, FLOATING PILL HEADER, MENU DRAWER & FOOTER
-   Palette: Pure White (#FFFFFF) <-> Pure Black (#000000) + Emerald (#22C55E)
+   Palette: Crisp Editorial Paper (#FFFFFF) <-> Matte Dark Charcoal (#16171A) + Emerald (#22C55E)
    ========================================================================= */
 :root {
   --paper: #FFFFFF;
   --paper-rgb: 255, 255, 255;
-  --paper-elevated: #F8F8F9;
-  --paper-elevated-rgb: 248, 248, 249;
-  --paper-card: #F1F1F3;
-  --void: #000000;
-  --dark-room: #000000;
-  --dark-elevated: #0A0A0A;
-  --obsidian-card: #0D0D0D;
-  --header-shell-bg: rgba(0, 0, 0, 0.96);
-  --drawer-bg: rgba(6, 6, 6, 0.97);
-  --ink: #0B0B0C;
-  --muted: #5B5D63;
-  --muted-dark: rgba(255, 255, 255, 0.56);
-  --line: rgba(0, 0, 0, 0.10);
-  --line-strong: rgba(0, 0, 0, 0.20);
-  --line-dark: rgba(255, 255, 255, 0.14);
-  --line-dark-strong: rgba(255, 255, 255, 0.28);
+  --paper-elevated: #F6F5F1;
+  --paper-elevated-rgb: 246, 245, 241;
+  --paper-card: #EFECE6;
+  --void: #121316;
+  --dark-room: #16171A;
+  --dark-elevated: #1D1F24;
+  --obsidian-card: #22252B;
+  --header-shell-bg: rgba(22, 23, 26, 0.94);
+  --drawer-bg: rgba(20, 21, 24, 0.97);
+  --ink: #16171A;
+  --muted: #5F6168;
+  --muted-dark: rgba(244, 242, 238, 0.56);
+  --line: rgba(22, 23, 26, 0.11);
+  --line-strong: rgba(22, 23, 26, 0.22);
+  --line-dark: rgba(244, 242, 238, 0.13);
+  --line-dark-strong: rgba(244, 242, 238, 0.26);
   --green: #22C55E;
   --green-deep: #16A34A;
   --font-display: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
@@ -41,13 +41,9 @@ html {
 body {
   overflow-x: hidden;
   background: var(--dark-room);
-  animation: fo9cPageIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes fo9cPageIn {
-  from { opacity: 0.01; }
-  to { opacity: 1; }
-}
+/* Clean native navigation — zero transition overlays or artificial delays */
 
 a { color: inherit; }
 
@@ -65,11 +61,13 @@ a { color: inherit; }
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 62px;
   z-index: 300;
   pointer-events: none;
   color: #FFFFFF;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .h-pill-shadow {
@@ -90,7 +88,7 @@ a { color: inherit; }
   position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
+  width: 100%;
   height: 62px;
   z-index: 1;
   pointer-events: auto;
@@ -127,7 +125,7 @@ a { color: inherit; }
 
 .h-content-row {
   position: relative;
-  width: 100vw;
+  width: 100%;
   height: 36px;
   display: flex;
   align-items: center;
@@ -209,6 +207,26 @@ a { color: inherit; }
   100% { transform: translateX(-50%); }
 }
 
+/* Pure-CSS Frame-0 Exact Docked Bar Layout for Subpages (Zero JS Flash / Shift) */
+.morph-header[data-header-mode="morph-links"] .header-ticker {
+  display: none;
+}
+
+.morph-header[data-header-mode="morph-links"] .header-center-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 36px;
+  margin: 0;
+}
+
+.morph-header[data-header-mode="morph-links"] .nav-links {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
 .nav-links {
   position: absolute;
   inset: 0;
@@ -260,6 +278,8 @@ a { color: inherit; }
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1;
+  min-width: 56px;
+  text-align: right;
   color: rgba(255, 255, 255, 0.5);
   font-variant-numeric: tabular-nums;
 }
@@ -300,9 +320,17 @@ a { color: inherit; }
   transition: color 0.16s ease;
 }
 
-.lang-opt.is-active {
+.lang-opt.is-active,
+html[data-lang="en"] .lang-opt[data-lang-opt="en"],
+html[data-lang="zh"] .lang-opt[data-lang-opt="zh"] {
   color: #FFFFFF;
   box-shadow: inset 0 -1px 0 rgba(34, 197, 94, 0.85);
+}
+
+html[data-lang="zh"] .lang-opt[data-lang-opt="en"]:not(.is-active),
+html[data-lang="en"] .lang-opt[data-lang-opt="zh"]:not(.is-active) {
+  color: rgba(255, 255, 255, 0.34);
+  box-shadow: none;
 }
 
 .lang-sep {
@@ -310,7 +338,9 @@ a { color: inherit; }
   user-select: none;
 }
 
-[data-lang-panel][hidden] {
+[data-lang-panel][hidden],
+html[data-lang="zh"] [data-lang-panel="en"],
+html[data-lang="en"] [data-lang-panel="zh"] {
   display: none !important;
 }
 
@@ -1082,6 +1112,12 @@ a { color: inherit; }
 @media (max-width: 960px) {
   .md-grid { grid-template-columns: 1fr; }
   .clock { display: none; }
+}
+
+@media (max-width: 720px) {
+  .morph-header[data-header-mode="morph-links"] .nav-links {
+    display: none;
+  }
 }
 
 @media (max-width: 680px) {

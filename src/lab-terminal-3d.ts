@@ -620,7 +620,7 @@ function initLabTerminal3D() {
     alpha: false
   });
   renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 1);
+  renderer.setClearColor(0x16171a, 1);
 
   const canvasEl = renderer.domElement;
   canvasEl.style.width = '100%';
@@ -630,7 +630,7 @@ function initLabTerminal3D() {
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x000000);
+  scene.background = new THREE.Color(0x16171a);
 
   const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 40);
   camera.position.set(0, 0, 5.25);

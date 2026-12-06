@@ -8,6 +8,7 @@ import { playDetentClick } from './lab-audio';
 declare global {
   interface Window {
     FO9C?: {
+      getLang?: () => 'en' | 'zh';
       setHeaderDock?: (
         docked: boolean | null,
         opts?: { keepLinks?: boolean; immediate?: boolean }
@@ -17,7 +18,23 @@ declare global {
 }
 
 type WorksSchemeId = 'filmstrip' | 'curtains' | 'swiss-grid' | 'chapters';
-type ProductCategory = 'all' | 'agent' | 'saas' | 'engine' | 'system' | 'hardware';
+type ProductCategory = 'all' | 'websites' | 'software' | 'agentic';
+type DisciplineId = Exclude<ProductCategory, 'all'>;
+
+interface DisciplineMeta {
+  id: DisciplineId;
+  num: string;
+  titleEn: string;
+  titleZh: string;
+  subEn: string;
+  subZh: string;
+  descEn: string;
+  descZh: string;
+  focusEn: string;
+  focusZh: string;
+  featured: string;
+  schematicSvg: string;
+}
 
 interface SchemeMeta {
   id: WorksSchemeId;
@@ -30,6 +47,40 @@ interface CasePlate {
   fig: string;
   title: string;
   caption: string;
+}
+
+interface ExternalLinksConfig {
+  liveUrl: string;
+  repoUrl: string;
+}
+
+interface MotionReelFrame {
+  src: string;
+  num: string;
+  labelEn: string;
+  labelZh: string;
+  captionEn: string;
+  captionZh: string;
+  drift: 'zoom-in' | 'pan-diag' | 'pan-horizon' | 'zoom-deep' | 'pan-right';
+}
+
+interface OpticalCompareConfig {
+  beforeSrc: string;
+  afterSrc: string;
+  beforeLabelEn: string;
+  beforeLabelZh: string;
+  afterLabelEn: string;
+  afterLabelZh: string;
+  captionEn: string;
+  captionZh: string;
+}
+
+interface MonographFrame {
+  src: string;
+  fig: string;
+  titleEn: string;
+  titleZh: string;
+  spec: string;
 }
 
 interface WorkItem {
@@ -54,6 +105,10 @@ interface WorkItem {
   blueprintSvg: string;
   plates: [CasePlate, CasePlate, CasePlate];
   highlights: Array<{ label: string; value: string }>;
+  externalLinks?: ExternalLinksConfig;
+  motionReel?: MotionReelFrame[];
+  opticalCompare?: OpticalCompareConfig;
+  monographGallery?: MonographFrame[];
 }
 
 const SCHEMES: SchemeMeta[] = [
@@ -63,24 +118,279 @@ const SCHEMES: SchemeMeta[] = [
   { id: 'chapters', num: '04', label: '全幅建筑双页册', en: 'Editorial Chapters' },
 ];
 
-const CATEGORIES: Array<{ id: ProductCategory; label: string }> = [
-  { id: 'all', label: 'All' },
-  { id: 'agent', label: 'AI Agent' },
-  { id: 'saas', label: 'Spatial SaaS' },
-  { id: 'engine', label: '3D / Engine' },
-  { id: 'system', label: 'System & Optics' },
-  { id: 'hardware', label: 'Hardware OS' },
+const CATEGORIES: Array<{ id: ProductCategory; labelEn: string; labelZh: string }> = [
+  { id: 'all', labelEn: 'All Works', labelZh: '全部作品' },
+  { id: 'websites', labelEn: 'Websites', labelZh: '网站' },
+  { id: 'software', labelEn: 'Software', labelZh: '软件' },
+  { id: 'agentic', labelEn: 'Agentic Apps', labelZh: 'Agentic 应用' },
+];
+
+const PRACTICE_PILLARS: DisciplineMeta[] = [
+  {
+    id: 'websites',
+    num: '01',
+    titleEn: 'Websites',
+    titleZh: '网站与品牌旗舰',
+    subEn: 'Brand Flagships · WebGL Worlds · Editorial Web',
+    subZh: '品牌官网 · 实时 WebGL 空间 · 交互叙事',
+    descEn:
+      'Architectural websites and interactive digital flagships where editorial typography, custom shaders, and instant loading speed work as one surface.',
+    descZh:
+      '把平面编辑秩序、实时着色器与极速首屏加载融为一体，打造兼具电影级记忆点与克制高级感的品牌官网和数字空间。',
+    focusEn: 'Editorial Architecture · GLSL & WebGL · Instant UX',
+    focusZh: '编辑式版面 · GLSL 与 WebGL · 零闪烁极速体验',
+    featured: 'WebGL Black Hole · OASIS: Northern Frontier',
+    schematicSvg: `
+      <svg viewBox="0 0 320 132" fill="none" xmlns="http://www.w3.org/2000/svg" class="wk-pillar-svg" aria-hidden="true">
+        <rect x="14" y="14" width="292" height="104" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+        <line x1="14" y1="34" x2="306" y2="34" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+        <circle cx="28" cy="24" r="2.2" fill="currentColor" fill-opacity="0.38"/>
+        <circle cx="38" cy="24" r="2.2" fill="currentColor" fill-opacity="0.22"/>
+        <line x1="254" y1="24" x2="294" y2="24" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+        <line x1="112" y1="34" x2="112" y2="118" stroke="currentColor" stroke-opacity="0.1" stroke-width="1"/>
+        <line x1="210" y1="34" x2="210" y2="118" stroke="currentColor" stroke-opacity="0.1" stroke-width="1"/>
+        <line x1="30" y1="54" x2="96" y2="54" stroke="currentColor" stroke-opacity="0.72" stroke-width="1.4"/>
+        <line x1="30" y1="66" x2="82" y2="66" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>
+        <path d="M126 98 C152 98, 162 56, 198 62 C230 68, 250 96, 290 50" class="wk-svg-accent" stroke-width="1.5"/>
+        <path d="M126 106 C158 106, 174 74, 212 78 C244 82, 260 104, 290 70" stroke="currentColor" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="198" cy="62" r="3" class="wk-svg-dot"/>
+      </svg>
+    `,
+  },
+  {
+    id: 'software',
+    num: '02',
+    titleEn: 'Software',
+    titleZh: '软件与交互系统',
+    subEn: 'Motion Engines · Desktop Tools · Hardware OS',
+    subZh: '桌面生产力工具 · 物理动效内核 · 仪器操作系统',
+    descEn:
+      'High-density software systems engineered like physical instruments — deterministic state, critically damped springs, and 60fps zero-jitter responsiveness.',
+    descZh:
+      '以精密仪器的公差标准打磨软件系统——确定性状态架构、临界阻尼弹簧手感，以及稳定 60fps 的零抖动交互响应。',
+    focusEn: 'Spring Physics · Precision UI Systems · Embedded OS',
+    focusZh: '物理阻尼求解 · 高精度组件内核 · 软硬一体 OS',
+    featured: 'Chronos Kinetic UI · Field-H3 Pocket Synth OS',
+    schematicSvg: `
+      <svg viewBox="0 0 320 132" fill="none" xmlns="http://www.w3.org/2000/svg" class="wk-pillar-svg" aria-hidden="true">
+        <rect x="14" y="14" width="126" height="104" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+        <rect x="150" y="14" width="156" height="104" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+        <line x1="14" y1="42" x2="140" y2="42" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+        <line x1="14" y1="68" x2="140" y2="68" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+        <line x1="14" y1="94" x2="140" y2="94" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>
+        <rect x="26" y="24" width="44" height="8" fill="currentColor" fill-opacity="0.48"/>
+        <rect x="26" y="52" width="76" height="5" fill="currentColor" fill-opacity="0.2"/>
+        <rect x="26" y="78" width="60" height="5" fill="currentColor" fill-opacity="0.2"/>
+        <line x1="168" y1="98" x2="290" y2="98" stroke="currentColor" stroke-opacity="0.16" stroke-width="1"/>
+        <line x1="168" y1="54" x2="290" y2="54" stroke="currentColor" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="3 3"/>
+        <path d="M168 98 C196 98, 206 34, 232 54 C248 66, 260 51, 290 54" class="wk-svg-accent" stroke-width="1.6"/>
+        <line x1="232" y1="26" x2="232" y2="104" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+        <circle cx="232" cy="54" r="3.2" class="wk-svg-dot"/>
+      </svg>
+    `,
+  },
+  {
+    id: 'agentic',
+    num: '03',
+    titleEn: 'Agentic Apps',
+    titleZh: 'Agentic 与 AI 集成应用',
+    subEn: 'Multi-Agent DAGs · Spatial AI · Verifiable Tools',
+    subZh: '多智能体编排 · AI 协同空间 · 可控工具链路',
+    descEn:
+      'AI-native products that break out of single-thread chatboxes — transparent agent topologies, spatial context reasoning, and human-in-the-loop control.',
+    descZh:
+      '突破线性对话框的局限，将大模型与工具调用重构为可视、可暂停、可验证的多智能体协作流与二维空间推理应用。',
+    focusEn: 'Agent Orchestration · Spatial Context · Human Control',
+    focusZh: '多智能体拓扑 · 上下文空间协同 · 人机协同校验',
+    featured: 'Relay Agent Studio · CanvasOS · Spatial AI',
+    schematicSvg: `
+      <svg viewBox="0 0 320 132" fill="none" xmlns="http://www.w3.org/2000/svg" class="wk-pillar-svg" aria-hidden="true">
+        <path d="M84 66 C110 66, 110 38, 134 38" class="wk-svg-accent" stroke-width="1.5"/>
+        <path d="M84 66 C110 66, 110 94, 134 94" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <path d="M204 38 C226 38, 226 66, 244 66" class="wk-svg-accent" stroke-width="1.5"/>
+        <path d="M204 94 C226 94, 226 66, 244 66" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2"/>
+        <rect x="16" y="48" width="68" height="36" stroke="currentColor" stroke-opacity="0.34" stroke-width="1"/>
+        <line x1="28" y1="62" x2="62" y2="62" stroke="currentColor" stroke-opacity="0.65" stroke-width="1.2"/>
+        <line x1="28" y1="72" x2="50" y2="72" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+        <rect x="134" y="20" width="70" height="36" class="wk-svg-accent" stroke-width="1.2"/>
+        <line x1="146" y1="34" x2="184" y2="34" stroke="currentColor" stroke-opacity="0.82" stroke-width="1.2"/>
+        <line x1="146" y1="44" x2="172" y2="44" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+        <rect x="134" y="76" width="70" height="36" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+        <line x1="146" y1="90" x2="180" y2="90" stroke="currentColor" stroke-opacity="0.52" stroke-width="1.2"/>
+        <line x1="146" y1="100" x2="168" y2="100" stroke="currentColor" stroke-opacity="0.24" stroke-width="1"/>
+        <rect x="244" y="48" width="60" height="36" stroke="currentColor" stroke-opacity="0.44" stroke-width="1"/>
+        <circle cx="274" cy="66" r="4" class="wk-svg-dot"/>
+      </svg>
+    `,
+  },
 ];
 
 const WORKS: WorkItem[] = [
   {
-    id: 'relay-agent',
+    id: 'webgl-black-hole',
     num: '01',
+    slug: 'webgl-black-hole',
+    title: 'WebGL Black Hole',
+    subtitle: '两个文件、零依赖、~50 KB，按史瓦西度规实时光线弯曲的 60fps 网页黑洞',
+    category: 'websites',
+    categoryLabel: 'Websites',
+    year: '2026',
+    role: 'Shader Author · Physics & WebGL2',
+    status: 'Open-Source Live WebGL',
+    metric: '50 KB · 60 FPS · 0 Deps',
+    stack: 'WebGL2 · GLSL Ray Marching · Schwarzschild Metric · Volumetric Disk',
+    heroImage: '/assets/black-hole/hero.jpg',
+    secondaryImage: '/assets/black-hole/cinematic.jpg',
+    summary:
+      '打开网页即可把玩的实时广义相对论黑洞。仅用两个静态文件、零第三方依赖、总计约 50 KB，在普通笔记本浏览器里稳定跑出 60fps：每像素独立积分弯曲光线、体积湍流吸积盘、引力透镜星空与 22 项实时可分享参数。',
+    narrative: [
+      '浏览器端实时黑洞往往依赖庞大引擎或预渲染贴图。在 [[1:70mm 电影级多视角动态画幅]] 中，上方翻折的光弧、下方引力透镜次像与贴近事件视界的光子环，全部由每个像素沿史瓦西度规实时光线积分自然涌现。',
+      '滑动 [[2:相对论多普勒聚束光学对比幕]]，可在完全一致的相机机位下直接剖开默认光场与相对论效应：迎向视线一侧因多普勒聚束剧烈蓝移增亮，背离侧暗红衰减；右侧同步拆解底层史瓦西测地线与体积吸积盘结构。',
+      '整套程序收束在两个静态文件与约 50 KB 体积内，普通笔记本即可稳跑 60fps（见 [[3:核心工程标本]]）；[[4:高清渲染图集与 22 项参数控制台]] 完整呈现赤道平视、极轴俯视、大倾角电影构图与 URL 参数分享界面。',
+    ],
+    palette: ['#050507', '#E9A54A', '#F6E2B8'],
+    blueprintTitle: 'Schwarzschild Geodesic Ray Integration & Volumetric Disk',
+    blueprintSvg: `
+      <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="ws-bp-svg">
+        <rect width="560" height="280" fill="#121316"/>
+        <g stroke="rgba(244,242,238,0.06)" stroke-width="1">
+          <path d="M0 70H560M0 140H560M0 210H560M112 0V280M224 0V280M336 0V280M448 0V280"/>
+        </g>
+        <path d="M24 58 C170 58, 224 72, 280 84 C338 96, 405 130, 536 178" stroke="#E9A54A" stroke-opacity="0.72" stroke-width="1.3"/>
+        <path d="M24 88 C164 88, 214 96, 252 112 C288 128, 304 168, 272 184" stroke="#F6E2B8" stroke-opacity="0.85" stroke-width="1.5"/>
+        <path d="M24 222 C170 222, 224 208, 280 196 C338 184, 405 150, 536 102" stroke="#E9A54A" stroke-opacity="0.48" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <ellipse cx="280" cy="140" rx="166" ry="24" stroke="#E9A54A" stroke-opacity="0.45" stroke-width="1.2"/>
+        <ellipse cx="280" cy="140" rx="122" ry="16" stroke="#F6E2B8" stroke-opacity="0.78" stroke-width="1.5"/>
+        <circle cx="280" cy="140" r="56" stroke="#22C55E" stroke-opacity="0.75" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <circle cx="280" cy="140" r="38" fill="#050507" stroke="#F6E2B8" stroke-width="1.6"/>
+        <text x="26" y="34" fill="#E9A54A" font-family="JetBrains Mono" font-size="9.5">METRIC: SCHWARZSCHILD · PER-PIXEL RAY MARCH</text>
+        <text x="26" y="254" fill="rgba(244,242,238,0.58)" font-family="JetBrains Mono" font-size="9.5">SHADOW b_crit = 3√3 M · PHOTON RING r = 3M</text>
+        <text x="356" y="34" fill="#22C55E" font-family="JetBrains Mono" font-size="9.5">2 FILES · ~50 KB · 0 DEPS</text>
+        <text x="356" y="254" fill="rgba(244,242,238,0.58)" font-family="JetBrains Mono" font-size="9.5">DISK 4.5M–24M · 22 PARAMS</text>
+      </svg>
+    `,
+    plates: [
+      {
+        fig: 'FIG 01 · CINEMA SHOWREEL',
+        title: '70mm 多视角动态渲染序列',
+        caption: '高分辨率渲染画幅以缓动镜头运动循环切换五种空间视角，点击任意画幅可全屏暗室赏析。',
+      },
+      {
+        fig: 'FIG 02 · RELATIVISTIC OPTICS',
+        title: '相对论多普勒聚束光学对比与测地线拓扑',
+        caption: '左右滑动分割线直观对比关闭/开启相对论效应时的吸积盘亮度不对称与引力红移。',
+      },
+      {
+        fig: 'FIG 03 · ENGINEERING SPECIMEN',
+        title: '零依赖 50KB 交付与自适应分辨率',
+        caption: '通过滞回自适应缩放保持笔记本端 60fps 丝滑渲染，并支持单帧全分辨截图与 URL 参数分享。',
+      },
+    ],
+    highlights: [
+      { label: '交付体积 / 依赖', value: '50 KB · 0' },
+      { label: '可调实时参数', value: '22 + 6 预设' },
+      { label: '实测渲染帧率', value: '60 FPS' },
+    ],
+    externalLinks: {
+      liveUrl: 'https://fo9c.github.io/WebGL-Black-Hole/',
+      repoUrl: 'https://github.com/fo9c/WebGL-Black-Hole',
+    },
+    motionReel: [
+      {
+        src: '/assets/black-hole/hero.jpg',
+        num: '01',
+        labelEn: 'Schwarzschild Horizon',
+        labelZh: '史瓦西视界 · 默认视角',
+        captionEn: 'Per-pixel geodesic ray bending around the photon sphere with turbulent volumetric gas.',
+        captionZh: '每像素沿史瓦西度规精确积分，自然涌现上方翻折光弧、下方次像与贴边光子环。',
+        drift: 'zoom-in',
+      },
+      {
+        src: '/assets/black-hole/cinematic.jpg',
+        num: '02',
+        labelEn: 'Cinematic Close-Up',
+        labelZh: '电影构图 · 倾角 -62°',
+        captionEn: 'Close-range tilted camera slicing diagonally across the glowing volumetric accretion plane.',
+        captionZh: '近距离大倾斜电影构图，斜切发光体积吸积盘，凸显深空巨构的压迫尺度感。',
+        drift: 'pan-diag',
+      },
+      {
+        src: '/assets/black-hole/edge-on.jpg',
+        num: '03',
+        labelEn: 'Equatorial Edge-On',
+        labelZh: '赤道平视 · 0.5°',
+        captionEn: 'True 3D volumetric thickness prevents the disk from collapsing into a flat razor line.',
+        captionZh: '具备真实参差厚度的体积尘埃盘，即便在 0.5° 赤道平视下依然呈现立体纵深。',
+        drift: 'pan-horizon',
+      },
+      {
+        src: '/assets/black-hole/top-down.jpg',
+        num: '04',
+        labelEn: 'Polar Top-Down',
+        labelZh: '极轴俯视 · 62°',
+        captionEn: 'Turbulent luminous inner plasma transitioning into illuminated dark outer dust filaments.',
+        captionZh: '高俯仰角俯瞰内区自发光湍流团块与外圈被照亮的暗色尘埃丝状纹理。',
+        drift: 'zoom-deep',
+      },
+      {
+        src: '/assets/black-hole/relativistic.jpg',
+        num: '05',
+        labelEn: 'Relativistic Beaming',
+        labelZh: '相对论多普勒聚束',
+        captionEn: 'Approaching gas intensifies via relativistic beaming while receding plasma redshifts and dims.',
+        captionZh: '开启 100% 相对论效应：迎向观测者一侧剧烈增亮蓝移，背离侧发生引力红移衰减。',
+        drift: 'pan-right',
+      },
+    ],
+    opticalCompare: {
+      beforeSrc: '/assets/black-hole/hero.jpg',
+      afterSrc: '/assets/black-hole/relativistic.jpg',
+      beforeLabelEn: 'SYMMETRIC · 0%',
+      beforeLabelZh: '默认光场 · 0%',
+      afterLabelEn: 'DOPPLER BEAMING · 100%',
+      afterLabelZh: '相对论聚束 · 100%',
+      captionEn: 'Drag or hover across the event horizon to compare symmetric emission vs. relativistic Doppler beaming.',
+      captionZh: '横向滑动光标，在同机位下对比对称辐射与相对论多普勒聚束效应。',
+    },
+    monographGallery: [
+      {
+        src: '/assets/black-hole/cinematic.jpg',
+        fig: 'PLATE A · CINEMATIC',
+        titleEn: 'Tilted Horizon Close-Up',
+        titleZh: '大倾角近距电影构图',
+        spec: 'DIST 22M · ROLL -62° · YAW -8°',
+      },
+      {
+        src: '/assets/black-hole/top-down.jpg',
+        fig: 'PLATE B · TOP-DOWN',
+        titleEn: 'Volumetric Turbulence Field',
+        titleZh: '极轴俯视体积湍流场',
+        spec: 'ELEV 62° · DIST 38M · DUST 60%',
+      },
+      {
+        src: '/assets/black-hole/edge-on.jpg',
+        fig: 'PLATE C · EDGE-ON',
+        titleEn: 'Equatorial Disk Thickness',
+        titleZh: '赤道平视三维盘体厚度',
+        spec: 'ELEV 0.5° · FOV 34° · PHOTON RING',
+      },
+      {
+        src: '/assets/black-hole/interface.jpg',
+        fig: 'PLATE D · INSTRUMENT UI',
+        titleEn: '22-Parameter Live Console & URL Sync',
+        titleZh: '22 项参数面板与链接分享系统',
+        spec: '22 SLIDERS · 6 PRESETS · FPS GRAPH',
+      },
+    ],
+  },
+  {
+    id: 'relay-agent',
+    num: '02',
     slug: 'relay-agent-studio',
     title: 'Relay Agent Studio',
     subtitle: '多智能体拓扑编排与毫秒级断点回放工作台',
-    category: 'agent',
-    categoryLabel: 'AI Agent',
+    category: 'agentic',
+    categoryLabel: 'Agentic Apps',
     year: '2026',
     role: 'Product Design & Architecture',
     status: 'Independent Product',
@@ -95,11 +405,11 @@ const WORKS: WorkItem[] = [
       '底层引入自动分层 [[2:DAG 拓扑与断点快照]]，将每个节点的输入契约、Token 流向与耗时直接映射为信号脉冲，支持从任意中间节点分叉重放，免去整条链路重跑的成本。',
       '在高并发 SSE 推流状态下，[[3:零重排性能指标]] 将单帧布局开销压至 1.8ms 以内，单节点热重载降至毫秒级；配合 [[4:空间协同延展画面]]，让整套编排母机具备跨视图的视觉一致性。',
     ],
-    palette: ['#000000', '#FFFFFF', '#22C55E'],
+    palette: ['#16171A', '#FFFFFF', '#22C55E'],
     blueprintTitle: 'Multi-Agent DAG Signal Topology',
     blueprintSvg: `
       <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="ws-bp-svg">
-        <rect width="560" height="280" fill="#050505"/>
+        <rect width="560" height="280" fill="#16171A"/>
         <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
           <path d="M0 70H560M0 140H560M0 210H560M112 0V280M224 0V280M336 0V280M448 0V280"/>
         </g>
@@ -107,16 +417,16 @@ const WORKS: WorkItem[] = [
         <path d="M126 140 C175 140, 175 202, 224 202" stroke="rgba(255,255,255,0.42)" stroke-width="1.4" stroke-dasharray="4 4"/>
         <path d="M336 78 C382 78, 382 140, 424 140" stroke="#22C55E" stroke-width="1.8"/>
         <path d="M336 202 C382 202, 382 140, 424 140" stroke="rgba(255,255,255,0.42)" stroke-width="1.4"/>
-        <rect x="28" y="114" width="98" height="52" fill="#0D0D0D" stroke="rgba(255,255,255,0.24)"/>
+        <rect x="28" y="114" width="98" height="52" fill="#1D1F24" stroke="rgba(255,255,255,0.24)"/>
         <text x="42" y="136" fill="#22C55E" font-family="JetBrains Mono" font-size="9">01 · TRIGGER</text>
         <text x="42" y="153" fill="#FFFFFF" font-family="Inter" font-size="11">Intent Router</text>
-        <rect x="224" y="52" width="112" height="52" fill="#0D0D0D" stroke="#22C55E"/>
+        <rect x="224" y="52" width="112" height="52" fill="#1D1F24" stroke="#22C55E"/>
         <text x="238" y="74" fill="#22C55E" font-family="JetBrains Mono" font-size="9">02A · PLANNER</text>
         <text x="238" y="91" fill="#FFFFFF" font-family="Inter" font-size="11">Tool Synthesis</text>
-        <rect x="224" y="176" width="112" height="52" fill="#0D0D0D" stroke="rgba(255,255,255,0.22)"/>
+        <rect x="224" y="176" width="112" height="52" fill="#1D1F24" stroke="rgba(255,255,255,0.22)"/>
         <text x="238" y="198" fill="rgba(255,255,255,0.55)" font-family="JetBrains Mono" font-size="9">02B · CRITIC</text>
         <text x="238" y="215" fill="#FFFFFF" font-family="Inter" font-size="11">Schema Verify</text>
-        <rect x="424" y="114" width="108" height="52" fill="#0D0D0D" stroke="rgba(255,255,255,0.34)"/>
+        <rect x="424" y="114" width="108" height="52" fill="#1D1F24" stroke="rgba(255,255,255,0.34)"/>
         <text x="438" y="136" fill="#22C55E" font-family="JetBrains Mono" font-size="9">03 · COMMIT</text>
         <text x="438" y="153" fill="#FFFFFF" font-family="Inter" font-size="11">Stream Output</text>
       </svg>
@@ -146,12 +456,12 @@ const WORKS: WorkItem[] = [
   },
   {
     id: 'canvas-spatial-saas',
-    num: '02',
+    num: '03',
     slug: 'canvasos-spatial-ai',
     title: 'CanvasOS · Spatial AI',
     subtitle: '超越垂直聊天框的无限画布 AI 协同工作台',
-    category: 'saas',
-    categoryLabel: 'Spatial SaaS',
+    category: 'agentic',
+    categoryLabel: 'Agentic Apps',
     year: '2026',
     role: 'Founder · Design & Engineering',
     status: 'Live Beta SaaS',
@@ -166,7 +476,7 @@ const WORKS: WorkItem[] = [
       '为了支撑超大画布的跟手体验，引擎采用 [[2:四叉树视口裁剪]] 与 CRDT 增量同步，仅渲染视口相交节点，框选任意卡片集群即可直接发起空间上下文推理。',
       '实测在千级节点并发下依然稳定维持 60fps 阻尼拖拽（见 [[3:核心性能标本]]），将多分支探索周期压缩 58%，并能平滑衔接 [[4:多 Agent 执行视图]]。',
     ],
-    palette: ['#FFFFFF', '#000000', '#22C55E'],
+    palette: ['#FFFFFF', '#16171A', '#22C55E'],
     blueprintTitle: 'Spatial Context Clustering & Quadtree Culling',
     blueprintSvg: `
       <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="ws-bp-svg">
@@ -178,8 +488,8 @@ const WORKS: WorkItem[] = [
         <text x="78" y="62" fill="#16A34A" font-family="JetBrains Mono" font-size="10">ACTIVE VIEWPORT QUAD · 14 VISIBLE / 1,040 TOTAL</text>
         <rect x="92" y="84" width="124" height="62" fill="#FFFFFF" stroke="rgba(0,0,0,0.22)"/>
         <text x="104" y="108" fill="#666666" font-family="JetBrains Mono" font-size="9">SOURCE BRIEF</text>
-        <text x="104" y="128" fill="#000000" font-family="Inter" font-size="11.5" font-weight="600">Product Spec v3</text>
-        <rect x="256" y="84" width="198" height="128" fill="#000000"/>
+        <text x="104" y="128" fill="#16171A" font-family="Inter" font-size="11.5" font-weight="600">Product Spec v3</text>
+        <rect x="256" y="84" width="198" height="128" fill="#16171A"/>
         <text x="272" y="108" fill="#22C55E" font-family="JetBrains Mono" font-size="9">SYNTHESIS CLUSTER</text>
         <text x="272" y="130" fill="#FFFFFF" font-family="Inter" font-size="12" font-weight="600">3 Parallel Architecture Branches</text>
         <line x1="272" y1="148" x2="436" y2="148" stroke="rgba(255,255,255,0.16)"/>
@@ -213,12 +523,12 @@ const WORKS: WorkItem[] = [
   },
   {
     id: 'oasis-frontier',
-    num: '03',
+    num: '04',
     slug: 'oasis-northern-frontier',
     title: 'OASIS: Northern Frontier',
-    subtitle: '2.7MB 实时 120fps 粗野主义极寒建筑 WebGL 世界',
-    category: 'engine',
-    categoryLabel: '3D / Engine',
+    subtitle: '2.7MB 实时 120fps 粗野主义极寒建筑 WebGL 官网空间',
+    category: 'websites',
+    categoryLabel: 'Websites',
     year: '2026',
     role: 'Worldbuilding · Shaders · 3D Pipeline',
     status: 'Flagship WebGL World',
@@ -233,11 +543,11 @@ const WORKS: WorkItem[] = [
       '工程上通过 [[2:离线烘焙与单 Pass 体积雾管线]]，将全局光照离线编码为 KTX2 贴图，配合 Draco 几何压缩与自定义深度视差着色器，把运行时算力全部留给空气感与帧率。',
       '整套资产最终收束在 2.7MB 以内并在桌面端稳锁 120fps（详看 [[3:交付预算图版]]），并通过 ACES 色调映射在 [[4:暗部光影延展]] 中保留克制的电影级黑位层次。',
     ],
-    palette: ['#000000', '#EAEAEA', '#22C55E'],
+    palette: ['#16171A', '#EAEAEA', '#22C55E'],
     blueprintTitle: '2.7 MB Asset Delivery & Single-Pass Fog Pipeline',
     blueprintSvg: `
       <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="ws-bp-svg">
-        <rect width="560" height="280" fill="#050505"/>
+        <rect width="560" height="280" fill="#16171A"/>
         <text x="32" y="42" fill="#22C55E" font-family="JetBrains Mono" font-size="10">DELIVERY BUDGET BREAKDOWN · TOTAL 2.70 MB</text>
         <rect x="32" y="64" width="496" height="28" fill="#141414"/>
         <rect x="32" y="64" width="210" height="28" fill="#FFFFFF"/>
@@ -247,21 +557,21 @@ const WORKS: WorkItem[] = [
         <text x="256" y="82" fill="#FFFFFF" font-family="JetBrains Mono" font-size="10">DRACO MESH 0.92 MB</text>
         <text x="426" y="82" fill="#000000" font-family="JetBrains Mono" font-size="10" font-weight="600">GLSL 0.63 MB</text>
         <g transform="translate(32,128)">
-          <rect width="154" height="114" fill="#0C0C0C" stroke="rgba(255,255,255,0.14)"/>
+          <rect width="154" height="114" fill="#1D1F24" stroke="rgba(255,255,255,0.14)"/>
           <text x="14" y="26" fill="rgba(255,255,255,0.5)" font-family="JetBrains Mono" font-size="9">PASS 01</text>
           <text x="14" y="48" fill="#FFFFFF" font-family="Inter" font-size="13" font-weight="600">Baked GI Mesh</text>
           <text x="14" y="74" fill="rgba(255,255,255,0.65)" font-family="Inter" font-size="11">Zero dynamic shadow</text>
           <text x="14" y="92" fill="rgba(255,255,255,0.65)" font-family="Inter" font-size="11">draw calls at runtime</text>
         </g>
         <g transform="translate(203,128)">
-          <rect width="154" height="114" fill="#0C0C0C" stroke="#22C55E"/>
+          <rect width="154" height="114" fill="#1D1F24" stroke="#22C55E"/>
           <text x="14" y="26" fill="#22C55E" font-family="JetBrains Mono" font-size="9">PASS 02</text>
           <text x="14" y="48" fill="#FFFFFF" font-family="Inter" font-size="13" font-weight="600">Depth Volume Fog</text>
           <text x="14" y="74" fill="rgba(255,255,255,0.65)" font-family="Inter" font-size="11">Single fragment pass</text>
           <text x="14" y="92" fill="rgba(255,255,255,0.65)" font-family="Inter" font-size="11">with pointer parallax</text>
         </g>
         <g transform="translate(374,128)">
-          <rect width="154" height="114" fill="#0C0C0C" stroke="rgba(255,255,255,0.14)"/>
+          <rect width="154" height="114" fill="#1D1F24" stroke="rgba(255,255,255,0.14)"/>
           <text x="14" y="26" fill="rgba(255,255,255,0.5)" font-family="JetBrains Mono" font-size="9">OUTPUT</text>
           <text x="14" y="48" fill="#FFFFFF" font-family="Inter" font-size="13" font-weight="600">120 FPS Target</text>
           <text x="14" y="74" fill="rgba(255,255,255,0.65)" font-family="Inter" font-size="11">ACES Filmic Tone</text>
@@ -294,12 +604,12 @@ const WORKS: WorkItem[] = [
   },
   {
     id: 'chronos-kinetic',
-    num: '04',
+    num: '05',
     slug: 'chronos-kinetic-ui',
     title: 'Chronos Kinetic UI',
-    subtitle: '临界阻尼弹簧与零跳变打断的物理动效组件库',
-    category: 'system',
-    categoryLabel: 'Design System',
+    subtitle: '临界阻尼弹簧与零跳变打断的物理动效软件内核',
+    category: 'software',
+    categoryLabel: 'Software',
     year: '2025',
     role: 'Design Systems & Motion Engine',
     status: 'Open-Spec Architecture',
@@ -314,11 +624,11 @@ const WORKS: WorkItem[] = [
       '核心基于标量驱动的 [[2:临界阻尼弹簧求解器]]（ζ ≈ 0.88），在任意中断瞬间承接既有速度矢量，并严格约束仅操作 GPU 合成层属性。',
       '整套内核仅 3.8KB，连续打断测试下帧时间抖动低于 0.4ms（见 [[3:核心公差指标]]），已落地于全站锁步导航与 [[4:硬件实体交互界面]] 之中。',
     ],
-    palette: ['#000000', '#EFEFEF', '#22C55E'],
+    palette: ['#16171A', '#EFEFEF', '#22C55E'],
     blueprintTitle: 'Critically Damped Spring vs Linear Easing Response',
     blueprintSvg: `
       <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="ws-bp-svg">
-        <rect width="560" height="280" fill="#050505"/>
+        <rect width="560" height="280" fill="#16171A"/>
         <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
           <line x1="48" y1="224" x2="520" y2="224"/>
           <line x1="48" y1="56" x2="48" y2="224"/>
@@ -358,12 +668,12 @@ const WORKS: WorkItem[] = [
   },
   {
     id: 'glyph-optical',
-    num: '05',
+    num: '06',
     slug: 'glyph-optical-kernel',
     title: 'Glyph Optical Kernel',
-    subtitle: '实时亮度转字符语法与光学折射渲染引擎',
-    category: 'system',
-    categoryLabel: 'Optical Kernel',
+    subtitle: '面向品牌数字空间的实时字符语法与光学折射渲染引擎',
+    category: 'websites',
+    categoryLabel: 'Websites',
     year: '2026',
     role: 'Shader Author & Creative Coding',
     status: 'Interactive Engine',
@@ -378,11 +688,11 @@ const WORKS: WorkItem[] = [
       '在单帧片元管线中，[[2:Sobel 梯度边缘锁定]] 联合采样亮度场与域扭曲 FBM 微点，让高反差轮廓自动切换为信号绿语法边界，同时消除平滑区域的字符噪点。',
       '这套 [[3:单 Pass 着色器规范]] 不仅可作为独立创意工具运行，也直接驱动了本站跨区块流体边界与 [[4:三维世界暗部视觉融合]]。',
     ],
-    palette: ['#000000', '#FFFFFF', '#22C55E'],
+    palette: ['#16171A', '#FFFFFF', '#22C55E'],
     blueprintTitle: 'Luminance -> Sobel Gradient -> Glyph Density Mapping',
     blueprintSvg: `
       <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="ws-bp-svg">
-        <rect width="560" height="280" fill="#050505"/>
+        <rect width="560" height="280" fill="#16171A"/>
         <circle cx="280" cy="140" r="88" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
         <circle cx="280" cy="140" r="56" stroke="#22C55E" stroke-width="1.4" stroke-dasharray="4 4"/>
         <line x1="164" y1="140" x2="396" y2="140" stroke="#22C55E" stroke-width="1"/>
@@ -418,12 +728,12 @@ const WORKS: WorkItem[] = [
   },
   {
     id: 'field-h3-os',
-    num: '06',
+    num: '07',
     slug: 'field-h3-pocket-synth-os',
     title: 'Field-H3 Pocket Synth OS',
-    subtitle: '工业掌机三维原型与单色 OLED 仪器操作系统',
-    category: 'hardware',
-    categoryLabel: 'Hardware OS',
+    subtitle: '工业掌机三维数字孪生与单色 OLED 仪器软件系统',
+    category: 'software',
+    categoryLabel: 'Software',
     year: '2026',
     role: 'Industrial 3D · Embedded UI · Web Audio',
     status: 'Hardware Prototype & Web 3D',
@@ -438,11 +748,11 @@ const WORKS: WorkItem[] = [
       '从 [[2:CNC 公差与单色 OLED 架构]] 出发，旋钮物理阻尼与屏幕波形缩放形成 1:1 因果映射；同时自研暗室柔光箱 HDR、程序化法线贴图与 Web Audio 棘轮声学反馈。',
       '全套超过 250 个实例化微零件无需加载外部重型模型（见 [[3:硬件渲染指标]]），并共享与 [[4:物理动效内核]] 同源的阻尼手感逻辑。',
     ],
-    palette: ['#000000', '#EAEAEA', '#22C55E'],
+    palette: ['#16171A', '#EAEAEA', '#22C55E'],
     blueprintTitle: 'CNC Enclosure Tolerances & OLED Interface Stack',
     blueprintSvg: `
       <svg viewBox="0 0 560 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="ws-bp-svg">
-        <rect width="560" height="280" fill="#050505"/>
+        <rect width="560" height="280" fill="#16171A"/>
         <rect x="130" y="34" width="300" height="212" rx="18" stroke="rgba(255,255,255,0.62)" stroke-width="1.6"/>
         <rect x="164" y="64" width="232" height="84" fill="#000000" stroke="rgba(255,255,255,0.22)"/>
         <path d="M180 106 L196 92 L210 120 L226 78 L244 130 L262 84 L280 126 L298 76 L316 122 L334 94 L350 112 L380 106" stroke="#22C55E" stroke-width="1.8" stroke-linejoin="round"/>
@@ -484,6 +794,8 @@ const WORKS: WorkItem[] = [
 ];
 
 const HASH_CASE_MAP: Record<string, string> = {
+  '#case-00': 'webgl-black-hole',
+  '#case-bh': 'webgl-black-hole',
   '#case-01': 'oasis-frontier',
   '#case-02': 'canvas-spatial-saas',
   '#case-03': 'glyph-optical',
@@ -503,7 +815,14 @@ function formatInlinePlateRefs(text: string): string {
   });
 }
 
+function getLang(): 'en' | 'zh' {
+  const fromApi = window.FO9C?.getLang?.();
+  if (fromApi === 'en' || fromApi === 'zh') return fromApi;
+  return document.documentElement.dataset.lang === 'zh' ? 'zh' : 'en';
+}
+
 function renderFilterNav(activeCat: ProductCategory, light = false): string {
+  const isZh = getLang() === 'zh';
   const cls = light ? 'wk-filter-btn is-light' : 'wk-filter-btn';
   return `
     <nav class="wk-filter-nav" role="tablist" aria-label="Filter works by discipline">
@@ -512,7 +831,7 @@ function renderFilterNav(activeCat: ProductCategory, light = false): string {
         const act = c.id === activeCat ? ' is-active' : '';
         return `
           <button type="button" role="tab" aria-selected="${c.id === activeCat ? 'true' : 'false'}" class="${cls}${act}" data-ws-cat="${c.id}">
-            <span>${c.label}</span>
+            <span>${isZh ? c.labelZh : c.labelEn}</span>
             <sup class="ws-mono">${count}</sup>
           </button>
         `;
@@ -521,8 +840,131 @@ function renderFilterNav(activeCat: ProductCategory, light = false): string {
   `;
 }
 
+function renderPortfolioHeader(activeCat: ProductCategory, light = false): string {
+  const isZh = getLang() === 'zh';
+  const list = filterWorks(activeCat);
+  const countStr = String(list.length).padStart(2, '0');
+  const activePillar = PRACTICE_PILLARS.find((p) => p.id === activeCat);
+  const heading = activePillar
+    ? `${activePillar.num}. ${isZh ? activePillar.titleZh : activePillar.titleEn}`
+    : isZh
+      ? '全部精选作品'
+      : 'Selected Works';
+  const kicker = activePillar
+    ? isZh
+      ? `精选作品集 · 已筛选 ${countStr} 件`
+      : `Selected Portfolio · ${countStr} Works in Discipline`
+    : isZh
+      ? `精选作品集 · 01 — 0${WORKS.length}`
+      : `Selected Portfolio · 01 — 0${WORKS.length}`;
+
+  return `
+    <header class="wk-folio-head${light ? ' is-light' : ''}" id="wk-portfolio-anchor">
+      <div class="wk-folio-left">
+        <span class="ws-mono wk-folio-kicker">${kicker}</span>
+        <h2 class="wk-folio-title">${heading}</h2>
+      </div>
+      <div class="wk-folio-right">
+        ${renderFilterNav(activeCat, light)}
+      </div>
+    </header>
+  `;
+}
+
+function renderPracticeSection(activeCat: ProductCategory): string {
+  const isZh = getLang() === 'zh';
+  const totalStr = String(WORKS.length).padStart(2, '0');
+
+  return `
+    <section class="wk-practice" id="wk-practice-section" aria-label="${isZh ? '核心方向介绍' : 'Practice Disciplines'}">
+      <div class="wk-wrap">
+        <header class="wk-practice-head">
+          <div class="wk-practice-lead-col">
+            <span class="ws-mono wk-practice-eyebrow">
+              ${isZh ? '核心方向与作品目录 · 2024 – 2026' : 'Practice & Selected Works · 2024 – 2026'}
+            </span>
+            <h1 class="wk-practice-title">
+              ${isZh ? '网站、软件与 Agentic 应用。' : 'Websites, Software & Agentic Apps.'}
+            </h1>
+          </div>
+          <div class="wk-practice-intro-col">
+            <p class="wk-practice-desc">
+              ${
+                isZh
+                  ? '我的创作围绕三条彼此贯通的主线展开：兼具叙事张力的品牌网站、以精密仪器标准打磨的软件工具，以及真正面向真实工作流的 AI 原生 Agentic 应用。'
+                  : 'Three connected surfaces where editorial craft meets systems engineering — expressive web flagships, tactile software instruments, and AI-native agentic applications.'
+              }
+            </p>
+            <button type="button" class="wk-practice-jump ws-mono" id="wk-jump-portfolio">
+              <span>${isZh ? `直达下方 ${totalStr} 件真实作品` : `Explore ${totalStr} Realized Works`}</span>
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="wk-pillars-grid" role="list" aria-label="${isZh ? '三大产品方向' : 'Three core disciplines'}">
+          ${PRACTICE_PILLARS.map((pillar) => {
+            const count = String(filterWorks(pillar.id).length).padStart(2, '0');
+            const isSelected = activeCat === pillar.id;
+            const actionLabel = isSelected
+              ? isZh
+                ? '当前已筛选 · 点击恢复全部 ↺'
+                : 'Active Filter · Show All ↺'
+              : isZh
+                ? `查看该方向作品 (${count}) ↓`
+                : `Filter ${pillar.titleEn} (${count}) ↓`;
+
+            return `
+              <article
+                class="wk-pillar${isSelected ? ' is-selected' : ''}"
+                role="button"
+                tabindex="0"
+                data-pillar-cat="${pillar.id}"
+                aria-pressed="${isSelected ? 'true' : 'false'}"
+                aria-label="${isZh ? `${pillar.num}. ${pillar.titleZh}` : `${pillar.num}. ${pillar.titleEn}`}"
+              >
+                <div class="wk-pillar-top ws-mono">
+                  <span class="wk-pillar-num">${pillar.num}</span>
+                  <span class="wk-pillar-count">${isZh ? `${count} 件精选作品` : `${count} Selected Works`}</span>
+                </div>
+
+                <div class="wk-pillar-schematic">
+                  ${pillar.schematicSvg}
+                </div>
+
+                <div class="wk-pillar-body">
+                  <h2 class="wk-pillar-title">${isZh ? pillar.titleZh : pillar.titleEn}</h2>
+                  <p class="wk-pillar-sub">${isZh ? pillar.subZh : pillar.subEn}</p>
+                  <p class="wk-pillar-desc">${isZh ? pillar.descZh : pillar.descEn}</p>
+                </div>
+
+                <div class="wk-pillar-specs">
+                  <div class="wk-pillar-spec-row">
+                    <span class="ws-mono wk-pillar-spec-key">${isZh ? '核心维度' : 'Focus'}</span>
+                    <span class="wk-pillar-spec-val">${isZh ? pillar.focusZh : pillar.focusEn}</span>
+                  </div>
+                  <div class="wk-pillar-spec-row">
+                    <span class="ws-mono wk-pillar-spec-key">${isZh ? '代表作品' : 'Archive'}</span>
+                    <span class="wk-pillar-spec-val">${pillar.featured}</span>
+                  </div>
+                </div>
+
+                <div class="wk-pillar-foot ws-mono">
+                  <span>${actionLabel}</span>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 // =========================================================================
 // SHARED CASE STUDY DETAIL VIEW (APPROVED LEFT DOSSIER + TIGHT SHARP RIGHT GALLERY)
+// Art-directed 70mm Cinema Showreel, pixel-aligned Optical Split-Curtain,
+// 2x2 Monograph Plates, and Fullscreen Darkroom HD Lightbox (zero embedded iframes)
 // =========================================================================
 function renderCaseStudyView(
   stage: HTMLElement,
@@ -530,6 +972,7 @@ function renderCaseStudyView(
   onBack: () => void,
   onSelectProject: (id: string) => void
 ): () => void {
+  const isZh = getLang() === 'zh';
   const currentIdx = WORKS.findIndex((w) => w.id === item.id);
   const recommendedWorks: WorkItem[] = [];
   for (let offset = 1; offset <= 3; offset += 1) {
@@ -542,6 +985,220 @@ function renderCaseStudyView(
   const narrativeHtml = item.narrative
     .map((para) => `<p class="ws-case-prose">${formatInlinePlateRefs(para)}</p>`)
     .join('');
+
+  // Unified gallery dataset for Fullscreen Darkroom Lightbox
+  const lightboxItems: Array<{ src: string; title: string; spec: string }> = [];
+  if (item.motionReel && item.motionReel.length > 0) {
+    item.motionReel.forEach((f) => {
+      lightboxItems.push({
+        src: f.src,
+        title: isZh ? f.labelZh : f.labelEn,
+        spec: isZh ? f.captionZh : f.captionEn,
+      });
+    });
+  }
+  if (item.monographGallery) {
+    item.monographGallery.forEach((g) => {
+      if (!lightboxItems.some((x) => x.src === g.src)) {
+        lightboxItems.push({
+          src: g.src,
+          title: isZh ? g.titleZh : g.titleEn,
+          spec: g.spec,
+        });
+      }
+    });
+  }
+
+  const leftActionsHtml = item.externalLinks
+    ? `
+      <div class="ws-case-actions">
+        <a
+          href="${item.externalLinks.liveUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ws-case-launch-btn ws-mono"
+        >
+          <span>${isZh ? '访问在线黑洞网站' : 'Visit Live Website'}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <div class="ws-case-links-row ws-mono">
+          <a
+            href="${item.externalLinks.repoUrl}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ws-case-ext-link"
+          >
+            <span>${isZh ? 'GitHub 开源仓库' : 'GitHub Repository'}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="ws-case-link-sep" aria-hidden="true">·</span>
+          <button type="button" class="ws-case-ext-btn" id="ws-open-lightbox-left">
+            <span>${isZh ? '暗室全屏画册' : 'HD Lightbox'}</span>
+            <span aria-hidden="true">⤢</span>
+          </button>
+        </div>
+      </div>
+    `
+    : '';
+
+  // PLATE 01: Full-Bleed 70mm Editorial Cinema Showreel (high-res animated motion loop)
+  const plate1Html =
+    item.motionReel && item.motionReel.length > 0
+      ? `
+        <figure class="ws-plate" id="ws-plate-1">
+          <div class="ws-cinema-shell" id="ws-cinema-reel">
+            <div class="ws-cinema-stage" id="ws-cinema-stage">
+              ${item.motionReel
+                .map(
+                  (frame, idx) => `
+                <img
+                  src="${frame.src}"
+                  alt="${item.title} — ${frame.labelEn}"
+                  class="ws-cinema-img is-drift-${frame.drift}${idx === 0 ? ' is-active' : ''}"
+                  data-cinema-idx="${idx}"
+                />
+              `
+                )
+                .join('')}
+              <div class="ws-cinema-vignette" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="ws-cinema-expand ws-mono"
+                id="ws-cinema-expand"
+                aria-label="${isZh ? '全屏查看高清画幅' : 'Inspect fullscreen plate'}"
+              >
+                <span>${isZh ? '全屏赏析' : 'INSPECT'}</span>
+                <span aria-hidden="true">⤢</span>
+              </button>
+              <div class="ws-cinema-progress" aria-hidden="true">
+                <div class="ws-cinema-progress-fill" id="ws-cinema-progress-fill"></div>
+              </div>
+            </div>
+
+            <figcaption class="ws-cinema-bar">
+              <div class="ws-cinema-info">
+                <div class="ws-cinema-meta ws-mono">
+                  <span class="ws-cinema-seq" id="ws-cinema-seq">01 / 0${item.motionReel.length}</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="ws-cinema-title" id="ws-cinema-title">${isZh ? item.motionReel[0].labelZh : item.motionReel[0].labelEn}</span>
+                </div>
+                <p class="ws-cinema-caption" id="ws-cinema-caption">${isZh ? item.motionReel[0].captionZh : item.motionReel[0].captionEn}</p>
+              </div>
+
+              <div class="ws-cinema-controls ws-mono">
+                <div class="ws-cinema-ticks" role="tablist" aria-label="Select cinema showreel chapter">
+                  ${item.motionReel
+                    .map(
+                      (frame, idx) => `
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected="${idx === 0 ? 'true' : 'false'}"
+                      class="ws-cinema-tick${idx === 0 ? ' is-active' : ''}"
+                      data-cinema-select="${idx}"
+                    >${frame.num}</button>
+                  `
+                    )
+                    .join('')}
+                </div>
+                <button type="button" class="ws-cinema-pause" id="ws-cinema-pause">${isZh ? '暂停' : 'Pause'}</button>
+              </div>
+            </figcaption>
+          </div>
+        </figure>
+      `
+      : `
+        <figure class="ws-plate" id="ws-plate-1">
+          <div class="ws-plate-img-frame">
+            <img src="${item.heroImage}" alt="${item.title} studio hero showcase" />
+          </div>
+        </figure>
+      `;
+
+  // PLATE 02 LEFT: Interactive Relativistic Optical Split-Curtain Comparator
+  const plate2LeftHtml = item.opticalCompare
+    ? `
+      <div class="ws-compare-frame" id="ws-optical-compare">
+        <div class="ws-compare-stage" id="ws-compare-stage">
+          <img
+            src="${item.opticalCompare.beforeSrc}"
+            alt="${item.opticalCompare.beforeLabelEn}"
+            class="ws-compare-img ws-compare-before"
+            draggable="false"
+          />
+          <img
+            src="${item.opticalCompare.afterSrc}"
+            alt="${item.opticalCompare.afterLabelEn}"
+            class="ws-compare-img ws-compare-after"
+            id="ws-compare-after"
+            draggable="false"
+          />
+          <div class="ws-compare-divider" id="ws-compare-divider" aria-hidden="true">
+            <span class="ws-compare-knob ws-mono">⇄</span>
+          </div>
+          <div class="ws-compare-labels ws-mono">
+            <span>${isZh ? item.opticalCompare.beforeLabelZh : item.opticalCompare.beforeLabelEn}</span>
+            <span>${isZh ? item.opticalCompare.afterLabelZh : item.opticalCompare.afterLabelEn}</span>
+          </div>
+        </div>
+        <div class="ws-compare-foot">
+          <span class="ws-mono ws-compare-kicker">${isZh ? '光学剖面对比' : 'OPTICAL SPLIT'}</span>
+          <span class="ws-compare-note">${isZh ? item.opticalCompare.captionZh : item.opticalCompare.captionEn}</span>
+        </div>
+      </div>
+    `
+    : `
+      <div class="ws-macro-frame">
+        <img src="${item.heroImage}" alt="${item.title} macro detail view" class="ws-macro-zoom" />
+      </div>
+    `;
+
+  // PLATE 04: 2x2 Curated HD Exhibition Monograph Grid (Click any plate for Fullscreen Darkroom Lightbox)
+  const plate4Html =
+    item.monographGallery && item.monographGallery.length > 0
+      ? `
+        <section class="ws-plate" id="ws-plate-4">
+          <div class="ws-mono-gallery">
+            <div class="ws-mono-gallery-head ws-mono">
+              <span>${isZh ? '全视角高清渲染图集与 22 项参数控制台' : 'CURATED HIGH-RESOLUTION RENDER MONOGRAPH'}</span>
+              <span>${isZh ? '点击任意画幅进入暗室大图' : 'CLICK ANY PLATE TO INSPECT'}</span>
+            </div>
+            <div class="ws-mono-grid">
+              ${item.monographGallery
+                .map(
+                  (g) => `
+                <button
+                  type="button"
+                  class="ws-mono-card"
+                  data-lightbox-src="${g.src}"
+                  aria-label="${isZh ? g.titleZh : g.titleEn}"
+                >
+                  <div class="ws-mono-img-wrap">
+                    <img src="${g.src}" alt="${g.titleEn}" loading="lazy" />
+                    <span class="ws-mono-zoom-hint ws-mono" aria-hidden="true">⤢</span>
+                  </div>
+                  <div class="ws-mono-card-meta">
+                    <div class="ws-mono-card-top ws-mono">
+                      <span>${g.fig}</span>
+                      <span>${g.spec}</span>
+                    </div>
+                    <h3>${isZh ? g.titleZh : g.titleEn}</h3>
+                  </div>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+      `
+      : `
+        <figure class="ws-plate" id="ws-plate-4">
+          <div class="ws-plate-img-frame">
+            <img src="${item.secondaryImage}" alt="${item.title} companion studio visual" />
+          </div>
+        </figure>
+      `;
 
   stage.innerHTML = `
     <div class="ws-case">
@@ -564,6 +1221,8 @@ function renderCaseStudyView(
                 <p class="ws-case-lead">${item.subtitle}</p>
               </div>
 
+              ${leftActionsHtml}
+
               <div class="ws-case-narrative">
                 ${narrativeHtml}
               </div>
@@ -572,17 +1231,11 @@ function renderCaseStudyView(
         </aside>
 
         <div class="ws-case-right">
-          <figure class="ws-plate" id="ws-plate-1">
-            <div class="ws-plate-img-frame">
-              <img src="${item.heroImage}" alt="${item.title} studio hero showcase" />
-            </div>
-          </figure>
+          ${plate1Html}
 
           <section class="ws-plate" id="ws-plate-2">
             <div class="ws-pair-grid">
-              <div class="ws-macro-frame">
-                <img src="${item.heroImage}" alt="${item.title} macro detail view" class="ws-macro-zoom" />
-              </div>
+              ${plate2LeftHtml}
               <div class="ws-blueprint-frame">
                 <div class="ws-bp-head ws-mono">
                   <span>ARCHITECTURE</span>
@@ -628,11 +1281,7 @@ function renderCaseStudyView(
             </div>
           </section>
 
-          <figure class="ws-plate" id="ws-plate-4">
-            <div class="ws-plate-img-frame">
-              <img src="${item.secondaryImage}" alt="${item.title} companion studio visual" />
-            </div>
-          </figure>
+          ${plate4Html}
 
           <section class="ws-more-section" aria-label="More projects">
             <div class="ws-more-head">
@@ -703,6 +1352,268 @@ function renderCaseStudyView(
     cleanups.push(() => btn.removeEventListener('click', fn));
   });
 
+  // Fullscreen Darkroom HD Lightbox (Pure photography/render inspection)
+  let lightboxEl: HTMLElement | null = null;
+  let lightboxIdx = 0;
+
+  const closeLightbox = () => {
+    if (!lightboxEl) return;
+    lightboxEl.remove();
+    lightboxEl = null;
+    document.body.style.overflow = '';
+  };
+
+  const renderLightboxFrame = () => {
+    if (!lightboxEl || lightboxItems.length === 0) return;
+    const cur = lightboxItems[lightboxIdx];
+    const imgEl = lightboxEl.querySelector<HTMLImageElement>('#ws-lb-img');
+    const titleEl = lightboxEl.querySelector<HTMLElement>('#ws-lb-title');
+    const specEl = lightboxEl.querySelector<HTMLElement>('#ws-lb-spec');
+    const countEl = lightboxEl.querySelector<HTMLElement>('#ws-lb-count');
+    if (imgEl) {
+      imgEl.src = cur.src;
+      imgEl.alt = cur.title;
+    }
+    if (titleEl) titleEl.textContent = cur.title;
+    if (specEl) specEl.textContent = cur.spec;
+    if (countEl) {
+      countEl.textContent = `${String(lightboxIdx + 1).padStart(2, '0')} / ${String(lightboxItems.length).padStart(2, '0')}`;
+    }
+  };
+
+  const openLightboxAt = (indexOrSrc: number | string) => {
+    if (lightboxItems.length === 0) return;
+    if (typeof indexOrSrc === 'string') {
+      const foundIdx = lightboxItems.findIndex((x) => x.src === indexOrSrc);
+      lightboxIdx = foundIdx >= 0 ? foundIdx : 0;
+    } else {
+      lightboxIdx = ((indexOrSrc % lightboxItems.length) + lightboxItems.length) % lightboxItems.length;
+    }
+
+    playDetentClick(1.1);
+    if (!lightboxEl) {
+      const el = document.createElement('div');
+      el.className = 'ws-lightbox';
+      el.setAttribute('role', 'dialog');
+      el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-label', `${item.title} High-Resolution Render Gallery`);
+      el.innerHTML = `
+        <div class="ws-lb-top ws-mono">
+          <span class="ws-lb-brand">${item.title} · <span id="ws-lb-count">01 / 06</span></span>
+          <div class="ws-lb-actions">
+            <button type="button" class="ws-lb-btn" id="ws-lb-prev" aria-label="Previous plate">←</button>
+            <button type="button" class="ws-lb-btn" id="ws-lb-next" aria-label="Next plate">→</button>
+            <button type="button" class="ws-lb-btn is-close" id="ws-lb-close">${isZh ? '关闭 (ESC)' : 'Close (ESC)'}</button>
+          </div>
+        </div>
+        <div class="ws-lb-body" id="ws-lb-backdrop">
+          <img id="ws-lb-img" src="" alt="" />
+        </div>
+        <div class="ws-lb-foot">
+          <strong id="ws-lb-title"></strong>
+          <span class="ws-mono" id="ws-lb-spec"></span>
+        </div>
+      `;
+      document.body.appendChild(el);
+      document.body.style.overflow = 'hidden';
+      lightboxEl = el;
+
+      el.querySelector('#ws-lb-prev')?.addEventListener('click', () => {
+        playDetentClick(1.0);
+        lightboxIdx = (lightboxIdx - 1 + lightboxItems.length) % lightboxItems.length;
+        renderLightboxFrame();
+      });
+      el.querySelector('#ws-lb-next')?.addEventListener('click', () => {
+        playDetentClick(1.0);
+        lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
+        renderLightboxFrame();
+      });
+      el.querySelector('#ws-lb-close')?.addEventListener('click', () => {
+        playDetentClick(0.92);
+        closeLightbox();
+      });
+      el.querySelector('#ws-lb-backdrop')?.addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeLightbox();
+      });
+    }
+    renderLightboxFrame();
+  };
+  cleanups.push(closeLightbox);
+
+  // Plate 01 — 70mm Editorial Cinema Showreel controller
+  let activeCinemaIdx = 0;
+  if (item.motionReel && item.motionReel.length > 1) {
+    const frames = item.motionReel;
+    const imgs = Array.from(stage.querySelectorAll<HTMLImageElement>('.ws-cinema-img'));
+    const ticks = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-cinema-select]'));
+    const seqEl = stage.querySelector<HTMLElement>('#ws-cinema-seq');
+    const titleEl = stage.querySelector<HTMLElement>('#ws-cinema-title');
+    const captionEl = stage.querySelector<HTMLElement>('#ws-cinema-caption');
+    const pauseBtn = stage.querySelector<HTMLButtonElement>('#ws-cinema-pause');
+    const expandBtn = stage.querySelector<HTMLButtonElement>('#ws-cinema-expand');
+    const progressEl = stage.querySelector<HTMLElement>('#ws-cinema-progress-fill');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const DURATION_MS = 4600;
+    let playing = !reducedMotion;
+    let elapsed = 0;
+    let lastTs = performance.now();
+    let rafId = 0;
+
+    const showFrame = (idx: number) => {
+      activeCinemaIdx = (idx + frames.length) % frames.length;
+      elapsed = 0;
+      imgs.forEach((img, i) => {
+        const isCur = i === activeCinemaIdx;
+        if (isCur) {
+          // Restart smooth Ken Burns drift cleanly when a shot enters
+          img.classList.remove('is-active');
+          void img.offsetWidth;
+          img.classList.add('is-active');
+        } else {
+          img.classList.remove('is-active');
+        }
+      });
+      ticks.forEach((t, i) => {
+        const act = i === activeCinemaIdx;
+        t.classList.toggle('is-active', act);
+        t.setAttribute('aria-selected', act ? 'true' : 'false');
+      });
+      const f = frames[activeCinemaIdx];
+      if (seqEl) seqEl.textContent = `${f.num} / 0${frames.length}`;
+      if (titleEl) titleEl.textContent = isZh ? f.labelZh : f.labelEn;
+      if (captionEl) captionEl.textContent = isZh ? f.captionZh : f.captionEn;
+      if (progressEl) progressEl.style.transform = 'scaleX(0)';
+    };
+
+    const tickLoop = (now: number) => {
+      const dt = Math.min(100, now - lastTs);
+      lastTs = now;
+      if (playing && !lightboxEl) {
+        elapsed += dt;
+        const pct = Math.min(1, elapsed / DURATION_MS);
+        if (progressEl) progressEl.style.transform = `scaleX(${pct.toFixed(4)})`;
+        if (elapsed >= DURATION_MS) {
+          showFrame(activeCinemaIdx + 1);
+        }
+      }
+      rafId = requestAnimationFrame(tickLoop);
+    };
+
+    ticks.forEach((t) => {
+      const fn = () => {
+        playDetentClick(1.04);
+        showFrame(Number(t.dataset.cinemaSelect) || 0);
+      };
+      t.addEventListener('click', fn);
+      cleanups.push(() => t.removeEventListener('click', fn));
+    });
+
+    if (pauseBtn) {
+      pauseBtn.textContent = playing ? (isZh ? '暂停' : 'Pause') : isZh ? '播放' : 'Play';
+      const fn = () => {
+        playing = !playing;
+        playDetentClick(1.0);
+        pauseBtn.textContent = playing ? (isZh ? '暂停' : 'Pause') : isZh ? '播放' : 'Play';
+        stage.querySelector('#ws-cinema-reel')?.classList.toggle('is-paused', !playing);
+      };
+      pauseBtn.addEventListener('click', fn);
+      cleanups.push(() => pauseBtn.removeEventListener('click', fn));
+    }
+
+    if (expandBtn) {
+      const fn = () => openLightboxAt(activeCinemaIdx);
+      expandBtn.addEventListener('click', fn);
+      cleanups.push(() => expandBtn.removeEventListener('click', fn));
+    }
+
+    rafId = requestAnimationFrame(tickLoop);
+    cleanups.push(() => cancelAnimationFrame(rafId));
+  }
+
+  // Left dossier lightbox button & Plate 04 monograph cards
+  const leftLbBtn = stage.querySelector<HTMLButtonElement>('#ws-open-lightbox-left');
+  if (leftLbBtn) {
+    const fn = () => openLightboxAt(activeCinemaIdx);
+    leftLbBtn.addEventListener('click', fn);
+    cleanups.push(() => leftLbBtn.removeEventListener('click', fn));
+  }
+
+  stage.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((card) => {
+    const fn = () => {
+      const src = card.dataset.lightboxSrc;
+      if (src) openLightboxAt(src);
+    };
+    card.addEventListener('click', fn);
+    cleanups.push(() => card.removeEventListener('click', fn));
+  });
+
+  // Plate 02 Left — Interactive Relativistic Optical Split-Curtain
+  const compareStage = stage.querySelector<HTMLElement>('#ws-compare-stage');
+  const compareAfter = stage.querySelector<HTMLElement>('#ws-compare-after');
+  const compareDivider = stage.querySelector<HTMLElement>('#ws-compare-divider');
+  if (compareStage && compareAfter && compareDivider) {
+    let pct = 52;
+    let userTouched = false;
+    let dragging = false;
+    let idleRaf = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const applySplit = (nextPct: number) => {
+      pct = Math.max(4, Math.min(96, nextPct));
+      compareAfter.style.clipPath = `inset(0 0 0 ${pct.toFixed(2)}%)`;
+      compareDivider.style.left = `${pct.toFixed(2)}%`;
+    };
+
+    const setFromClientX = (clientX: number) => {
+      const rect = compareStage.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      userTouched = true;
+      applySplit(((clientX - rect.left) / rect.width) * 100);
+    };
+
+    const onDown = (e: PointerEvent) => {
+      dragging = true;
+      compareStage.setPointerCapture(e.pointerId);
+      setFromClientX(e.clientX);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (dragging || e.pointerType === 'mouse') {
+        setFromClientX(e.clientX);
+      }
+    };
+    const onUp = (e: PointerEvent) => {
+      dragging = false;
+      if (compareStage.hasPointerCapture(e.pointerId)) {
+        compareStage.releasePointerCapture(e.pointerId);
+      }
+    };
+
+    compareStage.addEventListener('pointerdown', onDown);
+    compareStage.addEventListener('pointermove', onMove);
+    compareStage.addEventListener('pointerup', onUp);
+    compareStage.addEventListener('pointercancel', onUp);
+    cleanups.push(() => {
+      compareStage.removeEventListener('pointerdown', onDown);
+      compareStage.removeEventListener('pointermove', onMove);
+      compareStage.removeEventListener('pointerup', onUp);
+      compareStage.removeEventListener('pointercancel', onUp);
+    });
+
+    applySplit(52);
+    if (!reducedMotion) {
+      const t0 = performance.now();
+      const breathe = (now: number) => {
+        if (userTouched) return;
+        const t = (now - t0) * 0.0011;
+        applySplit(50 + Math.sin(t) * 26);
+        idleRaf = requestAnimationFrame(breathe);
+      };
+      idleRaf = requestAnimationFrame(breathe);
+      cleanups.push(() => cancelAnimationFrame(idleRaf));
+    }
+  }
+
   const plates = ['ws-plate-1', 'ws-plate-2', 'ws-plate-3', 'ws-plate-4']
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => Boolean(el));
@@ -724,7 +1635,21 @@ function renderCaseStudyView(
   }
 
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') onBack();
+    if (lightboxEl) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
+        renderLightboxFrame();
+      } else if (e.key === 'ArrowLeft') {
+        lightboxIdx = (lightboxIdx - 1 + lightboxItems.length) % lightboxItems.length;
+        renderLightboxFrame();
+      }
+      return;
+    }
+    if (e.key === 'Escape') {
+      onBack();
+    }
   };
   window.addEventListener('keydown', onKey);
   cleanups.push(() => window.removeEventListener('keydown', onKey));
@@ -751,15 +1676,7 @@ function renderFilmstripScheme(
   stage.innerHTML = `
     <section class="wk-film">
       <div class="wk-wrap">
-        <header class="wk-folio-head">
-          <div class="wk-folio-left">
-            <span class="ws-mono wk-folio-kicker">ARCHIVE 2024 — 2026</span>
-            <h1 class="wk-folio-title">Selected Works</h1>
-          </div>
-          <div class="wk-folio-right">
-            ${renderFilterNav(activeCat, false)}
-          </div>
-        </header>
+        ${renderPortfolioHeader(activeCat, false)}
       </div>
 
       <!-- Synchronized Architectural Aperture Stage -->
@@ -1040,15 +1957,7 @@ function renderCurtainsScheme(
   stage.innerHTML = `
     <section class="wk-curtains">
       <div class="wk-wrap">
-        <header class="wk-folio-head">
-          <div class="wk-folio-left">
-            <span class="ws-mono wk-folio-kicker">ARCHIVE 2024 — 2026</span>
-            <h1 class="wk-folio-title">Selected Works</h1>
-          </div>
-          <div class="wk-folio-right">
-            ${renderFilterNav(activeCat, false)}
-          </div>
-        </header>
+        ${renderPortfolioHeader(activeCat, false)}
       </div>
 
       <div class="wk-curtain-wall" id="wk-curtain-wall">
@@ -1159,15 +2068,7 @@ function renderSwissGridScheme(
   stage.innerHTML = `
     <section class="wk-swiss">
       <div class="wk-wrap">
-        <header class="wk-folio-head is-light">
-          <div class="wk-folio-left">
-            <span class="ws-mono wk-folio-kicker">SWISS ARCHIVE · 2024 — 2026</span>
-            <h1 class="wk-folio-title">Selected Works</h1>
-          </div>
-          <div class="wk-folio-right">
-            ${renderFilterNav(activeCat, true)}
-          </div>
-        </header>
+        ${renderPortfolioHeader(activeCat, true)}
 
         <div class="wk-swiss-grid" id="wk-swiss-grid">
           ${list
@@ -1248,7 +2149,7 @@ function renderSwissGridScheme(
 }
 
 // =========================================================================
-// SCHEME 04 — FULL-BLEED ARCHITECTURAL CHAPTERS (Pure Black #000000)
+// SCHEME 04 — FULL-BLEED ARCHITECTURAL CHAPTERS (Matte Dark Charcoal #16171A)
 // Strict 12-column horizontal monograph bands + dual-plate hover shutter crossfade
 // =========================================================================
 function renderChaptersScheme(
@@ -1262,15 +2163,7 @@ function renderChaptersScheme(
   stage.innerHTML = `
     <section class="wk-chapters">
       <div class="wk-wrap">
-        <header class="wk-folio-head">
-          <div class="wk-folio-left">
-            <span class="ws-mono wk-folio-kicker">MONOGRAPH EDITION · 2024 — 2026</span>
-            <h1 class="wk-folio-title">Selected Works</h1>
-          </div>
-          <div class="wk-folio-right">
-            ${renderFilterNav(activeCat, false)}
-          </div>
-        </header>
+        ${renderPortfolioHeader(activeCat, false)}
 
         <div class="wk-chapter-list">
           ${list
@@ -1373,8 +2266,52 @@ function bindOpenEvents(stage: HTMLElement, onOpen: (id: string) => void): () =>
   return () => cleanups.forEach((f) => f());
 }
 
+function bindCardMotionPreview(root: HTMLElement): () => void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return () => {};
+  }
+  const cleanups: Array<() => void> = [];
+  root.querySelectorAll<HTMLElement>('[data-open-work]').forEach((card) => {
+    const id = card.dataset.openWork;
+    const item = WORKS.find((w) => w.id === id);
+    if (!item?.motionReel || item.motionReel.length === 0) return;
+
+    const img = card.querySelector<HTMLImageElement>('img:not(.wk-ch-img-secondary)');
+    if (!img) return;
+
+    const frames = Array.from(new Set([item.heroImage, ...item.motionReel.map((f) => f.src)]));
+    let timer = 0;
+    let idx = 0;
+
+    const start = () => {
+      window.clearInterval(timer);
+      idx = 0;
+      timer = window.setInterval(() => {
+        idx = (idx + 1) % frames.length;
+        img.src = frames[idx];
+      }, 1150);
+    };
+
+    const stop = () => {
+      window.clearInterval(timer);
+      timer = 0;
+      img.src = item.heroImage;
+    };
+
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', stop);
+    cleanups.push(() => {
+      window.clearInterval(timer);
+      card.removeEventListener('mouseenter', start);
+      card.removeEventListener('mouseleave', stop);
+    });
+  });
+
+  return () => cleanups.forEach((fn) => fn());
+}
+
 // =========================================================================
-// MAIN CONTROLLER
+// MAIN CONTROLLER (ACT I: THREE CORE DISCIPLINES + ACT II: PORTFOLIO ARCHIVE)
 // =========================================================================
 function initWorksShowcase(): void {
   const dock = document.getElementById('works-scheme-dock');
@@ -1400,6 +2337,7 @@ function initWorksShowcase(): void {
   let activeCategory: ProductCategory = 'all';
   let activeCaseId: string | null = null;
   let activeCleanup: (() => void) | null = null;
+  let practiceCleanup: (() => void) | null = null;
   let isInitialBoot = true;
 
   const syncHeaderDock = (docked: boolean | null) => {
@@ -1413,6 +2351,8 @@ function initWorksShowcase(): void {
     try {
       const url = new URL(window.location.href);
       url.searchParams.set('scheme', activeScheme);
+      if (activeCategory !== 'all') url.searchParams.set('cat', activeCategory);
+      else url.searchParams.delete('cat');
       if (activeCaseId) url.searchParams.set('case', activeCaseId);
       else url.searchParams.delete('case');
       window.history.replaceState({}, '', url.toString());
@@ -1421,10 +2361,64 @@ function initWorksShowcase(): void {
     }
   };
 
+  const scrollToPortfolio = () => {
+    const anchor = document.getElementById('wk-portfolio-anchor') || document.getElementById('wk-portfolio-root');
+    if (anchor) {
+      const top = anchor.getBoundingClientRect().top + window.scrollY - 54;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  };
+
+  const bindPracticeEvents = (practiceRoot: HTMLElement): (() => void) => {
+    const cleanups: Array<() => void> = [];
+
+    const jumpBtn = practiceRoot.querySelector<HTMLButtonElement>('#wk-jump-portfolio');
+    if (jumpBtn) {
+      const onJump = () => {
+        playDetentClick(1.02);
+        scrollToPortfolio();
+      };
+      jumpBtn.addEventListener('click', onJump);
+      cleanups.push(() => jumpBtn.removeEventListener('click', onJump));
+    }
+
+    practiceRoot.querySelectorAll<HTMLElement>('[data-pillar-cat]').forEach((card) => {
+      const selectPillar = () => {
+        const cat = card.dataset.pillarCat as DisciplineId | undefined;
+        if (!cat) return;
+        playDetentClick(1.06);
+        const togglingOff = activeCategory === cat;
+        activeCategory = togglingOff ? 'all' : cat;
+        render();
+        if (!togglingOff) {
+          requestAnimationFrame(scrollToPortfolio);
+        }
+      };
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectPillar();
+        }
+      };
+      card.addEventListener('click', selectPillar);
+      card.addEventListener('keydown', onKey);
+      cleanups.push(() => {
+        card.removeEventListener('click', selectPillar);
+        card.removeEventListener('keydown', onKey);
+      });
+    });
+
+    return () => cleanups.forEach((fn) => fn());
+  };
+
   const render = () => {
     if (activeCleanup) {
       activeCleanup();
       activeCleanup = null;
+    }
+    if (practiceCleanup) {
+      practiceCleanup();
+      practiceCleanup = null;
     }
 
     dockBtns.forEach((btn) => {
@@ -1463,23 +2457,45 @@ function initWorksShowcase(): void {
     dock.style.display = '';
     document.body.dataset.worksSurface = activeScheme === 'swiss-grid' ? 'white' : 'black';
 
-    const handleFilter = (cat: ProductCategory) => {
-      activeCategory = cat;
-      render();
-    };
-    const handleOpen = (id: string) => {
-      activeCaseId = id;
-      render();
-    };
+    // Two-Act Architectural Composition:
+    // Act I: Three Core Practice Disciplines (Websites / Software / Agentic Apps)
+    // Act II: Realized Works Portfolio Archive
+    stage.innerHTML = `
+      <div id="wk-practice-root">${renderPracticeSection(activeCategory)}</div>
+      <div id="wk-portfolio-root"></div>
+    `;
 
-    if (activeScheme === 'filmstrip') {
-      activeCleanup = renderFilmstripScheme(stage, activeCategory, handleFilter, handleOpen);
-    } else if (activeScheme === 'curtains') {
-      activeCleanup = renderCurtainsScheme(stage, activeCategory, handleFilter, handleOpen);
-    } else if (activeScheme === 'swiss-grid') {
-      activeCleanup = renderSwissGridScheme(stage, activeCategory, handleFilter, handleOpen);
-    } else {
-      activeCleanup = renderChaptersScheme(stage, activeCategory, handleFilter, handleOpen);
+    const practiceRoot = stage.querySelector<HTMLElement>('#wk-practice-root');
+    const portfolioRoot = stage.querySelector<HTMLElement>('#wk-portfolio-root');
+    if (practiceRoot) {
+      practiceCleanup = bindPracticeEvents(practiceRoot);
+    }
+
+    if (portfolioRoot) {
+      const handleFilter = (cat: ProductCategory) => {
+        activeCategory = cat;
+        render();
+      };
+      const handleOpen = (id: string) => {
+        activeCaseId = id;
+        render();
+      };
+
+      let schemeCleanup: () => void;
+      if (activeScheme === 'filmstrip') {
+        schemeCleanup = renderFilmstripScheme(portfolioRoot, activeCategory, handleFilter, handleOpen);
+      } else if (activeScheme === 'curtains') {
+        schemeCleanup = renderCurtainsScheme(portfolioRoot, activeCategory, handleFilter, handleOpen);
+      } else if (activeScheme === 'swiss-grid') {
+        schemeCleanup = renderSwissGridScheme(portfolioRoot, activeCategory, handleFilter, handleOpen);
+      } else {
+        schemeCleanup = renderChaptersScheme(portfolioRoot, activeCategory, handleFilter, handleOpen);
+      }
+      const previewCleanup = bindCardMotionPreview(portfolioRoot);
+      activeCleanup = () => {
+        previewCleanup();
+        schemeCleanup();
+      };
     }
 
     syncUrl();
@@ -1493,16 +2509,24 @@ function initWorksShowcase(): void {
       playDetentClick(1.06);
       activeScheme = next;
       activeCaseId = null;
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
       render();
+      requestAnimationFrame(scrollToPortfolio);
     });
+  });
+
+  window.addEventListener('fo9c:langchange', () => {
+    render();
   });
 
   const params = new URLSearchParams(window.location.search);
   const qScheme = params.get('scheme') as WorksSchemeId | null;
+  const qCat = params.get('cat') as ProductCategory | null;
   const qCase = params.get('case');
   if (qScheme && SCHEMES.some((s) => s.id === qScheme)) {
     activeScheme = qScheme;
+  }
+  if (qCat && CATEGORIES.some((c) => c.id === qCat)) {
+    activeCategory = qCat;
   }
   if (qCase && WORKS.some((w) => w.id === qCase)) {
     activeCaseId = qCase;

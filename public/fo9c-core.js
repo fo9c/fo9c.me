@@ -56,9 +56,9 @@
     applySiteLang(next);
   }
 
-  // Locked site palette: Pure White (#FFFFFF) <-> Pure Black (#000000)
+  // Locked site palette: Crisp Paper (#FFFFFF / #F6F5F1) <-> Matte Dark Charcoal (#16171A / #1D1F24)
   document.documentElement.dataset.paper = 'white';
-  document.documentElement.dataset.dark = 'black';
+  document.documentElement.dataset.dark = 'charcoal';
 
   function getSitePaper() {
     return 'white';
@@ -69,7 +69,7 @@
   }
 
   function getPaperElevatedHex() {
-    return '#F8F8F9';
+    return '#F6F5F1';
   }
 
   function getPaperRgbVec() {
@@ -77,19 +77,19 @@
   }
 
   function getSiteDark() {
-    return 'black';
+    return 'charcoal';
   }
 
   function getDarkHex() {
-    return '#000000';
+    return '#16171A';
   }
 
   function getDarkElevatedHex() {
-    return '#0A0A0A';
+    return '#1D1F24';
   }
 
   function getDarkRgbVec() {
-    return [0.0, 0.0, 0.0];
+    return [22 / 255, 23 / 255, 26 / 255];
   }
 
   function resolvePaperBoundHex(rawHex) {
@@ -98,7 +98,7 @@
       return '#FFFFFF';
     }
     if (clean === '#16171A' || clean === '#0B0C0E' || clean === '#000000' || clean === '#111214') {
-      return '#000000';
+      return '#16171A';
     }
     return rawHex;
   }
@@ -111,7 +111,7 @@
   }
 
   function setSiteDark() {
-    document.documentElement.dataset.dark = 'black';
+    document.documentElement.dataset.dark = 'charcoal';
     if (typeof repaintBoundariesForPaper === 'function') repaintBoundariesForPaper();
   }
 
@@ -388,10 +388,11 @@ void main() {
   }
 
   // =========================================================
-  // 2. HEADER, MENU DRAWER & FOOTER INITIALIZATION
+  // 2. INSTANT NAVIGATION (SPECULATION RULES PRERENDER + PREFETCH) & HEADER ENGINE
   // =========================================================
   let headerDockController = null;
   let pendingHeaderDock = null;
+  let drawerCloseFn = null;
 
   function setHeaderDock(docked, opts) {
     if (headerDockController) {
@@ -401,9 +402,95 @@ void main() {
     }
   }
 
+  function navigateInstant(targetHref) {
+    if (!targetHref) return;
+    if (typeof drawerCloseFn === 'function') {
+      drawerCloseFn();
+    }
+    window.location.href = targetHref;
+  }
+
+  function initInstantNavigation() {
+    if (document.documentElement.dataset.fo9cNavInit === '1') return;
+    document.documentElement.dataset.fo9cNavInit = '1';
+
+    // 1. Native Chromium Speculation Rules API: prerender same-origin pages on hover/pointerdown
+    //    so clicking swaps into an already-rendered document in <16ms with zero flicker or delay.
+    try {
+      if (
+        typeof HTMLScriptElement !== 'undefined' &&
+        typeof HTMLScriptElement.supports === 'function' &&
+        HTMLScriptElement.supports('speculationrules') &&
+        !document.querySelector('script[type="speculationrules"]')
+      ) {
+        const spec = document.createElement('script');
+        spec.type = 'speculationrules';
+        spec.textContent = JSON.stringify({
+          prerender: [
+            {
+              where: {
+                and: [
+                  { href_matches: '/*' },
+                  { not: { href_matches: '/lab-h3.html' } }
+                ]
+              },
+              eagerness: 'moderate'
+            }
+          ],
+          prefetch: [
+            {
+              where: { href_matches: '/*' },
+              eagerness: 'moderate'
+            }
+          ]
+        });
+        document.head.appendChild(spec);
+      }
+    } catch (e) {}
+
+    // 2. Universal fallback prefetch on hover / touchstart for non-Speculation-Rules browsers
+    const prefetched = new Set();
+    function maybePrefetch(anchor) {
+      if (!anchor || !anchor.href) return;
+      if (anchor.target === '_blank' || anchor.hasAttribute('download')) return;
+      let u;
+      try { u = new URL(anchor.href, window.location.href); } catch (e) { return; }
+      if (u.origin !== window.location.origin) return;
+      if (u.pathname === window.location.pathname && u.search === window.location.search) return;
+      if (!/\.(html?)$|^\/$/.test(u.pathname)) return;
+      const key = u.origin + u.pathname;
+      if (prefetched.has(key)) return;
+      prefetched.add(key);
+      const link = document.createElement('link');
+      link.rel = 'prefetch';
+      link.as = 'document';
+      link.href = key;
+      document.head.appendChild(link);
+    }
+
+    document.addEventListener('pointerenter', e => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) maybePrefetch(a);
+    }, true);
+
+    document.addEventListener('touchstart', e => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) maybePrefetch(a);
+    }, { passive: true, capture: true });
+
+    // Cleanly sync header state on browser Back / Forward bfcache restore
+    window.addEventListener('pageshow', e => {
+      if (e.persisted && typeof headerDockController === 'function') {
+        headerDockController(null, { immediate: true });
+      }
+    });
+  }
+
   function initHeaderAndDrawer() {
     const header = document.getElementById('morph-header');
     if (!header) return;
+    if (header.dataset.fo9cHeaderInit === '1') return;
+    header.dataset.fo9cHeaderInit = '1';
 
     const activeNav = header.dataset.activeNav || 'home';
     const mode = header.dataset.headerMode || 'morph-links'; // 'morph' on Home (ticker), 'morph-links' on subpages (centered links)
@@ -439,7 +526,7 @@ void main() {
             </div>
             <div class="nav-right">
               <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
-                <span class="lang-opt is-active" data-lang-opt="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="zh">CN</span>
+                <span class="lang-opt${currentLang === 'en' ? ' is-active' : ''}" data-lang-opt="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt${currentLang === 'zh' ? ' is-active' : ''}" data-lang-opt="zh">CN</span>
               </button>
               <span class="clock" id="js-clock">02:17:00</span>
               <button class="menu-btn" type="button" data-open-menu>MENU</button>
@@ -505,6 +592,7 @@ void main() {
       drawer.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
     }
+    drawerCloseFn = () => setDrawerOpen(false);
 
     document.addEventListener('click', e => {
       const langBtn = e.target.closest('[data-lang-toggle]');
@@ -581,6 +669,7 @@ void main() {
     let keepLinksInBar = isLinksBarMode;
     let dockedOverride = null;
     header.classList.toggle('is-bar-links', keepLinksInBar);
+    header.classList.toggle('is-pill', headerP > 0.5);
 
     function applyHeaderFrame(p) {
       const c = Math.max(0, Math.min(1, p));
@@ -648,7 +737,7 @@ void main() {
     }
 
     function measureHeaderPill() {
-      const vwWin = window.innerWidth;
+      const vwWin = header.clientWidth || document.documentElement.clientWidth || window.innerWidth;
       const brandW = brandEl.offsetWidth;
       const linksW = Array.from(links.children).reduce((s, el) => s + el.offsetWidth, 0) + 20;
       const rightW = rightEl.offsetWidth;
@@ -659,21 +748,16 @@ void main() {
       const pillLinksCenter = ((insetX + 18 + brandW) + (vwWin - insetX - 10 - rightW)) * 0.5;
       const slotLeft = 28 + brandW + 24;
       const slotRight = vwWin - 28 - rightW - 24;
-      const barSlotCenter = (slotLeft + slotRight) * 0.5;
-      const shiftC = pillLinksCenter - barSlotCenter;
-      const halfLinks = linksW * 0.5;
-      const minCenter = slotLeft + halfLinks;
-      const maxCenter = slotRight - halfLinks;
-      const desiredBarCenter = minCenter <= maxCenter
-        ? Math.max(minCenter, Math.min(maxCenter, vwWin * 0.5))
-        : barSlotCenter;
-      const barShiftC = desiredBarCenter - barSlotCenter;
+      // On morph-links subpages, .header-center-slot is position:absolute; left:0; right:0
+      // so its resting center is vwWin * 0.5 in pure CSS (barShiftC = 0 -> zero Frame-0 shift!).
+      const naturalSlotCenter = isLinksBarMode ? (vwWin * 0.5) : ((slotLeft + slotRight) * 0.5);
+      const shiftC = pillLinksCenter - naturalSlotCenter;
 
       hdrGeom.insetX = insetX;
       hdrGeom.shiftL = shiftL;
       hdrGeom.shiftR = shiftR;
       hdrGeom.shiftC = shiftC;
-      hdrGeom.barShiftC = barShiftC;
+      hdrGeom.barShiftC = 0;
       hdrGeom.clipL = Math.max(0, shiftL - shiftC);
       hdrGeom.clipR = Math.max(0, -shiftR + shiftC);
 
@@ -724,17 +808,21 @@ void main() {
       updateHeaderState(Boolean(options.immediate));
     };
 
-    measureHeaderPill();
     if (pendingHeaderDock) {
-      headerDockController(pendingHeaderDock.docked, pendingHeaderDock.opts);
+      const pend = pendingHeaderDock;
       pendingHeaderDock = null;
-    } else {
-      updateHeaderState(true);
+      headerDockController(pend.docked, pend.opts);
     }
+
+    measureHeaderPill();
+    updateHeaderState(true);
     document.fonts?.ready?.then(measureHeaderPill);
+
     window.addEventListener('resize', measureHeaderPill);
     if (isMorphMode) {
-      window.addEventListener('scroll', updateHeaderState, { passive: true });
+      window.addEventListener('scroll', () => {
+        updateHeaderState(false);
+      }, { passive: true });
     }
   }
 
@@ -2998,14 +3086,21 @@ void main() {
     getDarkHex,
     getDarkElevatedHex,
     getDarkRgbVec,
-    setHeaderDock
+    setHeaderDock,
+    navigate: navigateInstant
   };
 
   function bootCore() {
+    initInstantNavigation();
     initHeaderAndDrawer();
     initWallsAndFooter();
     initBoundaries();
     applySiteLang(currentLang);
+  }
+
+  if (document.getElementById('morph-header')) {
+    initInstantNavigation();
+    initHeaderAndDrawer();
   }
 
   if (document.readyState === 'loading') {

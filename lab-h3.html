@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=46" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=51" />
+  <script>try{var l=localStorage.getItem('fo9c-lang-v1');document.documentElement.dataset.lang=l==='zh'?'zh':'en';}catch(e){}</script>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -20,7 +21,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #131519;
+      background: var(--dark-room, #16171A);
       color: #F4F2EE;
       font-family: var(--font-sans, 'Inter', sans-serif);
     }
@@ -30,7 +31,7 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background: #131519;
+      background: var(--dark-room, #16171A);
       isolation: isolate;
     }
 
@@ -301,7 +302,34 @@
   </style>
 </head>
 <body>
-  <header class="morph-header" id="morph-header" data-header-mode="morph-links" data-active-nav="lab"></header>
+  <header class="morph-header is-bar-links" id="morph-header" data-header-mode="morph-links" data-active-nav="lab">
+    <div class="h-pill-shadow"></div>
+    <div class="h-shell">
+      <div class="h-bar-line"></div>
+      <div class="h-pill-ring"></div>
+      <div class="h-content-row">
+        <a href="./index.html" class="nav-brand">
+          <span class="brand-prompt">&gt;</span><span class="brand-name">fo9c</span><span class="brand-cursor"></span>
+        </a>
+        <div class="header-center-slot">
+          <nav class="nav-links" id="h-links">
+            <a href="./index.html">Home</a>
+            <a href="./works.html">Works</a>
+            <a href="./lab.html" class="active" aria-current="page">Lab</a>
+            <a href="./notes.html">Notes</a>
+            <a href="./about.html">About</a>
+          </nav>
+        </div>
+        <div class="nav-right">
+          <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">
+            <span class="lang-opt" data-lang-opt="en">EN</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="zh">CN</span>
+          </button>
+          <span class="clock" id="js-clock">&nbsp;</span>
+          <button class="menu-btn" type="button" data-open-menu>MENU</button>
+        </div>
+      </div>
+    </div>
+  </header>
 
   <main class="h3-stage" aria-label="Interactive 360-Degree H3 Hardware 3D Stage">
     <div class="h3-canvas-host" id="h3-canvas-host"></div>
@@ -352,7 +380,7 @@
     </div>
   </main>
 
-  <script src="./fo9c-core.js?v=46"></script>
+  <script src="./fo9c-core.js?v=51"></script>
   <script type="module">
     import { mountH3ModelViewer } from '/src/h3-model-3d.ts';
 

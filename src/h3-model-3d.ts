@@ -143,8 +143,8 @@ export function mountH3ModelViewer(options: H3ViewerOptions): H3ViewerAPI {
   const width = host.clientWidth || window.innerWidth;
   const height = host.clientHeight || window.innerHeight;
 
-  // Deep charcoal photographic cyclorama matched to turnaround renders
-  const BG_HEX = 0x101216;
+  // Matte dark charcoal photographic cyclorama matched to site --dark-room (#16171A)
+  const BG_HEX = 0x16171a;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(BG_HEX);
   scene.fog = new THREE.FogExp2(BG_HEX, 0.028);
