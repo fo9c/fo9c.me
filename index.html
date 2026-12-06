@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=35" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=46" />
   <style>
     :root {
       --spacer-h: 138dvh;
@@ -68,7 +68,7 @@
     .hero-dim-veil {
       position: absolute;
       inset: 0;
-      background: #16171A;
+      background: var(--dark-room);
       opacity: 0;
       z-index: 5;
       pointer-events: none;
@@ -135,7 +135,7 @@
     .hero-dock-br {
       position: absolute;
       right: clamp(28px, 5vw, 68px);
-      bottom: clamp(38px, 5.5vh, 62px);
+      bottom: clamp(72px, 8.5vh, 92px);
       z-index: 6;
       display: flex;
       align-items: flex-end;
@@ -436,6 +436,20 @@
       z-index: 1;
       background: linear-gradient(180deg, rgba(16, 17, 20, 0.32) 0%, rgba(16, 17, 20, 0.14) 45%, rgba(12, 13, 16, 0.88) 100%);
       pointer-events: none;
+    }
+    :root[data-dark="black"] .shutter-blade {
+      background: #000000;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    :root[data-dark="black"] .blade-scrim {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.14) 45%, rgba(0, 0, 0, 0.92) 100%);
+    }
+    :root[data-dark="black"] .lm-chassis {
+      background: linear-gradient(180deg, #161616 0%, #050505 100%);
+    }
+    :root[data-dark="black"] .lm-chassis-glass,
+    :root[data-dark="black"] .ab-slice-mask {
+      background: #000000;
     }
     .blade-top,
     .blade-bot {
@@ -798,11 +812,11 @@
     }
     .lab-wheel-wrap::before {
       left: 0;
-      background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(90deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
     .lab-wheel-wrap::after {
       right: 0;
-      background: linear-gradient(270deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(270deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
     .lab-wheel-stage {
       position: relative;
@@ -984,11 +998,11 @@
     }
     .lab-canvas-bleed::before {
       top: 0;
-      background: linear-gradient(180deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(180deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
     .lab-canvas-bleed::after {
       bottom: 0;
-      background: linear-gradient(0deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(0deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
     .lab-canvas-world {
       position: absolute;
@@ -1033,7 +1047,7 @@
       height: 164px;
       padding: 16px 18px;
       border-radius: 10px;
-      background: rgba(250, 249, 245, 0.86);
+      background: rgba(var(--paper-elevated-rgb, 250, 249, 246), 0.86);
       border: 1px solid rgba(17, 18, 20, 0.10);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 12px 26px -18px rgba(17, 18, 20, 0.16);
       display: flex;
@@ -1182,11 +1196,11 @@
     }
     .ab-viewport::before {
       left: 0;
-      background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(90deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
     .ab-viewport::after {
       right: 0;
-      background: linear-gradient(270deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(270deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
 
     /* Center Precision Crosshair Reticle */
@@ -1205,7 +1219,7 @@
     .ab-reticle::after {
       content: '';
       position: absolute;
-      background: rgba(243, 241, 236, 0.86);
+      background: rgba(var(--paper-rgb, 243, 241, 236), 0.86);
       mix-blend-mode: difference;
     }
     .ab-reticle::before {
@@ -1626,11 +1640,11 @@
     }
     .lm-bleed-bez::before {
       left: 0;
-      background: linear-gradient(90deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(90deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
     .lm-bleed-bez::after {
       right: 0;
-      background: linear-gradient(270deg, var(--paper) 0%, rgba(243, 241, 236, 0) 100%);
+      background: linear-gradient(270deg, var(--paper) 0%, rgba(var(--paper-rgb, 243, 241, 236), 0) 100%);
     }
     .lm-plane-bez {
       width: 118vw;
@@ -1881,8 +1895,8 @@
       </div>
     </section>
 
-    <!-- WAVE BOUNDARY 1 (Dark Room -> Warm Paper) -->
-    <div class="section-boundary"><canvas class="boundary-canvas" data-from="#16171A" data-to="#F3F1EC"></canvas></div>
+    <!-- WAVE BOUNDARY 1 (Dark Room -> Light Paper) -->
+    <div class="section-boundary"><canvas class="boundary-canvas" data-from="#16171A" data-to="#FFFFFF"></canvas></div>
 
     <!-- SECTION 2: WARM PAPER — BLOCK 3A (LATEST NOTES) & BLOCK 3B (FROM THE LAB) -->
     <section id="notes" class="paper-room">
@@ -2072,14 +2086,14 @@
       </div>
     </section>
 
-    <!-- WAVE BOUNDARY 2 (Warm Paper -> Dark Room) -->
-    <div class="section-boundary"><canvas class="boundary-canvas" data-from="#F3F1EC" data-to="#16171A"></canvas></div>
+    <!-- WAVE BOUNDARY 2 (Light Paper -> Dark Room) -->
+    <div class="section-boundary"><canvas class="boundary-canvas" data-from="#FFFFFF" data-to="#16171A"></canvas></div>
 
     <!-- BLOCK 4: SHARED COLOPHON FOOTER (Injected by fo9c-core.js) -->
     <footer data-fo9c-footer data-cta="Looking for an engineer who obsesses over both architecture and visual soul?"></footer>
   </main>
 
-  <script src="./fo9c-core.js?v=35"></script>
+  <script src="./fo9c-core.js?v=46"></script>
   <script>
     // =========================================================================
     // CENTRALIZED HERO & SCENE CAROUSEL CONFIGURATION
@@ -3118,7 +3132,7 @@
       heroCaptionBr.style.opacity = scrollTextFade.toFixed(3);
       heroCaptionBr.style.pointerEvents = scrollTextFade > 0.25 ? 'auto' : 'none';
 
-      gctx.fillStyle = '#F3F1EC';
+      gctx.fillStyle = window.FO9C?.getPaperHex?.() || '#FFFFFF';
       gctx.fillRect(0, 0, vw, vh);
 
       const zoomBlend = Math.min(1.0, Math.max(0, (effScale - P.restScale) / Math.max(0.01, P.peakZoom - P.restScale)));
@@ -3605,8 +3619,8 @@
           time: t,
           prog: waveScrollUv,
           isBoundary: 0.0,
-          colorA: [0.9529, 0.9451, 0.9216],
-          colorB: [0.0863, 0.0902, 0.1020],
+          colorA: window.FO9C?.getPaperRgbVec?.() || [1.0, 1.0, 1.0],
+          colorB: window.FO9C?.getDarkRgbVec?.() || [0.0, 0.0, 0.0],
           seed: 1.0,
           sourceCanvas: gCanvas
         });

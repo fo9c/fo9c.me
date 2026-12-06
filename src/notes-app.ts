@@ -5,6 +5,7 @@ import {
   type BackdropMode,
   type NotesBackdropController
 } from './notes-visuals';
+import { HOVER_STYLES, wireNotesHoverEffects, type HoverStyleId } from './notes-hover';
 
 type LayoutSchemeId = 'poster' | 'split-poster' | 'spine-poster' | 'stamp-poster';
 
@@ -17,25 +18,25 @@ const LAYOUT_SCHEMES: Array<{
   {
     id: 'poster',
     num: '01',
-    label: '巨幅大字报',
+    label: '巨幅',
     subtitle: '瑞士全幅大字报刊首 · 03 编年吸顶年份轨 + 7/5 错落画报'
   },
   {
     id: 'split-poster',
     num: '02',
-    label: '嵌图大字报',
+    label: '嵌图',
     subtitle: '巨幅报头直嵌头条画幅 · 03 编年轨 + 8/4 宽竖画幅错落'
   },
   {
     id: 'spine-poster',
     num: '03',
-    label: '错层海报',
+    label: '错层',
     subtitle: 'NO / TES 错层巨标 + 右侧目录索引 · 03 经典编年画报'
   },
   {
     id: 'stamp-poster',
     num: '04',
-    label: '墨印刊首',
+    label: '墨印',
     subtitle: '超巨幅字标撞色黑墨印章块 · 03 编年三栏/双栏交替错落'
   }
 ];
@@ -63,6 +64,7 @@ export function initNotesApp(): void {
   if (!stageEl || !readerEl || !articleEl || !tocListEl || !readHairEl || !dockEl) return;
 
   let activeScheme: LayoutSchemeId = 'poster';
+  let activeHover: HoverStyleId = 'fluid-wave';
   let activeBg: BackdropMode = 'laminar';
   let activeTopic: NotesTopic = 'all';
   let searchQuery = '';
@@ -71,6 +73,7 @@ export function initNotesApp(): void {
   let readerDarkMode = false;
 
   let readerFigureCleanup: (() => void) | null = null;
+  let hoverEffectsCleanup: (() => void) | null = null;
   let tocLinks: HTMLAnchorElement[] = [];
   let sectionEls: HTMLElement[] = [];
 
@@ -83,6 +86,18 @@ export function initNotesApp(): void {
       readerFigureCleanup();
       readerFigureCleanup = null;
     }
+  }
+
+  function clearHoverEffects() {
+    if (hoverEffectsCleanup) {
+      hoverEffectsCleanup();
+      hoverEffectsCleanup = null;
+    }
+  }
+
+  function applyHoverEffects() {
+    clearHoverEffects();
+    hoverEffectsCleanup = wireNotesHoverEffects(stageEl!, activeHover);
   }
 
   function getFiltered(): NoteArticle[] {
@@ -264,6 +279,8 @@ export function initNotesApp(): void {
         }
       });
     });
+
+    applyHoverEffects();
   }
 
   // =========================================================================
@@ -485,6 +502,7 @@ export function initNotesApp(): void {
     const article = NOTES_ARTICLES.find((a) => a.id === noteId);
     if (!article) return showDirectory(updateHash);
 
+    clearHoverEffects();
     clearReaderFigure();
     activeArticle = article;
 
@@ -677,7 +695,7 @@ export function initNotesApp(): void {
     });
   }
 
-  // Floating Studio Dock: 4 Poster Masthead + 03 Layout Variants & 3 Pure Micro-Square Rhythms
+  // Floating Studio Dock: 4 Poster Layouts + 4 Card Hover Effects + 3 Micro-Square Rhythms
   function renderDock() {
     dockEl!.innerHTML = `
       <div class="scheme-dock-inner">
@@ -692,8 +710,17 @@ export function initNotesApp(): void {
           ).join('')}
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
+        <div class="dock-hover-group" role="tablist" aria-label="Card Hover Effect Style">
+          <span class="dock-bg-label">悬停</span>
+          ${HOVER_STYLES.map(
+            (h) => `
+            <button type="button" class="hover-tab${activeHover === h.id ? ' is-active' : ''}" data-hover-pick="${h.id}" title="${h.desc}">${h.label}</button>
+          `
+          ).join('')}
+        </div>
+        <span class="dock-sep" aria-hidden="true"></span>
         <div class="dock-bg-group" role="tablist" aria-label="Micro-Square Luminance Field">
-          <span class="dock-bg-label">微格流</span>
+          <span class="dock-bg-label">微格</span>
           ${BACKDROP_MODES.map(
             (b) => `
             <button type="button" class="bg-tab${activeBg === b.id ? ' is-active' : ''}" data-bg-pick="${b.id}">${b.label}</button>
@@ -711,6 +738,16 @@ export function initNotesApp(): void {
         renderDock();
         window.scrollTo({ top: 0, behavior: 'auto' });
         renderCurrentScheme();
+      });
+    });
+
+    dockEl!.querySelectorAll<HTMLButtonElement>('[data-hover-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextHover = btn.dataset.hoverPick as HoverStyleId;
+        if (!nextHover || nextHover === activeHover) return;
+        activeHover = nextHover;
+        renderDock();
+        applyHoverEffects();
       });
     });
 
@@ -735,8 +772,9 @@ export function initNotesApp(): void {
   ].filter((el): el is HTMLElement => Boolean(el));
 
   function syncReaderThemeBtns() {
+    const isWarm = document.documentElement.dataset.paper === 'warm';
     readerThemeBtns.forEach((b) => {
-      b.textContent = readerDarkMode ? '暖纸阅读' : '暗房阅读';
+      b.textContent = readerDarkMode ? (isWarm ? '暖纸阅读' : '本白阅读') : '暗房阅读';
     });
   }
   readerThemeBtns.forEach((btn) => {
@@ -746,6 +784,7 @@ export function initNotesApp(): void {
       syncAppearance();
     });
   });
+  window.addEventListener('fo9c:paperchange', syncReaderThemeBtns);
   syncReaderThemeBtns();
 
   window.addEventListener(

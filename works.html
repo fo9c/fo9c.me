@@ -3,878 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>fo9c — Works &amp; Worlds</title>
+  <title>Works — fo9c</title>
+  <meta name="description" content="fo9c Selected Works — AI Agents, Spatial SaaS, 3D WebGL Worlds, Optical Kernels, and Hardware OS." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=35" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=46" />
   <style>
-    /* =========================================================
-       WORKS HERO & LIVE FILTER BAR (DARK ROOM)
-       ========================================================= */
-    .works-hero {
-      position: relative;
-      background: var(--dark-room);
-      color: #F4F2EE;
-      padding: 136px clamp(28px, 5vw, 68px) 72px;
-      overflow: hidden;
+    /* =========================================================================
+       FO9C WORKS — ARCHITECTURAL PURE BLACK (#000000) <-> PURE WHITE (#FFFFFF)
+       Zero green badge clutter, zero scattered masonry, ironclad geometric order.
+       ========================================================================= */
+    :root {
+      --wk-black: #000000;
+      --wk-white: #FFFFFF;
+      --wk-dark-line: rgba(255, 255, 255, 0.14);
+      --wk-dark-line-strong: rgba(255, 255, 255, 0.28);
+      --wk-dark-muted: rgba(255, 255, 255, 0.46);
+      --wk-dark-body: rgba(255, 255, 255, 0.72);
+      --wk-light-line: rgba(0, 0, 0, 0.12);
+      --wk-light-line-strong: rgba(0, 0, 0, 0.26);
+      --wk-light-muted: rgba(0, 0, 0, 0.48);
+      --wk-light-body: rgba(0, 0, 0, 0.74);
+      --wk-accent: #22C55E;
+      --wk-pad-x: clamp(20px, 4vw, 56px);
+    }
+
+    html {
+      overflow-x: clip;
+      background: var(--wk-black);
     }
 
-    .eyebrow-mono {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.09em;
-      color: var(--green);
-      margin-bottom: 18px;
-      text-transform: uppercase;
-    }
-
-    .eyebrow-mono::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
-    }
-
-    .works-hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(42px, 5.8vw, 84px);
-      font-weight: 700;
-      line-height: 0.96;
-      letter-spacing: -0.045em;
-      color: #FFFFFF;
-      max-width: 960px;
-      margin-bottom: 20px;
-    }
-
-    .works-subtitle {
-      font-size: clamp(15px, 1.35vw, 18px);
-      line-height: 1.72;
-      color: rgba(244, 242, 238, 0.64);
-      max-width: 720px;
-      margin-bottom: 36px;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 34px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.03);
-      color: rgba(244, 242, 238, 0.72);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
-    }
-
-    .filter-pill:hover {
-      border-color: rgba(255, 255, 255, 0.36);
-      color: #FFFFFF;
-      transform: translateY(-1px);
-    }
-
-    .filter-pill.is-active {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-      font-weight: 600;
-    }
-
-    .filter-pill .count {
-      opacity: 0.65;
-    }
-
-    .filter-status {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: rgba(244, 242, 238, 0.45);
-      letter-spacing: 0.05em;
-    }
-
-    /* =========================================================
-       FLAGSHIP CASE #case-01: OASIS (DARK ROOM)
-       ========================================================= */
-    .flagship-section {
-      position: relative;
-      background: var(--dark-room);
-      color: #F4F2EE;
-      padding: 12px clamp(28px, 5vw, 68px) 92px;
-      overflow: hidden;
-    }
-
-    .case-filter-target {
-      transition: opacity 0.28s ease, transform 0.28s ease;
-    }
-
-    .case-filter-target.is-hidden {
-      display: none !important;
-    }
-
-    .flagship-card {
-      border-top: 1px solid var(--line-dark);
-      padding-top: 44px;
-    }
-
-    .case-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .case-meta-id {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.08em;
-      color: var(--green);
-    }
-
-    .metric-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .metric-pill {
-      display: inline-flex;
-      align-items: center;
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      background: rgba(34, 197, 94, 0.08);
-      color: #DDF7E5;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-    }
-
-    .flagship-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 34px;
-    }
-
-    .flagship-title-row h2 {
-      font-family: var(--font-display);
-      font-size: clamp(34px, 4.4vw, 60px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 0.98;
-      color: #FFFFFF;
-    }
-
-    .flagship-title-row span {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: rgba(244, 242, 238, 0.5);
-      letter-spacing: 0.05em;
-    }
-
-    .oasis-breakdown-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .breakdown-col {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--line-dark);
-      border-radius: 10px;
-      padding: 22px 24px;
-    }
-
-    .breakdown-col small {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      color: var(--green);
-      margin-bottom: 10px;
-    }
-
-    .breakdown-col p {
-      font-size: 13.8px;
-      line-height: 1.7;
-      color: rgba(244, 242, 238, 0.78);
-    }
-
-    /* Interactive Blueprint vs. Reality Diagonal Laser Slicer */
-    .slicer-arena {
-      position: relative;
-      height: clamp(440px, 58vh, 580px);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-      cursor: ew-resize;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-      user-select: none;
-    }
-
-    .arena-layer {
-      position: absolute;
-      inset: 0;
-      padding: clamp(24px, 3.6vw, 44px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .arena-blueprint {
-      background-color: var(--paper-elevated);
-      background-image:
-        linear-gradient(to right, rgba(17, 18, 20, 0.065) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 18, 20, 0.065) 1px, transparent 1px),
-        linear-gradient(to right, rgba(17, 18, 20, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 18, 20, 0.12) 1px, transparent 1px);
-      background-size: 40px 40px, 40px 40px, 200px 200px, 200px 200px;
-      color: var(--ink);
-      z-index: 1;
-    }
-
-    .bp-crosshair-tl,
-    .bp-crosshair-br {
-      position: absolute;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: rgba(17, 18, 20, 0.44);
-      pointer-events: none;
-    }
-
-    .bp-crosshair-tl {
-      top: 24%;
-      left: clamp(24px, 3.6vw, 44px);
-      border-left: 1px solid rgba(17, 18, 20, 0.25);
-      padding-left: 10px;
-    }
-
-    .bp-crosshair-br {
-      top: 50%;
-      right: clamp(24px, 3.6vw, 44px);
-      transform: translateY(-50%);
-      border-right: 1px solid rgba(17, 18, 20, 0.25);
-      padding-right: 10px;
-      text-align: right;
-    }
-
-    .arena-reality {
-      background: #08090C;
-      color: #FFFFFF;
-      z-index: 2;
-      will-change: clip-path;
-    }
-
-    .reality-media {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse at 56% 24%, rgba(243, 241, 236, 0.22), transparent 52%),
-        radial-gradient(circle at 62% 58%, rgba(34, 197, 94, 0.14), transparent 36%),
-        linear-gradient(170deg, #272B31 0%, #15171B 52%, #090A0D 100%);
-    }
-
-    .reality-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(0.78) contrast(1.08);
-    }
-
-    .reality-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(180deg, rgba(11, 12, 14, 0.42) 0%, rgba(11, 12, 14, 0.12) 48%, rgba(11, 12, 14, 0.56) 100%);
-    }
-
-    .arena-top,
-    .arena-bot {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      pointer-events: none;
-    }
-
-    .arena-big-title {
-      position: relative;
-      z-index: 3;
-      font-family: var(--font-display);
-      font-size: clamp(44px, 6.2vw, 90px);
-      font-weight: 700;
-      line-height: 0.92;
-      letter-spacing: -0.045em;
-      pointer-events: none;
-    }
-
-    .arena-blueprint .arena-big-title {
-      color: transparent;
-      -webkit-text-stroke: 1.5px var(--ink);
-    }
-
-    .arena-hud-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
-      border-radius: 4px;
-      background: rgba(11, 12, 14, 0.72);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: var(--green);
-      backdrop-filter: blur(6px);
-    }
-
-    #arena-laser {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    /* =========================================================
-       FEATURED DEEP-DIVE CASES & ARCHIVE TABLE (WARM PAPER)
-       ========================================================= */
-    .paper-works-section {
-      position: relative;
-      z-index: 10;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 96px clamp(28px, 5vw, 68px) 80px;
-    }
-
-    .paper-sec-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 42px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .paper-sec-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, 3.8vw, 52px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-    }
-
-    .paper-sec-head span {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-    }
-
-    .deep-dive-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
-      margin-bottom: 88px;
-    }
-
-    .deep-dive-card {
-      display: grid;
-      grid-template-columns: minmax(320px, 1.02fr) minmax(340px, 1.12fr);
-      gap: clamp(24px, 3.4vw, 44px);
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: clamp(24px, 3.2vw, 40px);
-      align-items: stretch;
-      box-shadow: 0 18px 48px rgba(17, 18, 20, 0.045);
-    }
-
-    .deep-dive-info {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .dd-header small {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      color: var(--green-deep);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .dd-header h3 {
-      font-family: var(--font-display);
-      font-size: clamp(26px, 2.8vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
-      margin-bottom: 10px;
-    }
-
-    .dd-lead {
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--muted);
-    }
-
-    .dd-triad {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding: 18px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .dd-triad-row {
-      display: grid;
-      grid-template-columns: 152px 1fr;
-      gap: 14px;
-      align-items: baseline;
-    }
-
-    .dd-triad-row strong {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
-      color: var(--ink);
-      text-transform: uppercase;
-    }
-
-    .dd-triad-row span {
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: #2E2F33;
-    }
-
-    .stack-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .stack-pill {
-      display: inline-flex;
-      align-items: center;
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--paper-card);
-      border: 1px solid rgba(17, 18, 20, 0.1);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink);
-    }
-
-    /* Dark Interactive Live Canvas Preview Frame */
-    .canvas-preview-frame {
-      position: relative;
-      min-height: 390px;
-      background: var(--dark-room);
-      border: 1px solid rgba(17, 18, 20, 0.22);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      color: #F4F2EE;
-    }
-
-    .preview-hud {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(11, 12, 14, 0.55);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.07em;
-      color: rgba(244, 242, 238, 0.68);
-      z-index: 2;
-    }
-
-    .preview-hud .live-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--green);
-    }
-
-    .preview-hud .live-dot::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
-    }
-
-    .preview-canvas-wrap {
-      position: relative;
-      flex: 1;
-      min-height: 330px;
-    }
-
-    .preview-canvas-wrap canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .preview-footer-hud {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: rgba(244, 242, 238, 0.52);
-      z-index: 3;
-    }
-
-    .preview-footer-hud span.badge {
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: rgba(11, 12, 14, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    /* =========================================================
-       SWISS ENGINEERING ARCHIVE TABLE + INLINE ACCORDION
-       ========================================================= */
-    .archive-section {
-      padding-top: 12px;
-    }
-
-    .archive-table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .archive-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 760px;
-      text-align: left;
-    }
-
-    .archive-table thead th {
-      padding: 14px 12px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      border-bottom: 1px solid var(--line-strong);
-      text-transform: uppercase;
-    }
-
-    .archive-row {
-      cursor: pointer;
-      transition: background 0.18s ease;
-    }
-
-    .archive-row:hover {
-      background: rgba(17, 18, 20, 0.04);
-    }
-
-    .archive-row.is-open {
-      background: rgba(22, 163, 74, 0.06);
-    }
-
-    .archive-row td {
-      padding: 18px 12px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: middle;
-      font-size: 14px;
-    }
-
-    .archive-row.is-open td {
-      border-bottom-color: transparent;
-    }
-
-    .col-mono {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .col-id {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--green-deep);
-      white-space: nowrap;
-    }
-
-    .col-project {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .domain-tag {
-      display: inline-flex;
-      align-items: center;
-      height: 24px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--paper-elevated);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .inspect-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 28px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .archive-row:hover .inspect-btn,
-    .archive-row.is-open .inspect-btn {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
-    }
-
-    .archive-detail-row {
-      display: none;
-      background: var(--paper-elevated);
-    }
-
-    .archive-detail-row.is-open {
-      display: table-row;
-    }
-
-    .archive-detail-row.is-hidden {
-      display: none !important;
-    }
-
-    .archive-detail-row td {
-      padding: 0 12px 22px;
-      border-bottom: 1px solid var(--line-strong);
-    }
-
-    .archive-accordion-box {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      padding: 20px 22px;
-      border-radius: 10px;
-      background: var(--paper-card);
-      border: 1px solid var(--line);
-    }
-
-    .acc-item small {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      color: var(--green-deep);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .acc-item p {
-      font-size: 13px;
-      line-height: 1.65;
-      color: #25262A;
-    }
-
-    @media (max-width: 980px) {
-      .oasis-breakdown-grid,
-      .deep-dive-card,
-      .archive-accordion-box {
-        grid-template-columns: 1fr;
-      }
-
-      .dd-triad-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-
-      .bp-crosshair-tl,
-      .bp-crosshair-br {
-        display: none;
-      }
-    }
-
-    /* =========================================================
-       WORKS SHOWCASE — BASEMENT STUDIO PHOTO WALL & CASE STUDY
-       Strict 3-Color Constitution: Warm Paper / Dark Room / Emerald
-       ========================================================= */
     body {
+      margin: 0;
+      background: var(--wk-black);
+      color: var(--wk-white);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
 
-    #works-scheme-bar {
-      background: #101114;
-      border-bottom: 1px solid var(--line-dark);
-      padding: 78px clamp(20px, 4vw, 52px) 18px;
-      color: #F4F2EE;
-    }
-
-    .ws-bar-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .ws-bar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .ws-bar-meta {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .ws-bar-kicker {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--green);
-    }
-
-    .ws-bar-pitch {
-      font-size: 13px;
-      color: rgba(244, 242, 238, 0.72);
-    }
-
-    .ws-bar-ref {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: rgba(244, 242, 238, 0.46);
-    }
-
-    .ws-bar-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ws-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.03);
-      color: rgba(244, 242, 238, 0.76);
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .ws-tab:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.3);
-    }
-
-    .ws-tab.is-active {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-
-    .ws-tab-num {
-      font-size: 11px;
-      opacity: 0.62;
-    }
-
-    .ws-tab.is-active .ws-tab-num {
-      color: var(--green-deep);
-      opacity: 1;
-    }
-
-    #works-legacy-original .works-hero {
-      padding-top: 48px;
-    }
-
-    .ws-wrap {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 52px);
+    body[data-works-surface="white"] {
+      background: var(--wk-white);
+      color: var(--wk-black);
     }
 
     .ws-mono {
@@ -882,581 +53,1006 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .ws-muted { color: var(--muted); }
-    .ws-muted-d { color: var(--muted-dark); }
-    .ws-green-txt { color: var(--green); }
-    .ws-green-deep { color: var(--green-deep); }
+    .ws-muted-d {
+      color: var(--wk-dark-muted);
+    }
 
-    /* Filter strip (interactive buttons) */
-    .ws-filter-strip {
+    .wk-wrap {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 var(--wk-pad-x);
+      box-sizing: border-box;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid var(--wk-accent);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================================
+       SHARED MINIMALIST ARCHITECTURAL FOLIO HEADER & FILTER TABS (NO PILLS)
+       ========================================================================= */
+    .wk-folio-head {
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px 40px;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 34px;
+      padding: 86px 0 24px;
+      border-bottom: 1px solid var(--wk-dark-line);
     }
 
-    .ws-fbtn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: transparent;
-      color: rgba(244, 242, 238, 0.72);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-    .ws-fbtn:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.34); }
-    .ws-fbtn.is-active {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-    .ws-fcount { font-size: 10.5px; opacity: 0.6; }
-
-    .ws-fbtn-light {
-      padding: 8px 14px;
-      border-radius: 5px;
-      border: 1px solid var(--line-strong);
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .ws-fbtn-light:hover { color: var(--ink); border-color: var(--ink); }
-    .ws-fbtn-light.is-active {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
+    .wk-folio-head.is-light {
+      border-bottom-color: var(--wk-light-line);
     }
 
-    /* ----- SCHEME 01: DARKROOM ASYMMETRIC PHOTO WALL ----- */
-    .ws-s1 {
-      background: #0D0E11;
-      color: #F4F2EE;
-      padding: clamp(36px, 5vw, 64px) 0 clamp(72px, 8vw, 108px);
-    }
-
-    .ws-wall-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-      gap: 28px;
-      align-items: end;
-      padding-bottom: 32px;
-      border-bottom: 1px solid var(--line-dark);
-      margin-bottom: 24px;
-    }
-
-    .ws-kicker {
-      font-size: 11px;
+    .wk-folio-kicker {
+      display: block;
+      font-size: 10.5px;
       letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--wk-dark-muted);
+      margin-bottom: 10px;
+    }
+
+    .wk-folio-head.is-light .wk-folio-kicker {
+      color: var(--wk-light-muted);
+    }
+
+    .wk-folio-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: var(--wk-white);
+    }
+
+    .wk-folio-head.is-light .wk-folio-title {
+      color: var(--wk-black);
+    }
+
+    .wk-filter-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px 22px;
+    }
+
+    .wk-filter-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0 0 6px;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--wk-dark-muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .wk-filter-btn sup {
+      font-size: 9.5px;
+      opacity: 0.65;
+    }
+
+    .wk-filter-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--wk-white);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wk-filter-btn:hover {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .wk-filter-btn.is-active {
+      color: var(--wk-white);
+    }
+
+    .wk-filter-btn.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .wk-filter-btn.is-light {
+      color: var(--wk-light-muted);
+    }
+
+    .wk-filter-btn.is-light::after {
+      background: var(--wk-black);
+    }
+
+    .wk-filter-btn.is-light:hover {
+      color: rgba(0, 0, 0, 0.82);
+    }
+
+    .wk-filter-btn.is-light.is-active {
+      color: var(--wk-black);
+    }
+
+    /* =========================================================================
+       SCHEME 01 — KINETIC HORIZONTAL FILMSTRIP (70mm Architectural Aperture)
+       ========================================================================= */
+    .wk-film {
+      background: var(--wk-black);
+      color: var(--wk-white);
+      min-height: calc(100svh - 36px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 92px;
+    }
+
+    .wk-film-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      padding: clamp(32px, 4.5vh, 52px) 0 clamp(24px, 3.5vh, 40px);
+      cursor: grab;
+      user-select: none;
+    }
+
+    .wk-film-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .wk-film-track {
+      display: flex;
+      align-items: flex-start;
+      gap: clamp(24px, 3.4vw, 52px);
+      will-change: transform;
+    }
+
+    .wk-film-slide {
+      flex: 0 0 clamp(300px, 52vw, 720px);
+      display: flex;
+      flex-direction: column;
+      opacity: 0.32;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .wk-film-slide.is-center,
+    .wk-film-slide:hover {
+      opacity: 1;
+    }
+
+    .wk-film-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--wk-dark-muted);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--wk-dark-line);
       margin-bottom: 12px;
     }
 
-    .ws-wall-head h1 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, 4.2vw, 54px);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      text-wrap: balance;
+    .wk-film-slide.is-center .wk-film-top {
+      color: rgba(255, 255, 255, 0.78);
+      border-bottom-color: var(--wk-dark-line-strong);
     }
 
-    .ws-head-note {
-      font-size: 14.5px;
-      line-height: 1.78;
-      color: rgba(244, 242, 238, 0.72);
-    }
-
-    .ws-asym-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 28px 22px;
-    }
-
-    .w-span-7 { grid-column: span 7; }
-    .w-span-5 { grid-column: span 5; }
-    .w-span-6 { grid-column: span 6; }
-    .w-span-12 { grid-column: span 12; }
-
-    .ws-tile {
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .ws-tile-media {
+    .wk-film-aperture {
       position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #16181D;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
       aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #060606;
+      border: 1px solid var(--wk-dark-line);
     }
 
-    .ws-aspect-wide { aspect-ratio: 16 / 10; }
-    .ws-aspect-square { aspect-ratio: 4 / 3; }
-    .ws-aspect-tall { aspect-ratio: 16 / 10; }
+    .wk-film-slide.is-center .wk-film-aperture {
+      border-color: rgba(255, 255, 255, 0.32);
+    }
 
-    .ws-tile-media img {
+    .wk-film-aperture img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      filter: grayscale(0.45) contrast(1.04);
+      will-change: transform;
+      transition: filter 0.45s ease;
     }
 
-    .ws-tile:hover .ws-tile-media img,
-    .ws-tile:focus-visible .ws-tile-media img {
-      transform: scale(1.045);
+    .wk-film-slide.is-center .wk-film-aperture img,
+    .wk-film-slide:hover .wk-film-aperture img {
+      filter: grayscale(0) contrast(1.02);
     }
 
-    .ws-tile-hover-cta {
+    .wk-film-shutter-cta {
       position: absolute;
-      right: 16px;
-      bottom: 16px;
+      right: 14px;
+      bottom: 14px;
       padding: 8px 13px;
-      border-radius: 5px;
-      background: rgba(11, 12, 14, 0.86);
-      border: 1px solid rgba(34, 197, 94, 0.48);
-      color: #F4F2EE;
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      background: #000000;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
       opacity: 0;
       transform: translateY(6px);
-      transition: opacity 0.24s ease, transform 0.24s ease;
+      transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .ws-tile:hover .ws-tile-hover-cta,
-    .ws-tile:focus-visible .ws-tile-hover-cta {
+    .wk-film-slide.is-center:hover .wk-film-shutter-cta {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .ws-tile-foot {
-      padding: 15px 2px 6px;
+    .wk-film-bottom {
+      padding-top: 16px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .ws-tile-meta {
+    .wk-film-title-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 11px;
-      color: rgba(244, 242, 238, 0.56);
-    }
-
-    .ws-tile-title-row {
-      display: flex;
-      justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .ws-tile-title-row h2 {
+    .wk-film-title-row h2 {
+      margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(20px, 2vw, 26px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
+      font-size: clamp(1.3rem, 2vw, 1.85rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--wk-white);
     }
 
-    .ws-tile-arrow {
-      font-size: 15px;
-      color: rgba(244, 242, 238, 0.45);
-      transition: color 0.18s ease, transform 0.18s ease;
+    .wk-film-metric {
+      font-size: 11px;
+      color: var(--wk-dark-muted);
+      letter-spacing: 0.04em;
     }
 
-    .ws-tile:hover .ws-tile-arrow {
-      color: var(--green);
-      transform: translate(2px, -2px);
-    }
-
-    .ws-tile-foot p {
+    .wk-film-bottom p {
+      margin: 0;
       font-size: 13.5px;
-      line-height: 1.62;
-      color: rgba(244, 242, 238, 0.66);
+      line-height: 1.58;
+      color: var(--wk-dark-muted);
     }
 
-    /* ----- SCHEME 02: WARM PAPER MONOGRAPH WALL ----- */
-    .ws-s2 {
-      background: var(--paper);
-      color: var(--ink);
-      padding: clamp(40px, 5vw, 72px) 0 clamp(80px, 9vw, 120px);
-    }
-
-    .ws-s2-head {
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--line-strong);
-      margin-bottom: 44px;
-    }
-
-    .ws-s2-head h1 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, 4vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin: 12px 0 24px;
-    }
-
-    .ws-filter-light { margin-bottom: 0; }
-
-    .ws-mono-grid {
+    /* Vernier Scrubbing Ruler */
+    .wk-vernier-bar {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 48px 36px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 20px 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--wk-dark-line);
     }
 
-    .ws-mono-card {
+    .wk-vernier-active {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .wk-vernier-count {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--wk-white);
+    }
+
+    .wk-vernier-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--wk-dark-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wk-vernier-ticks {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .wk-vernier-tick {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 4px 2px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255, 255, 255, 0.32);
       cursor: pointer;
+      transition: color 0.18s ease;
     }
 
-    .ws-mono-card.is-offset {
-      margin-top: 44px;
+    .wk-vernier-tick span {
+      font-size: 10px;
+      letter-spacing: 0.06em;
     }
 
-    .ws-mono-plate-bar {
+    .wk-vernier-tick i {
+      display: block;
+      width: 1px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.24);
+      transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease;
+    }
+
+    .wk-vernier-tick:hover {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .wk-vernier-tick.is-active {
+      color: var(--wk-white);
+    }
+
+    .wk-vernier-tick.is-active i {
+      height: 22px;
+      background: var(--wk-white);
+    }
+
+    .wk-vernier-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wk-step-btn {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      color: var(--wk-white);
+      border: 1px solid var(--wk-dark-line-strong);
+      border-radius: 0;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .wk-step-btn:hover {
+      background: var(--wk-white);
+      color: var(--wk-black);
+      border-color: var(--wk-white);
+    }
+
+    /* =========================================================================
+       SCHEME 02 — ARCHITECTURAL MONOLITH CURTAINS (Equal Vertical Bays)
+       ========================================================================= */
+    .wk-curtains {
+      background: var(--wk-black);
+      color: var(--wk-white);
+      min-height: calc(100svh - 36px);
       display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 14px;
+      flex-direction: column;
+      padding-bottom: 92px;
     }
 
-    .ws-mono-img-wrap {
-      border-radius: 6px;
+    .wk-curtain-wall {
+      width: 100%;
+      max-width: 1440px;
+      margin: 28px auto 0;
+      padding: 0 var(--wk-pad-x);
+      box-sizing: border-box;
+      display: flex;
+      height: clamp(500px, 68vh, 720px);
+    }
+
+    .wk-bay {
+      position: relative;
+      flex: 0.62 1 0%;
+      min-width: 64px;
       overflow: hidden;
-      background: #16171A;
-      aspect-ratio: 4 / 3;
+      border-top: 1px solid var(--wk-dark-line-strong);
+      border-bottom: 1px solid var(--wk-dark-line-strong);
+      border-left: 1px solid var(--wk-dark-line);
+      background: #050505;
+      cursor: pointer;
+      transition: flex 0.68s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
 
-    .ws-mono-img-wrap img {
+    .wk-bay:last-child {
+      border-right: 1px solid var(--wk-dark-line-strong);
+    }
+
+    .wk-bay:first-child {
+      border-left-color: var(--wk-dark-line-strong);
+    }
+
+    .wk-bay.is-open {
+      flex: 4.3 1 0%;
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    .wk-bay-media {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .wk-bay-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: grayscale(100%) brightness(0.32) contrast(1.08);
+      transform: scale(1.07);
+      transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ws-mono-card:hover .ws-mono-img-wrap img {
-      transform: scale(1.04);
+    .wk-bay.is-open .wk-bay-media img {
+      filter: grayscale(0%) brightness(0.76) contrast(1.03);
+      transform: scale(1);
     }
 
-    .ws-mono-copy {
-      padding-top: 16px;
+    .wk-bay-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.56) 0%,
+        rgba(0, 0, 0, 0.12) 42%,
+        rgba(0, 0, 0, 0.88) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Collapsed Vertical Architectural Spine */
+    .wk-bay-spine {
+      position: absolute;
+      inset: 0;
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 1;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .wk-bay.is-open .wk-bay-spine {
+      opacity: 0;
+    }
+
+    .wk-spine-num {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .wk-spine-title {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.68);
+      white-space: nowrap;
+    }
+
+    .wk-spine-year {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* Expanded Exhibition Plinth */
+    .wk-bay-content {
+      position: absolute;
+      inset: 0;
+      padding: clamp(22px, 2.8vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.36s ease 0.12s, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    }
+
+    .wk-bay.is-open .wk-bay-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .wk-bay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .wk-bay-bottom {
+      max-width: 520px;
+    }
+
+    .wk-bay-metric {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.62);
+      margin-bottom: 10px;
+    }
+
+    .wk-bay-bottom h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: #FFFFFF;
+    }
+
+    .wk-bay-bottom p {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .wk-bay-cta {
+      display: inline-block;
+      padding: 9px 16px;
+      background: #FFFFFF;
+      color: #000000;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================================================
+       SCHEME 03 — SWISS MODULAR SPECIMEN MATRIX (Pure White #FFFFFF)
+       Zero offsets, zero gaps, collapsed 1px hairlines, monochrome -> color focus
+       ========================================================================= */
+    .wk-swiss {
+      background: var(--wk-white);
+      color: var(--wk-black);
+      padding-bottom: 116px;
+      border-bottom: 1px solid var(--wk-black);
+    }
+
+    .wk-swiss-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-left: 1px solid var(--wk-light-line);
+      margin-top: 36px;
+    }
+
+    .wk-specimen {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(20px, 2.2vw, 28px);
+      border-top: 1px solid var(--wk-light-line);
+      border-right: 1px solid var(--wk-light-line);
+      border-bottom: 1px solid var(--wk-light-line);
+      margin-top: -1px;
+      background: var(--wk-white);
+      cursor: pointer;
+      transition: opacity 0.3s ease, background 0.22s ease;
+    }
+
+    .wk-swiss-grid.has-hover .wk-specimen:not(.is-hovered) {
+      opacity: 0.44;
+    }
+
+    .wk-specimen:hover {
+      background: #FAFAFA;
+    }
+
+    .wk-spec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--wk-light-muted);
+      margin-bottom: 16px;
+    }
+
+    .wk-spec-plate {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--wk-light-line);
+      margin-bottom: 18px;
+    }
+
+    .wk-spec-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.06);
+      transition: filter 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wk-specimen:hover .wk-spec-plate img {
+      filter: grayscale(0%) contrast(1.02);
+      transform: scale(1.035);
+    }
+
+    .wk-spec-coord {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 8px;
+      background: rgba(0, 0, 0, 0.86);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+    }
+
+    .wk-specimen:hover .wk-spec-coord {
+      opacity: 1;
+    }
+
+    .wk-spec-body {
+      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-bottom: 20px;
     }
 
-    .ws-mono-title-row {
+    .wk-spec-title-row {
       display: flex;
-      justify-content: space-between;
       align-items: baseline;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .ws-mono-title-row h2 {
+    .wk-spec-title-row h2 {
+      margin: 0;
       font-family: var(--font-display);
-      font-size: 24px;
-      letter-spacing: -0.02em;
+      font-size: clamp(1.2rem, 1.55vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--wk-black);
     }
 
-    .ws-mono-copy p {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--muted);
+    .wk-spec-arrow {
+      font-size: 13px;
+      color: var(--wk-light-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
     }
 
-    .ws-read-link {
-      font-size: 11.5px;
-      color: var(--ink);
-      margin-top: 4px;
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    .wk-specimen:hover .wk-spec-arrow {
+      color: var(--wk-black);
+      transform: translate(2px, -2px);
     }
 
-    /* ----- SCHEME 03: EDITORIAL INDEX × LIVE STAGE ----- */
-    .ws-s3 {
-      background: #0E1013;
-      color: #F4F2EE;
-      padding: clamp(36px, 5vw, 64px) 0 clamp(76px, 8vw, 112px);
+    .wk-spec-body p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--wk-light-body);
     }
 
-    .ws-s3-top {
+    .wk-spec-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--wk-light-line);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--wk-light-muted);
+    }
+
+    .wk-specimen:hover .wk-spec-foot {
+      color: var(--wk-black);
+    }
+
+    /* =========================================================================
+       SCHEME 04 — FULL-BLEED ARCHITECTURAL CHAPTERS (Pure Black #000000)
+       Strict 12-column horizontal monograph bands + dual-plate shutter crossfade
+       ========================================================================= */
+    .wk-chapters {
+      background: var(--wk-black);
+      color: var(--wk-white);
+      padding-bottom: 112px;
+    }
+
+    .wk-chapter-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wk-chapter {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(28px, 4.5vw, 68px);
+      padding: clamp(40px, 5vw, 64px) 0;
+      border-bottom: 1px solid var(--wk-dark-line);
+      cursor: pointer;
+      align-items: stretch;
+    }
+
+    .wk-chapter-col-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .wk-chapter-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .wk-chapter-num {
+      font-family: var(--font-display);
+      font-size: clamp(3.2rem, 5vw, 4.8rem);
+      font-weight: 400;
+      line-height: 0.88;
+      letter-spacing: -0.05em;
+      color: rgba(255, 255, 255, 0.22);
+      transition: color 0.28s ease;
+    }
+
+    .wk-chapter:hover .wk-chapter-num {
+      color: var(--wk-white);
+    }
+
+    .wk-chapter-meta {
+      display: inline-flex;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--wk-dark-muted);
+      padding-top: 6px;
+    }
+
+    .wk-chapter-mid h2 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: var(--wk-white);
+    }
+
+    .wk-chapter-sub {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.55;
+    }
+
+    .wk-chapter-sum {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--wk-dark-muted);
+      max-width: 48ch;
+    }
+
+    .wk-chapter-specs {
+      border-top: 1px solid var(--wk-dark-line);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .wk-spec-line {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-      padding-bottom: 26px;
-      border-bottom: 1px solid var(--line-dark);
-      margin-bottom: 28px;
-    }
-
-    .ws-s3-top h1 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.8vw, 46px);
-      line-height: 1.08;
-      margin-top: 10px;
-    }
-
-    .ws-s3-top .ws-filter-strip { margin-bottom: 0; }
-
-    .ws-s3-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 36px;
-      align-items: start;
-    }
-
-    .ws-index-head,
-    .ws-index-row {
-      display: grid;
-      grid-template-columns: 44px 1fr 112px 136px;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .ws-index-head {
+      gap: 16px;
       font-size: 10.5px;
-      letter-spacing: 0.12em;
-      padding: 0 8px 12px;
-      border-bottom: 1px solid var(--line-dark);
+      letter-spacing: 0.05em;
+      color: var(--wk-dark-muted);
     }
 
-    .ws-index-row {
+    .wk-spec-line span:last-child {
+      color: rgba(255, 255, 255, 0.8);
+      text-align: right;
+    }
+
+    .wk-chapter-cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--wk-white);
+    }
+
+    .wk-chapter-frame {
+      position: relative;
       width: 100%;
-      padding: 20px 8px;
+      height: 100%;
+      min-height: 360px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #060606;
+      border: 1px solid var(--wk-dark-line);
+    }
+
+    .wk-chapter-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .wk-ch-img-secondary {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+
+    .wk-chapter:hover .wk-ch-img-primary {
+      transform: scale(1.03);
+    }
+
+    .wk-chapter:hover .wk-ch-img-secondary {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .wk-chapter-shutter {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .wk-shutter-b {
+      display: none;
+    }
+
+    .wk-chapter:hover .wk-shutter-a {
+      display: none;
+    }
+
+    .wk-chapter:hover .wk-shutter-b {
+      display: inline;
+    }
+
+    /* =========================================================================
+       WHISPER-CLEAN FLOATING MONOCHROME SCHEME DOCK (BOTTOM-CENTER)
+       ========================================================================= */
+    #works-scheme-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 320;
+      max-width: calc(100vw - 24px);
+    }
+
+    .wk-dock-shell {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .wk-dock-shell::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wk-dock-btn {
+      appearance: none;
       background: transparent;
       border: none;
-      border-bottom: 1px solid var(--line-dark);
-      color: rgba(244, 242, 238, 0.78);
-      text-align: left;
+      border-radius: 0;
+      padding: 8px 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255, 255, 255, 0.56);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
       cursor: pointer;
       transition: background 0.16s ease, color 0.16s ease;
     }
 
-    .ws-index-row:hover,
-    .ws-index-row.is-active {
-      background: rgba(255, 255, 255, 0.04);
+    .wk-dock-btn:hover {
       color: #FFFFFF;
     }
 
-    .ws-index-row.is-active .ws-idx-num,
-    .ws-index-row.is-active .ws-idx-metric {
-      color: var(--green);
+    .wk-dock-btn.is-active {
+      background: #FFFFFF;
+      color: #000000;
     }
 
-    .ws-idx-num { font-size: 12px; color: rgba(244, 242, 238, 0.45); }
-    .ws-idx-main { display: flex; flex-direction: column; gap: 4px; }
-    .ws-idx-main strong { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
-    .ws-idx-main small { font-size: 12.5px; color: rgba(244, 242, 238, 0.56); }
-    .ws-idx-cat { font-size: 11px; color: rgba(244, 242, 238, 0.62); }
-    .ws-idx-metric { font-size: 11.5px; text-align: right; color: rgba(244, 242, 238, 0.72); }
-
-    .ws-live-stage {
-      position: sticky;
-      top: 86px;
+    .wk-dock-num {
+      font-size: 10px;
+      opacity: 0.65;
     }
 
-    .ws-live-frame {
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #15171C;
-      cursor: pointer;
+    .wk-dock-btn.is-active .wk-dock-num {
+      opacity: 1;
     }
 
-    .ws-live-frame img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      display: block;
-    }
-
-    .ws-live-caption {
-      padding: 22px 24px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .ws-live-caption h2 {
-      font-family: var(--font-display);
-      font-size: 24px;
-    }
-
-    .ws-live-caption p {
-      font-size: 13.5px;
-      line-height: 1.72;
-      color: rgba(244, 242, 238, 0.72);
-    }
-
-    .ws-live-cta {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--green);
-    }
-
-    /* ----- SCHEME 04: THREE CURATED PRODUCT TRACKS ----- */
-    .ws-s4 {
-      background: #101215;
-      color: #F4F2EE;
-      padding: clamp(36px, 5vw, 64px) 0 clamp(76px, 8vw, 112px);
-    }
-
-    .ws-s4-head {
-      max-width: 880px;
-      margin-bottom: 44px;
-    }
-
-    .ws-s4-head h1 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, 4vw, 50px);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin: 12px 0 16px;
-    }
-
-    .ws-s4-head p {
-      font-size: 15px;
-      line-height: 1.8;
-      color: rgba(244, 242, 238, 0.72);
-    }
-
-    .ws-tracks-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 48px;
-    }
-
-    .ws-track-row {
-      display: grid;
-      grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
-      gap: 32px;
-      padding-top: 34px;
-      border-top: 1px solid var(--line-dark);
-      align-items: start;
-    }
-
-    .ws-track-info h2 {
-      font-family: var(--font-display);
-      font-size: 24px;
-      margin: 10px 0 12px;
-    }
-
-    .ws-track-info p {
-      font-size: 14px;
-      line-height: 1.74;
-      color: rgba(244, 242, 238, 0.68);
-    }
-
-    .ws-track-cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .ws-track-card {
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      background: #16181E;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .ws-track-card:hover {
-      border-color: rgba(34, 197, 94, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .ws-track-img {
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #0B0C0E;
-    }
-
-    .ws-track-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .ws-track-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .ws-track-body h3 {
-      font-family: var(--font-display);
-      font-size: 20px;
-      color: #FFFFFF;
-    }
-
-    .ws-track-body p {
-      font-size: 13px;
-      line-height: 1.6;
-      color: rgba(244, 242, 238, 0.66);
-    }
-
-    /* =========================================================
-       BASEMENT STUDIO CASE STUDY DETAIL VIEW
-       (VIEWPORT-LOCKED FIXED LEFT DOSSIER + SCROLLING RIGHT GALLERY)
-       ========================================================= */
-    html {
-      overflow-x: clip;
-    }
-
+    /* =========================================================================
+       CASE STUDY DETAIL VIEW (APPROVED SLENDER LEFT + TIGHT SHARP RIGHT GALLERY)
+       ========================================================================= */
     .ws-case {
-      background: #0B0C0E;
-      color: #F4F2EE;
-      padding-top: 78px;
+      background: #000000;
+      color: #FFFFFF;
+      padding-top: 36px;
     }
 
     .ws-case-shell {
       width: 100%;
       display: grid;
-      grid-template-columns: clamp(340px, 34vw, 480px) minmax(0, 1fr);
+      grid-template-columns: clamp(256px, 23vw, 328px) minmax(0, 1fr);
       align-items: stretch;
-      border-top: 1px solid var(--line-dark);
     }
 
     .ws-case-left {
-      border-right: 1px solid var(--line-dark);
-      padding: 0 clamp(22px, 2.8vw, 40px);
-      background: #0B0C0E;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0 clamp(20px, 2.2vw, 30px);
+      background: #000000;
     }
 
     .ws-case-sticky {
       position: sticky;
-      top: 78px;
-      height: calc(100vh - 78px);
-      padding: 24px 0 22px;
+      top: 36px;
+      height: calc(100vh - 36px);
+      padding: 20px 0 24px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 20px;
       overflow-y: auto;
       overscroll-behavior: contain;
       scrollbar-width: none;
-      -ms-overflow-style: none;
     }
 
     .ws-case-sticky::-webkit-scrollbar {
@@ -1466,207 +1062,130 @@
     .ws-case-left-top {
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 18px;
     }
 
     .ws-case-backrow {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line-dark);
-      font-size: 11.5px;
+      padding-bottom: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
     }
 
     .ws-back-link {
       background: none;
       border: none;
       padding: 0;
-      color: rgba(244, 242, 238, 0.84);
+      color: rgba(255, 255, 255, 0.78);
       font-family: var(--font-body);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       transition: color 0.16s ease;
     }
-    .ws-back-link:hover { color: var(--green); }
+
+    .ws-back-link:hover {
+      color: var(--wk-accent);
+    }
 
     .ws-case-heading {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .ws-case-meta-line {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 11px;
+      gap: 7px;
+      font-size: 10.5px;
       letter-spacing: 0.08em;
-      color: var(--green);
+      color: var(--wk-dark-muted);
     }
 
     .ws-case-title {
+      margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(26px, 2.5vw, 36px);
+      font-size: clamp(24px, 2.05vw, 31px);
       line-height: 1.08;
       letter-spacing: -0.03em;
       color: #FFFFFF;
     }
 
-    .ws-case-summary {
-      font-size: 13.5px;
-      line-height: 1.72;
-      color: rgba(244, 242, 238, 0.74);
+    .ws-case-lead {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.56);
     }
 
-    /* Pragmatic 2-Col Basement Metadata Grid */
-    .ws-pragmatic-meta {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--line-dark);
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .ws-pragmatic-meta > div {
-      padding: 10px 10px 10px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .ws-pragmatic-meta > div.ws-meta-wide {
-      grid-column: span 2;
-      border-bottom: none;
-      padding-right: 0;
-    }
-    .ws-pragmatic-meta dt {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: rgba(244, 242, 238, 0.42);
-    }
-    .ws-pragmatic-meta dd {
-      font-size: 12px;
-      line-height: 1.45;
-      color: #F4F2EE;
-    }
-
-    /* Compact Tabbed Engineering Brief */
-    .ws-brief-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .ws-brief-tabs {
-      display: inline-flex;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 5px;
-      overflow: hidden;
-      width: fit-content;
-    }
-
-    .ws-btab {
-      padding: 6px 11px;
-      border: none;
-      background: transparent;
-      color: rgba(244, 242, 238, 0.6);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .ws-btab + .ws-btab { border-left: 1px solid rgba(255, 255, 255, 0.12); }
-    .ws-btab:hover { color: #FFFFFF; }
-    .ws-btab.is-active {
-      background: var(--paper);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .ws-brief-text {
-      font-size: 13px;
-      line-height: 1.68;
-      color: rgba(244, 242, 238, 0.78);
-      min-height: 66px;
-    }
-
-    /* Pinned Left Footer */
-    .ws-case-left-foot {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line-dark);
-    }
-
-    .ws-plate-rail {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px 8px;
-    }
-
-    .ws-rail-btn {
-      text-align: left;
-      padding: 5px 8px;
-      border-radius: 4px;
-      border: none;
-      background: transparent;
-      color: rgba(244, 242, 238, 0.48);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .ws-rail-btn:hover { color: #FFFFFF; }
-    .ws-rail-btn.is-active {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--green);
-    }
-
-    .ws-case-pager {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .ws-pager-btn {
-      padding: 8px 10px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.03);
-      color: rgba(244, 242, 238, 0.82);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
-    }
-    .ws-pager-btn:hover {
-      border-color: var(--green);
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.07);
-    }
-
-    /* RIGHT COLUMN: CURATED SCROLLING VISUAL GALLERY */
-    .ws-case-right {
-      padding: clamp(24px, 3vw, 40px) clamp(20px, 3.5vw, 48px) 96px;
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
-    }
-
-    .ws-plate {
-      scroll-margin-top: 84px;
+    .ws-case-narrative {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      padding-top: 6px;
+    }
+
+    .ws-case-prose {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.78;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .ws-inline-jump {
+      display: inline;
+      padding: 0 1px 1px;
+      margin: 0 1px;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 500;
+      line-height: inherit;
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .ws-inline-jump sup {
+      font-size: 9.5px;
+      margin-left: 3px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .ws-inline-jump:hover,
+    .ws-inline-jump.is-active {
+      color: var(--wk-accent);
+      border-bottom-color: var(--wk-accent);
+    }
+
+    .ws-inline-jump:hover sup,
+    .ws-inline-jump.is-active sup {
+      color: var(--wk-accent);
+    }
+
+    .ws-case-right {
+      padding: 8px 8px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ws-plate {
+      scroll-margin-top: 44px;
+      margin: 0;
     }
 
     .ws-plate-img-frame {
-      border-radius: 8px;
+      border-radius: 0;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      background: #14161B;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #050505;
     }
 
     .ws-plate-img-frame img {
@@ -1676,42 +1195,20 @@
       object-fit: cover;
     }
 
-    .ws-plate-cap {
-      display: grid;
-      grid-template-columns: 196px 1fr;
-      gap: 16px;
-      padding-top: 4px;
-      font-size: 11.5px;
-      align-items: baseline;
-    }
-
-    .ws-plate-cap strong {
-      display: block;
-      font-size: 14.5px;
-      color: #FFFFFF;
-      margin-bottom: 4px;
-    }
-
-    .ws-plate-cap p {
-      font-size: 13px;
-      line-height: 1.65;
-      color: rgba(244, 242, 238, 0.62);
-    }
-
     .ws-pair-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
-      gap: 16px;
+      gap: 8px;
       align-items: stretch;
     }
 
     .ws-macro-frame,
     .ws-blueprint-frame {
       position: relative;
-      border-radius: 8px;
+      border-radius: 0;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      background: #121418;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #050505;
       display: flex;
       flex-direction: column;
     }
@@ -1725,25 +1222,14 @@
       transform-origin: 54% 46%;
     }
 
-    .ws-frame-tag {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      padding: 4px 8px;
-      border-radius: 4px;
-      background: rgba(11, 12, 14, 0.84);
-      color: rgba(244, 242, 238, 0.86);
-      font-size: 10px;
-    }
-
     .ws-bp-head {
       display: flex;
       justify-content: space-between;
       gap: 10px;
       padding: 11px 14px;
       font-size: 10px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      color: rgba(244, 242, 238, 0.58);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.58);
     }
 
     .ws-bp-svg {
@@ -1753,15 +1239,15 @@
       flex: 1;
     }
 
-    /* Plate 03: Warm Paper Editorial Proof Insert */
     .ws-paper-plate {
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 8px;
+      background: #FFFFFF;
+      color: #000000;
+      border-radius: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       padding: clamp(24px, 3vw, 36px);
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 24px;
     }
 
     .ws-paper-plate-head {
@@ -1769,9 +1255,9 @@
       justify-content: space-between;
       font-size: 11px;
       letter-spacing: 0.1em;
-      color: var(--muted);
+      color: rgba(0, 0, 0, 0.52);
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--line-strong);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.16);
     }
 
     .ws-paper-metrics {
@@ -1785,25 +1271,36 @@
       flex-direction: column;
       gap: 6px;
       padding-right: 16px;
-      border-right: 1px solid var(--line);
+      border-right: 1px solid rgba(0, 0, 0, 0.1);
     }
-    .ws-paper-metric:last-child { border-right: none; }
-    .ws-paper-metric span { font-size: 11px; color: var(--muted); }
-    .ws-paper-metric strong { font-size: clamp(24px, 2.6vw, 34px); color: var(--ink); letter-spacing: -0.02em; }
+
+    .ws-paper-metric:last-child {
+      border-right: none;
+    }
+
+    .ws-paper-metric span {
+      font-size: 11px;
+      color: rgba(0, 0, 0, 0.52);
+    }
+
+    .ws-paper-metric strong {
+      font-size: clamp(24px, 2.6vw, 34px);
+      color: #000000;
+      letter-spacing: -0.02em;
+    }
 
     .ws-paper-plate-foot {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex-wrap: wrap;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
     }
 
     .ws-paper-swatches {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -1812,1012 +1309,208 @@
       align-items: center;
       gap: 7px;
       font-size: 11px;
-      color: var(--ink);
+      color: #000000;
     }
 
     .ws-swatch-chip {
-      width: 18px;
-      height: 18px;
-      border-radius: 4px;
-      border: 1px solid rgba(17, 18, 20, 0.22);
+      width: 16px;
+      height: 16px;
+      border-radius: 0;
+      border: 1px solid rgba(0, 0, 0, 0.24);
     }
 
-    .ws-paper-plate-foot p {
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--muted);
-      max-width: 440px;
+    .ws-more-section {
+      margin-top: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Next Project Handoff Banner */
-    .ws-next-banner {
-      margin-top: 8px;
-      width: 100%;
-      padding: 22px 24px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #13151A;
-      color: #F4F2EE;
+    .ws-more-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+      letter-spacing: 0.09em;
+    }
+
+    .ws-more-sub {
+      color: rgba(255, 255, 255, 0.42);
+    }
+
+    .ws-more-grid {
       display: grid;
-      grid-template-columns: 1fr 188px;
-      gap: 24px;
-      align-items: center;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .ws-more-item {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
       text-align: left;
+      color: #FFFFFF;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .ws-next-banner:hover {
-      border-color: var(--green);
-      background: #181B22;
-    }
-
-    .ws-next-banner h3 {
-      font-family: var(--font-display);
-      font-size: 24px;
-      margin: 6px 0 4px;
-    }
-
-    .ws-next-banner p {
-      font-size: 13px;
-      color: rgba(244, 242, 238, 0.66);
-    }
-
-    .ws-next-thumb {
-      border-radius: 6px;
-      overflow: hidden;
+    .ws-more-thumb {
+      width: 100%;
       aspect-ratio: 16 / 10;
+      border-radius: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #050505;
+      transition: border-color 0.2s ease;
     }
 
-    .ws-next-thumb img {
+    .ws-more-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (max-width: 980px) {
-      .ws-wall-head,
-      .ws-mono-grid,
-      .ws-s3-split,
-      .ws-track-row,
-      .ws-track-cards,
+    .ws-more-item:hover .ws-more-thumb {
+      border-color: rgba(255, 255, 255, 0.56);
+    }
+
+    .ws-more-item:hover .ws-more-thumb img {
+      transform: scale(1.03);
+    }
+
+    .ws-more-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ws-more-top {
+      display: flex;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.46);
+    }
+
+    .ws-more-meta h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .wk-swiss-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .wk-chapter {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       .ws-case-shell,
       .ws-pair-grid,
       .ws-paper-metrics,
-      .ws-plate-cap,
-      .ws-next-banner {
+      .ws-more-grid {
         grid-template-columns: 1fr;
       }
-      .w-span-7, .w-span-5, .w-span-6, .w-span-12 {
-        grid-column: span 12;
-      }
-      .ws-mono-card.is-offset { margin-top: 0; }
+
       .ws-case-left {
         border-right: none;
-        border-bottom: 1px solid var(--line-dark);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       }
-      .ws-case-sticky, .ws-live-stage {
+
+      .ws-case-sticky {
         position: static;
         height: auto;
       }
+
       .ws-paper-metric {
         border-right: none;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
         padding: 0 0 14px;
       }
-      .ws-paper-metric:last-child { border-bottom: none; padding-bottom: 0; }
-      .ws-index-head, .ws-index-row {
-        grid-template-columns: 34px 1fr 90px;
+
+      .ws-paper-metric:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
       }
-      .ws-index-head span:last-child,
-      .ws-idx-metric { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .wk-curtain-wall {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .wk-bay {
+        flex: none !important;
+        min-width: 0;
+        height: 280px;
+        border-left: 1px solid var(--wk-dark-line-strong);
+        border-right: 1px solid var(--wk-dark-line-strong);
+      }
+
+      .wk-bay-spine {
+        display: none;
+      }
+
+      .wk-bay-content {
+        opacity: 1;
+        transform: none;
+      }
+
+      .wk-bay-media img {
+        filter: grayscale(0%) brightness(0.68);
+        transform: none;
+      }
+
+      .wk-vernier-bar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .wk-vernier-ticks {
+        display: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wk-swiss-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wk-dock-label {
+        display: none;
+      }
+
+      .wk-dock-btn {
+        padding: 8px 14px;
+      }
     }
   </style>
 </head>
-<body>
-  <header class="morph-header" id="morph-header" data-header-mode="pill" data-active-nav="works"></header>
+<body data-works-surface="black">
+  <header class="morph-header" id="morph-header" data-header-mode="morph-links" data-active-nav="works"></header>
 
-  <main>
-    <section id="works-scheme-bar" aria-label="Works Showcase Design Schemes"></section>
-    <div id="works-showcase-stage"></div>
+  <main id="works-showcase-stage"></main>
 
-    <div id="works-legacy-original">
-    <!-- 1. TOP HERO & LIVE FILTER BAR (DARK ROOM) -->
-    <section class="works-hero">
-      <div class="ambient-type-wall"></div>
-      <div class="sec-wrap">
-        <div class="eyebrow-mono">01 // SELECTED WORKS &amp; WORLDS</div>
-        <h1>Architecture of Products &amp; Worlds.</h1>
-        <p class="works-subtitle">
-          从底层交互系统、空间 AI 工具到科幻粗野主义 3D 设定集——每个项目都同时回答「为什么做」与「如何用工程实现审美」。
-        </p>
-
-        <div class="filter-bar">
-          <div class="filter-pills" role="tablist" aria-label="Filter projects by domain">
-            <button type="button" class="filter-pill is-active" data-filter="all">All <span class="count">[06]</span></button>
-            <button type="button" class="filter-pill" data-filter="product">Product &amp; AI <span class="count">[02]</span></button>
-            <button type="button" class="filter-pill" data-filter="3d">3D &amp; Worlds <span class="count">[02]</span></button>
-            <button type="button" class="filter-pill" data-filter="graphics">Graphics &amp; UI <span class="count">[02]</span></button>
-          </div>
-          <div class="filter-status" id="works-filter-status">SHOWING 06 / 06 ARCHIVED SYSTEMS</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. FLAGSHIP CASE #case-01: OASIS (DARK ROOM) -->
-    <section class="flagship-section case-filter-target" id="case-01" data-cat="3d">
-      <div class="sec-wrap">
-        <div class="flagship-card">
-          <div class="case-meta-bar">
-            <span class="case-meta-id">CASE 01 // 3D WORLDBUILDING &amp; VOLUMETRIC WEBGL · 2026</span>
-            <div class="metric-pills">
-              <span class="metric-pill">2.7 MB Scene Payload</span>
-              <span class="metric-pill">120 FPS Baked GI + Fog</span>
-              <span class="metric-pill">Custom Depth Parallax</span>
-            </div>
-          </div>
-
-          <div class="flagship-title-row">
-            <h2>OASIS: Northern Frontier</h2>
-            <span>70% WORLDBUILDING SETTING · 30% ENGINEERING BREAKDOWN</span>
-          </div>
-
-          <div class="oasis-breakdown-grid">
-            <div class="breakdown-col">
-              <small>01 // WORLD SETTING (设定背景)</small>
-              <p>极北冻土带的粗野主义科研巨构建筑群，探索纪念碑式混凝土几何体与微弱人类灯火的比例张力。</p>
-            </div>
-            <div class="breakdown-col">
-              <small>02 // DESIGN PHILOSOPHY (视觉理念)</small>
-              <p>不堆砌繁琐多边形，用剪影体量、丁达尔体积光与克制的科考档案排印建立沉浸秩序。</p>
-            </div>
-            <div class="breakdown-col">
-              <small>03 // TECH BREAKDOWN (工程拆解)</small>
-              <p>Blender 低模拓扑与光照烘焙 + Draco/KTX2 压缩 + 自定义 GLSL 大气雾与激光深度切片着色器。</p>
-            </div>
-          </div>
-
-          <!-- Full-Width Interactive Blueprint vs. Reality Diagonal Laser Slicer -->
-          <div class="slicer-arena" id="slicer-arena" title="Move cursor to sweep laser slicer; press and hold to expand reality layer">
-            <div class="arena-layer arena-blueprint">
-              <div class="bp-crosshair-tl">EL +142.0M<br />SECTOR 01-N</div>
-              <div class="bp-crosshair-br">DATUM 68°51'N<br />SCALE 1:2500</div>
-              <div class="arena-top">
-                <span>ARCHITECTURAL BLUEPRINT // WIREFRAME MONOGRAPH</span>
-                <span style="color:var(--muted);">GRID 40PX · ELEVATION MARKERS ACTIVE</span>
-              </div>
-              <div class="arena-big-title">OASIS<br />FRONTIER.</div>
-              <div class="arena-bot">
-                <span style="color:var(--muted);">BRUTALIST MONOLITH · SUB-ARCTIC RESEARCH OUTPOST</span>
-                <span>LAT 68.85° // 2026</span>
-              </div>
-            </div>
-
-            <div class="arena-layer arena-reality" id="arena-reality">
-              <div class="reality-media">
-                <img src="./assets/oasis.jpg" alt="OASIS Northern Frontier 3D Render" onerror="this.style.display='none'" />
-              </div>
-              <div class="reality-scrim"></div>
-              <div class="arena-top">
-                <span class="arena-hud-pill">3D RENDER LAYER // SWEEP TO SLICE · HOLD TO EXPAND</span>
-                <span class="arena-hud-pill" id="rl-pct">32%</span>
-              </div>
-              <div class="arena-big-title">OASIS<br />FRONTIER.</div>
-              <div class="arena-bot">
-                <span>BLENDER · THREE.JS · DRACO/KTX2 · CUSTOM GLSL FOG</span>
-                <span style="color:var(--green);">VOLUMETRIC PASS ACTIVE</span>
-              </div>
-            </div>
-            <canvas id="arena-laser"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. WAVE BOUNDARY (Dark Room -> Warm Paper) -->
-    <div class="section-boundary">
-      <canvas class="boundary-canvas" data-from="#16171A" data-to="#F3F1EC"></canvas>
-    </div>
-
-    <!-- 4 & 5. FEATURED DEEP-DIVE CASES & COMPLETE ARCHIVE (WARM PAPER) -->
-    <section class="paper-works-section">
-      <div class="sec-wrap">
-        <div class="paper-sec-head" id="featured-deep-dives-head">
-          <h2>Featured Systems &amp; Optical Kernels</h2>
-          <span>DEEP-DIVE ENGINEERING // INTERACTIVE PREVIEWS</span>
-        </div>
-
-        <div class="deep-dive-stack" id="featured-deep-dives">
-          <!-- #case-02: Spatial AI Workbench -->
-          <article class="deep-dive-card case-filter-target" id="case-02" data-cat="product">
-            <div class="deep-dive-info">
-              <div class="dd-header">
-                <small>CASE 02 // PRODUCT &amp; SPATIAL AI SYSTEMS · 2026</small>
-                <h3>Spatial AI Workbench</h3>
-                <p class="dd-lead">
-                  面向多智能体创意工作流的无限二维空间画布，把零散的对话气泡重构为可空间记忆、可分叉并行的 DAG 工作台。
-                </p>
-              </div>
-
-              <div class="dd-triad">
-                <div class="dd-triad-row">
-                  <strong>Problem 痛点</strong>
-                  <span>线性聊天框在多模型推演与方案比对时极易丢失上下文拓扑，用户被迫在十余个标签页间反复复制粘贴。</span>
-                </div>
-                <div class="dd-triad-row">
-                  <strong>Philosophy 理念</strong>
-                  <span>将「推理路径」变成可触摸的二维空间关系——距离代表关联度，连线脉动实时映射 Token 与状态流向。</span>
-                </div>
-                <div class="dd-triad-row">
-                  <strong>Solution 核心解法</strong>
-                  <span>基于四叉树视口裁剪与 CRDT 增量同步，在 1000+ 节点下保持 60fps 阻尼拖拽与实时信号路由。</span>
-                </div>
-              </div>
-
-              <div class="stack-pills">
-                <span class="stack-pill">TypeScript</span>
-                <span class="stack-pill">WebGL / Canvas2D</span>
-                <span class="stack-pill">CRDT State Sync</span>
-                <span class="stack-pill">Cubic Bezier Router</span>
-              </div>
-            </div>
-
-            <div class="canvas-preview-frame">
-              <div class="preview-hud">
-                <span class="live-dot">LIVE WORKBENCH // DRAG NODES OR PAN CANVAS</span>
-                <span id="spatial-hud-coord">PAN (0, 0) · 5 ACTIVE AGENTS</span>
-              </div>
-              <div class="preview-canvas-wrap">
-                <canvas id="spatial-preview-canvas"></canvas>
-                <div class="preview-footer-hud">
-                  <span class="badge">SIGNAL WIRE // EMERALD PACKET STREAM</span>
-                  <span class="badge">60 FPS CRDT GRAPH</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- #case-03: Glyph & Halftone Optical Kernel -->
-          <article class="deep-dive-card case-filter-target" id="case-03" data-cat="graphics">
-            <div class="deep-dive-info">
-              <div class="dd-header">
-                <small>CASE 03 // GRAPHICS, SHADERS &amp; TYPOGRAPHY · 2026</small>
-                <h3>Glyph &amp; Halftone Optical Kernel</h3>
-                <p class="dd-lead">
-                  实时亮度到字符语法矩阵的光学雕刻引擎，结合域扭曲 FBM 微点着色器，让代码字符成为直接承载光照与轮廓的视觉介质。
-                </p>
-              </div>
-
-              <div class="dd-triad">
-                <div class="dd-triad-row">
-                  <strong>Problem 痛点</strong>
-                  <span>常规 ASCII 滤镜在边缘高反差区域容易出现颗粒撕裂与字符闪烁，缺乏真实光学镜头的景深与梯度过渡。</span>
-                </div>
-                <div class="dd-triad-row">
-                  <strong>Philosophy 理念</strong>
-                  <span>用「语法密度」替代传统像素抗锯齿，让 `f o 9 c █` 在暗室几何体表面按法线和边缘权重自然生长。</span>
-                </div>
-                <div class="dd-triad-row">
-                  <strong>Solution 核心解法</strong>
-                  <span>在单帧管线内融合 3D 圆环/球体射线追踪亮度场、Sobel 边缘梯度检测与动态光学透镜采样核。</span>
-                </div>
-              </div>
-
-              <div class="stack-pills">
-                <span class="stack-pill">WebGL2 / GLSL</span>
-                <span class="stack-pill">Sobel Edge Kernel</span>
-                <span class="stack-pill">Domain-Warped FBM</span>
-                <span class="stack-pill">Canvas2D Typography</span>
-              </div>
-            </div>
-
-            <div class="canvas-preview-frame">
-              <div class="preview-hud">
-                <span class="live-dot">OPTICAL LENS // MOVE CURSOR OVER TORUS FIELD</span>
-                <span id="glyph-hud-readout">SOBEL WEIGHT: 0.00 · LENS R: 94PX</span>
-              </div>
-              <div class="preview-canvas-wrap">
-                <canvas id="glyph-preview-canvas"></canvas>
-                <div class="preview-footer-hud">
-                  <span class="badge">CHARSET // f o 9 c + : █</span>
-                  <span class="badge">REAL-TIME LUMINANCE FIELD</span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- 5. COMPLETE ENGINEERING & WORLD ARCHIVE TABLE -->
-        <div class="archive-section" id="archive-index">
-          <div class="paper-sec-head">
-            <h2>Complete Project Index (2024 — 2026)</h2>
-            <span>CLICK ANY ROW TO INSPECT ARCHITECTURE</span>
-          </div>
-
-          <div class="archive-table-wrap">
-            <table class="archive-table">
-              <thead>
-                <tr>
-                  <th>YEAR</th>
-                  <th>ID</th>
-                  <th>PROJECT</th>
-                  <th>DOMAIN</th>
-                  <th>CORE STACK</th>
-                  <th style="text-align:right;">INSPECT</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="archive-row" data-cat="3d" data-row="w-01" tabindex="0">
-                  <td class="col-mono">2026</td>
-                  <td class="col-id">W-01</td>
-                  <td class="col-project">OASIS: Northern Frontier</td>
-                  <td><span class="domain-tag">3D &amp; Worlds</span></td>
-                  <td class="col-mono">Blender · Three.js · GLSL</td>
-                  <td style="text-align:right;"><button type="button" class="inspect-btn">INSPECT +</button></td>
-                </tr>
-                <tr class="archive-detail-row" data-cat="3d" data-detail="w-01">
-                  <td colspan="6">
-                    <div class="archive-accordion-box">
-                      <div class="acc-item">
-                        <small>PROBLEM</small>
-                        <p>高精度粗野主义建筑群在浏览器端加载体积动辄数十 MB，极寒雾效与体光往往拖垮帧率。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>APPROACH</small>
-                        <p>使用光照烘焙贴图 + Draco/KTX2 纹理压缩，配合自定义深度视差与单 Pass 体积雾 GLSL 着色器。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>KEY OUTCOME</small>
-                        <p>整套场景资源压缩至 2.7 MB，桌面端稳定 120 FPS 运行，成为作品集的核心世界观视觉锚点。</p>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr class="archive-row" data-cat="product" data-row="w-02" tabindex="0">
-                  <td class="col-mono">2026</td>
-                  <td class="col-id">W-02</td>
-                  <td class="col-project">Spatial AI Workbench</td>
-                  <td><span class="domain-tag">Product &amp; AI</span></td>
-                  <td class="col-mono">TypeScript · WebGL · CRDT</td>
-                  <td style="text-align:right;"><button type="button" class="inspect-btn">INSPECT +</button></td>
-                </tr>
-                <tr class="archive-detail-row" data-cat="product" data-detail="w-02">
-                  <td colspan="6">
-                    <div class="archive-accordion-box">
-                      <div class="acc-item">
-                        <small>PROBLEM</small>
-                        <p>传统单线程 AI 对话难以组织多分支探索与长链路工作流，跨节点上下文引用成本高。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>APPROACH</small>
-                        <p>构建基于视口四叉树裁剪的无限画布与基于 CRDT 的增量图状态同步引擎，实时渲染信号脉动。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>KEY OUTCOME</small>
-                        <p>千级节点缩放拖拽维持 60fps，将多模型对比与 Prompt 分支实验耗时缩短 58%。</p>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr class="archive-row" data-cat="graphics" data-row="w-03" tabindex="0">
-                  <td class="col-mono">2026</td>
-                  <td class="col-id">W-03</td>
-                  <td class="col-project">Glyph &amp; Halftone Kernel</td>
-                  <td><span class="domain-tag">Graphics &amp; UI</span></td>
-                  <td class="col-mono">WebGL2 · GLSL · Canvas2D</td>
-                  <td style="text-align:right;"><button type="button" class="inspect-btn">INSPECT +</button></td>
-                </tr>
-                <tr class="archive-detail-row" data-cat="graphics" data-detail="w-03">
-                  <td colspan="6">
-                    <div class="archive-accordion-box">
-                      <div class="acc-item">
-                        <small>PROBLEM</small>
-                        <p>跨色区过渡与实时视频/3D 表面字符化时容易出现生硬折线与纹理闪烁。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>APPROACH</small>
-                        <p>引入 FBM 域扭曲半调微点与 Sobel 梯度感知字形映射，在边界层叠加单帧稳定光学透镜。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>KEY OUTCOME</small>
-                        <p>形成零硬边切割的动态流体接缝语言，并直接驱动全站 WebGL2 F1 过渡边界。</p>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr class="archive-row" id="case-04" data-cat="graphics" data-row="w-04" tabindex="0">
-                  <td class="col-mono">2025</td>
-                  <td class="col-id">W-04</td>
-                  <td class="col-project">Chronos Kinetic UI</td>
-                  <td><span class="domain-tag">Graphics &amp; UI</span></td>
-                  <td class="col-mono">Spring Physics · Design System</td>
-                  <td style="text-align:right;"><button type="button" class="inspect-btn">INSPECT +</button></td>
-                </tr>
-                <tr class="archive-detail-row" data-cat="graphics" data-detail="w-04">
-                  <td colspan="6">
-                    <div class="archive-accordion-box">
-                      <div class="acc-item">
-                        <small>PROBLEM</small>
-                        <p>固定时长的 CSS 贝塞尔曲线在高频打断交互中常发生跳变与速度不连续，缺乏物理阻尼感。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>APPROACH</small>
-                        <p>基于二阶临界阻尼弹簧与 C2 加加速度限制（Jerk-Limited）构建统一单标量动效调度内核。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>KEY OUTCOME</small>
-                        <p>组件库内所有抽屉、悬浮胶囊导航与卡片折叠实现零跳变可打断过渡，帧时间波动低于 0.4ms。</p>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr class="archive-row" id="case-05" data-cat="3d" data-row="w-05" tabindex="0">
-                  <td class="col-mono">2025</td>
-                  <td class="col-id">W-05</td>
-                  <td class="col-project">Sub-Zero Sector 04 Lore</td>
-                  <td><span class="domain-tag">3D &amp; Worlds</span></td>
-                  <td class="col-mono">Procedural Terrain · SDF</td>
-                  <td style="text-align:right;"><button type="button" class="inspect-btn">INSPECT +</button></td>
-                </tr>
-                <tr class="archive-detail-row" data-cat="3d" data-detail="w-05">
-                  <td colspan="6">
-                    <div class="archive-accordion-box">
-                      <div class="acc-item">
-                        <small>PROBLEM</small>
-                        <p>大尺度冰川裂隙与地下科考站档案需要同时承载叙事深度与可交互等高线地形预览。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>APPROACH</small>
-                        <p>使用程序化 FBM 高度场结合符号距离场（SDF）布尔切割生成地形等高线与剖面标注。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>KEY OUTCOME</small>
-                        <p>建立 14 份可检索科考扇区档案与实时海拔梯度探测工具，零外部模型依赖即可渲染完整地貌。</p>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-
-                <tr class="archive-row" id="case-06" data-cat="product" data-row="w-06" tabindex="0">
-                  <td class="col-mono">2024</td>
-                  <td class="col-id">W-06</td>
-                  <td class="col-project">Relay Agent Studio</td>
-                  <td><span class="domain-tag">Product &amp; AI</span></td>
-                  <td class="col-mono">React · Streaming DAG · Dagre</td>
-                  <td style="text-align:right;"><button type="button" class="inspect-btn">INSPECT +</button></td>
-                </tr>
-                <tr class="archive-detail-row" data-cat="product" data-detail="w-06">
-                  <td colspan="6">
-                    <div class="archive-accordion-box">
-                      <div class="acc-item">
-                        <small>PROBLEM</small>
-                        <p>多 Agent 编排链路在流式输出与工具调用失败时缺乏可视化的状态回溯与断点重放能力。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>APPROACH</small>
-                        <p>结合 Dagre 自动拓扑布局与 SSE 流式节点时间轴，实时可视化每个子任务的输入输出契约。</p>
-                      </div>
-                      <div class="acc-item">
-                        <small>KEY OUTCOME</small>
-                        <p>支持毫秒级单节点热重载调试，团队复杂工作流排查效率提升 3.2 倍。</p>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. WAVE BOUNDARY (Warm Paper -> Dark Room) -->
-    <div class="section-boundary">
-      <canvas class="boundary-canvas" data-from="#F3F1EC" data-to="#16171A"></canvas>
-    </div>
-    </div>
-  </main>
+  <nav id="works-scheme-dock" aria-label="Works showcase layout schemes"></nav>
 
   <footer data-fo9c-footer data-cta="Want to dive deeper into any architecture or build something new together?"></footer>
 
-  <script src="./fo9c-core.js?v=35"></script>
-  <script>
-    (function () {
-      'use strict';
-
-      // =========================================================
-      // 1. LIVE CATEGORY FILTERING (Featured + Archive Rows)
-      // =========================================================
-      const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
-      const featuredTargets = Array.from(document.querySelectorAll('.case-filter-target'));
-      const featuredHead = document.getElementById('featured-deep-dives-head');
-      const featuredStack = document.getElementById('featured-deep-dives');
-      const archiveRows = Array.from(document.querySelectorAll('.archive-row'));
-      const filterStatus = document.getElementById('works-filter-status');
-
-      function applyCategoryFilter(cat) {
-        filterPills.forEach(btn => {
-          btn.classList.toggle('is-active', btn.dataset.filter === cat);
-        });
-
-        featuredTargets.forEach(el => {
-          const match = cat === 'all' || el.dataset.cat === cat;
-          el.classList.toggle('is-hidden', !match);
-        });
-
-        // Hide featured stack header if neither #case-02 nor #case-03 matches
-        const visibleInStack = Array.from(featuredStack.querySelectorAll('.case-filter-target'))
-          .some(el => !el.classList.contains('is-hidden'));
-        featuredHead.style.display = visibleInStack ? '' : 'none';
-        featuredStack.style.display = visibleInStack ? '' : 'none';
-
-        let visibleArchiveCount = 0;
-        archiveRows.forEach(row => {
-          const match = cat === 'all' || row.dataset.cat === cat;
-          row.style.display = match ? '' : 'none';
-          const detail = document.querySelector(`.archive-detail-row[data-detail="${row.dataset.row}"]`);
-          if (detail) {
-            detail.classList.toggle('is-hidden', !match);
-          }
-          if (match) visibleArchiveCount++;
-        });
-
-        if (filterStatus) {
-          const label = cat === 'all' ? 'ALL DOMAINS' : cat.toUpperCase();
-          filterStatus.textContent = `SHOWING ${String(visibleArchiveCount).padStart(2, '0')} / 06 ARCHIVED SYSTEMS · ${label}`;
-        }
-      }
-
-      filterPills.forEach(btn => {
-        btn.addEventListener('click', () => applyCategoryFilter(btn.dataset.filter || 'all'));
-      });
-
-      // =========================================================
-      // 2. ARCHIVE TABLE INLINE ACCORDION
-      // =========================================================
-      function toggleArchiveRow(row) {
-        const key = row.dataset.row;
-        const detail = document.querySelector(`.archive-detail-row[data-detail="${key}"]`);
-        if (!detail) return;
-        const willOpen = !row.classList.contains('is-open');
-        row.classList.toggle('is-open', willOpen);
-        detail.classList.toggle('is-open', willOpen);
-        const btn = row.querySelector('.inspect-btn');
-        if (btn) btn.textContent = willOpen ? 'CLOSE −' : 'INSPECT +';
-      }
-
-      archiveRows.forEach(row => {
-        row.addEventListener('click', () => toggleArchiveRow(row));
-        row.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleArchiveRow(row);
-          }
-        });
-      });
-
-      // =========================================================
-      // 3. CASE 01: BLUEPRINT VS. REALITY DIAGONAL LASER SLICER
-      // =========================================================
-      const arena = document.getElementById('slicer-arena');
-      const reality = document.getElementById('arena-reality');
-      const laser = document.getElementById('arena-laser');
-      const lctx = laser ? laser.getContext('2d') : null;
-      const rlPct = document.getElementById('rl-pct');
-
-      if (arena && reality && lctx) {
-        let sx = 0.54, tx = 0.54, shw = 0.16, thw = 0.16;
-
-        arena.addEventListener('mousemove', e => {
-          const rect = arena.getBoundingClientRect();
-          tx = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / Math.max(1, rect.width)));
-        });
-        arena.addEventListener('mousedown', () => { thw = 1.15; });
-        window.addEventListener('mouseup', () => { thw = 0.16; });
-        arena.addEventListener('touchstart', e => {
-          if (e.touches[0]) {
-            const rect = arena.getBoundingClientRect();
-            tx = Math.max(0.05, Math.min(0.95, (e.touches[0].clientX - rect.left) / Math.max(1, rect.width)));
-          }
-          thw = 0.24;
-        }, { passive: true });
-        arena.addEventListener('touchmove', e => {
-          if (e.touches[0]) {
-            const rect = arena.getBoundingClientRect();
-            tx = Math.max(0.05, Math.min(0.95, (e.touches[0].clientX - rect.left) / Math.max(1, rect.width)));
-          }
-        }, { passive: true });
-        arena.addEventListener('touchend', () => { thw = 0.16; });
-
-        (function drawSlicer() {
-          sx += (tx - sx) * 0.12;
-          shw += (thw - shw) * 0.1;
-          const sl = 0.09;
-          const tl = (sx - shw + sl) * 100;
-          const tr = (sx + shw + sl) * 100;
-          const br = (sx + shw - sl) * 100;
-          const bl = (sx - shw - sl) * 100;
-
-          reality.style.clipPath = `polygon(${tl}% 0%, ${tr}% 0%, ${br}% 100%, ${bl}% 100%)`;
-          if (rlPct) rlPct.textContent = `${Math.min(100, Math.round(shw * 200))}%`;
-
-          const w = laser.width = arena.clientWidth;
-          const h = laser.height = arena.clientHeight;
-          lctx.clearRect(0, 0, w, h);
-
-          if (shw < 0.95 && w > 0 && h > 0) {
-            lctx.save();
-            lctx.strokeStyle = '#22C55E';
-            lctx.lineWidth = 1.8;
-            lctx.shadowColor = 'rgba(34, 197, 94, 0.7)';
-            lctx.shadowBlur = 10;
-            lctx.beginPath();
-            lctx.moveTo((tl / 100) * w, 0);
-            lctx.lineTo((bl / 100) * w, h);
-            lctx.moveTo((tr / 100) * w, 0);
-            lctx.lineTo((br / 100) * w, h);
-            lctx.stroke();
-
-            // Subtle coordinate ticks along laser edge
-            lctx.fillStyle = '#22C55E';
-            for (let k = 1; k < 5; k++) {
-              const t = k / 5;
-              const lx = ((tl + (bl - tl) * t) / 100) * w;
-              const rx = ((tr + (br - tr) * t) / 100) * w;
-              const y = t * h;
-              lctx.fillRect(lx - 4, y - 0.5, 8, 1);
-              lctx.fillRect(rx - 4, y - 0.5, 8, 1);
-            }
-            lctx.restore();
-          }
-          requestAnimationFrame(drawSlicer);
-        })();
-      }
-
-      // =========================================================
-      // 4. CASE 02 LIVE CANVAS: SPATIAL AI WORKBENCH NODE GRAPH
-      // =========================================================
-      const spatialCanvas = document.getElementById('spatial-preview-canvas');
-      const spatialHud = document.getElementById('spatial-hud-coord');
-      if (spatialCanvas) {
-        const sctx = spatialCanvas.getContext('2d');
-        const nodes = [
-          { id: 'N-01', title: 'PROMPT SEED', sub: 'INTENT VECTOR', x: -165, y: -70, w: 126, h: 48, active: true },
-          { id: 'N-02', title: 'RESEARCHER', sub: 'RAG + CORPUS', x: -10, y: -110, w: 132, h: 48, active: true },
-          { id: 'N-03', title: 'SYNTHESIS', sub: 'CRDT MERGE', x: -12, y: 12, w: 132, h: 48, active: false },
-          { id: 'N-04', title: 'GLSL KERNEL', sub: 'SHADER PASS', x: 158, y: -56, w: 132, h: 48, active: true },
-          { id: 'N-05', title: 'OUTPUT NODE', sub: 'RENDER TARGET', x: 158, y: 58, w: 132, h: 48, active: false }
-        ];
-        const edges = [
-          [0, 1, 0.0],
-          [0, 2, 0.35],
-          [1, 3, 0.15],
-          [2, 3, 0.6],
-          [2, 4, 0.25],
-          [3, 4, 0.75]
-        ];
-
-        let panX = 0, panY = 0;
-        let hoverIdx = -1;
-        let dragMode = null; // 'pan' | number (node index)
-        let lastMx = 0, lastMy = 0;
-        let mx = -9999, my = -9999;
-
-        function getSpatialOrigin(w, h) {
-          return { ox: w * 0.44 + panX, oy: h * 0.52 + panY };
-        }
-
-        spatialCanvas.addEventListener('mousemove', e => {
-          const r = spatialCanvas.getBoundingClientRect();
-          mx = e.clientX - r.left;
-          my = e.clientY - r.top;
-
-          if (dragMode === 'pan') {
-            panX += mx - lastMx;
-            panY += my - lastMy;
-            lastMx = mx;
-            lastMy = my;
-          } else if (typeof dragMode === 'number') {
-            nodes[dragMode].x += mx - lastMx;
-            nodes[dragMode].y += my - lastMy;
-            lastMx = mx;
-            lastMy = my;
-          } else {
-            const { ox, oy } = getSpatialOrigin(r.width, r.height);
-            hoverIdx = -1;
-            for (let i = nodes.length - 1; i >= 0; i--) {
-              const n = nodes[i];
-              const nx = ox + n.x - n.w * 0.5;
-              const ny = oy + n.y - n.h * 0.5;
-              if (mx >= nx && mx <= nx + n.w && my >= ny && my <= ny + n.h) {
-                hoverIdx = i;
-                break;
-              }
-            }
-          }
-          spatialCanvas.style.cursor = dragMode !== null ? 'grabbing' : (hoverIdx >= 0 ? 'grab' : 'move');
-          if (spatialHud) {
-            spatialHud.textContent = `PAN (${Math.round(panX)}, ${Math.round(panY)}) · ${hoverIdx >= 0 ? nodes[hoverIdx].id : '5 ACTIVE AGENTS'}`;
-          }
-        });
-
-        spatialCanvas.addEventListener('mousedown', e => {
-          const r = spatialCanvas.getBoundingClientRect();
-          mx = e.clientX - r.left;
-          my = e.clientY - r.top;
-          lastMx = mx;
-          lastMy = my;
-          const { ox, oy } = getSpatialOrigin(r.width, r.height);
-          dragMode = 'pan';
-          for (let i = nodes.length - 1; i >= 0; i--) {
-            const n = nodes[i];
-            const nx = ox + n.x - n.w * 0.5;
-            const ny = oy + n.y - n.h * 0.5;
-            if (mx >= nx && mx <= nx + n.w && my >= ny && my <= ny + n.h) {
-              dragMode = i;
-              hoverIdx = i;
-              break;
-            }
-          }
-          spatialCanvas.style.cursor = 'grabbing';
-        });
-
-        window.addEventListener('mouseup', () => {
-          if (dragMode !== null) {
-            dragMode = null;
-            spatialCanvas.style.cursor = hoverIdx >= 0 ? 'grab' : 'move';
-          }
-        });
-
-        spatialCanvas.addEventListener('mouseleave', () => {
-          if (dragMode === null) hoverIdx = -1;
-        });
-
-        function cubicAt(p0, p1, p2, p3, t) {
-          const u = 1 - t;
-          return u * u * u * p0 + 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t * p3;
-        }
-
-        (function renderSpatial(now) {
-          const t = now * 0.001;
-          const w = spatialCanvas.clientWidth || 500;
-          const h = spatialCanvas.clientHeight || 340;
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
-          if (spatialCanvas.width !== pw || spatialCanvas.height !== ph) {
-            spatialCanvas.width = pw;
-            spatialCanvas.height = ph;
-          }
-
-          sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          sctx.fillStyle = '#16171A';
-          sctx.fillRect(0, 0, w, h);
-
-          // Infinite spatial dot grid
-          const { ox, oy } = getSpatialOrigin(w, h);
-          const step = 28;
-          const startX = ((ox % step) + step) % step;
-          const startY = ((oy % step) + step) % step;
-          sctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-          for (let gx = startX; gx < w; gx += step) {
-            for (let gy = startY; gy < h; gy += step) {
-              sctx.fillRect(gx - 0.5, gy - 0.5, 1.2, 1.2);
-            }
-          }
-
-          // Smooth cubic bezier wires + pulsing #22C55E data packets
-          edges.forEach(([aIdx, bIdx, phase]) => {
-            const a = nodes[aIdx];
-            const b = nodes[bIdx];
-            const x0 = ox + a.x + a.w * 0.5;
-            const y0 = oy + a.y;
-            const x3 = ox + b.x - b.w * 0.5;
-            const y3 = oy + b.y;
-            const dx = Math.max(48, Math.abs(x3 - x0) * 0.55);
-            const x1 = x0 + dx, y1 = y0;
-            const x2 = x3 - dx, y2 = y3;
-
-            const isHighlighted = hoverIdx === aIdx || hoverIdx === bIdx;
-            sctx.beginPath();
-            sctx.moveTo(x0, y0);
-            sctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
-            sctx.strokeStyle = isHighlighted ? 'rgba(34, 197, 94, 0.72)' : 'rgba(255, 255, 255, 0.18)';
-            sctx.lineWidth = isHighlighted ? 1.8 : 1.2;
-            sctx.stroke();
-
-            // Data packet pulse
-            const pt = (t * 0.42 + phase) % 1;
-            const px = cubicAt(x0, x1, x2, x3, pt);
-            const py = cubicAt(y0, y1, y2, y3, pt);
-
-            sctx.save();
-            sctx.fillStyle = '#22C55E';
-            sctx.shadowColor = 'rgba(34, 197, 94, 0.9)';
-            sctx.shadowBlur = 10;
-            sctx.beginPath();
-            sctx.arc(px, py, isHighlighted ? 3.8 : 2.8, 0, Math.PI * 2);
-            sctx.fill();
-            sctx.restore();
-          });
-
-          // Draw Spatial Nodes
-          nodes.forEach((n, idx) => {
-            const x = ox + n.x - n.w * 0.5;
-            const y = oy + n.y - n.h * 0.5;
-            const isHover = hoverIdx === idx || dragMode === idx;
-
-            sctx.fillStyle = isHover ? '#23262D' : '#1B1D22';
-            sctx.strokeStyle = isHover ? '#22C55E' : (n.active ? 'rgba(34, 197, 94, 0.36)' : 'rgba(255, 255, 255, 0.16)');
-            sctx.lineWidth = isHover ? 1.5 : 1;
-
-            sctx.beginPath();
-            sctx.roundRect(x, y, n.w, n.h, 8);
-            sctx.fill();
-            sctx.stroke();
-
-            // Input / output port pins
-            sctx.fillStyle = isHover || n.active ? '#22C55E' : 'rgba(255, 255, 255, 0.4)';
-            sctx.beginPath();
-            sctx.arc(x, y + n.h * 0.5, 3, 0, Math.PI * 2);
-            sctx.arc(x + n.w, y + n.h * 0.5, 3, 0, Math.PI * 2);
-            sctx.fill();
-
-            sctx.fillStyle = '#F4F2EE';
-            sctx.font = '600 10.5px "JetBrains Mono", monospace';
-            sctx.fillText(n.title, x + 12, y + 20);
-
-            sctx.fillStyle = 'rgba(244, 242, 238, 0.5)';
-            sctx.font = '400 9.5px "JetBrains Mono", monospace';
-            sctx.fillText(n.sub, x + 12, y + 35);
-          });
-
-          requestAnimationFrame(renderSpatial);
-        })(performance.now());
-      }
-
-      // =========================================================
-      // 5. CASE 03 LIVE CANVAS: GLYPH & HALFTONE OPTICAL KERNEL
-      // =========================================================
-      const glyphCanvas = document.getElementById('glyph-preview-canvas');
-      const glyphHud = document.getElementById('glyph-hud-readout');
-      if (glyphCanvas) {
-        const gctx = glyphCanvas.getContext('2d');
-        const glyphs = [' ', '.', ':', '+', 'c', '9', 'o', 'f', '█'];
-        let gx = 0.55, gy = 0.48;
-        let tgx = 0.55, tgy = 0.48;
-        let isInside = false;
-
-        glyphCanvas.addEventListener('mousemove', e => {
-          const r = glyphCanvas.getBoundingClientRect();
-          tgx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-          tgy = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
-          isInside = true;
-        });
-        glyphCanvas.addEventListener('mouseleave', () => { isInside = false; });
-
-        function torusLuminance(u, v, t) {
-          // 2D signed projection of rotating torus + central sphere lighting field
-          const px = u * 2.1;
-          const py = v * 2.1;
-          const r = Math.hypot(px, py);
-          const ang = Math.atan2(py, px) + t * 0.35;
-          const major = 0.72;
-          const minor = 0.28 + 0.03 * Math.sin(ang * 3.0 - t);
-          const dTorus = Math.abs(r - major) / minor;
-          if (dTorus > 1.25) return { lum: 0.04, edge: 0 };
-          const profile = Math.max(0, 1.0 - dTorus * dTorus);
-          const nz = Math.sqrt(Math.max(0, 1.0 - Math.min(1, dTorus * dTorus)));
-          const nx = ((r - major) / minor) * Math.cos(ang - t * 0.35);
-          const ny = ((r - major) / minor) * Math.sin(ang - t * 0.35);
-          const light = Math.max(0, nx * -0.45 + ny * -0.58 + nz * 0.68);
-          const edge = Math.exp(-Math.pow(dTorus - 0.88, 2) * 26.0);
-          return { lum: Math.min(1, 0.1 + light * 0.88 * profile), edge };
-        }
-
-        (function renderGlyphKernel(now) {
-          const t = now * 0.001;
-          if (!isInside) {
-            tgx = 0.5 + Math.cos(t * 0.55) * 0.2;
-            tgy = 0.5 + Math.sin(t * 0.72) * 0.16;
-          }
-          gx += (tgx - gx) * 0.12;
-          gy += (tgy - gy) * 0.12;
-
-          const w = glyphCanvas.clientWidth || 500;
-          const h = glyphCanvas.clientHeight || 340;
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
-          if (glyphCanvas.width !== pw || glyphCanvas.height !== ph) {
-            glyphCanvas.width = pw;
-            glyphCanvas.height = ph;
-          }
-
-          gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          gctx.fillStyle = '#16171A';
-          gctx.fillRect(0, 0, w, h);
-
-          const lensX = gx * w;
-          const lensY = gy * h;
-          const lensR = Math.min(w, h) * 0.28;
-          const cellW = 10;
-          const cellH = 12;
-          const aspect = w / Math.max(1, h);
-
-          gctx.textAlign = 'center';
-          gctx.textBaseline = 'middle';
-          gctx.font = '500 10px "JetBrains Mono", monospace';
-
-          let peakEdge = 0;
-
-          for (let y = cellH * 0.5; y < h; y += cellH) {
-            for (let x = cellW * 0.5; x < w; x += cellW) {
-              const u = ((x / w) - 0.5) * aspect;
-              const v = (y / h) - 0.5;
-              const res = torusLuminance(u, v, t);
-              const dLens = Math.hypot(x - lensX, y - lensY);
-              const inLens = dLens < lensR;
-
-              if (inLens) {
-                const factor = 1 - dLens / lensR;
-                const val = Math.min(1, res.lum + res.edge * 0.45);
-                const gIdx = Math.min(glyphs.length - 1, Math.floor(val * (glyphs.length - 1)));
-                const ch = glyphs[gIdx];
-                if (ch !== ' ') {
-                  if (res.edge > 0.32) {
-                    gctx.fillStyle = `rgba(34, 197, 94, ${(0.55 + factor * 0.45).toFixed(2)})`;
-                    if (res.edge > peakEdge) peakEdge = res.edge;
-                  } else {
-                    gctx.fillStyle = `rgba(243, 241, 236, ${(0.25 + val * 0.72).toFixed(2)})`;
-                  }
-                  gctx.fillText(ch, x, y);
-                }
-              } else {
-                // Smooth halftone micro-dot field outside optical lens
-                const radius = Math.max(0.45, res.lum * 3.6);
-                if (radius > 0.55) {
-                  gctx.fillStyle = res.edge > 0.45
-                    ? 'rgba(34, 197, 94, 0.45)'
-                    : `rgba(243, 241, 236, ${(0.12 + res.lum * 0.62).toFixed(2)})`;
-                  gctx.beginPath();
-                  gctx.arc(x, y, radius, 0, Math.PI * 2);
-                  gctx.fill();
-                }
-              }
-            }
-          }
-
-          // Optical lens ring & crosshairs
-          gctx.save();
-          gctx.strokeStyle = 'rgba(34, 197, 94, 0.8)';
-          gctx.lineWidth = 1.25;
-          gctx.beginPath();
-          gctx.arc(lensX, lensY, lensR, 0, Math.PI * 2);
-          gctx.stroke();
-
-          gctx.strokeStyle = 'rgba(243, 241, 236, 0.25)';
-          gctx.setLineDash([4, 4]);
-          gctx.beginPath();
-          gctx.moveTo(lensX - lensR - 14, lensY);
-          gctx.lineTo(lensX + lensR + 14, lensY);
-          gctx.moveTo(lensX, lensY - lensR - 14);
-          gctx.lineTo(lensX, lensY + lensR + 14);
-          gctx.stroke();
-          gctx.restore();
-
-          if (glyphHud) {
-            glyphHud.textContent = `SOBEL WEIGHT: ${peakEdge.toFixed(2)} · LENS R: ${Math.round(lensR)}PX`;
-          }
-
-          requestAnimationFrame(renderGlyphKernel);
-        })(performance.now());
-      }
-    })();
-  </script>
+  <script src="./fo9c-core.js?v=46"></script>
   <script type="module" src="/src/works-showcase.ts"></script>
 </body>
 </html>

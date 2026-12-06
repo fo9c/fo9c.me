@@ -1,22 +1,26 @@
 /* =========================================================================
    fo9c — SHARED DESIGN SYSTEM, FLOATING PILL HEADER, MENU DRAWER & FOOTER
-   Palette: Warm Paper (#F3F1EC) <-> Dark Room (#16171A) + Emerald (#22C55E)
+   Palette: Pure White (#FFFFFF) <-> Pure Black (#000000) + Emerald (#22C55E)
    ========================================================================= */
 :root {
-  --paper: #F3F1EC;
-  --paper-elevated: #FAF9F6;
-  --paper-card: #EAE7E0;
-  --void: #0B0C0E;
-  --dark-room: #16171A;
-  --dark-elevated: #1D1F24;
-  --obsidian-card: #1E2025;
-  --ink: #111214;
-  --muted: #62605A;
-  --muted-dark: rgba(244, 242, 238, 0.54);
-  --line: rgba(17, 18, 20, 0.13);
-  --line-strong: rgba(17, 18, 20, 0.24);
-  --line-dark: rgba(255, 255, 255, 0.12);
-  --line-dark-strong: rgba(255, 255, 255, 0.26);
+  --paper: #FFFFFF;
+  --paper-rgb: 255, 255, 255;
+  --paper-elevated: #F8F8F9;
+  --paper-elevated-rgb: 248, 248, 249;
+  --paper-card: #F1F1F3;
+  --void: #000000;
+  --dark-room: #000000;
+  --dark-elevated: #0A0A0A;
+  --obsidian-card: #0D0D0D;
+  --header-shell-bg: rgba(0, 0, 0, 0.96);
+  --drawer-bg: rgba(6, 6, 6, 0.97);
+  --ink: #0B0B0C;
+  --muted: #5B5D63;
+  --muted-dark: rgba(255, 255, 255, 0.56);
+  --line: rgba(0, 0, 0, 0.10);
+  --line-strong: rgba(0, 0, 0, 0.20);
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --line-dark-strong: rgba(255, 255, 255, 0.28);
   --green: #22C55E;
   --green-deep: #16A34A;
   --font-display: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
@@ -90,7 +94,7 @@ a { color: inherit; }
   height: 62px;
   z-index: 1;
   pointer-events: auto;
-  background: rgba(15, 16, 19, 0.96);
+  background: var(--header-shell-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   clip-path: inset(0px 0px 26px 0px round 0.01px);
@@ -364,7 +368,7 @@ a { color: inherit; }
 
 .menu-drawer-panel {
   width: min(1080px, 100%);
-  background: rgba(20, 22, 26, 0.96);
+  background: var(--drawer-bg);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 20px;
   padding: clamp(28px, 4vw, 52px);
@@ -778,7 +782,8 @@ a { color: inherit; }
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
+  display: block;
+  z-index: 1;
   pointer-events: none;
 }
 
@@ -1145,5 +1150,6 @@ a { color: inherit; }
     font-size: clamp(10.5px, 3vw, 12.5px);
   }
 }
+
 
 

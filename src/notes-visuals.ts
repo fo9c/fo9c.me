@@ -287,14 +287,15 @@ export function mountNotesBackdrop(
     // 4. Render Pure Borderless Micro-Square Matrix (ZERO borders, ZERO text/characters)
     ctx!.clearRect(0, 0, width, height);
 
-    const inkR = Math.round(lerp(18, 242, darkness));
-    const inkG = Math.round(lerp(19, 239, darkness));
-    const inkB = Math.round(lerp(21, 233, darkness));
+    const isPureWhite = document.documentElement.dataset.paper !== 'warm';
+    const inkR = Math.round(lerp(isPureWhite ? 15 : 18, 242, darkness));
+    const inkG = Math.round(lerp(isPureWhite ? 17 : 19, 239, darkness));
+    const inkB = Math.round(lerp(isPureWhite ? 22 : 21, 233, darkness));
 
-    // Bright paper highlight square (creates refined light-and-dark micro-relief on Warm Paper)
-    const hiR = Math.round(lerp(255, 255, darkness));
-    const hiG = Math.round(lerp(254, 252, darkness));
-    const hiB = Math.round(lerp(250, 248, darkness));
+    // Highlight micro-square: warm ivory sheen on Warm Paper, cool pale mist on Pure White
+    const hiR = Math.round(lerp(isPureWhite ? 226 : 255, 255, darkness));
+    const hiG = Math.round(lerp(isPureWhite ? 229 : 254, 252, darkness));
+    const hiB = Math.round(lerp(isPureWhite ? 235 : 250, 248, darkness));
 
     const accentR = darkness > 0.48 ? 34 : 22;
     const accentG = darkness > 0.48 ? 197 : 163;
@@ -336,20 +337,21 @@ export function mountNotesBackdrop(
         }
 
         // Whisper-delicate resting micro-tile lattice (no lines, just ultra-fine tone variation)
-        const baseAlpha = lerp(0.018, 0.024, darkness) * (0.45 + micro * 0.35 + tide * 0.45);
+        const baseAlpha = lerp(isPureWhite ? 0.016 : 0.018, 0.024, darkness) * (0.45 + micro * 0.35 + tide * 0.45);
 
         if (sVal > 0.09) {
           const sigAlpha = (sVal * lerp(0.18, 0.24, darkness) + baseAlpha) * edgeFade;
           ctx!.fillStyle = `rgba(${accentR}, ${accentG}, ${accentB}, ${sigAlpha.toFixed(3)})`;
           ctx!.fillRect(x, y, TILE, TILE);
         } else if (lVal > dVal && lVal > 0.05) {
-          // Subtle brighter-than-paper luminous micro-square (gentle light/dark contrast!)
-          const hiAlpha = Math.min(0.68, lVal * lerp(0.55, 0.14, darkness)) * edgeFade;
+          // Subtle contrasting micro-square (gentle light/dark relief on both Pure White and Warm Paper)
+          const hiGain = isPureWhite ? lerp(0.28, 0.14, darkness) : lerp(0.55, 0.14, darkness);
+          const hiAlpha = Math.min(0.68, lVal * hiGain) * edgeFade;
           ctx!.fillStyle = `rgba(${hiR}, ${hiG}, ${hiB}, ${hiAlpha.toFixed(3)})`;
           ctx!.fillRect(x, y, TILE, TILE);
         } else {
-          // Subtle darker-than-paper warm-ink micro-square activated by drifting stream
-          const shadeAlpha = (baseAlpha + dVal * lerp(0.115, 0.16, darkness)) * edgeFade;
+          // Subtle darker-than-paper micro-square activated by drifting stream
+          const shadeAlpha = (baseAlpha + dVal * lerp(isPureWhite ? 0.10 : 0.115, 0.16, darkness)) * edgeFade;
           if (shadeAlpha > 0.008) {
             ctx!.fillStyle = `rgba(${inkR}, ${inkG}, ${inkB}, ${shadeAlpha.toFixed(3)})`;
             ctx!.fillRect(x, y, TILE, TILE);

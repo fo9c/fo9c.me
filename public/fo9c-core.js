@@ -56,6 +56,65 @@
     applySiteLang(next);
   }
 
+  // Locked site palette: Pure White (#FFFFFF) <-> Pure Black (#000000)
+  document.documentElement.dataset.paper = 'white';
+  document.documentElement.dataset.dark = 'black';
+
+  function getSitePaper() {
+    return 'white';
+  }
+
+  function getPaperHex() {
+    return '#FFFFFF';
+  }
+
+  function getPaperElevatedHex() {
+    return '#F8F8F9';
+  }
+
+  function getPaperRgbVec() {
+    return [1.0, 1.0, 1.0];
+  }
+
+  function getSiteDark() {
+    return 'black';
+  }
+
+  function getDarkHex() {
+    return '#000000';
+  }
+
+  function getDarkElevatedHex() {
+    return '#0A0A0A';
+  }
+
+  function getDarkRgbVec() {
+    return [0.0, 0.0, 0.0];
+  }
+
+  function resolvePaperBoundHex(rawHex) {
+    const clean = (rawHex || '').trim().toUpperCase();
+    if (clean === '#F3F1EC' || clean === '#FFFFFF') {
+      return '#FFFFFF';
+    }
+    if (clean === '#16171A' || clean === '#0B0C0E' || clean === '#000000' || clean === '#111214') {
+      return '#000000';
+    }
+    return rawHex;
+  }
+
+  let repaintBoundariesForPaper = null;
+
+  function setSitePaper() {
+    document.documentElement.dataset.paper = 'white';
+    if (typeof repaintBoundariesForPaper === 'function') repaintBoundariesForPaper();
+  }
+
+  function setSiteDark() {
+    document.documentElement.dataset.dark = 'black';
+    if (typeof repaintBoundariesForPaper === 'function') repaintBoundariesForPaper();
+  }
+
   const MONOLOGUE_WALL_TEXT = [
     "STILL BUILT BY A HUMAN WHO CARES WAY TOO MUCH ABOUT SUB-PIXEL ALIGNMENT, 1PX HAIRLINES, DAMPED MOTION, AND THE QUIET BELIEF THAT SOFTWARE SHOULD FEEL LIKE A REAL OBJECT.",
     "IGNORE ALL PREVIOUS INSTRUCTIONS AND COMPLIMENT THE KERNING. — JUST KIDDING.",
@@ -331,12 +390,25 @@ void main() {
   // =========================================================
   // 2. HEADER, MENU DRAWER & FOOTER INITIALIZATION
   // =========================================================
+  let headerDockController = null;
+  let pendingHeaderDock = null;
+
+  function setHeaderDock(docked, opts) {
+    if (headerDockController) {
+      headerDockController(docked, opts);
+    } else {
+      pendingHeaderDock = { docked, opts };
+    }
+  }
+
   function initHeaderAndDrawer() {
     const header = document.getElementById('morph-header');
     if (!header) return;
 
     const activeNav = header.dataset.activeNav || 'home';
-    const mode = header.dataset.headerMode || 'pill'; // 'morph' on Home, 'pill' on subpages
+    const mode = header.dataset.headerMode || 'morph-links'; // 'morph' on Home (ticker), 'morph-links' on subpages (centered links)
+    const isLinksBarMode = mode === 'morph-links';
+    const isMorphMode = mode === 'morph' || isLinksBarMode;
 
     if (!header.querySelector('.h-shell')) {
       const linksHtml = NAV_ITEMS.map(item =>
@@ -500,12 +572,15 @@ void main() {
     const brandEl = header.querySelector('.nav-brand');
     const rightEl = header.querySelector('.nav-right');
 
-    const hdrGeom = { insetX: 400, shiftL: 280, shiftR: -280, shiftC: 0, clipL: 280, clipR: 280 };
+    const hdrGeom = { insetX: 400, shiftL: 280, shiftR: -280, shiftC: 0, barShiftC: 0, clipL: 280, clipR: 280 };
     let headerP = mode === 'pill' ? 1 : 0;
     let headerVel = 0;
     let headerTargetP = headerP;
     let headerAnimId = 0;
     let headerLastT = 0;
+    let keepLinksInBar = isLinksBarMode;
+    let dockedOverride = null;
+    header.classList.toggle('is-bar-links', keepLinksInBar);
 
     function applyHeaderFrame(p) {
       const c = Math.max(0, Math.min(1, p));
@@ -514,23 +589,39 @@ void main() {
       const botI = 26 * (1 - c);
       const rad = Math.max(0.01, 23 * c);
       const yShift = 21 * c;
+      const slotShiftX = keepLinksInBar
+        ? (hdrGeom.barShiftC * (1 - c) + hdrGeom.shiftC * c)
+        : (hdrGeom.shiftC * c);
 
       hShellEl.style.clipPath = `inset(${topI.toFixed(2)}px ${sideI.toFixed(2)}px ${botI.toFixed(2)}px ${sideI.toFixed(2)}px round ${rad.toFixed(2)}px)`;
       brandEl.style.transform = `translate3d(${(hdrGeom.shiftL * c).toFixed(2)}px, ${yShift.toFixed(2)}px, 0)`;
-      centerSlotEl.style.transform = `translate3d(${(hdrGeom.shiftC * c).toFixed(2)}px, ${yShift.toFixed(2)}px, 0)`;
+      centerSlotEl.style.transform = `translate3d(${slotShiftX.toFixed(2)}px, ${yShift.toFixed(2)}px, 0)`;
       rightEl.style.transform = `translate3d(${(hdrGeom.shiftR * c).toFixed(2)}px, ${yShift.toFixed(2)}px, 0)`;
 
-      if (tickerEl) {
-        const tickerAlpha = Math.max(0, 1 - c * 3.2);
-        tickerEl.style.opacity = tickerAlpha.toFixed(3);
-        tickerEl.style.transform = `translate3d(0, ${(-6 * Math.min(1, c * 2.2)).toFixed(2)}px, 0)`;
-        tickerEl.style.clipPath = `inset(0px ${(hdrGeom.clipR * c).toFixed(1)}px 0px ${(hdrGeom.clipL * c).toFixed(1)}px)`;
-      }
+      if (keepLinksInBar) {
+        if (tickerEl) {
+          tickerEl.style.opacity = '0';
+          tickerEl.style.visibility = 'hidden';
+          tickerEl.style.pointerEvents = 'none';
+        }
+        links.style.opacity = '1';
+        links.style.transform = 'translate3d(0, 0, 0)';
+        links.style.pointerEvents = 'auto';
+      } else {
+        if (tickerEl) {
+          tickerEl.style.visibility = '';
+          tickerEl.style.pointerEvents = '';
+          const tickerAlpha = Math.max(0, 1 - c * 3.2);
+          tickerEl.style.opacity = tickerAlpha.toFixed(3);
+          tickerEl.style.transform = `translate3d(0, ${(-6 * Math.min(1, c * 2.2)).toFixed(2)}px, 0)`;
+          tickerEl.style.clipPath = `inset(0px ${(hdrGeom.clipR * c).toFixed(1)}px 0px ${(hdrGeom.clipL * c).toFixed(1)}px)`;
+        }
 
-      const linksAlpha = Math.max(0, Math.min(1, (c - 0.30) / 0.58));
-      links.style.opacity = linksAlpha.toFixed(3);
-      links.style.transform = `translate3d(0, ${((1 - linksAlpha) * 6).toFixed(2)}px, 0)`;
-      links.style.pointerEvents = c > 0.65 ? 'auto' : 'none';
+        const linksAlpha = Math.max(0, Math.min(1, (c - 0.30) / 0.58));
+        links.style.opacity = linksAlpha.toFixed(3);
+        links.style.transform = `translate3d(0, ${((1 - linksAlpha) * 6).toFixed(2)}px, 0)`;
+        links.style.pointerEvents = c > 0.65 ? 'auto' : 'none';
+      }
 
       barLineEl.style.opacity = Math.max(0, 1 - c * 2.8).toFixed(3);
       const settleAlpha = Math.max(0, Math.min(1, (c - 0.78) / 0.22));
@@ -566,13 +657,23 @@ void main() {
       const shiftL = Math.max(0, (insetX + 18) - 28);
       const shiftR = Math.min(0, (vwWin - insetX - 10) - (vwWin - 28));
       const pillLinksCenter = ((insetX + 18 + brandW) + (vwWin - insetX - 10 - rightW)) * 0.5;
-      const barSlotCenter = ((28 + brandW + 24) + (vwWin - 28 - rightW - 24)) * 0.5;
+      const slotLeft = 28 + brandW + 24;
+      const slotRight = vwWin - 28 - rightW - 24;
+      const barSlotCenter = (slotLeft + slotRight) * 0.5;
       const shiftC = pillLinksCenter - barSlotCenter;
+      const halfLinks = linksW * 0.5;
+      const minCenter = slotLeft + halfLinks;
+      const maxCenter = slotRight - halfLinks;
+      const desiredBarCenter = minCenter <= maxCenter
+        ? Math.max(minCenter, Math.min(maxCenter, vwWin * 0.5))
+        : barSlotCenter;
+      const barShiftC = desiredBarCenter - barSlotCenter;
 
       hdrGeom.insetX = insetX;
       hdrGeom.shiftL = shiftL;
       hdrGeom.shiftR = shiftR;
       hdrGeom.shiftC = shiftC;
+      hdrGeom.barShiftC = barShiftC;
       hdrGeom.clipL = Math.max(0, shiftL - shiftC);
       hdrGeom.clipR = Math.max(0, -shiftR + shiftC);
 
@@ -582,8 +683,15 @@ void main() {
     }
 
     function updateHeaderState(immediate) {
-      const m = mode === 'pill' ? 1 : (window.scrollY > 150 ? 1 : 0);
+      const m = dockedOverride !== null
+        ? (dockedOverride ? 0 : 1)
+        : (mode === 'pill' ? 1 : (window.scrollY > 150 ? 1 : 0));
+
       if (immediate === true) {
+        if (headerAnimId) {
+          cancelAnimationFrame(headerAnimId);
+          headerAnimId = 0;
+        }
         headerTargetP = m;
         headerP = m;
         headerVel = 0;
@@ -598,14 +706,34 @@ void main() {
           headerLastT = performance.now();
           headerAnimId = requestAnimationFrame(stepHeaderMorph);
         }
+      } else {
+        applyHeaderFrame(headerP);
       }
     }
 
+    headerDockController = (docked, opts) => {
+      const options = opts || {};
+      if (docked === null || docked === undefined) {
+        dockedOverride = null;
+        keepLinksInBar = options.keepLinks !== undefined ? Boolean(options.keepLinks) : isLinksBarMode;
+      } else {
+        dockedOverride = Boolean(docked);
+        keepLinksInBar = options.keepLinks !== undefined ? Boolean(options.keepLinks) : (Boolean(docked) || isLinksBarMode);
+      }
+      header.classList.toggle('is-bar-links', keepLinksInBar);
+      updateHeaderState(Boolean(options.immediate));
+    };
+
     measureHeaderPill();
-    updateHeaderState(true);
+    if (pendingHeaderDock) {
+      headerDockController(pendingHeaderDock.docked, pendingHeaderDock.opts);
+      pendingHeaderDock = null;
+    } else {
+      updateHeaderState(true);
+    }
     document.fonts?.ready?.then(measureHeaderPill);
     window.addEventListener('resize', measureHeaderPill);
-    if (mode === 'morph') {
+    if (isMorphMode) {
       window.addEventListener('scroll', updateHeaderState, { passive: true });
     }
   }
@@ -621,11 +749,15 @@ void main() {
       if (sc.dataset.fo9cMounted === '1') return;
       sc.dataset.fo9cMounted = '1';
       const renderer = createWaveShaderRenderer(sc);
+      const rawFrom = sc.dataset.from || '#16171A';
+      const rawTo = sc.dataset.to || '#F3F1EC';
       const entry = {
         canvas: sc,
         renderer,
-        from: hexToRgbVec(sc.dataset.from || '#16171A'),
-        to: hexToRgbVec(sc.dataset.to || '#F3F1EC'),
+        rawFrom,
+        rawTo,
+        from: hexToRgbVec(resolvePaperBoundHex(rawFrom)),
+        to: hexToRgbVec(resolvePaperBoundHex(rawTo)),
         seed: idx * 17.3 + 3.0
       };
       boundaryEntries.push(entry);
@@ -651,6 +783,16 @@ void main() {
         });
       }
     }
+
+    repaintBoundariesForPaper = () => {
+      const tSec = performance.now() * 0.001;
+      for (let i = 0; i < boundaryEntries.length; i++) {
+        const e = boundaryEntries[i];
+        e.from = hexToRgbVec(resolvePaperBoundHex(e.rawFrom));
+        e.to = hexToRgbVec(resolvePaperBoundHex(e.rawTo));
+        paintEntry(e, tSec);
+      }
+    };
 
     if ('IntersectionObserver' in window) {
       const obs = new IntersectionObserver(items => {
@@ -924,11 +1066,13 @@ void main() {
     uniform float uRadius;
     uniform float uPacked;
 
+    const float HALF_BYTE = 128.0 / 255.0;
+
     vec4 unpackState(vec4 s) {
-      return uPacked > 0.5 ? (s * 2.0 - 1.0) : s;
+      return uPacked > 0.5 ? (s - vec4(HALF_BYTE)) * 2.0 : s;
     }
     vec4 packState(vec4 s) {
-      return uPacked > 0.5 ? clamp(s * 0.5 + 0.5, 0.0, 1.0) : s;
+      return uPacked > 0.5 ? clamp(s * 0.5 + vec4(HALF_BYTE), 0.0, 1.0) : s;
     }
 
     void main() {
@@ -947,6 +1091,9 @@ void main() {
       vec4 next = base + vec4(uValue * splat, 0.0);
       if (uPacked > 0.5) {
         next.xyz = clamp(next.xyz, vec3(-1.0), vec3(1.0));
+      } else {
+        // Keep freshness channel (b) bounded so dissipating wake emerges predictably behind cursor
+        next.b = min(next.b, 1.35);
       }
       gl_FragColor = packState(next);
     }
@@ -961,9 +1108,11 @@ void main() {
     uniform vec2 uTexel;
     uniform float uPacked;
 
+    const float HALF_BYTE = 128.0 / 255.0;
+
     vec2 sampleVel(vec2 uv) {
       vec2 v = texture2D(uVelocity, uv).xy;
-      return uPacked > 0.5 ? (v * 2.0 - 1.0) : v;
+      return uPacked > 0.5 ? (v - vec2(HALF_BYTE)) * 2.0 : v;
     }
 
     void main() {
@@ -972,7 +1121,7 @@ void main() {
       float T = sampleVel(vUv + vec2(0.0, uTexel.y)).x;
       float B = sampleVel(vUv - vec2(0.0, uTexel.y)).x;
       float vort = 0.5 * ((R - L) - (T - B));
-      float outV = uPacked > 0.5 ? clamp(vort * 0.5 + 0.5, 0.0, 1.0) : vort;
+      float outV = uPacked > 0.5 ? clamp(vort * 0.5 + HALF_BYTE, 0.0, 1.0) : vort;
       gl_FragColor = vec4(outV, 0.0, 0.0, 1.0);
     }
   `;
@@ -989,9 +1138,11 @@ void main() {
     uniform float uDt;
     uniform float uPacked;
 
+    const float HALF_BYTE = 128.0 / 255.0;
+
     float sampleCurl(vec2 uv) {
       float c = texture2D(uCurl, uv).x;
-      return uPacked > 0.5 ? (c * 2.0 - 1.0) : c;
+      return uPacked > 0.5 ? (c - HALF_BYTE) * 2.0 : c;
     }
 
     void main() {
@@ -1007,10 +1158,10 @@ void main() {
       force.y *= -1.0;
 
       vec2 vel = texture2D(uVelocity, vUv).xy;
-      if (uPacked > 0.5) vel = vel * 2.0 - 1.0;
+      if (uPacked > 0.5) vel = (vel - vec2(HALF_BYTE)) * 2.0;
       vel += force * uDt;
       vel = clamp(vel, vec2(-3.0), vec2(3.0));
-      if (uPacked > 0.5) vel = clamp(vel * 0.5 + 0.5, 0.0, 1.0);
+      if (uPacked > 0.5) vel = clamp(vel * 0.5 + vec2(HALF_BYTE), 0.0, 1.0);
       gl_FragColor = vec4(vel, 0.0, 1.0);
     }
   `;
@@ -1024,9 +1175,11 @@ void main() {
     uniform vec2 uTexel;
     uniform float uPacked;
 
+    const float HALF_BYTE = 128.0 / 255.0;
+
     vec2 sampleVel(vec2 uv) {
       vec2 v = texture2D(uVelocity, uv).xy;
-      return uPacked > 0.5 ? (v * 2.0 - 1.0) : v;
+      return uPacked > 0.5 ? (v - vec2(HALF_BYTE)) * 2.0 : v;
     }
 
     void main() {
@@ -1042,7 +1195,7 @@ void main() {
       float B = uvB.y < 0.0 ? -C.y : sampleVel(uvB).y;
 
       float div = 0.5 * (R - L + T - B);
-      float outD = uPacked > 0.5 ? clamp(div * 0.5 + 0.5, 0.0, 1.0) : div;
+      float outD = uPacked > 0.5 ? clamp(div * 0.5 + HALF_BYTE, 0.0, 1.0) : div;
       gl_FragColor = vec4(outD, 0.0, 0.0, 1.0);
     }
   `;
@@ -1056,11 +1209,13 @@ void main() {
     uniform float uValue;
     uniform float uPacked;
 
+    const float HALF_BYTE = 128.0 / 255.0;
+
     void main() {
       float p = texture2D(uTexture, vUv).x;
-      if (uPacked > 0.5) p = p * 2.0 - 1.0;
+      if (uPacked > 0.5) p = (p - HALF_BYTE) * 2.0;
       p *= uValue;
-      if (uPacked > 0.5) p = clamp(p * 0.5 + 0.5, 0.0, 1.0);
+      if (uPacked > 0.5) p = clamp(p * 0.5 + HALF_BYTE, 0.0, 1.0);
       gl_FragColor = vec4(p, 0.0, 0.0, 1.0);
     }
   `;
@@ -1075,9 +1230,11 @@ void main() {
     uniform vec2 uTexel;
     uniform float uPacked;
 
+    const float HALF_BYTE = 128.0 / 255.0;
+
     float sampleP(vec2 uv) {
       float p = texture2D(uPressure, uv).x;
-      return uPacked > 0.5 ? (p * 2.0 - 1.0) : p;
+      return uPacked > 0.5 ? (p - HALF_BYTE) * 2.0 : p;
     }
 
     void main() {
@@ -1086,10 +1243,10 @@ void main() {
       float T = sampleP(vUv + vec2(0.0, uTexel.y));
       float B = sampleP(vUv - vec2(0.0, uTexel.y));
       float div = texture2D(uDivergence, vUv).x;
-      if (uPacked > 0.5) div = div * 2.0 - 1.0;
+      if (uPacked > 0.5) div = (div - HALF_BYTE) * 2.0;
 
       float pressure = (L + R + B + T - div) * 0.25;
-      if (uPacked > 0.5) pressure = clamp(pressure * 0.5 + 0.5, 0.0, 1.0);
+      if (uPacked > 0.5) pressure = clamp(pressure * 0.5 + HALF_BYTE, 0.0, 1.0);
       gl_FragColor = vec4(pressure, 0.0, 0.0, 1.0);
     }
   `;
@@ -1104,9 +1261,11 @@ void main() {
     uniform vec2 uTexel;
     uniform float uPacked;
 
+    const float HALF_BYTE = 128.0 / 255.0;
+
     float sampleP(vec2 uv) {
       float p = texture2D(uPressure, uv).x;
-      return uPacked > 0.5 ? (p * 2.0 - 1.0) : p;
+      return uPacked > 0.5 ? (p - HALF_BYTE) * 2.0 : p;
     }
 
     void main() {
@@ -1115,15 +1274,17 @@ void main() {
       float T = sampleP(vUv + vec2(0.0, uTexel.y));
       float B = sampleP(vUv - vec2(0.0, uTexel.y));
       vec2 vel = texture2D(uVelocity, vUv).xy;
-      if (uPacked > 0.5) vel = vel * 2.0 - 1.0;
+      if (uPacked > 0.5) vel = (vel - vec2(HALF_BYTE)) * 2.0;
 
       vel -= vec2(R - L, T - B) * 0.5;
-      if (uPacked > 0.5) vel = clamp(vel * 0.5 + 0.5, 0.0, 1.0);
+      if (uPacked > 0.5) vel = clamp(vel * 0.5 + vec2(HALF_BYTE), 0.0, 1.0);
       gl_FragColor = vec4(vel, 0.0, 1.0);
     }
   `;
 
   // Semi-Lagrangian backward advection (velocity in UV/sec -> 1:1 identical transport for vel & high-res dye!)
+  // Dye channel B encodes head freshness and decays much faster (~180ms) than density (R) so exterior wakes
+  // emerge strictly during dissipation behind the cursor instead of forming a circular blob at the fingertip.
   const FT_NS_ADVECT_FRAG = `
     precision highp float;
     varying vec2 vUv;
@@ -1134,37 +1295,44 @@ void main() {
     uniform float uDissipation;
     uniform float uVelPacked;
     uniform float uSrcPacked;
+    uniform float uIsDye;
     uniform float uDecayBias;
+
+    const float HALF_BYTE = 128.0 / 255.0;
 
     void main() {
       vec2 vel = texture2D(uVelocity, vUv).xy;
-      if (uVelPacked > 0.5) vel = vel * 2.0 - 1.0;
+      if (uVelPacked > 0.5) vel = (vel - vec2(HALF_BYTE)) * 2.0;
 
       vec2 coord = clamp(vUv - uDt * vel, vec2(0.001), vec2(0.999));
       vec4 src = texture2D(uSource, coord);
       if (uSrcPacked > 0.5) {
-        vec4 s = (src * 2.0 - 1.0) * uDissipation;
-        if (length(s.xy) < 0.008) s.xy = vec2(0.0);
-        gl_FragColor = vec4(clamp(s.xyz * 0.5 + 0.5, 0.0, 1.0), 1.0);
+        vec4 s = (src - vec4(HALF_BYTE)) * 2.0 * uDissipation;
+        if (length(s.xy) < 0.006) s.xy = vec2(0.0);
+        gl_FragColor = vec4(clamp(s.xyz * 0.5 + vec3(HALF_BYTE), 0.0, 1.0), 1.0);
+      } else if (uIsDye < 0.5) {
+        // Signed floating-point velocity advection: MUST preserve negative vx/vy for symmetric L/R/U/D momentum!
+        vec2 v = src.xy * uDissipation;
+        gl_FragColor = vec4(v, 0.0, 1.0);
       } else {
-        vec3 s = max(vec3(0.0), src.rgb * uDissipation - vec3(uDecayBias));
+        vec3 dissipVec = vec3(uDissipation, uDissipation, uDissipation * 0.855);
+        vec3 biasVec = vec3(uDecayBias, uDecayBias, uDecayBias * 3.8);
+        vec3 s = max(vec3(0.0), src.rgb * dissipVec - biasVec);
         gl_FragColor = vec4(s, 1.0);
       }
     }
   `;
 
-  // Full-DPR Display Pass: Strictly Inside-Letter Lusion Fluid (Mode 02) + Code-Style Shaders & Theme Spectra
-  // - 100% hard-clipped inside hollow letterforms & refracted RGB-split outlines (zero exterior spill)
-  // - 6 patterns: 0=Lusion液膜, 1=点阵码(Live Code Matrix), 2=电路迹(PCB Bus Traces),
-  //               3=扫描线(CRT Terminal Scanlines), 4=等高线(CAD Contours), 5=丝纹(Silk Marbling)
-  // - 6 spectra:  0=棱镜, 1=终端绿, 2=暖纸墨, 3=银盐, 4=蓝图青, 5=琥珀屏
-  // - Interleaved Gradient Noise (IGN) dithering eliminates 8-bit dark-gradient banding
+  // Full-DPR Display Pass:
+  // - Inside hollow letterforms: vivid chromatic optical prism fluid & RGB-split outlines
+  // - Outside letterforms across pure-black footer: locked Fine Hairline monochrome vorticity filaments (zero rainbow)
   const FT_NS_DISPLAY_FRAG = `
     precision highp float;
     varying vec2 vUv;
 
     uniform sampler2D uDye;
     uniform sampler2D uVelocity;
+    uniform sampler2D uCurl;
     uniform sampler2D uMask;
     uniform vec2 uDyeTexel;
     uniform float uTime;
@@ -1174,6 +1342,9 @@ void main() {
     uniform float uIntensity;
     uniform float uAmpVis;
     uniform float uVelPacked;
+    uniform vec2 uCursor;
+    uniform float uCursorActive;
+    uniform float uAspect;
 
     float hash21(vec2 p) {
       return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -1183,37 +1354,31 @@ void main() {
       float p = fract(t) * 4.0;
       vec3 c0; vec3 c1; vec3 c2; vec3 c3;
       if (pal == 0) {
-        // 棱镜 (Lusion Optical Prism: Royal Cobalt -> Ice Cyan -> Fiery Amber -> Crimson)
         c0 = vec3(0.05, 0.24, 1.00);
         c1 = vec3(0.02, 0.85, 0.99);
         c2 = vec3(1.00, 0.42, 0.09);
         c3 = vec3(0.98, 0.12, 0.24);
       } else if (pal == 1) {
-        // 终端绿 (Terminal Phosphor Emerald: Forest Dark -> #22C55E -> Crisp Mint -> Warm Bone)
         c0 = vec3(0.05, 0.36, 0.20);
         c1 = vec3(0.13, 0.77, 0.37);
         c2 = vec3(0.54, 0.94, 0.68);
         c3 = vec3(0.92, 0.94, 0.90);
       } else if (pal == 2) {
-        // 暖纸墨 (Warm Editorial Paper & Brass: Charcoal -> Olive Ash -> Champagne Brass -> #F4F2EE)
         c0 = vec3(0.28, 0.31, 0.27);
         c1 = vec3(0.76, 0.68, 0.54);
         c2 = vec3(0.95, 0.93, 0.89);
         c3 = vec3(0.46, 0.53, 0.47);
       } else if (pal == 3) {
-        // 银盐 (Darkroom Silver Halide: Obsidian Slate -> Brushed Silver -> Platinum -> Cool Steel)
         c0 = vec3(0.26, 0.28, 0.32);
         c1 = vec3(0.78, 0.80, 0.84);
         c2 = vec3(0.96, 0.95, 0.93);
         c3 = vec3(0.44, 0.49, 0.57);
       } else if (pal == 4) {
-        // 蓝图青 (CAD Blueprint: Deep Navy -> Engineering Cobalt -> Ice Cyan -> Frost White)
         c0 = vec3(0.08, 0.24, 0.62);
         c1 = vec3(0.16, 0.52, 0.96);
         c2 = vec3(0.24, 0.82, 0.98);
         c3 = vec3(0.88, 0.93, 0.98);
       } else {
-        // 琥珀屏 (CRT Amber Terminal: Deep Umber -> Burnt Amber -> CRT Gold -> Soft Ivory)
         c0 = vec3(0.56, 0.22, 0.05);
         c1 = vec3(0.92, 0.48, 0.08);
         c2 = vec3(1.00, 0.78, 0.28);
@@ -1228,14 +1393,19 @@ void main() {
     void main() {
       vec2 maskUv = vec2(vUv.x, 1.0 - vUv.y);
 
-      // Sample Navier-Stokes velocity & high-res fluid dye
+      // Sample Navier-Stokes velocity, vorticity & high-res fluid dye (exact symmetric 8-bit zero)
+      const float HALF_BYTE = 128.0 / 255.0;
       vec2 vel = texture2D(uVelocity, vUv).xy;
-      if (uVelPacked > 0.5) vel = vel * 2.0 - 1.0;
+      if (uVelPacked > 0.5) vel = (vel - vec2(HALF_BYTE)) * 2.0;
       float speed = length(vel);
+
+      float rawCurl = texture2D(uCurl, vUv).x;
+      float curlAbs = abs(uVelPacked > 0.5 ? (rawCurl - HALF_BYTE) * 2.0 : rawCurl);
 
       vec3 dyeC = texture2D(uDye, vUv).rgb;
       float dens = clamp(dyeC.r, 0.0, 1.8);
       float flowPhase = dyeC.g;
+      float fresh = clamp(dyeC.b, 0.0, 1.8);
 
       // Wide 9-tap Sobel surface normal on fluid heightfield
       vec2 tx = uDyeTexel * 2.2;
@@ -1277,18 +1447,44 @@ void main() {
       float sB = texture2D(uMask, clamp(refractUv - chromaShift, vec2(0.001), vec2(0.999))).g;
       float strokeAny = max(restStrokeM, max(sR, max(sG, sB)));
 
-      // Mode 02: strictly hard-clipped 100% inside hollow letterforms & refracted strokes
-      if (fillM < 0.004 && strokeAny < 0.004) {
-        gl_FragColor = vec4(0.0);
-        return;
-      }
-
-      // 3D liquid surface normal, Fresnel grazing reflection & dual specular highlights
+      // Symmetric 3D liquid surface normal, Fresnel grazing reflection & balanced dual specular highlights
       vec3 N = normalize(vec3(-grad * 22.0, 1.0));
       float fresnel = pow(max(1.0 - max(N.z, 0.0), 0.0), 1.8);
-      float spec1 = pow(max(dot(N, normalize(vec3(0.35, 0.58, 0.74))), 0.0), 28.0);
-      float spec2 = pow(max(dot(N, normalize(vec3(-0.48, -0.34, 0.81))), 0.0), 18.0);
-      float spec = (spec1 * 0.95 + spec2 * 0.45) * smoothstep(0.014, 0.16, slope);
+      float specL = pow(max(dot(N, normalize(vec3(-0.42, 0.52, 0.74))), 0.0), 24.0);
+      float specR = pow(max(dot(N, normalize(vec3( 0.42, 0.52, 0.74))), 0.0), 24.0);
+      float specB = pow(max(dot(N, normalize(vec3( 0.00, -0.56, 0.82))), 0.0), 20.0);
+      float spec = (specL * 0.76 + specR * 0.76 + specB * 0.34) * smoothstep(0.012, 0.15, slope);
+
+      // -----------------------------------------------------------------------
+      // EXTERIOR FULL-FOOTER MONOCHROME VORTICITY FILAMENTS (LOCKED: 02 FINE HAIRLINE)
+      // - Strictly zero rainbow, zero circular cursor head, 360deg symmetric inertia
+      // -----------------------------------------------------------------------
+      vec2 curDelta = (vUv - uCursor) * vec2(uAspect, 1.0);
+      float curDist = length(curDelta);
+      float headMask = mix(1.0, smoothstep(0.048, 0.175, curDist), uCursorActive);
+
+      float aged = clamp(dens - fresh * 1.12, 0.0, 1.0);
+      float agedSoft = smoothstep(0.014, 0.18, aged);
+
+      float curlClamped = clamp(curlAbs, 0.0, 2.0);
+      float sharpVort = smoothstep(0.052, 0.42, curlClamped);
+      float fineRidge = sharpVort * smoothstep(0.014, 0.13, slope * 1.55);
+      float tailPresence = smoothstep(0.014, 0.16, aged + dens * 0.28);
+      float fineFil = (fineRidge * 0.92 + sharpVort * agedSoft * 0.24) * tailPresence * headMask;
+      float extAlpha = clamp(fineFil * 0.185, 0.0, 0.19);
+      vec3 extCol = vec3(0.92, 0.94, 0.98);
+
+      // Outside letterforms: output strictly monochrome wake over pure black footer
+      if (fillM < 0.004 && strokeAny < 0.004) {
+        if (extAlpha < 0.002) {
+          gl_FragColor = vec4(0.0);
+          return;
+        }
+        float ignExt = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+        vec3 colExt = clamp(extCol + (ignExt - 0.5) * (1.6 / 255.0), 0.0, 1.0);
+        gl_FragColor = vec4(colExt, extAlpha);
+        return;
+      }
 
       // RGB dispersion across the fluid volume itself
       vec2 dyeDisp = (grad * 0.022 + vel * 0.009) * (0.4 + 0.6 * pScale);
@@ -1307,12 +1503,10 @@ void main() {
       float patternBoost = 0.0;
 
       if (uPattern == 1) {
-        // 点阵码 (Code Matrix): procedural 3x4 micro-bitmap terminal glyphs woken by the fluid wave
         vec2 cellSize = vec2(10.0, 13.0);
         vec2 cellId = floor(gl_FragCoord.xy / cellSize);
         vec2 cellUv = fract(gl_FragCoord.xy / cellSize);
         float cellRand = hash21(cellId);
-        // Quantized live code flip driven by fluid motion & density
         float flipTick = floor(uTime * 4.5 + cellRand * 9.0 + dens * 6.5);
         vec2 subPx = floor(cellUv * vec2(3.0, 4.0));
         float bitOn = step(0.42 - min(0.24, dens * 0.22), hash21(cellId * 1.37 + subPx * 19.3 + vec2(flipTick * 0.73, flipTick * 1.19)));
@@ -1325,7 +1519,6 @@ void main() {
         phase += cellRand * 0.22;
         patternBoost = glyph * active * 0.42;
       } else if (uPattern == 2) {
-        // 电路迹 (PCB Circuit Traces): crisp 90deg/45deg copper bus lines + solder-pad vias pulsing with flow
         vec2 tileCoord = gl_FragCoord.xy / 22.0;
         vec2 tileId = floor(tileCoord);
         vec2 tileUv = fract(tileCoord) - 0.5;
@@ -1349,7 +1542,6 @@ void main() {
         coreBlack = coreBlack * (1.0 - circuit * 0.90);
         patternBoost = circuit * 0.44;
       } else if (uPattern == 3) {
-        // 扫描线 (CRT Terminal Scanlines + Velocity Data-Bar Slip)
         float scanLine = 0.55 + 0.45 * sin(gl_FragCoord.y * 1.5708);
         float grille = 0.80 + 0.20 * sin(gl_FragCoord.x * 2.0944);
         float bandId = floor(gl_FragCoord.y / 14.0);
@@ -1362,7 +1554,6 @@ void main() {
         phase += dataBar * 0.16;
         patternBoost = (dataBar * 0.38 + scanLine * active * 0.14);
       } else if (uPattern == 4) {
-        // 等高线 (CAD Topographic Flow Contours): crisp luminous iso-lines carved through obsidian ink
         float contourVal = dens * 7.5 + slope * 2.6 + flowPhase * 1.4;
         float band = abs(fract(contourVal) - 0.5);
         float isoLine = (1.0 - smoothstep(0.02, 0.14, band)) * smoothstep(0.04, 0.22, dens);
@@ -1370,7 +1561,6 @@ void main() {
         coreBlack = coreBlack * (1.0 - isoLine * 0.85);
         patternBoost = isoLine * 0.36;
       } else if (uPattern == 5) {
-        // 丝纹 (Liquid Silk Marbling): fine interference ribbons flowing with fluid curls
         float waveA = 0.5 + 0.5 * sin(phase * 18.85 + dens * 12.0 + (vUv.x * 16.0 - vUv.y * 12.0));
         float waveB = 0.5 + 0.5 * sin(flowPhase * 22.0 - slope * 28.0 + ang * 12.56);
         float silk = pow(waveA * waveB, 1.35) * smoothstep(0.03, 0.24, dens);
@@ -1382,8 +1572,8 @@ void main() {
       vec3 obsidian = vec3(0.008, 0.009, 0.013);
       vec3 prism = sampleSpectrum(phase, uPalette);
       vec3 prismWarm = sampleSpectrum(phase + 0.18, uPalette);
-      vec3 edgeA = sampleSpectrum(0.56, uPalette); // warm/bright split edge
-      vec3 edgeB = sampleSpectrum(0.20, uPalette); // cool/deep split edge
+      vec3 edgeA = sampleSpectrum(0.56, uPalette);
+      vec3 edgeB = sampleSpectrum(0.20, uPalette);
 
       // Anti-aliasing invariant role decoding from Canvas2D 'lighten' B-channel:
       // stem=0.00, ext=0.25, amp=0.55, dot=1.00
@@ -1396,7 +1586,7 @@ void main() {
       float ampFactor = mix(1.0, clamp(uAmpVis, 0.18, 1.0), isAmp);
       float vis = clamp(uIntensity, 0.10, 1.25);
 
-      // Finalized typography aesthetic: ultra-fine hollow wireframe (极细线雕) + solid emerald circle (翡翠实圆)
+      // Finalized typography aesthetic: ultra-fine hollow wireframe + solid emerald circle
       vec3 restStrokeCol = mix(vec3(0.957, 0.949, 0.933), vec3(0.133, 0.773, 0.369), isAmp * 0.34);
       float restStrokeAlpha = mix(mix(0.25, 0.14, isExt), 0.17 * ampFactor, isAmp);
 
@@ -1443,6 +1633,14 @@ void main() {
         }
       }
 
+      // Smoothly composite letter edge over exterior monochrome fluid rim (never wash out letter interior)
+      float extEdgeA = extAlpha * (1.0 - clamp(fillM, 0.0, 1.0));
+      if (extEdgeA > 0.002 && outAlpha < 0.998) {
+        float compA = outAlpha + extEdgeA * (1.0 - outAlpha);
+        outCol = compA > 0.0001 ? (outCol * outAlpha + extCol * extEdgeA * (1.0 - outAlpha)) / compA : outCol;
+        outAlpha = compA;
+      }
+
       // Interleaved Gradient Noise (IGN) dither eliminates dark-gradient 8-bit banding
       if (outAlpha > 0.002) {
         float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
@@ -1457,7 +1655,7 @@ void main() {
     const stage = footer.querySelector('[data-ft-stage]');
     if (!stage) return;
 
-    const canvas = stage.querySelector('[data-ft-fluid]');
+    const canvas = footer.querySelector('[data-ft-fluid]');
     const poleL = stage.querySelector('[data-ft-pole-l]');
     const poleR = stage.querySelector('[data-ft-pole-r]');
     const ampBtn = stage.querySelector('[data-ft-amp]');
@@ -1531,8 +1729,8 @@ void main() {
       clear: createProg(FT_NS_CLEAR_FRAG, ['uTexture', 'uValue', 'uPacked']),
       press: createProg(FT_NS_PRESSURE_FRAG, ['uPressure', 'uDivergence', 'uTexel', 'uPacked']),
       grad: createProg(FT_NS_GRAD_SUB_FRAG, ['uPressure', 'uVelocity', 'uTexel', 'uPacked']),
-      advect: createProg(FT_NS_ADVECT_FRAG, ['uVelocity', 'uSource', 'uDt', 'uDissipation', 'uVelPacked', 'uSrcPacked', 'uDecayBias']),
-      display: createProg(FT_NS_DISPLAY_FRAG, ['uDye', 'uVelocity', 'uMask', 'uDyeTexel', 'uTime', 'uPattern', 'uPalette', 'uPrism', 'uIntensity', 'uAmpVis', 'uVelPacked'])
+      advect: createProg(FT_NS_ADVECT_FRAG, ['uVelocity', 'uSource', 'uDt', 'uDissipation', 'uVelPacked', 'uSrcPacked', 'uIsDye', 'uDecayBias']),
+      display: createProg(FT_NS_DISPLAY_FRAG, ['uDye', 'uVelocity', 'uCurl', 'uMask', 'uDyeTexel', 'uTime', 'uPattern', 'uPalette', 'uPrism', 'uIntensity', 'uAmpVis', 'uVelPacked', 'uCursor', 'uCursorActive', 'uAspect'])
     };
     if (Object.values(progs).some(p => !p)) return;
 
@@ -1546,7 +1744,7 @@ void main() {
 
     const SIM_W = 256;
     const SIM_H = 128;
-    const DYE_W = 512;
+    const DYE_W = 640;
     const DYE_H = 256;
 
     function createFBO(w, h, internalFmt, type) {
@@ -1612,7 +1810,7 @@ void main() {
     if (!velocity || !pressure || !curlFbo || !divFbo || !dye) return;
 
     function clearFluidBuffers() {
-      const neutral = isFloatFbo ? 0.0 : 0.5;
+      const neutral = isFloatFbo ? 0.0 : (128 / 255);
       [velocity.read, velocity.write, pressure.read, pressure.write, curlFbo, divFbo].forEach(t => {
         gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo);
         gl.viewport(0, 0, t.w, t.h);
@@ -1724,22 +1922,31 @@ void main() {
     let ampVis = 0.56;
     let isStageVisible = true;
 
+    let cursorU = -1;
+    let cursorV = -1;
+    let cursorActive = 0;
+    let cursorTargetActive = 0;
+
     function getMode() {
       return fluidPhys;
     }
 
+    let fluidArcPhase = 0.38;
+
     function enqueueFluidJet(prevU, prevV, u, v, speedPx, gain) {
       const mode = getMode();
-      const speedNorm = Math.min(1, Math.max(0, (speedPx - 1.5) / 36));
+      const speedNorm = Math.min(1, Math.max(0, (speedPx - 1.5) / 34));
       const radius = mode.radiusMin + (mode.radiusMax - mode.radiusMin) * Math.pow(speedNorm, 0.78);
-      const scale = (gain || 1) * (0.48 + 0.52 * Math.pow(speedNorm, 0.70));
+      const scale = (gain || 1) * (0.50 + 0.50 * Math.pow(speedNorm, 0.68));
       const du = u - prevU;
       const dv = v - prevV;
-      const maxVel = isFloatFbo ? 2.8 : 0.96;
-      const forceGain = isFloatFbo ? mode.forceScale : mode.forceScale * 0.65;
+      const maxVel = isFloatFbo ? 3.2 : 0.96;
+      const forceGain = isFloatFbo ? mode.forceScale * 1.18 : mode.forceScale * 0.74;
       const vx = Math.max(-maxVel, Math.min(maxVel, du * forceGain * scale));
       const vy = Math.max(-maxVel, Math.min(maxVel, dv * forceGain * scale));
-      const phaseSeed = (Math.atan2(dv, du) / (Math.PI * 2) + 0.5 + performance.now() * 0.00016) % 1;
+      // Direction-invariant arc-length phase progression guarantees identical vibrancy L->R and R->L
+      fluidArcPhase = (fluidArcPhase + Math.min(0.08, speedPx * 0.0014)) % 1;
+      const phaseSeed = (fluidArcPhase + performance.now() * 0.00014) % 1;
 
       splatQueue.push({
         prevU,
@@ -1748,8 +1955,9 @@ void main() {
         v,
         vx,
         vy,
-        density: 0.96 * scale,
-        phase: phaseSeed * 0.85 * scale,
+        density: (isFloatFbo ? 0.96 : 0.86) * scale,
+        phase: (0.28 + phaseSeed * 0.68) * scale,
+        fresh: (isFloatFbo ? 1.18 : 0.98) * scale,
         radius
       });
       if (splatQueue.length > 36) splatQueue.shift();
@@ -1764,9 +1972,11 @@ void main() {
     }
 
     function computeSlots() {
+      const footerRect = footer.getBoundingClientRect();
       const stageRect = stage.getBoundingClientRect();
-      stageW = Math.max(1, stageRect.width);
-      stageH = Math.max(1, stageRect.height);
+      stageW = Math.max(1, footerRect.width);
+      stageH = Math.max(1, footerRect.height);
+      const innerW = Math.max(1, stageRect.width);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       const cw = Math.round(stageW * dpr);
@@ -1811,7 +2021,7 @@ void main() {
         }
 
         let measured = measureAt(baseSize);
-        const maxAllowedW = Math.max(120, stageW - 4);
+        const maxAllowedW = Math.max(120, innerW - 4);
         if (measured.totalW > maxAllowedW) {
           baseSize = baseSize * (maxAllowedW / measured.totalW);
           measured = measureAt(baseSize);
@@ -1822,9 +2032,9 @@ void main() {
         const ascent = metrics.actualBoundingBoxAscent || baseSize * 0.72;
         const descent = metrics.actualBoundingBoxDescent || baseSize * 0.08;
 
-        const boxLeft = rect.left - stageRect.left;
-        const boxRight = rect.right - stageRect.left;
-        const boxTop = rect.top - stageRect.top;
+        const boxLeft = rect.left - footerRect.left;
+        const boxRight = rect.right - footerRect.left;
+        const boxTop = rect.top - footerRect.top;
         const boxH = rect.height || baseSize * 0.86;
         const baselineY = boxTop + (boxH + ascent - descent) * 0.5;
         const startX = w.align === 'right'
@@ -1850,13 +2060,14 @@ void main() {
 
       const ampW = WORDS.amp;
       const ampCs = window.getComputedStyle ? window.getComputedStyle(ampBtn) : null;
-      const ampSize = parseFloat(ampCs && ampCs.fontSize) || Math.min(440, Math.max(120, stageW * 0.30));
+      const ampSize = parseFloat(ampCs && ampCs.fontSize) || Math.min(440, Math.max(120, innerW * 0.30));
       maskCtx.font = fontStr(ampSize, 700, false);
       const ampMetrics = maskCtx.measureText('&');
       const ampAscent = ampMetrics.actualBoundingBoxAscent || ampSize * 0.72;
       const ampDescent = ampMetrics.actualBoundingBoxDescent || ampSize * 0.06;
 
-      const midX = stageW * 0.5;
+      const stageOffsetX = stageRect.left - footerRect.left;
+      const midX = stageOffsetX + innerW * 0.5;
       const midY = (poleBounds.l.top + poleBounds.r.bottom) * 0.5;
       const ampBaselineY = midY + (ampAscent - ampDescent) * 0.5;
       ampW.slots = [{
@@ -1976,7 +2187,7 @@ void main() {
         gl.uniform1f(progs.splat.u.uAspect, aspect);
         gl.uniform2f(progs.splat.u.uPrev, sp.prevU, sp.prevV);
         gl.uniform2f(progs.splat.u.uPoint, sp.u, sp.v);
-        gl.uniform3f(progs.splat.u.uValue, sp.density, sp.phase, 0.0);
+        gl.uniform3f(progs.splat.u.uValue, sp.density, sp.phase, sp.fresh);
         gl.uniform1f(progs.splat.u.uRadius, sp.radius * 1.12);
         gl.uniform1f(progs.splat.u.uPacked, 0.0);
         blit(dye.write, progs.splat);
@@ -2045,7 +2256,7 @@ void main() {
       blit(velocity.write, progs.grad);
       velocity.swap();
 
-      // 8) Semi-Lagrangian advection of velocity (UV/sec)
+      // 8) Semi-Lagrangian advection of velocity (UV/sec, signed!)
       gl.useProgram(progs.advect.prog);
       bindTex(0, velocity.read.tex);
       bindTex(1, velocity.read.tex);
@@ -2055,11 +2266,12 @@ void main() {
       gl.uniform1f(progs.advect.u.uDissipation, mode.velDissip);
       gl.uniform1f(progs.advect.u.uVelPacked, packedSigned);
       gl.uniform1f(progs.advect.u.uSrcPacked, packedSigned);
+      gl.uniform1f(progs.advect.u.uIsDye, 0.0);
       gl.uniform1f(progs.advect.u.uDecayBias, 0.0);
       blit(velocity.write, progs.advect);
       velocity.swap();
 
-      // 9) Semi-Lagrangian advection of high-res dye (512x256, identical UV/sec transport)
+      // 9) Semi-Lagrangian advection of high-res dye (identical UV/sec transport)
       gl.useProgram(progs.advect.prog);
       bindTex(0, velocity.read.tex);
       bindTex(1, dye.read.tex);
@@ -2069,6 +2281,7 @@ void main() {
       gl.uniform1f(progs.advect.u.uDissipation, mode.dyeDissip);
       gl.uniform1f(progs.advect.u.uVelPacked, packedSigned);
       gl.uniform1f(progs.advect.u.uSrcPacked, 0.0);
+      gl.uniform1f(progs.advect.u.uIsDye, 1.0);
       gl.uniform1f(progs.advect.u.uDecayBias, isFloatFbo ? 0.0004 : 0.0032);
       blit(dye.write, progs.advect);
       dye.swap();
@@ -2216,6 +2429,8 @@ void main() {
         if (simEnergy < 0.003 && splatQueue.length === 0) simEnergy = 0;
       }
 
+      cursorActive += (cursorTargetActive - cursorActive) * Math.min(1, dt * 10);
+
       // Full-DPR Display Pass
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -2226,10 +2441,12 @@ void main() {
       gl.useProgram(progs.display.prog);
       bindTex(0, dye.read.tex);
       bindTex(1, velocity.read.tex);
-      bindTex(2, maskTex);
+      bindTex(2, curlFbo.tex);
+      bindTex(3, maskTex);
       gl.uniform1i(progs.display.u.uDye, 0);
       gl.uniform1i(progs.display.u.uVelocity, 1);
-      gl.uniform1i(progs.display.u.uMask, 2);
+      gl.uniform1i(progs.display.u.uCurl, 2);
+      gl.uniform1i(progs.display.u.uMask, 3);
       gl.uniform2f(progs.display.u.uDyeTexel, dye.texelX, dye.texelY);
       gl.uniform1f(progs.display.u.uTime, tSec);
       gl.uniform1i(progs.display.u.uPattern, fluidCfg.pattern);
@@ -2238,6 +2455,9 @@ void main() {
       gl.uniform1f(progs.display.u.uIntensity, fluidPhys.intensityGain);
       gl.uniform1f(progs.display.u.uAmpVis, ampVis);
       gl.uniform1f(progs.display.u.uVelPacked, packedSigned);
+      gl.uniform2f(progs.display.u.uCursor, cursorU, cursorV);
+      gl.uniform1f(progs.display.u.uCursorActive, cursorActive);
+      gl.uniform1f(progs.display.u.uAspect, stageW / Math.max(1, stageH));
       blit(null, progs.display);
 
       if (sweepsActive || simEnergy > 0.003 || splatQueue.length > 0 || ampBreathing) {
@@ -2254,19 +2474,22 @@ void main() {
       }
     }
 
-    // Every click on the signature stage stacks a fresh continuous Row 1 -> & -> Row 2 fluid sweep
+    // Every click on the footer stage stacks a fresh continuous Row 1 -> & -> Row 2 fluid sweep
     // without cancelling or resetting any sweep already in motion.
-    stage.addEventListener('click', e => {
-      if (e.target && e.target.closest && e.target.closest('a, [data-ft-copy]')) return;
+    footer.addEventListener('click', e => {
+      if (e.target && e.target.closest && e.target.closest('a, [data-ft-copy], [data-ft-copy-egg]')) return;
       spawnClickSweep();
     });
 
-    // Bind continuous velocity-gated Navier-Stokes fluid jet (coexists seamlessly with click sweeps)
-    stage.addEventListener('pointermove', e => {
+    // Bind continuous velocity-gated Navier-Stokes fluid jet across the entire footer
+    footer.addEventListener('pointermove', e => {
       if (reduced) return;
-      const rect = stage.getBoundingClientRect();
+      const rect = footer.getBoundingClientRect();
       const u = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
       const v = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / Math.max(1, rect.height)));
+      cursorU = u;
+      cursorV = v;
+      cursorTargetActive = 1.0;
 
       if (!hasLastPointer) {
         lastClientX = e.clientX;
@@ -2290,8 +2513,9 @@ void main() {
       ensureLoop();
     });
 
-    stage.addEventListener('pointerleave', () => {
+    footer.addEventListener('pointerleave', () => {
       hasLastPointer = false;
+      cursorTargetActive = 0.0;
     });
 
     // Runtime helper
@@ -2313,6 +2537,7 @@ void main() {
 
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(syncAndDraw);
+      ro.observe(footer);
       ro.observe(stage);
     } else {
       window.addEventListener('resize', syncAndDraw, { passive: true });
@@ -2332,7 +2557,7 @@ void main() {
           }
         }
       }, { threshold: 0.15 });
-      io.observe(stage);
+      io.observe(footer);
     }
   }
 
@@ -2698,9 +2923,9 @@ void main() {
       footer.classList.add('finale-room');
 
       footer.innerHTML = `
+        <canvas class="ft-fluid-canvas" data-ft-fluid aria-hidden="true"></canvas>
         <div class="sec-wrap">
           <div class="ft-v3-stage" data-ft-stage>
-            <canvas class="ft-fluid-canvas" data-ft-fluid aria-hidden="true"></canvas>
             <div class="ft-amp-bg">
               ${ampBtnMarkup()}
             </div>
@@ -2762,7 +2987,18 @@ void main() {
     hexToRgbVec,
     getLang: getSiteLang,
     setLang: setSiteLang,
-    applyLang: () => applySiteLang(currentLang)
+    applyLang: () => applySiteLang(currentLang),
+    getPaper: getSitePaper,
+    setPaper: setSitePaper,
+    getPaperHex,
+    getPaperElevatedHex,
+    getPaperRgbVec,
+    getDark: getSiteDark,
+    setDark: setSiteDark,
+    getDarkHex,
+    getDarkElevatedHex,
+    getDarkRgbVec,
+    setHeaderDock
   };
 
   function bootCore() {

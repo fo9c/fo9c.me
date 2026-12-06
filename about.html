@@ -4,974 +4,1175 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — fo9c</title>
+  <meta name="description" content="fo9c — Creative Technologist & Product Architect. Code as matter, light as interface: real-time WebGL2 optics, spatial AI workspaces, and zero-reflow web architecture." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=35" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=46" />
   <style>
-    /* =========================================================
-       ABOUT PAGE — SPLIT IDENTITY MONOGRAPH × CALIBRATION BENCH
-       Strict 3-Color Constitution: Warm Paper (#F3F1EC) <-> Dark Room (#16171A) + Emerald (#22C55E)
-       ========================================================= */
+    /* =========================================================================
+       FO9C ABOUT MONOGRAPH — ARCHITECTURAL PURE BLACK (#000000) <-> PURE WHITE (#FFFFFF)
+       Typography: Space Grotesk (Display) + Inter (Prose) + JetBrains Mono (Index/Tabular)
+       Accent: #22C55E (Strictly Functional Signal Only)
+       ========================================================================= */
+    :root {
+      --ab-black: #000000;
+      --ab-white: #FFFFFF;
+      --ab-ink: #000000;
+      --ab-ink-body: rgba(0, 0, 0, 0.78);
+      --ab-ink-muted: rgba(0, 0, 0, 0.48);
+      --ab-ink-line: rgba(0, 0, 0, 0.11);
+      --ab-ink-line-strong: rgba(0, 0, 0, 0.24);
+      --ab-dark-ink: #FFFFFF;
+      --ab-dark-body: rgba(255, 255, 255, 0.72);
+      --ab-dark-muted: rgba(255, 255, 255, 0.44);
+      --ab-dark-line: rgba(255, 255, 255, 0.13);
+      --ab-dark-line-strong: rgba(255, 255, 255, 0.28);
+      --ab-accent: #22C55E;
+      --ab-font-display: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
+      --ab-font-body: 'Inter', 'PingFang SC', -apple-system, sans-serif;
+      --ab-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --ab-max: 1380px;
+      --ab-pad-x: clamp(20px, 4vw, 56px);
+    }
+
+    html {
+      overflow-x: clip;
+      background: var(--ab-black);
+    }
+
+    body {
+      margin: 0;
+      background: var(--ab-black);
+      color: var(--ab-dark-ink);
+      font-family: var(--ab-font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
     .tabular {
       font-variant-numeric: tabular-nums;
     }
 
     button:focus-visible,
     a:focus-visible {
-      outline: 2px solid var(--green);
-      outline-offset: 2px;
+      outline: 2px solid var(--ab-accent);
+      outline-offset: 3px;
     }
 
-    /* =========================================================
-       ACT 1: SPLIT IDENTITY LENS (REALITY <-> CODE)
-       ========================================================= */
-    .split-hero-section {
-      position: relative;
-      background: var(--dark-room);
-      padding: 96px clamp(20px, 4vw, 52px) 48px;
-    }
-
-    .split-lens-frame {
-      position: relative;
-      max-width: 1380px;
-      margin: 0 auto;
-      min-height: clamp(540px, 72vh, 660px);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      background: var(--dark-room);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.42);
-      user-select: none;
-    }
-
-    .lens-layer {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: clamp(28px, 4vw, 52px);
-    }
-
-    /* Bottom Layer: Dark Room (CODE) */
-    .lens-code-layer {
-      background: #131417;
-      color: #F4F2EE;
-      z-index: 1;
-    }
-
-    #split-glyph-canvas {
-      position: absolute;
-      inset: 0;
+    .ab-wrap {
       width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 0;
-      opacity: 0.92;
+      max-width: var(--ab-max);
+      margin: 0 auto;
+      padding: 0 var(--ab-pad-x);
+      box-sizing: border-box;
     }
 
-    .lens-code-content {
-      grid-column: 2;
+    /* =========================================================================
+       ACT I — PURE BLACK ARCHITECTURAL MASTHEAD & LIVE OPTICAL STAGE
+       ========================================================================= */
+    .ab-hero {
       position: relative;
-      z-index: 2;
+      background: var(--ab-black);
+      color: var(--ab-dark-ink);
+      padding: 84px 0 clamp(64px, 7vw, 108px);
+      min-height: calc(100svh - 36px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      align-items: flex-end;
-      text-align: right;
-      padding-left: clamp(24px, 4vw, 56px);
-      pointer-events: none;
     }
 
-    /* Top Clipped Layer: Warm Paper (REALITY) */
-    .lens-reality-layer {
-      background-color: var(--paper);
-      background-image:
-        linear-gradient(to right, rgba(17, 18, 20, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 18, 20, 0.05) 1px, transparent 1px);
-      background-size: 36px 36px;
-      color: var(--ink);
-      z-index: 2;
-      clip-path: inset(0 50% 0 0);
-      will-change: clip-path;
-    }
-
-    .lens-reality-content {
-      grid-column: 1;
+    /* Top Folio Index Strip */
+    .ab-folio-bar {
       display: flex;
-      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
-      align-items: flex-start;
-      padding-right: clamp(24px, 4vw, 56px);
-      max-width: 600px;
-    }
-
-    .lens-kicker {
-      font-family: var(--font-mono);
+      gap: 20px;
+      padding: 14px 0 22px;
+      border-bottom: 1px solid var(--ab-dark-line);
+      font-family: var(--ab-font-mono);
       font-size: 11px;
-      font-weight: 600;
       letter-spacing: 0.08em;
-      color: var(--green-deep);
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
     }
 
-    .lens-code-content .lens-kicker {
-      color: var(--green);
+    .ab-folio-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .lens-display-title {
-      font-family: var(--font-display);
-      font-size: clamp(44px, 5.6vw, 82px);
-      font-weight: 700;
-      line-height: 0.94;
-      letter-spacing: -0.048em;
-      margin: 14px 0 18px;
+    .ab-folio-strong {
+      color: var(--ab-dark-ink);
+      font-weight: 500;
+    }
+
+    .ab-folio-sep {
+      opacity: 0.35;
+    }
+
+    /* Main Asymmetric Masthead Grid */
+    .ab-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: clamp(32px, 5vw, 80px);
+      align-items: stretch;
+      padding-top: clamp(40px, 5.5vw, 76px);
+    }
+
+    .ab-hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .ab-hero-kicker {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      margin-bottom: 20px;
+    }
+
+    .ab-hero-title {
+      margin: 0;
+      font-family: var(--ab-font-display);
+      font-size: clamp(3.1rem, 5.9vw, 5.65rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.045em;
+      color: var(--ab-dark-ink);
       text-wrap: balance;
     }
 
-    .lens-lead {
-      font-size: clamp(14.5px, 1.25vw, 16.5px);
-      line-height: 1.72;
-      color: #363531;
-      max-width: 460px;
+    .ab-hero-title-dim {
+      display: block;
+      color: rgba(255, 255, 255, 0.44);
     }
 
-    .lens-code-content .lens-lead {
-      color: rgba(244, 242, 238, 0.72);
+    /* 3-Depth Editorial Manifesto Switcher */
+    .ab-voice-block {
+      margin-top: clamp(28px, 3.6vw, 44px);
+      padding-top: 22px;
+      border-top: 1px solid var(--ab-dark-line);
     }
 
-    .lens-meta-line {
+    .ab-voice-head {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.03em;
-    }
-
-    .lens-code-content .lens-meta-line {
-      justify-content: flex-end;
-      color: rgba(244, 242, 238, 0.52);
-    }
-
-    .lens-sep {
-      opacity: 0.45;
-    }
-
-    .lens-code-spec {
-      margin-top: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: rgba(244, 242, 238, 0.8);
-    }
-
-    .lens-code-spec span {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lens-code-spec em {
-      font-style: normal;
-      color: rgba(244, 242, 238, 0.4);
-      font-size: 10.5px;
-    }
-
-    /* Interactive Seam Divider */
-    .lens-seam {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 2px;
-      background: var(--green);
-      box-shadow: 0 0 18px rgba(34, 197, 94, 0.75);
-      z-index: 6;
-      cursor: ew-resize;
-      transform: translateX(-1px);
-    }
-
-    .lens-handle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #111214;
-      border: 1.5px solid var(--green);
-      color: #F4F2EE;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      cursor: ew-resize;
-      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .lens-handle:hover,
-    .split-lens-frame.is-dragging .lens-handle {
-      transform: translate(-50%, -50%) scale(1.08);
-      background: var(--green);
-      color: #08110B;
-    }
-
-    /* Bottom Dock Bar below Split Lens (Actions + Tension Presets) */
-    .split-control-strip {
-      max-width: 1380px;
-      margin: 18px auto 0;
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px 24px;
-      padding: 16px 22px;
-      border-radius: 12px;
-      background: #1C1E23;
-      border: 1px solid var(--line-dark);
-      color: #F4F2EE;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .split-conviction {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 260px;
-      flex: 1 1 360px;
-    }
-
-    .split-conviction-readout {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.05em;
-      color: var(--green);
-    }
-
-    .split-conviction-line {
-      font-size: 14px;
-      line-height: 1.5;
-      color: rgba(244, 242, 238, 0.86);
-    }
-
-    .split-presets {
+    .ab-voice-tabs {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 20px;
     }
 
-    .preset-btn {
-      height: 30px;
-      padding: 0 13px;
-      border-radius: 999px;
+    .ab-voice-tab {
+      appearance: none;
+      background: none;
       border: none;
-      background: transparent;
-      color: rgba(244, 242, 238, 0.65);
-      font-family: var(--font-mono);
+      padding: 0 0 6px;
+      font-family: var(--ab-font-mono);
       font-size: 11px;
-      white-space: nowrap;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.18s ease;
+    }
+
+    .ab-voice-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--ab-dark-ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ab-voice-tab:hover {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .ab-voice-tab.is-active {
+      color: var(--ab-dark-ink);
+    }
+
+    .ab-voice-tab.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .ab-voice-meta {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.34);
+    }
+
+    .ab-bio-stage {
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ab-bio-para {
+      margin: 0;
+      font-size: clamp(15px, 1.15vw, 17px);
+      line-height: 1.72;
+      color: var(--ab-dark-body);
+      max-width: 56ch;
+    }
+
+    /* Hero Action Strip */
+    .ab-hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--ab-dark-line);
+    }
+
+    .ab-btn-solid-light {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: var(--ab-white);
+      color: var(--ab-black);
+      border: 1px solid var(--ab-white);
+      border-radius: 0;
+      font-family: var(--ab-font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
       cursor: pointer;
       transition: background 0.18s ease, color 0.18s ease;
     }
 
-    .preset-btn:hover {
-      color: #FFFFFF;
+    .ab-btn-solid-light:hover {
+      background: transparent;
+      color: var(--ab-white);
     }
 
-    .preset-btn.is-active {
-      background: var(--paper);
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .hero-actions {
-      display: flex;
+    .ab-btn-line-light {
+      appearance: none;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .action-btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 38px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: none;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .action-btn-primary:hover {
-      transform: translateY(-1px);
-      background: #FFFFFF;
-    }
-
-    .action-btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.04);
-      color: #F4F2EE;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .action-btn-ghost:hover {
-      border-color: rgba(255, 255, 255, 0.48);
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    .action-btn-ghost.is-copied {
-      background: var(--green);
-      border-color: var(--green);
-      color: #08110B;
-      font-weight: 600;
-    }
-
-    /* =========================================================
-       ACT 2: THE CALIBRATION BENCH (WARM PAPER ROOM)
-       1) Live 2D Coordinate Plane  2) Taste Calibration Toggles
-       ========================================================= */
-    .calibration-paper-room {
-      position: relative;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 96px clamp(28px, 5vw, 68px) 108px;
-    }
-
-    .sec-head-editorial {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sec-head-editorial .kicker {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--green-deep);
-      margin-bottom: 8px;
-    }
-
-    .sec-head-editorial h2 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.4vw, 44px);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-      text-wrap: balance;
-    }
-
-    .sec-head-editorial p {
-      max-width: 440px;
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--muted);
-    }
-
-    /* 2.1 INTERACTIVE 2D POSITIONING COORDINATE PLANE */
-    .coord-bench {
-      display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
-      gap: clamp(24px, 3.6vw, 48px);
-      align-items: stretch;
-      margin-bottom: 92px;
-    }
-
-    .coord-plane-wrap {
-      position: relative;
-      min-height: 430px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    #coord-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: crosshair;
-    }
-
-    .coord-axis-label {
-      position: absolute;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      pointer-events: none;
-      background: rgba(250, 249, 246, 0.86);
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .axis-top { top: 14px; left: 50%; transform: translateX(-50%); }
-    .axis-bot { bottom: 14px; left: 50%; transform: translateX(-50%); }
-    .axis-left { left: 14px; top: 50%; transform: translateY(-50%); }
-    .axis-right { right: 14px; top: 50%; transform: translateY(-50%); }
-
-    .coord-inspector {
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: clamp(24px, 3vw, 34px);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .inspector-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .inspector-meta strong {
-      color: var(--green-deep);
-      font-weight: 600;
-    }
-
-    .inspector-title {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 2.4vw, 32px);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      margin-bottom: 14px;
-    }
-
-    .inspector-assertion {
-      font-size: 16px;
-      line-height: 1.75;
-      color: #262522;
-      margin-bottom: 18px;
-    }
-
-    .inspector-disciplines {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .inspector-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .inspector-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      padding-bottom: 2px;
-      border-bottom: 1.5px solid var(--green-deep);
-      transition: color 0.18s ease, transform 0.18s ease;
-    }
-
-    .inspector-link:hover {
-      color: var(--green-deep);
-      transform: translateX(2px);
-    }
-
-    .coord-node-selector {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 16px;
-    }
-
-    .node-switch-btn {
-      height: 30px;
-      padding: 0 11px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
+      padding: 12px 20px;
       background: transparent;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .node-switch-btn:hover {
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-
-    .node-switch-btn.is-active {
-      background: var(--dark-room);
-      color: #F4F2EE;
-      border-color: var(--dark-room);
-    }
-
-    /* 2.2 THREE INTERACTIVE TASTE CALIBRATION TOGGLES */
-    .taste-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .taste-module {
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .taste-stage {
-      position: relative;
-      height: 210px;
-      background: #141518;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .taste-stage canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: pointer;
-    }
-
-    .taste-stage-caption {
-      position: absolute;
-      left: 12px;
-      bottom: 10px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.04em;
-      color: rgba(244, 242, 238, 0.56);
-      pointer-events: none;
-    }
-
-    .taste-body {
-      padding: 20px 22px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      flex: 1;
-    }
-
-    .taste-head-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
-    .taste-head-row h3 {
-      font-family: var(--font-display);
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-    }
-
-    .taste-head-row span {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--green-deep);
-      font-weight: 600;
-    }
-
-    .taste-note {
-      font-size: 13.8px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-
-    .taste-segmented {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 8px;
-      background: var(--paper-card);
-    }
-
-    .seg-opt {
-      height: 34px;
-      border: none;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .seg-opt:hover {
-      color: var(--ink);
-    }
-
-    .seg-opt.is-active {
-      background: var(--dark-room);
-      color: #F4F2EE;
-      font-weight: 600;
-    }
-
-    /* =========================================================
-       ACT 3: DARK ROOM — WORKING SPEC, MENTAL DIET, TRACK & /NOW
-       ========================================================= */
-    .about-dark-room {
-      position: relative;
-      background: var(--dark-room);
-      color: #F4F2EE;
-      padding: 96px clamp(28px, 5vw, 68px) 72px;
-      overflow: hidden;
-    }
-
-    .dark-sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 34px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .dark-sec-head .kicker {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--green);
-      margin-bottom: 8px;
-    }
-
-    .dark-sec-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.4vw, 42px);
-      font-weight: 700;
-      letter-spacing: -0.032em;
-      color: #FFFFFF;
-      text-wrap: balance;
-    }
-
-    .dark-sec-sub {
-      font-family: var(--font-mono);
+      color: var(--ab-white);
+      border: 1px solid var(--ab-dark-line-strong);
+      border-radius: 0;
+      font-family: var(--ab-font-mono);
       font-size: 11.5px;
-      color: var(--muted-dark);
-    }
-
-    /* 3.1 README FOR WORKING WITH ME (2x2 Architectural Spec Grid) */
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--line-dark);
-      border-bottom: 1px solid var(--line-dark);
-      margin-bottom: 92px;
-    }
-
-    .spec-cell {
-      padding: 32px clamp(20px, 3vw, 36px);
-      border-bottom: 1px solid var(--line-dark);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .spec-cell:nth-child(odd) {
-      border-right: 1px solid var(--line-dark);
-      padding-left: 0;
-    }
-
-    .spec-cell:nth-child(even) {
-      padding-right: 0;
-    }
-
-    .spec-cell:nth-last-child(-n+2) {
-      border-bottom: none;
-    }
-
-    .spec-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--green);
       letter-spacing: 0.05em;
-    }
-
-    .spec-cell h3 {
-      font-family: var(--font-display);
-      font-size: clamp(20px, 2vw, 24px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-    }
-
-    .spec-cell p {
-      font-size: 14.5px;
-      line-height: 1.78;
-      color: rgba(244, 242, 238, 0.72);
-    }
-
-    /* 3.2 MENTAL DIET — INTERACTIVE REFERENCE INDEX */
-    .diet-wrapper {
-      margin-bottom: 92px;
-    }
-
-    .diet-strip {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .diet-card {
-      text-align: left;
-      background: #1B1D22;
-      border: 1px solid var(--line-dark);
-      border-radius: 12px;
-      padding: 20px 18px;
-      color: #F4F2EE;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 164px;
-      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
     }
 
-    .diet-card:hover {
-      border-color: rgba(255, 255, 255, 0.34);
-      transform: translateY(-2px);
+    .ab-btn-line-light:hover {
+      border-color: var(--ab-white);
+      background: rgba(255, 255, 255, 0.05);
     }
 
-    .diet-card.is-active {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
+    .ab-btn-line-light.is-copied {
+      border-color: var(--ab-accent);
+      color: var(--ab-accent);
     }
 
-    .diet-kind {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.05em;
-      color: var(--green);
-      margin-bottom: 12px;
-    }
-
-    .diet-card.is-active .diet-kind {
-      color: var(--green-deep);
-      font-weight: 600;
-    }
-
-    .diet-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.28;
-      letter-spacing: -0.02em;
-    }
-
-    .diet-sub {
-      margin-top: 14px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: rgba(244, 242, 238, 0.45);
-    }
-
-    .diet-card.is-active .diet-sub {
-      color: var(--muted);
-    }
-
-    .diet-footnote-panel {
-      display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
-      gap: 24px;
-      align-items: baseline;
-      padding: 24px 28px;
-      border-radius: 12px;
-      background: #1B1D22;
-      border: 1px solid var(--line-dark);
-    }
-
-    .diet-footnote-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--green);
-      letter-spacing: 0.05em;
-    }
-
-    .diet-footnote-text {
-      font-size: 15.5px;
-      line-height: 1.75;
-      color: rgba(244, 242, 238, 0.88);
-    }
-
-    /* 3.3 ARCHITECTURAL ELEVATION TRACK & /NOW SIGNAL */
-    .elevation-list {
-      margin-bottom: 84px;
-    }
-
-    .elevation-row {
-      display: grid;
-      grid-template-columns: 180px minmax(0, 1fr) auto;
-      gap: 16px 32px;
-      align-items: start;
-      padding: 26px 0;
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .el-datum {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--green);
-      padding-top: 4px;
-    }
-
-    .el-role {
-      font-family: var(--font-display);
-      font-size: clamp(19px, 2vw, 23px);
-      font-weight: 600;
-      line-height: 1.28;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-      margin-bottom: 8px;
-    }
-
-    .el-summary {
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: rgba(244, 242, 238, 0.7);
-      max-width: 680px;
-    }
-
-    .el-org {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: rgba(244, 242, 238, 0.48);
-      padding-top: 6px;
-      white-space: nowrap;
-    }
-
-    .now-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .ab-text-links {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
       gap: 18px;
     }
 
-    .now-card {
-      background: #1B1D22;
-      border: 1px solid var(--line-dark);
-      border-radius: 12px;
-      padding: 24px 22px;
+    .ab-text-link {
+      font-family: var(--ab-font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ab-text-link:hover {
+      color: var(--ab-white);
+      border-bottom-color: var(--ab-white);
+    }
+
+    /* Right Column: Real-Time Optical Plate */
+    .ab-optical-frame {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      border: 1px solid var(--ab-dark-line);
+      background: var(--ab-black);
     }
 
-    .now-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
+    .ab-optical-viewport {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: clamp(360px, 46vh, 540px);
+      background: var(--ab-black);
+      overflow: hidden;
+    }
+
+    #about-optical-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .ab-optical-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      border-top: 1px solid var(--ab-dark-line);
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
       letter-spacing: 0.06em;
-      color: var(--green);
+      color: var(--ab-dark-muted);
     }
 
-    .now-card p {
-      font-size: 14.5px;
+    .ab-optical-caption {
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .ab-optical-modes {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ab-opt-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0 0 2px;
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .ab-opt-btn:hover {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .ab-opt-btn.is-active {
+      color: var(--ab-white);
+      border-bottom-color: var(--ab-accent);
+    }
+
+    .ab-optical-telemetry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--ab-font-mono);
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.36);
+    }
+
+    /* =========================================================================
+       ACT II — PURE WHITE EDITORIAL MONOGRAPH & INTERACTIVE CRAFT BENCH
+       ========================================================================= */
+    .ab-paper-room {
+      background: var(--ab-white);
+      color: var(--ab-ink);
+      padding: clamp(72px, 8vw, 132px) 0 clamp(80px, 9vw, 140px);
+    }
+
+    .ab-sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px 56px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--ab-ink-line);
+      margin-bottom: clamp(36px, 4.5vw, 56px);
+    }
+
+    .ab-sec-kicker {
+      display: block;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ab-ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .ab-sec-title {
+      margin: 0;
+      font-family: var(--ab-font-display);
+      font-size: clamp(2rem, 3.6vw, 3.3rem);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      color: var(--ab-ink);
+      text-wrap: balance;
+    }
+
+    .ab-sec-lead {
+      margin: 0;
+      font-size: 15px;
       line-height: 1.72;
-      color: rgba(244, 242, 238, 0.82);
+      color: var(--ab-ink-body);
+      max-width: 48ch;
+      justify-self: end;
     }
 
-    .now-card code {
-      font-family: var(--font-mono);
-      font-size: 0.9em;
-      color: #FFFFFF;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 4px;
+    /* 01. Practice Asymmetric Spread */
+    .ab-practice-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(36px, 5vw, 84px);
+      align-items: start;
+      margin-bottom: clamp(84px, 9.5vw, 144px);
     }
 
-    /* =========================================================
-       A4 RESUME / CV MODAL (PRESERVED PRINT-READY VIEW)
-       ========================================================= */
+    .ab-plate-figure {
+      margin: 0;
+      position: sticky;
+      top: 92px;
+    }
+
+    .ab-plate-img-wrap {
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid var(--ab-ink-line);
+    }
+
+    .ab-plate-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      filter: contrast(1.04);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ab-plate-figure:hover .ab-plate-img {
+      transform: scale(1.02);
+    }
+
+    .ab-plate-caption {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 12px;
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ab-ink-muted);
+    }
+
+    .ab-practice-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ab-practice-item {
+      padding: 28px 0;
+      border-top: 1px solid var(--ab-ink-line);
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .ab-practice-item:first-child {
+      padding-top: 4px;
+      border-top: none;
+    }
+
+    .ab-practice-item:last-child {
+      border-bottom: 1px solid var(--ab-ink-line);
+    }
+
+    .ab-practice-num {
+      font-family: var(--ab-font-mono);
+      font-size: 12px;
+      color: var(--ab-ink-muted);
+      padding-top: 5px;
+    }
+
+    .ab-practice-item h3 {
+      margin: 0 0 10px;
+      font-family: var(--ab-font-display);
+      font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--ab-ink);
+    }
+
+    .ab-practice-item p {
+      margin: 0 0 16px;
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ab-ink-body);
+    }
+
+    .ab-practice-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ab-practice-specs {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      color: var(--ab-ink-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .ab-inline-proof {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ab-ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ab-ink);
+      padding-bottom: 2px;
+      transition: opacity 0.16s ease;
+    }
+
+    .ab-inline-proof:hover {
+      opacity: 0.58;
+    }
+
+    /* 02. Interactive Craft Bench (Hairline 2-Column Instruments) */
+    .ab-bench-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--ab-ink-line-strong);
+      border-bottom: 1px solid var(--ab-ink-line-strong);
+      margin-bottom: clamp(84px, 9.5vw, 144px);
+    }
+
+    .ab-instrument {
+      display: flex;
+      flex-direction: column;
+      padding: 28px 0 30px;
+    }
+
+    .ab-instrument:first-child {
+      padding-right: clamp(20px, 3vw, 40px);
+      border-right: 1px solid var(--ab-ink-line);
+    }
+
+    .ab-instrument:last-child {
+      padding-left: clamp(20px, 3vw, 40px);
+    }
+
+    .ab-inst-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .ab-inst-title {
+      margin: 0;
+      font-family: var(--ab-font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .ab-inst-toggles {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ab-inst-toggle {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0 0 3px;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ab-ink-muted);
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .ab-inst-toggle:hover {
+      color: var(--ab-ink);
+    }
+
+    .ab-inst-toggle.is-active {
+      color: var(--ab-ink);
+      border-bottom-color: var(--ab-ink);
+      font-weight: 500;
+    }
+
+    .ab-canvas-box {
+      position: relative;
+      border: 1px solid var(--ab-ink-line);
+      background: var(--ab-white);
+      height: 290px;
+      overflow: hidden;
+    }
+
+    .ab-canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .ab-axis-mark {
+      position: absolute;
+      font-family: var(--ab-font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.36);
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.84);
+      padding: 2px 5px;
+    }
+    .ab-axis-top { top: 8px; left: 50%; transform: translateX(-50%); }
+    .ab-axis-bot { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    .ab-axis-left { left: 8px; top: 50%; transform: translateY(-50%); }
+    .ab-axis-right { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    .ab-inst-note {
+      margin: 16px 0 0;
+      font-size: 14px;
+      line-height: 1.66;
+      color: var(--ab-ink-body);
+    }
+
+    /* Coordinate Inspector Footer */
+    .ab-coord-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      margin-top: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ab-ink-line);
+    }
+
+    .ab-coord-tab {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      color: var(--ab-ink-muted);
+      cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .ab-coord-tab:hover {
+      color: var(--ab-ink);
+    }
+
+    .ab-coord-tab.is-active {
+      color: var(--ab-ink);
+      border-bottom-color: var(--ab-accent);
+      font-weight: 500;
+    }
+
+    .ab-coord-readout {
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ab-coord-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      color: var(--ab-ink-muted);
+    }
+
+    .ab-coord-title {
+      margin: 0;
+      font-family: var(--ab-font-display);
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--ab-ink);
+    }
+
+    .ab-coord-assertion {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.64;
+      color: var(--ab-ink-body);
+    }
+
+    .ab-coord-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .ab-coord-disc {
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      color: var(--ab-ink-muted);
+    }
+
+    /* 03. Chronology Museum Ledger */
+    .ab-ledger {
+      border-top: 1px solid var(--ab-ink-line-strong);
+    }
+
+    .ab-ledger-row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) 180px;
+      gap: 20px 32px;
+      align-items: baseline;
+      padding: 26px 8px;
+      border-bottom: 1px solid var(--ab-ink-line);
+      transition: background 0.18s ease;
+    }
+
+    .ab-ledger-row:hover {
+      background: #F7F7F7;
+    }
+
+    .ab-ledger-date {
+      font-family: var(--ab-font-mono);
+      font-size: 12px;
+      color: var(--ab-ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .ab-ledger-role {
+      margin: 0 0 8px;
+      font-family: var(--ab-font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ab-ink);
+    }
+
+    .ab-ledger-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ab-ink-body);
+      max-width: 62ch;
+    }
+
+    .ab-ledger-org {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ab-ink-muted);
+      text-align: right;
+    }
+
+    /* =========================================================================
+       ACT III — PURE BLACK DARKROOM: OPTICAL PLATE, MENTAL DIET, MANUAL & /NOW
+       ========================================================================= */
+    .ab-dark-room {
+      background: var(--ab-black);
+      color: var(--ab-dark-ink);
+      padding: clamp(72px, 8vw, 132px) 0 clamp(60px, 7vw, 108px);
+    }
+
+    /* Wide Photographic Refraction Plate */
+    .ab-dark-plate {
+      margin: 0 0 clamp(72px, 8vw, 120px);
+    }
+
+    .ab-dark-plate-frame {
+      position: relative;
+      border: 1px solid var(--ab-dark-line);
+      overflow: hidden;
+      background: var(--ab-black);
+    }
+
+    .ab-dark-plate-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
+      object-position: center 46%;
+      filter: contrast(1.06);
+    }
+
+    .ab-dark-plate-foot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 16px;
+    }
+
+    .ab-dark-quote {
+      margin: 0;
+      font-family: var(--ab-font-display);
+      font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .ab-dark-caption {
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+    }
+
+    .ab-dark-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--ab-dark-line);
+      margin-bottom: 36px;
+    }
+
+    .ab-dark-kicker {
+      display: block;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      margin-bottom: 10px;
+    }
+
+    .ab-dark-title {
+      margin: 0;
+      font-family: var(--ab-font-display);
+      font-size: clamp(1.9rem, 3.3vw, 3rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--ab-dark-ink);
+    }
+
+    .ab-dark-sub {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--ab-dark-muted);
+    }
+
+    /* 04. Mental Diet Architectural Index */
+    .ab-diet-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+      margin-bottom: clamp(80px, 9vw, 136px);
+    }
+
+    .ab-diet-list {
+      border-top: 1px solid var(--ab-dark-line);
+    }
+
+    .ab-diet-row {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--ab-dark-line);
+      padding: 20px 6px;
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) 24px;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      color: var(--ab-dark-muted);
+      cursor: pointer;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .ab-diet-row:hover {
+      color: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .ab-diet-row.is-active {
+      color: var(--ab-white);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .ab-diet-num {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      color: var(--ab-dark-muted);
+    }
+
+    .ab-diet-row.is-active .ab-diet-num {
+      color: var(--ab-accent);
+    }
+
+    .ab-diet-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ab-diet-title {
+      font-family: var(--ab-font-display);
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+
+    .ab-diet-kind {
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+    }
+
+    .ab-diet-arrow {
+      font-family: var(--ab-font-mono);
+      font-size: 13px;
+      text-align: right;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .ab-diet-row.is-active .ab-diet-arrow,
+    .ab-diet-row:hover .ab-diet-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .ab-diet-reader {
+      position: sticky;
+      top: 96px;
+      padding: 28px 0 0;
+      border-top: 1px solid var(--ab-dark-line-strong);
+    }
+
+    .ab-diet-reader-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      margin-bottom: 18px;
+    }
+
+    .ab-diet-reader-title {
+      margin: 0 0 6px;
+      font-family: var(--ab-font-display);
+      font-size: 1.6rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--ab-white);
+    }
+
+    .ab-diet-reader-sub {
+      font-family: var(--ab-font-mono);
+      font-size: 11.5px;
+      color: var(--ab-dark-muted);
+      margin-bottom: 22px;
+    }
+
+    .ab-diet-reader-body {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--ab-dark-body);
+    }
+
+    /* 05. Working Manual + /now Two-Column Spread */
+    .ab-manual-now-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      border-top: 1px solid var(--ab-dark-line-strong);
+      border-bottom: 1px solid var(--ab-dark-line);
+    }
+
+    .ab-manual-col {
+      padding: 36px clamp(24px, 4vw, 52px) 44px 0;
+      border-right: 1px solid var(--ab-dark-line);
+    }
+
+    .ab-now-col {
+      padding: 36px 0 44px clamp(24px, 4vw, 52px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+    }
+
+    .ab-col-label {
+      display: block;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      margin-bottom: 28px;
+    }
+
+    .ab-manual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 36px;
+    }
+
+    .ab-manual-item-num {
+      display: block;
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      margin-bottom: 10px;
+    }
+
+    .ab-manual-item h3 {
+      margin: 0 0 10px;
+      font-family: var(--ab-font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ab-white);
+    }
+
+    .ab-manual-item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ab-dark-body);
+    }
+
+    .ab-now-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .ab-now-item {
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--ab-dark-line);
+    }
+
+    .ab-now-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ab-now-tag {
+      font-family: var(--ab-font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ab-dark-muted);
+      margin-bottom: 8px;
+    }
+
+    .ab-now-item p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--ab-dark-body);
+    }
+
+    .ab-now-item code {
+      font-family: var(--ab-font-mono);
+      font-size: 12.5px;
+      color: var(--ab-white);
+    }
+
+    .ab-now-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 24px;
+      border-top: 1px solid var(--ab-dark-line);
+    }
+
+    /* =========================================================================
+       A4 PRINT-READY RESUME MODAL (PURE BLACK & WHITE SWISS TYPOGRAPHY)
+       ========================================================================= */
     .resume-modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 500;
-      background: rgba(11, 12, 14, 0.78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      z-index: 900;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      padding: clamp(16px, 4vw, 42px);
+      padding: 36px 20px;
       overflow-y: auto;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
     }
 
     .resume-modal-backdrop.is-open {
@@ -980,71 +1181,104 @@
     }
 
     .resume-modal-shell {
-      width: min(820px, 100%);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transform: translate3d(0, 14px, 0);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      max-width: 820px;
+      background: var(--ab-white);
+      color: var(--ab-black);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transform: translateY(12px);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .resume-modal-backdrop.is-open .resume-modal-shell {
-      transform: translate3d(0, 0, 0);
+      transform: translateY(0);
     }
 
     .resume-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--dark-room);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #F4F2EE;
-      font-family: var(--font-mono);
+      gap: 16px;
+      padding: 14px 24px;
+      background: var(--ab-black);
+      color: var(--ab-white);
+      font-family: var(--ab-font-mono);
       font-size: 11px;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .resume-toolbar-actions {
-      display: flex;
-      gap: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rs-btn-print,
+    .rs-btn-close {
+      appearance: none;
+      border-radius: 0;
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .rs-btn-print {
+      background: var(--ab-white);
+      color: var(--ab-black);
+      border: 1px solid var(--ab-white);
+    }
+
+    .rs-btn-print:hover {
+      background: transparent;
+      color: var(--ab-white);
+    }
+
+    .rs-btn-close {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+    }
+
+    .rs-btn-close:hover {
+      border-color: var(--ab-white);
+      color: var(--ab-white);
     }
 
     .resume-sheet {
-      background: #FAF9F6;
-      color: var(--ink);
-      border-radius: 12px;
-      padding: clamp(28px, 5vw, 52px);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.52);
-      border: 1px solid rgba(17, 18, 20, 0.15);
+      padding: clamp(28px, 4.5vw, 52px);
+      background: var(--ab-white);
+      color: var(--ab-black);
     }
 
     .rs-header {
       display: flex;
-      justify-content: space-between;
       align-items: flex-end;
+      justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
       padding-bottom: 22px;
-      margin-bottom: 24px;
-      border-bottom: 2px solid var(--ink);
+      border-bottom: 1.5px solid var(--ab-black);
+      margin-bottom: 28px;
     }
 
     .rs-name {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
+      font-family: var(--ab-font-display);
+      font-size: 2.35rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
     }
 
     .rs-role {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--green-deep);
-      font-weight: 600;
       margin-top: 6px;
+      font-family: var(--ab-font-mono);
+      font-size: 12px;
+      color: var(--ab-ink-muted);
     }
 
     .rs-contact {
@@ -1052,13 +1286,13 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
+      font-family: var(--ab-font-mono);
+      font-size: 11.5px;
+      color: var(--ab-ink-body);
     }
 
     .rs-section {
-      margin-bottom: 22px;
+      margin-bottom: 26px;
     }
 
     .rs-section:last-child {
@@ -1066,1625 +1300,585 @@
     }
 
     .rs-sec-title {
-      font-family: var(--font-mono);
+      font-family: var(--ab-font-mono);
       font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--green-deep);
-      margin-bottom: 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--line);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ab-ink-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--ab-ink-line);
+      margin-bottom: 14px;
     }
 
     .rs-summary {
-      font-size: 13.5px;
+      margin: 0;
+      font-size: 14px;
       line-height: 1.7;
-      color: #2A2925;
-    }
-
-    .rs-two-col {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 24px;
-    }
-
-    .rs-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 4px;
-    }
-
-    .rs-item-head strong {
-      font-family: var(--font-display);
-      font-size: 14.5px;
-      font-weight: 600;
-    }
-
-    .rs-item-head span {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .rs-item-desc {
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: var(--muted);
+      color: var(--ab-ink-body);
     }
 
     .rs-exp-list {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    @media (max-width: 1120px) {
-      .taste-grid {
-        grid-template-columns: 1fr;
-      }
-      .diet-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .rs-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+      font-size: 14px;
     }
 
-    @media (max-width: 960px) {
-      .split-lens-frame {
-        min-height: 620px;
+    .rs-item-head strong {
+      font-family: var(--ab-font-display);
+      font-weight: 600;
+      color: var(--ab-black);
+    }
+
+    .rs-item-head span {
+      font-family: var(--ab-font-mono);
+      font-size: 11px;
+      color: var(--ab-ink-muted);
+    }
+
+    .rs-item-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ab-ink-body);
+    }
+
+    .rs-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 28px;
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .ab-hero-grid,
+      .ab-sec-head,
+      .ab-practice-spread,
+      .ab-bench-grid,
+      .ab-diet-layout,
+      .ab-manual-now-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
-      .lens-layer {
-        grid-template-columns: 1fr;
+
+      .ab-sec-lead {
+        justify-self: start;
       }
-      .lens-code-content {
-        grid-column: 1;
+
+      .ab-plate-figure,
+      .ab-diet-reader {
+        position: static;
+      }
+
+      .ab-instrument:first-child {
+        padding-right: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--ab-ink-line);
+      }
+
+      .ab-instrument:last-child {
         padding-left: 0;
       }
-      .lens-reality-content {
-        padding-right: 0;
-      }
-      .coord-bench,
-      .spec-grid,
-      .diet-footnote-panel,
-      .elevation-row,
-      .now-grid,
-      .rs-two-col {
-        grid-template-columns: 1fr;
-      }
-      .spec-cell:nth-child(odd) {
+
+      .ab-manual-col {
+        padding: 32px 0;
         border-right: none;
-        padding-right: 0;
+        border-bottom: 1px solid var(--ab-dark-line);
       }
-      .spec-cell {
-        padding: 24px 0;
+
+      .ab-now-col {
+        padding: 32px 0;
       }
-      .spec-cell:nth-last-child(2) {
-        border-bottom: 1px solid var(--line-dark);
+    }
+
+    @media (max-width: 720px) {
+      .ab-folio-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
       }
+
+      .ab-text-links {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .ab-ledger-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        padding: 22px 0;
+      }
+
+      .ab-ledger-org {
+        text-align: left;
+      }
+
+      .ab-manual-grid,
+      .rs-two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .ab-dark-plate-img {
+        aspect-ratio: 16 / 9;
+      }
+
       .rs-contact {
         align-items: flex-start;
       }
     }
 
-    @media (max-width: 600px) {
-      .diet-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
+    /* =========================================================================
+       PRINT STYLES — CLEAN A4 RESUME EXPORT
+       ========================================================================= */
     @media print {
-      body { background: #FFFFFF !important; }
-      .morph-header,
-      #about-scheme-bar,
-      #about-proposal-stage,
-      .split-hero-section,
-      .calibration-paper-room,
-      .section-boundary,
-      .about-dark-room,
+      header,
+      main,
       footer,
-      .menu-drawer-backdrop,
       .resume-toolbar {
         display: none !important;
       }
-      .resume-modal-backdrop {
-        position: static !important;
-        padding: 0 !important;
-        background: transparent !important;
-        opacity: 1 !important;
-        pointer-events: auto !important;
-      }
-      .resume-modal-shell {
-        width: 100% !important;
-        transform: none !important;
-      }
-      .resume-sheet {
-        box-shadow: none !important;
-        border: none !important;
-        padding: 0 !important;
+
+      body {
         background: #FFFFFF !important;
       }
-    }
 
-    /* =========================================================
-       ABOUT ME — 5 AWARD-WINNING SCHEME SWITCHER & VIEWS
-       Strict 3-Color Constitution: Warm Paper / Dark Room / Emerald
-       ========================================================= */
-    #about-scheme-bar {
-      background: #121316;
-      border-bottom: 1px solid var(--line-dark);
-      padding: 78px clamp(20px, 4vw, 52px) 18px;
-      color: #F4F2EE;
-    }
-
-    .ab-bar-inner {
-      max-width: 1380px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .ab-bar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .ab-bar-meta {
-      display: flex;
-      align-items: baseline;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .ab-bar-kicker {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--green);
-    }
-
-    .ab-bar-pitch {
-      font-size: 13px;
-      color: rgba(244, 242, 238, 0.72);
-    }
-
-    .ab-bar-ref {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      color: rgba(244, 242, 238, 0.48);
-    }
-
-    .ab-bar-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .ab-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 13px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.03);
-      color: rgba(244, 242, 238, 0.76);
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .ab-tab:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    .ab-tab.is-active {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--paper);
-    }
-
-    .ab-tab-num {
-      font-size: 11px;
-      opacity: 0.62;
-    }
-
-    .ab-tab.is-active .ab-tab-num {
-      color: var(--green-deep);
-      opacity: 1;
-    }
-
-    #about-legacy-original .split-hero-section {
-      padding-top: 32px;
-    }
-
-    /* Shared utility tokens inside About schemes */
-    .ab-wrap {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 0 clamp(20px, 4vw, 52px);
-    }
-
-    .ab-mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ab-muted { color: var(--muted); }
-    .ab-muted-d { color: var(--muted-dark); }
-    .ab-green-txt { color: var(--green); }
-
-    .ab-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 26px;
-    }
-
-    .ab-btn-primary,
-    .ab-btn-dark,
-    .ab-btn-outline-dark,
-    .ab-btn-outline-light {
-      padding: 11px 18px;
-      border-radius: 6px;
-      font-family: var(--font-body);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .ab-btn-primary {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--paper);
-    }
-    .ab-btn-primary:hover { background: #FFFFFF; }
-    .ab-btn-primary.is-copied,
-    .ab-btn-dark.is-copied {
-      background: var(--green);
-      border-color: var(--green);
-      color: #0B0C0E;
-    }
-
-    .ab-btn-dark {
-      background: var(--ink);
-      color: var(--paper);
-      border: 1px solid var(--ink);
-    }
-    .ab-btn-dark:hover { background: #26282E; }
-
-    .ab-btn-outline-dark {
-      background: transparent;
-      color: #F4F2EE;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-    .ab-btn-outline-dark:hover { border-color: #FFFFFF; background: rgba(255, 255, 255, 0.06); }
-
-    .ab-btn-outline-light {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line-strong);
-    }
-    .ab-btn-outline-light:hover { border-color: var(--ink); background: rgba(17, 18, 20, 0.04); }
-
-    .ab-mode-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .ab-mode-btn {
-      padding: 6px 11px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(11, 12, 14, 0.72);
-      color: rgba(244, 242, 238, 0.78);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-    .ab-mode-btn:hover { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.35); }
-    .ab-mode-btn.is-active {
-      background: var(--green);
-      color: #0B0C0E;
-      border-color: var(--green);
-      font-weight: 600;
-    }
-
-    .ab-ghost-mini {
-      padding: 6px 10px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(11, 12, 14, 0.65);
-      color: rgba(244, 242, 238, 0.8);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .ab-ghost-mini:hover { border-color: rgba(255, 255, 255, 0.42); color: #FFFFFF; }
-
-    /* ----- SCHEME 01: 3D SCULPTED PORTRAIT ----- */
-    .ab-s1-hero {
-      background: #0E0F12;
-      color: #F4F2EE;
-      padding: clamp(32px, 4.5vw, 56px) 0 clamp(48px, 6vw, 76px);
-    }
-
-    .ab-s1-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: clamp(28px, 4vw, 56px);
-      align-items: center;
-    }
-
-    .ab-s1-canvas-frame {
-      position: relative;
-      height: clamp(460px, 64vh, 620px);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: radial-gradient(circle at 50% 42%, #1C1F26 0%, #0C0D10 74%);
-      overflow: hidden;
-    }
-
-    .ab-s1-3d-host {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-
-    .ab-s1-hud-top,
-    .ab-s1-hud-bottom {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      z-index: 3;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    .ab-s1-hud-top {
-      top: 14px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-    }
-
-    .ab-s1-hud-bottom {
-      bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .ab-s1-hud-bottom > * {
-      pointer-events: auto;
-    }
-
-    .ab-eyebrow-dark {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--green);
-      margin-bottom: 14px;
-    }
-
-    .ab-s1-title {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 4vw, 52px);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
-    }
-
-    .ab-s1-lead {
-      font-size: 15.5px;
-      line-height: 1.78;
-      color: rgba(244, 242, 238, 0.78);
-      margin-bottom: 26px;
-    }
-
-    .ab-s1-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 20px;
-      padding: 18px 0;
-      border-top: 1px solid var(--line-dark);
-      border-bottom: 1px solid var(--line-dark);
-    }
-
-    .ab-k {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
-      color: rgba(244, 242, 238, 0.46);
-      margin-bottom: 4px;
-    }
-
-    .ab-v {
-      font-size: 13.5px;
-      color: #F4F2EE;
-    }
-
-    .ab-paper-band {
-      background: var(--paper);
-      color: var(--ink);
-      padding: clamp(56px, 7vw, 92px) 0;
-    }
-
-    .ab-section-head {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 32px;
-    }
-    .ab-section-head h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 34px);
-      letter-spacing: -0.02em;
-    }
-
-    .ab-section-head-sm {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      margin-bottom: 16px;
-    }
-
-    .ab-s1-principles {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--line-strong);
-      border-bottom: 1px solid var(--line-strong);
-      margin-bottom: 52px;
-    }
-
-    .ab-s1-pcard {
-      padding: 28px 26px 28px 0;
-      border-right: 1px solid var(--line);
-    }
-    .ab-s1-pcard:not(:first-child) { padding-left: 26px; }
-    .ab-s1-pcard:last-child { border-right: none; padding-right: 0; }
-    .ab-pnum { font-size: 12px; color: var(--green-deep); margin-bottom: 12px; }
-    .ab-s1-pcard h3 { font-size: 18px; margin-bottom: 10px; font-weight: 600; }
-    .ab-s1-pcard p { font-size: 14px; line-height: 1.72; color: var(--muted); }
-
-    .ab-s1-ledger-split {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 48px;
-    }
-
-    .ab-ledger-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .ab-ledger-row {
-      display: grid;
-      grid-template-columns: 116px 1fr;
-      gap: 4px 18px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-    }
-    .ab-ledger-row strong { font-weight: 600; }
-    .ab-ledger-row span:last-child { grid-column: 2; font-size: 13.5px; }
-
-    .ab-now-box {
-      padding: 22px 24px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      font-size: 14px;
-      line-height: 1.72;
-      color: var(--muted);
-    }
-    .ab-now-box strong { color: var(--ink); }
-
-    /* ----- SCHEME 02: ULTRA-MINIMAL EDITORIAL MONOGRAPH ----- */
-    .ab-s2 {
-      background: var(--paper);
-      color: var(--ink);
-      padding: clamp(44px, 6vw, 84px) clamp(20px, 4vw, 52px) clamp(72px, 9vw, 116px);
-    }
-
-    .ab-s2-sheet {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .ab-s2-topmeta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 28px;
-    }
-
-    .ab-s2-length-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 32px;
-      font-size: 12px;
-    }
-
-    .ab-s2-seg {
-      display: inline-flex;
-      border: 1px solid var(--line-strong);
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--paper-elevated);
-    }
-
-    .ab-seg-btn {
-      padding: 7px 14px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .ab-seg-btn + .ab-seg-btn { border-left: 1px solid var(--line); }
-    .ab-seg-btn.is-active {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .ab-s2-essay h1 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 4vw, 44px);
-      line-height: 1.16;
-      letter-spacing: -0.025em;
-      margin-bottom: 24px;
-    }
-
-    .ab-s2-body {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      font-size: 16.5px;
-      line-height: 1.85;
-      color: #2A2B2E;
-    }
-
-    .ab-fn-ref {
-      display: inline-block;
-      margin: 0 2px;
-      padding: 0 4px;
-      border: none;
-      background: transparent;
-      color: var(--green-deep);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      vertical-align: super;
-      cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-
-    .ab-s2-footnote-drawer {
-      margin-top: 26px;
-      padding: 16px 20px;
-      border-left: 2px solid var(--green-deep);
-      background: var(--paper-elevated);
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-    .ab-s2-footnote-drawer.is-flash {
-      animation: abFnFlash 0.35s ease;
-    }
-    @keyframes abFnFlash {
-      0% { background: rgba(34, 197, 94, 0.14); }
-      100% { background: var(--paper-elevated); }
-    }
-    .ab-fn-label {
-      font-size: 11px;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .ab-s2-rule {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 44px 0;
-    }
-
-    .ab-s2-table-sec {
-      display: grid;
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 24px;
-    }
-
-    .ab-s2-col-label {
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      padding-top: 4px;
-    }
-
-    .ab-s2-rows {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ab-s2-row {
-      display: grid;
-      grid-template-columns: 104px 1fr;
-      gap: 4px 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 14px;
-    }
-    .ab-s2-row:first-child { padding-top: 0; }
-    .ab-s2-role { font-weight: 600; color: var(--ink); }
-    .ab-s2-row span:last-child { grid-column: 2; font-size: 13px; }
-
-    .ab-s2-colophon-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px 28px;
-      font-size: 13.5px;
-    }
-    .ab-s2-colophon-grid p { margin-top: 5px; color: var(--ink); }
-
-    .ab-s2-links {
-      margin-top: 5px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ab-text-link {
-      background: none;
-      border: none;
-      padding: 0;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      cursor: pointer;
-    }
-    .ab-text-link:hover { color: var(--green-deep); }
-
-    /* ----- SCHEME 03: PHYSICAL LANYARD + DESK ----- */
-    .ab-s3-hero {
-      background: var(--paper);
-      color: var(--ink);
-      padding: clamp(32px, 4.5vw, 56px) 0 clamp(48px, 6vw, 72px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .ab-s3-hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: clamp(28px, 4vw, 56px);
-      align-items: center;
-    }
-
-    .ab-s3-lanyard-stage {
-      position: relative;
-      height: 520px;
-      border-radius: 12px;
-      border: 1px solid var(--line-strong);
-      background: var(--paper-elevated);
-      overflow: hidden;
-    }
-
-    #ab-lanyard-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-    }
-
-    .ab-s3-lanyard-hud {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      pointer-events: none;
-    }
-
-    .ab-s3-flip-btn {
-      pointer-events: auto;
-      padding: 6px 12px;
-      border-radius: 5px;
-      border: 1px solid var(--line-strong);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .ab-s3-flip-btn:hover { background: var(--ink); color: var(--paper); }
-
-    .ab-s3-kicker {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--green-deep);
-      margin-bottom: 14px;
-    }
-
-    .ab-s3-intro h1 {
-      font-family: var(--font-display);
-      font-size: clamp(30px, 3.8vw, 48px);
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      margin-bottom: 18px;
-    }
-
-    .ab-s3-lead {
-      font-size: 16px;
-      line-height: 1.8;
-      color: #24262B;
-      margin-bottom: 14px;
-    }
-
-    .ab-s3-sub {
-      font-size: 14.5px;
-      line-height: 1.75;
-      color: var(--muted);
-    }
-
-    .ab-s3-desk-section {
-      background: var(--paper-card);
-      color: var(--ink);
-      padding: clamp(52px, 6vw, 84px) 0;
-    }
-
-    .ab-s3-desk-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .ab-desk-card {
-      background: var(--paper-elevated);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .ab-desk-card h3 { font-size: 18px; font-weight: 600; }
-    .ab-desk-dark {
-      background: var(--dark-room);
-      color: #F4F2EE;
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .ab-ticket {
-      margin-top: auto;
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      background: var(--paper);
-      overflow: hidden;
-    }
-    .ab-ticket-top {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .ab-ticket-id { font-size: 10.5px; color: var(--green-deep); }
-    .ab-ticket-mail { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
-    .ab-ticket-stub {
-      position: relative;
-      width: 100%;
-      border: none;
-      border-top: 2px dashed rgba(17, 18, 20, 0.28);
-      background: #E7E3DA;
-      padding: 13px 16px;
-      text-align: left;
-      font-size: 11.5px;
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-    }
-    .ab-ticket.is-torn .ab-ticket-stub {
-      transform: translateY(8px) rotate(-1.6deg);
-      background: var(--green);
-      color: #0B0C0E;
-    }
-
-    .ab-cassette {
-      margin-top: auto;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      background: #0D0E11;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .ab-cassette-window {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 18px;
-      border-radius: 6px;
-      background: #17191F;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .ab-reel {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 3px dashed rgba(244, 242, 238, 0.72);
-      background: radial-gradient(circle, #0B0C0E 32%, transparent 34%);
-    }
-    .ab-reel.is-spinning {
-      animation: abReelSpin 2.4s linear infinite;
-      border-color: var(--green);
-    }
-    @keyframes abReelSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .ab-tape-counter { font-size: 14px; color: var(--green); }
-    .ab-cassette-label { font-size: 11px; color: rgba(244, 242, 238, 0.75); }
-    .ab-cassette-controls { display: flex; gap: 8px; }
-    .ab-tape-btn {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 5px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.05);
-      color: #F4F2EE;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .ab-tape-btn:hover { background: rgba(255, 255, 255, 0.12); }
-
-    .ab-spec-dl {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-    }
-    .ab-spec-dl > div {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-    }
-    .ab-spec-dl > div:last-child { border-bottom: none; }
-    .ab-spec-dl dt { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
-    .ab-spec-dl dd { font-weight: 500; text-align: right; }
-
-    /* ----- SCHEME 04: DARKROOM FILM EDITORIAL ----- */
-    .ab-s4 {
-      background: #0F1115;
-      color: #F4F2EE;
-      padding: clamp(36px, 5vw, 68px) 0 clamp(64px, 8vw, 96px);
-    }
-
-    .ab-s4-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.96fr);
-      gap: clamp(32px, 5vw, 68px);
-      align-items: start;
-    }
-
-    .ab-s4-topmeta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      letter-spacing: 0.12em;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line-dark);
-      margin-bottom: 24px;
-    }
-
-    .ab-s4-title {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 4.2vw, 54px);
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      margin-bottom: 28px;
-    }
-
-    .ab-s4-index {
-      display: flex;
-      flex-direction: column;
-      border-top: 1px solid var(--line-dark);
-      margin-bottom: 26px;
-    }
-
-    .ab-s4-item {
-      display: grid;
-      grid-template-columns: 44px 1fr 24px;
-      align-items: center;
-      padding: 15px 4px;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line-dark);
-      color: rgba(244, 242, 238, 0.62);
-      text-align: left;
-      cursor: pointer;
-      transition: color 0.16s ease, padding-left 0.18s ease, background 0.16s ease;
-    }
-    .ab-s4-item:hover,
-    .ab-s4-item.is-active {
-      color: #FFFFFF;
-      padding-left: 10px;
-      background: rgba(255, 255, 255, 0.03);
-    }
-    .ab-s4-item.is-active .ab-s4-num,
-    .ab-s4-item.is-active .ab-s4-arrow {
-      color: var(--green);
-    }
-    .ab-s4-item-title { font-size: 16px; font-weight: 500; }
-
-    .ab-s4-excerpt {
-      padding: 18px 20px;
-      border-left: 2px solid var(--green);
-      background: rgba(255, 255, 255, 0.03);
-      font-size: 14.5px;
-      line-height: 1.78;
-      color: rgba(244, 242, 238, 0.84);
-    }
-    .ab-s4-excerpt > div { font-size: 11px; margin-bottom: 8px; }
-
-    .ab-s4-plate {
-      position: relative;
-      height: clamp(480px, 68vh, 640px);
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      background: #0B0C0E;
-    }
-
-    #ab-s4-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-    }
-
-    .ab-s4-plate-hud {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 11px;
-    }
-
-    /* ----- SCHEME 05: COMMAND DOSSIER + STANCE EQUALIZER ----- */
-    .ab-s5 {
-      background: #111215;
-      color: #F4F2EE;
-      padding: clamp(36px, 5vw, 64px) 0 clamp(64px, 8vw, 96px);
-    }
-
-    .ab-s5-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 24px;
-      align-items: stretch;
-    }
-
-    .ab-s5-term-pane,
-    .ab-s5-eq-pane {
-      background: #16181D;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 22px 24px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ab-s5-term-bar {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line-dark);
-      margin-bottom: 16px;
-    }
-
-    .ab-s5-output {
-      flex: 1;
-      min-height: 290px;
-      max-height: 360px;
-      overflow-y: auto;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      line-height: 1.72;
-      padding-right: 6px;
-      margin-bottom: 16px;
-    }
-
-    .ab-term-line { margin-top: 8px; color: #FFFFFF; }
-    .ab-term-block {
-      margin: 4px 0 12px;
-      white-space: pre-wrap;
-      color: rgba(244, 242, 238, 0.78);
-    }
-
-    .ab-s5-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .ab-cmd-btn {
-      padding: 5px 10px;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.04);
-      color: rgba(244, 242, 238, 0.85);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      cursor: pointer;
-    }
-    .ab-cmd-btn:hover {
-      border-color: var(--green);
-      color: var(--green);
-    }
-
-    .ab-s5-input-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #0D0E11;
-      font-size: 12.5px;
-    }
-
-    .ab-s5-input-row input {
-      flex: 1;
-      border: none;
-      outline: none;
-      background: transparent;
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-    }
-
-    .ab-s5-enter {
-      padding: 4px 9px;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: transparent;
-      color: var(--green);
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .ab-s5-eq-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .ab-s5-eq-head h2 {
-      font-family: var(--font-display);
-      font-size: 24px;
-      margin-top: 4px;
-    }
-    .ab-s5-eq-desc {
-      font-size: 13.5px;
-      line-height: 1.68;
-      color: rgba(244, 242, 238, 0.72);
-      margin-bottom: 22px;
-    }
-
-    .ab-s5-sliders {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .ab-eq-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: rgba(244, 242, 238, 0.76);
-      margin-bottom: 6px;
-    }
-
-    .ab-eq-track-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-      height: 22px;
-    }
-
-    .ab-eq-benchmark {
-      position: absolute;
-      top: 50%;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #F4F2EE;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .ab-eq-slider {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      accent-color: var(--green);
-      cursor: pointer;
-    }
-
-    .ab-s5-fit-box {
-      margin-top: auto;
-      padding: 16px 18px;
-      border-radius: 8px;
-      background: #0D0E11;
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .ab-s5-fit-note { font-size: 13px; color: rgba(244, 242, 238, 0.86); margin-top: 4px; line-height: 1.55; }
-    .ab-s5-fit-score { font-size: 28px; font-weight: 700; color: var(--green); }
-
-    @media (max-width: 960px) {
-      .ab-s1-grid,
-      .ab-s1-principles,
-      .ab-s1-ledger-split,
-      .ab-s2-table-sec,
-      .ab-s2-colophon-grid,
-      .ab-s3-hero-grid,
-      .ab-s3-desk-grid,
-      .ab-s4-layout,
-      .ab-s5-grid {
-        grid-template-columns: 1fr;
+      .resume-modal-backdrop {
+        position: static !important;
+        opacity: 1 !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        pointer-events: auto !important;
       }
-      .ab-s1-pcard {
-        padding: 20px 0 !important;
-        border-right: none;
-        border-bottom: 1px solid var(--line);
+
+      .resume-modal-shell {
+        border: none !important;
+        max-width: none !important;
+        transform: none !important;
       }
-      .ab-s1-pcard:last-child { border-bottom: none; }
+
+      .resume-sheet {
+        padding: 0 !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="morph-header" id="morph-header" data-header-mode="pill" data-active-nav="about"></header>
+  <header class="morph-header" id="morph-header" data-header-mode="morph-links" data-active-nav="about"></header>
 
   <main>
-    <section id="about-scheme-bar" aria-label="About Me Design Schemes"></section>
-    <div id="about-proposal-stage"></div>
+    <!-- =======================================================================
+         ACT I — PURE BLACK ARCHITECTURAL MASTHEAD & LIVE OPTICAL STAGE
+         ======================================================================= -->
+    <section class="ab-hero" aria-label="About fo9c">
+      <div class="ab-wrap">
+        <div class="ab-folio-bar">
+          <div class="ab-folio-group">
+            <span class="ab-folio-strong">FOLIO 04 — ABOUT</span>
+            <span class="ab-folio-sep">/</span>
+            <span data-i18n-en="Creative Technologist &amp; Product Architect" data-i18n-zh="创意技术工程师 · 产品架构师">Creative Technologist &amp; Product Architect</span>
+          </div>
+          <div class="ab-folio-group tabular">
+            <span>CHINA · UTC+8</span>
+            <span class="ab-folio-sep">·</span>
+            <span class="ab-folio-strong" id="about-live-clock">02:17:00</span>
+          </div>
+        </div>
 
-    <div id="about-legacy-original">
-    <!-- =========================================================
-         ACT 1: SPLIT IDENTITY LENS (REALITY <-> CODE MONOGRAPH)
-         ========================================================= -->
-    <section class="split-hero-section" aria-label="Identity Split Lens">
-      <div class="split-lens-frame" id="split-lens-frame">
-        <!-- RIGHT / UNDER LAYER: CODE (DARK ROOM + LIVE OCTAHEDRAL GLYPH MATRIX) -->
-        <div class="lens-layer lens-code-layer">
-          <canvas id="split-glyph-canvas" aria-label="Interactive sculptural code matrix"></canvas>
-          <div class="lens-code-content">
+        <div class="ab-hero-grid">
+          <!-- Left Column: Thesis + 3-Depth Voice Switcher + Actions -->
+          <div class="ab-hero-left">
             <div>
-              <div class="lens-kicker">Side B · Deterministic Syntax</div>
-              <h2 class="lens-display-title">Code.</h2>
-              <p class="lens-lead">
-                用 WebGL2 着色器、临界阻尼物理与零重排状态机，把抽象逻辑雕琢成 60fps 触手可及的交互质感。
-              </p>
-              <div class="lens-code-spec">
-                <span><em>01</em> WebGL2 / GLSL / Three.js</span>
-                <span><em>02</em> TypeScript / State Machines</span>
-                <span><em>03</em> Spatial AI &amp; Infinite Canvas</span>
+              <div class="ab-hero-kicker" data-i18n-en="fo9c — Code &amp; Reality" data-i18n-zh="fo9c — 代码与现实">fo9c — Code &amp; Reality</div>
+              <h1 class="ab-hero-title">
+                <span data-i18n-en="Code as matter." data-i18n-zh="代码如材质。">Code as matter.</span>
+                <span class="ab-hero-title-dim" data-i18n-en="Light as interface." data-i18n-zh="光影即界面。">Light as interface.</span>
+              </h1>
+
+              <div class="ab-voice-block">
+                <div class="ab-voice-head">
+                  <div class="ab-voice-tabs" role="tablist" aria-label="Biography reading depth">
+                    <button type="button" class="ab-voice-tab" role="tab" aria-selected="false" data-bio-depth="brief" data-i18n-en="01 Brief" data-i18n-zh="01 极简">01 Brief</button>
+                    <button type="button" class="ab-voice-tab is-active" role="tab" aria-selected="true" data-bio-depth="standard" data-i18n-en="02 Standard" data-i18n-zh="02 完整">02 Standard</button>
+                    <button type="button" class="ab-voice-tab" role="tab" aria-selected="false" data-bio-depth="midnight">03 02:17 AM</button>
+                  </div>
+                  <span class="ab-voice-meta" id="bio-depth-meta">Practice &amp; engineering discipline</span>
+                </div>
+                <div class="ab-bio-stage" id="bio-copy-stage" aria-live="polite"></div>
               </div>
             </div>
-            <div class="lens-meta-line">
-              <span>Zero-Reflow Architecture</span>
-              <span class="lens-sep">·</span>
-              <span>Draco / KTX2 &lt; 2.7MB</span>
+
+            <div class="ab-hero-actions" id="resume">
+              <button type="button" class="ab-btn-solid-light" id="open-resume-btn" data-open-resume>
+                <span data-i18n-en="Resume / CV ↗" data-i18n-zh="查看 / 打印简历 ↗">Resume / CV ↗</span>
+              </button>
+              <button type="button" class="ab-btn-line-light" data-copy-email="me@fo9c.cn">
+                <span data-copy-label data-i18n-en="me@fo9c.cn" data-i18n-zh="复制 me@fo9c.cn">me@fo9c.cn</span>
+              </button>
+              <div class="ab-text-links">
+                <a class="ab-text-link" href="./works.html" data-i18n-en="Works ↗" data-i18n-zh="作品 ↗">Works ↗</a>
+                <a class="ab-text-link" href="./notes.html" data-i18n-en="Notes ↗" data-i18n-zh="手记 ↗">Notes ↗</a>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- LEFT / CLIPPED LAYER: REALITY (WARM PAPER DRAFTING FIELD) -->
-        <div class="lens-layer lens-reality-layer" id="lens-reality-layer">
-          <div class="lens-reality-content">
-            <div>
-              <div class="lens-kicker">Side A · Physical &amp; Spatial Intuition</div>
-              <h1 class="lens-display-title">Reality.</h1>
-              <p class="lens-lead">
-                我是 fo9c。相比堆砌功能清单，我更在意空间体量、光线重量、产品判断力，以及凌晨两点画面安静下来的那一刻。
-              </p>
+          <!-- Right Column: Real-Time WebGL Monochrome Optical Interference Plate -->
+          <figure class="ab-optical-frame" style="margin: 0;">
+            <div class="ab-optical-viewport">
+              <canvas id="about-optical-canvas" aria-label="Interactive monochrome optical interference field"></canvas>
             </div>
-            <div class="lens-meta-line">
-              <span>fo9c</span>
-              <span class="lens-sep">·</span>
-              <span>Creative Technologist &amp; Product Engineer</span>
-              <span class="lens-sep">·</span>
-              <span>China · UTC+8</span>
+            <div class="ab-optical-footer">
+              <span class="ab-optical-caption">FIG. 00 — INTERFERENCE OPTICS</span>
+              <div class="ab-optical-modes" role="group" aria-label="Optical rendering mode">
+                <button type="button" class="ab-opt-btn is-active" data-optical-mode="caustic" aria-pressed="true">Caustic</button>
+                <button type="button" class="ab-opt-btn" data-optical-mode="contour" aria-pressed="false">Contour</button>
+                <button type="button" class="ab-opt-btn" data-optical-mode="waveguide" aria-pressed="false">Waveguide</button>
+              </div>
             </div>
-          </div>
-        </div>
-
-        <!-- INTERACTIVE EMERALD SEAM -->
-        <div class="lens-seam" id="lens-seam" role="slider" tabindex="0" aria-label="Adjust Reality versus Code split view" aria-valuemin="18" aria-valuemax="82" aria-valuenow="50">
-          <div class="lens-handle" id="lens-handle" title="Drag left or right to shift perspective">↔</div>
-        </div>
-      </div>
-
-      <!-- CONTROL STRIP: LIVE PERSPECTIVE READOUT + PRESETS + RESUME/EMAIL -->
-      <div class="split-control-strip" id="resume">
-        <div class="split-conviction">
-          <div class="split-conviction-readout tabular" id="split-readout">Reality 50% · Code 50%</div>
-          <div class="split-conviction-line" id="split-conviction-line">
-            工程严谨性与空间审美坐在同一张桌子上——拖拽中缝或点击下方视角感受两端权重。
-          </div>
-        </div>
-
-        <div class="split-presets" role="group" aria-label="Perspective balance presets">
-          <button type="button" class="preset-btn" data-split-preset="76">Lean Reality</button>
-          <button type="button" class="preset-btn is-active" data-split-preset="50">Equilibrium</button>
-          <button type="button" class="preset-btn" data-split-preset="24">Lean Code</button>
-        </div>
-
-        <div class="hero-actions">
-          <button type="button" class="action-btn-primary" id="open-resume-btn">View / Print Resume ↓</button>
-          <button type="button" class="action-btn-ghost" data-copy-email="me@fo9c.cn">Copy Email</button>
+            <div class="ab-optical-telemetry tabular">
+              <span data-i18n-en="Move to refract · Click to pulse" data-i18n-zh="移动折射光场 · 点击触发脉冲">Move to refract · Click to pulse</span>
+              <span id="optical-readout">ϕ 0.00 rad · λ 540 nm</span>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- WAVE BOUNDARY: DARK ROOM -> WARM PAPER -->
+    <!-- WAVE BOUNDARY: PURE BLACK -> PURE WHITE -->
     <div class="section-boundary">
-      <canvas class="boundary-canvas" data-from="#16171A" data-to="#F3F1EC"></canvas>
+      <canvas class="boundary-canvas" data-from="#000000" data-to="#FFFFFF"></canvas>
     </div>
 
-    <!-- =========================================================
-         ACT 2: THE CALIBRATION BENCH (WARM PAPER)
-         1) Interactive 2D Positioning Map
-         2) 3 Interactive Taste Calibration Modules
-         ========================================================= -->
-    <section class="calibration-paper-room">
-      <div class="sec-wrap">
-        <!-- 01. INTERACTIVE 2D POSITIONING MAP -->
-        <div class="sec-head-editorial">
+    <!-- =======================================================================
+         ACT II — PURE WHITE MONOGRAPH, PRACTICE, CRAFT BENCH & CHRONOLOGY
+         ======================================================================= -->
+    <section class="ab-paper-room">
+      <div class="ab-wrap">
+        <!-- 01. PRACTICE & DISCIPLINE -->
+        <div class="ab-sec-head">
           <div>
-            <span class="kicker">01. Coordinate Map</span>
-            <h2>Where My Work Lives</h2>
+            <span class="ab-sec-kicker" data-i18n-en="01 / Practice" data-i18n-zh="01 / 实践方向">01 / Practice</span>
+            <h2 class="ab-sec-title" data-i18n-en="Architecture, Optics &amp; Software" data-i18n-zh="建筑比例、光学质感与软件工程">Architecture, Optics &amp; Software</h2>
           </div>
-          <p>用坐标和作品证据代替大段自我介绍。悬停或点击平面上的锚点，查看每个方向的核心主张与实证入口。</p>
+          <p class="ab-sec-lead" data-i18n-en="Three disciplines sit at the same table — real-time shaders, spatial AI interaction, and zero-reflow product architecture." data-i18n-zh="实时图形着色、空间化 AI 交互与零重排产品架构坐在同一张桌子上，共同决定一款数字作品能否经得起凝视。">
+            Three disciplines sit at the same table — real-time shaders, spatial AI interaction, and zero-reflow product architecture.
+          </p>
         </div>
 
-        <div class="coord-bench">
-          <div class="coord-plane-wrap" id="coord-plane-wrap">
-            <canvas id="coord-canvas" aria-label="Interactive 2D skill and conviction coordinate map"></canvas>
-            <span class="coord-axis-label axis-top">Visual Craft · 视觉手艺</span>
-            <span class="coord-axis-label axis-bot">Product Systems · 产品直觉</span>
-            <span class="coord-axis-label axis-left">Reality · 空间感知</span>
-            <span class="coord-axis-label axis-right">Code · 确定性逻辑</span>
+        <div class="ab-practice-spread">
+          <figure class="ab-plate-figure">
+            <div class="ab-plate-img-wrap">
+              <img
+                class="ab-plate-img"
+                src="/src/assets/images/about_architecture_shadow_1796526531004.jpg"
+                alt="Monochrome brutalist concrete gallery sliced by a single shaft of natural daylight"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="ab-plate-caption">
+              <span>PLATE I — MASS, LIGHT &amp; SILENCE</span>
+              <span class="tabular">35MM MONOCHROM</span>
+            </figcaption>
+          </figure>
+
+          <div class="ab-practice-list">
+            <article class="ab-practice-item">
+              <span class="ab-practice-num tabular">01</span>
+              <div>
+                <h3 data-i18n-en="Real-Time Graphics &amp; WebGL2 Optics" data-i18n-zh="实时图形与 WebGL2 光学渲染">Real-Time Graphics &amp; WebGL2 Optics</h3>
+                <p data-i18n-en="Custom GLSL shaders, fluid vorticity trails, and pure-glyph optical rendering — bringing architectural lighting and atmospheric depth to the browser under strict 2.7MB asset budgets." data-i18n-zh="从自定义 GLSL 着色器、流体涡度尾迹到纯字符明暗光学渲染，在严格控制在 2.7MB 内的网页资源预算下守住建筑级光影与空间纵深。">
+                  Custom GLSL shaders, fluid vorticity trails, and pure-glyph optical rendering — bringing architectural lighting and atmospheric depth to the browser under strict 2.7MB asset budgets.
+                </p>
+                <div class="ab-practice-meta-row">
+                  <span class="ab-practice-specs">WebGL2 · GLSL · Three.js · Draco / KTX2</span>
+                  <a class="ab-inline-proof" href="./works.html#case-01" data-i18n-en="OASIS Study ↗" data-i18n-zh="查看 OASIS ↗">OASIS Study ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="ab-practice-item">
+              <span class="ab-practice-num tabular">02</span>
+              <div>
+                <h3 data-i18n-en="Spatial AI &amp; Non-Linear Instruments" data-i18n-zh="空间化 AI 与非线性创作工具">Spatial AI &amp; Non-Linear Instruments</h3>
+                <p data-i18n-en="Single-column chat streams flatten divergent thought. I design infinite-canvas AI workbenches where context selection, parallel model branching, and agent execution states become directly manipulable." data-i18n-zh="单列对话流会压扁发散思考。我设计无限画布形态的 AI 工作台，让局部圈选上下文、多分支并置推演与 Agent 执行状态变得直接可操控。">
+                  Single-column chat streams flatten divergent thought. I design infinite-canvas AI workbenches where context selection, parallel model branching, and agent execution states become directly manipulable.
+                </p>
+                <div class="ab-practice-meta-row">
+                  <span class="ab-practice-specs">Infinite Canvas · Multi-Agent UX · CRDT Graphs</span>
+                  <a class="ab-inline-proof" href="./works.html#case-02" data-i18n-en="Spatial Workbench ↗" data-i18n-zh="查看工作台 ↗">Spatial Workbench ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="ab-practice-item">
+              <span class="ab-practice-num tabular">03</span>
+              <div>
+                <h3 data-i18n-en="Zero-Reflow UI &amp; C2 Motion Systems" data-i18n-zh="零重排架构与 C2 物理动效">Zero-Reflow UI &amp; C2 Motion Systems</h3>
+                <p data-i18n-en="Deterministic TypeScript state machines paired with critically damped spring equations and single-frame GPU compositing — eliminating layout thrashing, ghost seams, and stiff easing curves." data-i18n-zh="以确定性 TypeScript 状态机配合临界阻尼弹簧方程与单帧 GPU 合成（clip-path + translate3d），彻底消灭布局重排、缝隙闪烁与僵硬缓动。">
+                  Deterministic TypeScript state machines paired with critically damped spring equations and single-frame GPU compositing — eliminating layout thrashing, ghost seams, and stiff easing curves.
+                </p>
+                <div class="ab-practice-meta-row">
+                  <span class="ab-practice-specs">TypeScript · 2nd-Order Springs · 60fps Lockstep</span>
+                  <a class="ab-inline-proof" href="./notes.html#note-5" data-i18n-en="Engineering Note ↗" data-i18n-zh="阅读手记 ↗">Engineering Note ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 02. INTERACTIVE CRAFT BENCH -->
+        <div class="ab-sec-head">
+          <div>
+            <span class="ab-sec-kicker" data-i18n-en="02 / Calibration Bench" data-i18n-zh="02 / 交互校准台">02 / Calibration Bench</span>
+            <h2 class="ab-sec-title" data-i18n-en="Proof Over Adjectives" data-i18n-zh="用物理手感代替形容词">Proof Over Adjectives</h2>
+          </div>
+          <p class="ab-sec-lead" data-i18n-en="Rather than claiming attention to detail, interact directly with two live instruments that define how I judge motion and spatial balance." data-i18n-zh="比起空谈“注重细节”，不如直接操作这两组实时校准仪器——亲手感受我对物理阻尼与坐标定位的判断标准。">
+            Rather than claiming attention to detail, interact directly with two live instruments that define how I judge motion and spatial balance.
+          </p>
+        </div>
+
+        <div class="ab-bench-grid">
+          <!-- Instrument A: Spring Physics Oscilloscope -->
+          <div class="ab-instrument">
+            <div class="ab-inst-head">
+              <h3 class="ab-inst-title" data-i18n-en="A. Physical Damping Oscilloscope" data-i18n-zh="A. 临界阻尼物理示波器">A. Physical Damping Oscilloscope</h3>
+              <div class="ab-inst-toggles" role="group" aria-label="Motion physics mode">
+                <button type="button" class="ab-inst-toggle is-active" data-spring-mode="spring" aria-pressed="true">C2 Spring</button>
+                <button type="button" class="ab-inst-toggle" data-spring-mode="linear" aria-pressed="false">Linear</button>
+              </div>
+            </div>
+            <div class="ab-canvas-box">
+              <canvas id="spring-osc-canvas" aria-label="Interactive spring physics oscilloscope"></canvas>
+            </div>
+            <p class="ab-inst-note" id="spring-osc-note">
+              Click anywhere mid-flight to retarget — critically damped C2 physics keeps velocity and acceleration continuous.
+            </p>
           </div>
 
-          <aside class="coord-inspector" aria-live="polite">
+          <!-- Instrument B: Reality <-> Code Coordinate Matrix -->
+          <div class="ab-instrument">
+            <div class="ab-inst-head">
+              <h3 class="ab-inst-title" data-i18n-en="B. Reality ↔ Code Coordinate Plane" data-i18n-zh="B. Reality ↔ Code 坐标定位面">B. Reality ↔ Code Coordinate Plane</h3>
+              <span class="ab-coord-disc tabular" id="coord-ins-xy">X +0.14 · Y +0.24</span>
+            </div>
+            <div class="ab-canvas-box">
+              <canvas id="coord-plane-canvas" aria-label="Interactive 2D coordinate positioning map"></canvas>
+              <span class="ab-axis-mark ab-axis-top">Visual Craft</span>
+              <span class="ab-axis-mark ab-axis-bot">Product Systems</span>
+              <span class="ab-axis-mark ab-axis-left">Reality</span>
+              <span class="ab-axis-mark ab-axis-right">Code</span>
+            </div>
+            <div class="ab-coord-tabs" id="coord-anchor-list" role="tablist" aria-label="Coordinate proof anchors"></div>
+            <div class="ab-coord-readout" aria-live="polite">
+              <div class="ab-coord-meta tabular">
+                <span id="coord-ins-code">01 / 06</span>
+                <span id="coord-ins-disciplines">Creative Engineering · WebGL2 · Spatial AI</span>
+              </div>
+              <h4 class="ab-coord-title" id="coord-ins-title">fo9c — Center of Gravity</h4>
+              <p class="ab-coord-assertion" id="coord-ins-assertion"></p>
+              <div class="ab-coord-foot">
+                <a class="ab-inline-proof" id="coord-ins-link" href="./works.html">Explore Works ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03. CHRONOLOGY LEDGER -->
+        <div class="ab-sec-head">
+          <div>
+            <span class="ab-sec-kicker" data-i18n-en="03 / Chronology" data-i18n-zh="03 / 履历坐标">03 / Chronology</span>
+            <h2 class="ab-sec-title" data-i18n-en="Selected Milestones" data-i18n-zh="阶段与实践轨迹">Selected Milestones</h2>
+          </div>
+          <p class="ab-sec-lead" data-i18n-en="A concise index of recent engineering, spatial computing, and visual architecture work." data-i18n-zh="按时间顺序归档近年在创意工程、空间计算与前端架构上的核心实践。">
+            A concise index of recent engineering, spatial computing, and visual architecture work.
+          </p>
+        </div>
+
+        <div class="ab-ledger">
+          <div class="ab-ledger-row">
+            <div class="ab-ledger-date tabular">2026 — PRESENT</div>
             <div>
-              <div class="inspector-meta tabular">
-                <strong id="ins-code">Anchor 01 / 06</strong>
-                <span id="ins-xy">X +0.18 · Y +0.42</span>
-              </div>
-              <h3 class="inspector-title" id="ins-title">fo9c — Center of Gravity</h3>
-              <p class="inspector-assertion" id="ins-assertion">
-                真正扎实的技术实力不需要冗长的自证——当页面在最初的五秒内呈现克制的秩序、真实的光影与恰到好处的阻尼反馈时，代码本身就已经开口说话。
+              <h3 class="ab-ledger-role" data-i18n-en="Independent Creative Engineering &amp; Spatial AI R&amp;D" data-i18n-zh="独立创意技术研发与空间 AI 产品实验">Independent Creative Engineering &amp; Spatial AI R&amp;D</h3>
+              <p class="ab-ledger-desc" data-i18n-en="Architecting infinite-canvas AI collaboration prototypes, real-time WebGL2 fluid &amp; optical shaders, and the OASIS architectural Web3D pipeline under 2.7MB." data-i18n-zh="主导个人空间计算与创意工具实验：研发基于无限画布的 AI 协同工作台原型、WebGL2 流体光学引擎与 2.7MB 内 OASIS 实时建筑场景管线。">
+                Architecting infinite-canvas AI collaboration prototypes, real-time WebGL2 fluid &amp; optical shaders, and the OASIS architectural Web3D pipeline under 2.7MB.
               </p>
-              <div class="inspector-disciplines" id="ins-disciplines">
-                Creative Engineering · WebGL2 · Spatial AI · 3D Architecture
-              </div>
-
-              <div class="coord-node-selector" id="coord-node-selector" role="tablist" aria-label="Select coordinate anchor"></div>
             </div>
+            <div class="ab-ledger-org">Independent Lab</div>
+          </div>
 
-            <div class="inspector-footer">
-              <span class="lens-meta-line" id="ins-proof-label">Primary Proof</span>
-              <a href="./works.html" class="inspector-link" id="ins-link">Explore Evidence →</a>
+          <div class="ab-ledger-row">
+            <div class="ab-ledger-date tabular">2024 — 2025</div>
+            <div>
+              <h3 class="ab-ledger-role" data-i18n-en="Full-Stack Frontend &amp; Interactive Visualization Systems" data-i18n-zh="全栈前端架构与实时可视化系统">Full-Stack Frontend &amp; Interactive Visualization Systems</h3>
+              <p class="ab-ledger-desc" data-i18n-en="Led high-density data interfaces, real-time rendering pipelines, and strict design system foundations — shipping zero-reflow state-machine-driven UI at production scale." data-i18n-zh="负责高密度数据界面、实时渲染管线与设计系统规范落地，在复杂产品业务流中推行零布局重排交互架构与确定性状态机 UI。">
+                Led high-density data interfaces, real-time rendering pipelines, and strict design system foundations — shipping zero-reflow state-machine-driven UI at production scale.
+              </p>
             </div>
+            <div class="ab-ledger-org">Product Engineering</div>
+          </div>
+
+          <div class="ab-ledger-row">
+            <div class="ab-ledger-date tabular">2022 — 2024</div>
+            <div>
+              <h3 class="ab-ledger-role" data-i18n-en="Computer Science, Graphics &amp; 3D Worldbuilding Foundations" data-i18n-zh="计算机图形学与三维空间基础积累">Computer Science, Graphics &amp; 3D Worldbuilding Foundations</h3>
+              <p class="ab-ledger-desc" data-i18n-en="Deep study in computer graphics, linear algebra, and human-computer interaction alongside Blender architectural modeling, lighting models, and interactive prototypes." data-i18n-zh="系统研习计算机图形学、线性代数与人机交互基础，在 Blender 建筑建模、着色器光照模型及交互原型实验中确立个人审美坐标。">
+                Deep study in computer graphics, linear algebra, and human-computer interaction alongside Blender architectural modeling, lighting models, and interactive prototypes.
+              </p>
+            </div>
+            <div class="ab-ledger-org">Graphics &amp; HCI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WAVE BOUNDARY: PURE WHITE -> PURE BLACK -->
+    <div class="section-boundary">
+      <canvas class="boundary-canvas" data-from="#FFFFFF" data-to="#000000"></canvas>
+    </div>
+
+    <!-- =======================================================================
+         ACT III — PURE BLACK DARKROOM: OPTICAL PLATE, MENTAL DIET, MANUAL & /NOW
+         ======================================================================= -->
+    <section class="ab-dark-room">
+      <div class="ab-wrap">
+        <!-- Wide Optical Refraction Monograph Plate -->
+        <figure class="ab-dark-plate">
+          <div class="ab-dark-plate-frame">
+            <img
+              class="ab-dark-plate-img"
+              src="/src/assets/images/about_optical_prism_1796526531770.jpg"
+              alt="Optical glass prism resting on dark basalt stone casting a crisp monochrome caustic light line"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="ab-dark-plate-foot">
+            <p class="ab-dark-quote">“How do you code like you’re running out of time?”</p>
+            <span class="ab-dark-caption">PLATE II — OPTICAL CAUSTIC STUDY · OBSIDIAN &amp; GLASS</span>
+          </figcaption>
+        </figure>
+
+        <!-- 04. MENTAL DIET — ARCHITECTURAL INDEX -->
+        <div class="ab-dark-head">
+          <div>
+            <span class="ab-dark-kicker" data-i18n-en="04 / Mental Diet" data-i18n-zh="04 / 审美坐标与精神食粮">04 / Mental Diet</span>
+            <h2 class="ab-dark-title" data-i18n-en="What Shaped My Taste" data-i18n-zh="塑造判断力的五处参照">What Shaped My Taste</h2>
+          </div>
+          <span class="ab-dark-sub" data-i18n-en="Hover or select an index line to read" data-i18n-zh="悬停或点击索引行阅读个人批注">Hover or select an index line to read</span>
+        </div>
+
+        <div class="ab-diet-layout">
+          <div class="ab-diet-list" id="diet-index-list" role="tablist" aria-label="Curated references"></div>
+
+          <aside class="ab-diet-reader" aria-live="polite">
+            <div class="ab-diet-reader-meta tabular">
+              <span data-i18n-en="Personal Footnote" data-i18n-zh="个人批注">Personal Footnote</span>
+              <span id="diet-reader-num">01 / 05</span>
+            </div>
+            <h3 class="ab-diet-reader-title" id="diet-reader-title">Hamilton — “Non-Stop”</h3>
+            <div class="ab-diet-reader-sub" id="diet-reader-sub">Lin-Manuel Miranda</div>
+            <p class="ab-diet-reader-body" id="diet-reader-body"></p>
           </aside>
         </div>
 
-        <!-- 02. TASTE CALIBRATION TOGGLES -->
-        <div class="sec-head-editorial">
-          <div>
-            <span class="kicker">02. Taste Calibration</span>
-            <h2>Three Things I Obsess Over</h2>
+        <!-- 05. WORKING MANUAL & /NOW -->
+        <div class="ab-manual-now-grid">
+          <div class="ab-manual-col">
+            <span class="ab-col-label" data-i18n-en="05 / Working Manual — README" data-i18n-zh="05 / 协作说明书 — README">05 / Working Manual — README</span>
+            <div class="ab-manual-grid">
+              <article class="ab-manual-item">
+                <span class="ab-manual-item-num tabular">01 · Leverage</span>
+                <h3 data-i18n-en="Highest Leverage" data-i18n-zh="最佳切入点">Highest Leverage</h3>
+                <p data-i18n-en="Taking an ambitious AI or 3D concept from 0 to a tactile, runnable prototype — then hardening it into a zero-reflow, 60fps production architecture." data-i18n-zh="从 0 到 1 定义高辨识度交互语言，把模糊的 AI 或 3D 构想迅速落成可上手的高保真原型，再一路打磨到零重排、60fps 的生产架构。">
+                  Taking an ambitious AI or 3D concept from 0 to a tactile, runnable prototype — then hardening it into a zero-reflow, 60fps production architecture.
+                </p>
+              </article>
+
+              <article class="ab-manual-item">
+                <span class="ab-manual-item-num tabular">02 · Anti-Goals</span>
+                <h3 data-i18n-en="What I Refuse" data-i18n-zh="刻意拒绝的事">What I Refuse</h3>
+                <p data-i18n-en="Never trading 1:1 scroll responsiveness or typographic clarity for spectacle; never defaulting to generic neon templates or splitting design from engineering." data-i18n-zh="拒绝为了视觉炫技牺牲 1:1 滚动跟手度与信息可读性；拒绝千篇一律的霓虹卡片模板；拒绝把工程与审美割裂成互相推诿的两个环节。">
+                  Never trading 1:1 scroll responsiveness or typographic clarity for spectacle; never defaulting to generic neon templates or splitting design from engineering.
+                </p>
+              </article>
+
+              <article class="ab-manual-item">
+                <span class="ab-manual-item-num tabular">03 · Ideal Room</span>
+                <h3 data-i18n-en="Who I Build With" data-i18n-zh="期待并肩的团队">Who I Build With</h3>
+                <p data-i18n-en="Design-engineering teams, frontier AI tool labs, and independent creators who reach consensus through live running software instead of static slide decks." data-i18n-zh="高水准设计工程团队、前沿 AI 创造力实验室，或对数字体验有执念的独立创造者——大家用可运行的原型而非空转 PPT 推进共识。">
+                  Design-engineering teams, frontier AI tool labs, and independent creators who reach consensus through live running software instead of static slide decks.
+                </p>
+              </article>
+
+              <article class="ab-manual-item">
+                <span class="ab-manual-item-num tabular">04 · Cadence</span>
+                <h3 data-i18n-en="Rhythm &amp; Reach" data-i18n-zh="协作与联络节奏">Rhythm &amp; Reach</h3>
+                <p data-i18n-en="Based in China (UTC+8). Open to frontier engineering roles and select collaborations. Clear async communication with candid replies within 24 hours." data-i18n-zh="常驻 China (UTC+8)，开放前沿工程岗位与精选项目合作。偏好清晰异步沟通，收到邮件与项目背景后通常在 24 小时内坦诚回复。">
+                  Based in China (UTC+8). Open to frontier engineering roles and select collaborations. Clear async communication with candid replies within 24 hours.
+                </p>
+              </article>
+            </div>
           </div>
-          <p>比起写“我注重细节”，不如亲手拨动这三组对照开关——你可以直接看到并感受到我做工程与设计判断的分界线。</p>
-        </div>
 
-        <div class="taste-grid">
-          <!-- Calibration 1: Motion Physics -->
-          <article class="taste-module">
-            <div class="taste-stage">
-              <canvas id="taste-canvas-motion" aria-label="Interactive motion physics comparison"></canvas>
-              <span class="taste-stage-caption" id="motion-caption">Click canvas to retarget · C2 Damped Spring</span>
-            </div>
-            <div class="taste-body">
-              <div>
-                <div class="taste-head-row">
-                  <h3>Physical Damping</h3>
-                  <span>01 / 03</span>
+          <div class="ab-now-col">
+            <div>
+              <span class="ab-col-label tabular" data-i18n-en="06 /now — Midnight Desk · UTC+8" data-i18n-zh="06 /now — 此刻案头 · UTC+8">06 /now — Midnight Desk · UTC+8</span>
+              <div class="ab-now-list">
+                <div class="ab-now-item">
+                  <div class="ab-now-tag" data-i18n-en="Building" data-i18n-zh="正在构建">Building</div>
+                  <p data-i18n-en="Refining OASIS real-time volumetric scenes and monochrome optical shaders — keeping total scene delivery under 2.7MB without losing atmospheric weight." data-i18n-zh="持续打磨 OASIS 实时体积光场景与单色光学着色器——在不损失空气纵深的前提下把完整场景控制在 2.7MB 以内。">
+                    Refining <code>OASIS</code> real-time volumetric scenes and monochrome optical shaders — keeping total scene delivery under <code>2.7MB</code> without losing atmospheric weight.
+                  </p>
                 </div>
-                <p class="taste-note" id="motion-note">
-                  贝塞尔缓动在半途打断时会暴露速度断崖；临界阻尼弹簧让每一次转向都保有连续的惯性与质量感。
-                </p>
-              </div>
-              <div class="taste-segmented" role="group" aria-label="Motion mode toggle">
-                <button type="button" class="seg-opt" data-taste="motion" data-val="default">Linear Easing</button>
-                <button type="button" class="seg-opt is-active" data-taste="motion" data-val="fo9c">C2 Spring</button>
-              </div>
-            </div>
-          </article>
 
-          <!-- Calibration 2: Signal Restraint -->
-          <article class="taste-module">
-            <div class="taste-stage">
-              <canvas id="taste-canvas-signal" aria-label="Interactive color restraint comparison"></canvas>
-              <span class="taste-stage-caption" id="signal-caption">Move pointer to excite · 3.2% Emerald Signal</span>
-            </div>
-            <div class="taste-body">
-              <div>
-                <div class="taste-head-row">
-                  <h3>Signal Density</h3>
-                  <span>02 / 03</span>
+                <div class="ab-now-item">
+                  <div class="ab-now-tag" data-i18n-en="Exploring" data-i18n-zh="正在探索">Exploring</div>
+                  <p data-i18n-en="Spatial canvas paradigms for human-AI co-creation beyond chat boxes — localized context framing, parallel branching, and legible agent state graphs." data-i18n-zh="探索超越单列聊天框的人机共创空间画布——局部语境圈选、多分支并行比较与清晰可读的 Agent 状态图。">
+                    Spatial canvas paradigms for human-AI co-creation beyond chat boxes — localized context framing, parallel branching, and legible agent state graphs.
+                  </p>
                 </div>
-                <p class="taste-note" id="signal-note">
-                  把强调色严控在 3.2% 左右的信号密度，暖纸与暗室承担 96% 的静谧秩序，绿光只在关键节点呼吸。
-                </p>
-              </div>
-              <div class="taste-segmented" role="group" aria-label="Signal restraint toggle">
-                <button type="button" class="seg-opt" data-taste="signal" data-val="default">Noisy Palette</button>
-                <button type="button" class="seg-opt is-active" data-taste="signal" data-val="fo9c">3.2% Signal</button>
-              </div>
-            </div>
-          </article>
 
-          <!-- Calibration 3: Spatial AI vs Linear Chat -->
-          <article class="taste-module">
-            <div class="taste-stage">
-              <canvas id="taste-canvas-spatial" aria-label="Interactive AI interface comparison"></canvas>
-              <span class="taste-stage-caption" id="spatial-caption">Hover branches · Parallel Spatial Context</span>
-            </div>
-            <div class="taste-body">
-              <div>
-                <div class="taste-head-row">
-                  <h3>Beyond Chatboxes</h3>
-                  <span>03 / 03</span>
+                <div class="ab-now-item">
+                  <div class="ab-now-tag" data-i18n-en="Midnight Rotation" data-i18n-zh="深夜循环">Midnight Rotation</div>
+                  <p>
+                    <em>Hamilton</em> (“Non-Stop”), Tadao Ando concrete monographs, and <code>JetBrains Mono</code> at <code>02:17 AM</code>.
+                  </p>
                 </div>
-                <p class="taste-note" id="spatial-note">
-                  单列对话流适合问答，却会摧毁发散与并置比较；空间画布让多分支推演与上下文关系一目了然。
-                </p>
-              </div>
-              <div class="taste-segmented" role="group" aria-label="AI paradigm toggle">
-                <button type="button" class="seg-opt" data-taste="spatial" data-val="default">Linear Chat</button>
-                <button type="button" class="seg-opt is-active" data-taste="spatial" data-val="fo9c">Spatial Canvas</button>
               </div>
             </div>
-          </article>
+
+            <div class="ab-now-actions">
+              <button type="button" class="ab-btn-solid-light" data-open-resume>
+                <span data-i18n-en="Open A4 Resume ↗" data-i18n-zh="打开 A4 简历 ↗">Open A4 Resume ↗</span>
+              </button>
+              <button type="button" class="ab-btn-line-light" data-copy-email="me@fo9c.cn">
+                <span data-copy-label data-i18n-en="Copy me@fo9c.cn" data-i18n-zh="复制 me@fo9c.cn">Copy me@fo9c.cn</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-
-    <!-- WAVE BOUNDARY: WARM PAPER -> DARK ROOM -->
-    <div class="section-boundary">
-      <canvas class="boundary-canvas" data-from="#F3F1EC" data-to="#16171A"></canvas>
-    </div>
-
-    <!-- =========================================================
-         ACT 3: DARK ROOM — WORKING SPEC, MENTAL DIET, TRACK & /NOW
-         ========================================================= -->
-    <section class="about-dark-room">
-      <div class="ambient-type-wall"></div>
-      <div class="sec-wrap">
-        <!-- 03. README FOR WORKING WITH ME -->
-        <div class="dark-sec-head">
-          <div>
-            <span class="kicker">03. Working Manual</span>
-            <h2>README for Working With Me</h2>
-          </div>
-          <span class="dark-sec-sub">Direct · Prototype-First · Zero Fluff</span>
-        </div>
-
-        <div class="spec-grid">
-          <article class="spec-cell">
-            <span class="spec-num">01. Leverage</span>
-            <h3>最佳切入点</h3>
-            <p>从 0 到 1 定义高辨识度交互语言、把模糊的 AI 或 3D 构想快速做成可上手的高保真原型，再一路优化到零重排、60fps 的生产级架构。</p>
-          </article>
-          <article class="spec-cell">
-            <span class="spec-num">02. Anti-Goals</span>
-            <h3>我刻意拒绝的事</h3>
-            <p>拒绝为了视觉炫技而牺牲 1:1 滚动跟手度与信息可读性；拒绝千篇一律的霓虹卡片模板；拒绝把工程与审美割裂成两个彼此甩锅的环节。</p>
-          </article>
-          <article class="spec-cell">
-            <span class="spec-num">03. Ideal Room</span>
-            <h3>期待并肩的团队</h3>
-            <p>高水准设计工程团队、前沿 AI 创造力实验室，或对数字体验有执念的独立创造者——在那里，大家用可运行的原型而非空转 PPT 推进共识。</p>
-          </article>
-          <article class="spec-cell">
-            <span class="spec-num">04. Cadence</span>
-            <h3>协作与联络节奏</h3>
-            <p>常驻 China (UTC+8)，目前开放前沿工程岗位与精选项目合作。习惯清晰异步沟通，收到邮件或项目背景后通常在 24 小时内给出坦诚反馈。</p>
-          </article>
-        </div>
-
-        <!-- 04. MENTAL DIET — INTERACTIVE REFERENCE WALL -->
-        <div class="diet-wrapper">
-          <div class="dark-sec-head">
-            <div>
-              <span class="kicker">04. Mental Diet</span>
-              <h2>What Shaped My Taste</h2>
-            </div>
-            <span class="dark-sec-sub">Select any card to read my personal note</span>
-          </div>
-
-          <div class="diet-strip" id="diet-strip" role="tablist" aria-label="Inspirations and references">
-            <button type="button" class="diet-card is-active" data-diet="0" role="tab" aria-selected="true">
-              <div>
-                <div class="diet-kind">Musical · Rhythm</div>
-                <div class="diet-title">Hamilton — “Non-Stop”</div>
-              </div>
-              <div class="diet-sub">Lin-Manuel Miranda</div>
-            </button>
-
-            <button type="button" class="diet-card" data-diet="1" role="tab" aria-selected="false">
-              <div>
-                <div class="diet-kind">Architecture · Scale</div>
-                <div class="diet-title">Brutalist Concrete Monographs</div>
-              </div>
-              <div class="diet-sub">Mass, Light &amp; Shadow</div>
-            </button>
-
-            <button type="button" class="diet-card" data-diet="2" role="tab" aria-selected="false">
-              <div>
-                <div class="diet-kind">Sculpture · Tension</div>
-                <div class="diet-title">The Creation of Adam</div>
-              </div>
-              <div class="diet-sub">The 2.00 cm Gap</div>
-            </button>
-
-            <button type="button" class="diet-card" data-diet="3" role="tab" aria-selected="false">
-              <div>
-                <div class="diet-kind">Graphics · Math</div>
-                <div class="diet-title">GLSL &amp; Domain Warping</div>
-              </div>
-              <div class="diet-sub">Shaders as Material</div>
-            </button>
-
-            <button type="button" class="diet-card" data-diet="4" role="tab" aria-selected="false">
-              <div>
-                <div class="diet-kind">Typography · Craft</div>
-                <div class="diet-title">JetBrains Mono at 02:17 AM</div>
-              </div>
-              <div class="diet-sub">Quiet Determinism</div>
-            </button>
-          </div>
-
-          <div class="diet-footnote-panel" aria-live="polite">
-            <div class="diet-footnote-label" id="diet-fn-label">Personal Note · 01 / 05</div>
-            <p class="diet-footnote-text" id="diet-fn-text">
-              首页那句“How do you code like you're running out of time?”并非焦虑宣言，而是凌晨两点窗外彻底安静下来时，带着一丝自嘲的浪漫执念——把热爱倾注进每一帧细节。
-            </p>
-          </div>
-        </div>
-
-        <!-- 05. ARCHITECTURAL ELEVATION TRACK -->
-        <div class="dark-sec-head">
-          <div>
-            <span class="kicker">05. Elevation Track</span>
-            <h2>Selected Milestones</h2>
-          </div>
-          <span class="dark-sec-sub">Editable Slots · Ready for Exact Org &amp; School Names</span>
-        </div>
-
-        <div class="elevation-list">
-          <div class="elevation-row">
-            <div class="el-datum tabular">EL +2026 — NOW</div>
-            <div>
-              <h3 class="el-role">Independent Creative Engineering &amp; Spatial AI R&amp;D</h3>
-              <p class="el-summary">主导个人空间计算与创意工具实验：研发基于无限画布的 AI 协同工作台原型、WebGL2 物理微点阵转场引擎与 OASIS 实时建筑场景管线。</p>
-            </div>
-            <div class="el-org">Independent Lab</div>
-          </div>
-
-          <div class="elevation-row">
-            <div class="el-datum tabular">EL +2024 — 2025</div>
-            <div>
-              <h3 class="el-role">Full-Stack Frontend &amp; Interactive Visualization Systems</h3>
-              <p class="el-summary">负责高密度数据界面、实时图表渲染管线与前端设计系统落地，在复杂业务流中推行零布局重排交互架构与状态机驱动 UI。</p>
-            </div>
-            <div class="el-org">Company / Team Slot</div>
-          </div>
-
-          <div class="elevation-row">
-            <div class="el-datum tabular">EL +2022 — 2024</div>
-            <div>
-              <h3 class="el-role">Computer Science, Graphics &amp; 3D Worldbuilding Foundations</h3>
-              <p class="el-summary">系统研习计算机图形学、线性代数与人机交互基础，并在 Blender 建筑建模、着色器光照模型及交互原型实验中确立个人审美坐标。</p>
-            </div>
-            <div class="el-org">University / Program Slot</div>
-          </div>
-        </div>
-
-        <!-- 06. /NOW — MIDNIGHT DESK -->
-        <div class="dark-sec-head">
-          <div>
-            <span class="kicker">06. Currently On My Desk</span>
-            <h2>/now — Midnight Signal</h2>
-          </div>
-          <span class="dark-sec-sub tabular">Updated 2026.11 · UTC+8</span>
-        </div>
-
-        <div class="now-grid">
-          <article class="now-card">
-            <div class="now-tag">Building</div>
-            <p>Refining <code>OASIS</code> real-time volumetric web scenes &amp; pure-glyph optical shaders — keeping total scene delivery under <code>2.7MB</code> without losing atmospheric depth.</p>
-          </article>
-
-          <article class="now-card">
-            <div class="now-tag">Exploring</div>
-            <p>Spatial canvas paradigms for human-AI co-creation beyond chat boxes — spatial context selection, parallel branching, and visible agent state graphs.</p>
-          </article>
-
-          <article class="now-card">
-            <div class="now-tag">Midnight Rotation</div>
-            <p><em>Hamilton</em> ("Non-Stop"), brutalist architectural monographs, and <code>JetBrains Mono</code> at <code>02:17 AM</code>.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    </div>
   </main>
 
   <footer data-fo9c-footer data-cta="Let's turn bold product ideas and visual concepts into reality."></footer>
 
-  <!-- A4 RESUME / CV MODAL -->
+  <!-- A4 PRINT-READY RESUME MODAL -->
   <div class="resume-modal-backdrop" id="resume-modal" aria-hidden="true">
     <div class="resume-modal-shell" role="dialog" aria-modal="true" aria-label="fo9c Resume Preview">
       <div class="resume-toolbar">
         <span>RESUME SHEET · A4 PRINT-READY VIEW</span>
         <div class="resume-toolbar-actions">
-          <button type="button" class="md-chip" id="print-resume-btn">Print / Save PDF</button>
-          <button type="button" class="md-close" id="close-resume-btn">Close ✕</button>
+          <button type="button" class="rs-btn-print" id="print-resume-btn">Print / Save PDF</button>
+          <button type="button" class="rs-btn-close" id="close-resume-btn">Close ✕</button>
         </div>
       </div>
 
@@ -2692,18 +1886,20 @@
         <header class="rs-header">
           <div>
             <div class="rs-name">fo9c</div>
-            <div class="rs-role">Creative Technologist &amp; Product Engineer</div>
+            <div class="rs-role">Creative Technologist &amp; Product Architect</div>
           </div>
           <div class="rs-contact">
             <span>me@fo9c.cn</span>
             <span>China · UTC+8</span>
-            <span>WebGL2 · TypeScript · Spatial AI · 3D</span>
+            <span>WebGL2 · TypeScript · Spatial AI · Web3D</span>
           </div>
         </header>
 
         <section class="rs-section">
           <div class="rs-sec-title">01. Profile Summary</div>
-          <p class="rs-summary">专注于图形渲染、高水准前端工程与空间 AI 交互体验的创意技术工程师。擅长将 WebGL2/GLSL 着色器、物理弹簧动效与完整产品设计语言结合，构建兼具 60fps 性能与强烈视觉识别度的数字产品与三维体验。</p>
+          <p class="rs-summary">
+            专注于图形渲染、高水准前端工程与空间 AI 交互体验的创意技术工程师与产品架构师。擅长将 WebGL2/GLSL 着色器、临界阻尼物理动效与极简建筑排版结合，构建兼具 60fps 性能与强烈视觉辨识度的数字产品与实时三维体验。
+          </p>
         </section>
 
         <section class="rs-section">
@@ -2714,7 +1910,7 @@
                 <strong>Independent Creative Engineering &amp; Spatial AI R&amp;D</strong>
                 <span class="tabular">2026 — Present</span>
               </div>
-              <p class="rs-item-desc">设计并开发空间画布 AI 协同原型、OASIS 轻量化实时三维建筑世界（Draco + KTX2 总包 &lt; 2.7MB）及零重排锁定步态交互系统。</p>
+              <p class="rs-item-desc">设计并开发无限画布空间 AI 协同原型、OASIS 轻量化实时三维建筑世界（Draco + KTX2 总包 &lt; 2.7MB）及零重排锁定步态交互系统。</p>
             </div>
             <div>
               <div class="rs-item-head">
@@ -2725,7 +1921,7 @@
             </div>
             <div>
               <div class="rs-item-head">
-                <strong>Core Computer Science, Graphics &amp; 3D Worldbuilding Foundations</strong>
+                <strong>Computer Science, Graphics &amp; 3D Worldbuilding Foundations</strong>
                 <span class="tabular">2022 — 2024</span>
               </div>
               <p class="rs-item-desc">夯实计算机图形学、WebGL 着色器管线与 Blender 建筑建模基础，完成多个交互图形与界面实验项目。</p>
@@ -2737,7 +1933,7 @@
           <div class="rs-sec-title">03. Core Capabilities</div>
           <div class="rs-two-col">
             <div>
-              <div class="rs-item-head"><strong>Visual &amp; Graphics</strong><span>Shaders / Physics</span></div>
+              <div class="rs-item-head"><strong>Visual &amp; Graphics</strong><span>Shaders / Optics</span></div>
               <p class="rs-item-desc">WebGL2 / GLSL, Three.js, Canvas 2D, Spring &amp; Fluid Physics, Post-Processing</p>
             </div>
             <div>
@@ -2746,7 +1942,7 @@
             </div>
             <div>
               <div class="rs-item-head"><strong>Spatial &amp; 3D</strong><span>Web3D Pipeline</span></div>
-              <p class="rs-item-desc">Blender Modeling, Light Baking, Draco / KTX2 Optimization, Atmospheric Lighting</p>
+              <p class="rs-item-desc">Blender Modeling, Light Baking, Draco / KTX2 Optimization, Volumetric Lighting</p>
             </div>
             <div>
               <div class="rs-item-head"><strong>AI &amp; Workflows</strong><span>Agentic UX</span></div>
@@ -2758,913 +1954,7 @@
     </div>
   </div>
 
-  <script src="./fo9c-core.js?v=35"></script>
-  <script>
-    (function () {
-      'use strict';
-
-      // =========================================================
-      // 1. ACT 1: SPLIT IDENTITY LENS + OCTAHEDRAL GLYPH MATRIX
-      // =========================================================
-      const splitFrame = document.getElementById('split-lens-frame');
-      const realityLayer = document.getElementById('lens-reality-layer');
-      const seamEl = document.getElementById('lens-seam');
-      const readoutEl = document.getElementById('split-readout');
-      const convictionLineEl = document.getElementById('split-conviction-line');
-      const presetBtns = Array.from(document.querySelectorAll('[data-split-preset]'));
-
-      let splitPos = 50;
-      let splitTarget = 50;
-      let splitVel = 0;
-      let isDraggingSplit = false;
-
-      function updateSplitCopy(pct) {
-        const realityPct = Math.round(pct);
-        const codePct = 100 - realityPct;
-        if (readoutEl) {
-          readoutEl.textContent = `Reality ${realityPct}% · Code ${codePct}%`;
-        }
-        if (seamEl) {
-          seamEl.setAttribute('aria-valuenow', String(realityPct));
-        }
-        if (convictionLineEl) {
-          if (realityPct >= 62) {
-            convictionLineEl.textContent = '偏重 Reality：建筑比例、留白呼吸与产品直觉决定体验有没有灵魂。';
-          } else if (realityPct <= 38) {
-            convictionLineEl.textContent = '偏重 Code：确定性状态机、着色器算力与 60fps 阻尼手感让构想真正站得住脚。';
-          } else {
-            convictionLineEl.textContent = '工程严谨性与空间审美坐在同一张桌子上——拖拽中缝或点击右侧视角感受两端权重。';
-          }
-        }
-        presetBtns.forEach(btn => {
-          const val = Number(btn.dataset.splitPreset);
-          btn.classList.toggle('is-active', Math.abs(splitTarget - val) < 6);
-        });
-      }
-
-      function setSplitFromClientX(clientX) {
-        if (!splitFrame) return;
-        const rect = splitFrame.getBoundingClientRect();
-        const ratio = ((clientX - rect.left) / Math.max(1, rect.width)) * 100;
-        splitTarget = Math.max(18, Math.min(82, ratio));
-        updateSplitCopy(splitTarget);
-      }
-
-      if (splitFrame && seamEl) {
-        seamEl.addEventListener('mousedown', e => {
-          e.preventDefault();
-          isDraggingSplit = true;
-          splitFrame.classList.add('is-dragging');
-        });
-        splitFrame.addEventListener('mousedown', e => {
-          if (e.target.closest('button') || e.target.closest('a')) return;
-          isDraggingSplit = true;
-          splitFrame.classList.add('is-dragging');
-          setSplitFromClientX(e.clientX);
-        });
-        window.addEventListener('mousemove', e => {
-          if (isDraggingSplit) setSplitFromClientX(e.clientX);
-        });
-        window.addEventListener('mouseup', () => {
-          if (isDraggingSplit) {
-            isDraggingSplit = false;
-            splitFrame.classList.remove('is-dragging');
-          }
-        });
-        splitFrame.addEventListener('touchstart', e => {
-          if (e.touches[0]) {
-            isDraggingSplit = true;
-            setSplitFromClientX(e.touches[0].clientX);
-          }
-        }, { passive: true });
-        splitFrame.addEventListener('touchmove', e => {
-          if (isDraggingSplit && e.touches[0]) {
-            setSplitFromClientX(e.touches[0].clientX);
-          }
-        }, { passive: true });
-        window.addEventListener('touchend', () => {
-          isDraggingSplit = false;
-        });
-        seamEl.addEventListener('keydown', e => {
-          if (e.key === 'ArrowLeft') {
-            splitTarget = Math.max(18, splitTarget - 6);
-            updateSplitCopy(splitTarget);
-          } else if (e.key === 'ArrowRight') {
-            splitTarget = Math.min(82, splitTarget + 6);
-            updateSplitCopy(splitTarget);
-          }
-        });
-      }
-
-      presetBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          splitTarget = Number(btn.dataset.splitPreset) || 50;
-          updateSplitCopy(splitTarget);
-        });
-      });
-
-      // Generative Sculptural Octahedral Glyph Matrix on the CODE side
-      const glyphCanvas = document.getElementById('split-glyph-canvas');
-      if (glyphCanvas) {
-        const ctx = glyphCanvas.getContext('2d');
-        const GLYPHS = [' ', '.', ':', '+', 'f', 'o', '9', 'c', '#', '█'];
-        const pointer = { x: 0.72, y: 0.5, tx: 0.72, ty: 0.5, active: false };
-
-        splitFrame?.addEventListener('mousemove', e => {
-          const r = splitFrame.getBoundingClientRect();
-          pointer.tx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
-          pointer.ty = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
-          pointer.active = true;
-        });
-        splitFrame?.addEventListener('mouseleave', () => {
-          pointer.tx = 0.72;
-          pointer.ty = 0.5;
-          pointer.active = false;
-        });
-
-        const VERTS = [
-          [0, -1.25, 0], [1.0, 0, 0], [0, 0, 1.0],
-          [-1.0, 0, 0], [0, 0, -1.0], [0, 1.25, 0]
-        ];
-        const EDGES = [
-          [0, 1], [0, 2], [0, 3], [0, 4],
-          [5, 1], [5, 2], [5, 3], [5, 4],
-          [1, 2], [2, 3], [3, 4], [4, 1]
-        ];
-        const FACES = [
-          [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
-          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4]
-        ];
-
-        function rotatePoint(p, rx, ry) {
-          const cy = Math.cos(ry), sy = Math.sin(ry);
-          const x1 = p[0] * cy - p[2] * sy;
-          const z1 = p[0] * sy + p[2] * cy;
-          const cx = Math.cos(rx), sx = Math.sin(rx);
-          const y2 = p[1] * cx - z1 * sx;
-          const z2 = p[1] * sx + z1 * cx;
-          return [x1, y2, z2];
-        }
-
-        function distToSeg(px, py, ax, ay, bx, by) {
-          const abx = bx - ax, aby = by - ay;
-          const len2 = abx * abx + aby * aby || 1;
-          const t = Math.max(0, Math.min(1, ((px - ax) * abx + (py - ay) * aby) / len2));
-          return Math.hypot(px - (ax + abx * t), py - (ay + aby * t));
-        }
-
-        function inTri(px, py, a, b, c) {
-          const d1 = (px - b[0]) * (a[1] - b[1]) - (a[0] - b[0]) * (py - b[1]);
-          const d2 = (px - c[0]) * (b[1] - c[1]) - (b[0] - c[0]) * (py - c[1]);
-          const d3 = (px - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (py - a[1]);
-          return !(((d1 < 0) || (d2 < 0) || (d3 < 0)) && ((d1 > 0) || (d2 > 0) || (d3 > 0)));
-        }
-
-        let lastT = performance.now();
-        function renderSplitScene(now) {
-          const dt = Math.min(0.032, Math.max(0.001, (now - lastT) * 0.001));
-          lastT = now;
-          const t = now * 0.001;
-
-          // Critically damped spring for split seam
-          const omega = 13.5;
-          splitVel += ((splitTarget - splitPos) * (omega * omega) - 2.0 * omega * splitVel) * dt;
-          splitPos += splitVel * dt;
-
-          if (realityLayer && seamEl) {
-            const rightInset = (100 - splitPos).toFixed(2);
-            realityLayer.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
-            seamEl.style.left = `${splitPos.toFixed(2)}%`;
-          }
-
-          pointer.x += (pointer.tx - pointer.x) * 0.08;
-          pointer.y += (pointer.ty - pointer.y) * 0.08;
-
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          const w = glyphCanvas.clientWidth || 1000;
-          const h = glyphCanvas.clientHeight || 560;
-          const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
-          if (glyphCanvas.width !== pw || glyphCanvas.height !== ph) {
-            glyphCanvas.width = pw;
-            glyphCanvas.height = ph;
-          }
-
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.fillStyle = '#131417';
-          ctx.fillRect(0, 0, w, h);
-
-          // Center prism dynamically inside the exposed CODE region
-          const seamX = (splitPos / 100) * w;
-          const cx = seamX + (w - seamX) * 0.44;
-          const cy = h * 0.52;
-          const scale = Math.min(w * 0.34, h * 0.38);
-
-          const rx = 0.38 + (pointer.y - 0.5) * 0.5 + Math.sin(t * 0.6) * 0.07;
-          const ry = t * 0.36 + (pointer.x - 0.5) * 0.9;
-
-          const proj = VERTS.map(v => {
-            const r = rotatePoint(v, rx, ry);
-            const persp = 3.2 / (3.2 - r[2] * 0.55);
-            return [cx + r[0] * scale * persp, cy + r[1] * scale * persp, r[2], r];
-          });
-
-          const cellW = 13, cellH = 16;
-          const startCol = Math.max(0, Math.floor((seamX - 24) / cellW));
-          const cols = Math.ceil(w / cellW);
-          const rows = Math.ceil(h / cellH);
-          const mx = pointer.x * w, my = pointer.y * h;
-          const logoTokens = ['f', 'o', '9', 'c'];
-
-          ctx.font = '500 10.5px "JetBrains Mono", monospace';
-          ctx.textBaseline = 'middle';
-          ctx.textAlign = 'center';
-
-          for (let r = 0; r < rows; r++) {
-            const py = (r + 0.5) * cellH;
-            for (let c = startCol; c < cols; c++) {
-              const px = (c + 0.5) * cellW;
-              let bestFace = 0;
-              let bestEdge = 999;
-
-              for (let fi = 0; fi < FACES.length; fi++) {
-                const f = FACES[fi];
-                const a = proj[f[0]], b = proj[f[1]], d = proj[f[2]];
-                if (inTri(px, py, a, b, d)) {
-                  const ux = b[3][0] - a[3][0], uy = b[3][1] - a[3][1], uz = b[3][2] - a[3][2];
-                  const vx = d[3][0] - a[3][0], vy = d[3][1] - a[3][1], vz = d[3][2] - a[3][2];
-                  const nx = uy * vz - uz * vy;
-                  const ny = uz * vx - ux * vz;
-                  const nz = ux * vy - uy * vx;
-                  const nLen = Math.hypot(nx, ny, nz) || 1;
-                  const light = Math.max(0.14, (-nx * 0.45 - ny * 0.65 + nz * 0.6) / nLen);
-                  if (nz > -0.25) bestFace = Math.max(bestFace, light);
-                }
-              }
-
-              for (let ei = 0; ei < EDGES.length; ei++) {
-                const e = EDGES[ei];
-                const ds = distToSeg(px, py, proj[e[0]][0], proj[e[0]][1], proj[e[1]][0], proj[e[1]][1]);
-                if (ds < bestEdge) bestEdge = ds;
-              }
-
-              const cDist = Math.hypot(px - mx, py - my);
-              const cPulse = Math.max(0, 1 - cDist / 90);
-              const bgWave = 0.5 + 0.5 * Math.sin(c * 0.25 + r * 0.2 - t * 1.6);
-
-              let lum = bestFace * 0.52;
-              const isEdge = bestEdge < 6.5;
-              if (isEdge) lum = Math.max(lum, 0.72);
-              if (lum < 0.08 && bgWave > 0.76) lum = 0.12;
-              lum = Math.min(1, lum + cPulse * 0.36);
-              if (lum < 0.08) continue;
-
-              const ch = (isEdge && (c + r) % 3 === 0)
-                ? logoTokens[(c + r) % 4]
-                : GLYPHS[Math.min(GLYPHS.length - 1, Math.floor(lum * (GLYPHS.length - 1)))];
-              if (ch === ' ') continue;
-
-              const isSpark = (pointer.active && cPulse > 0.35 && ((c * 13 + r * 7) % 6 === 0))
-                || (isEdge && Math.sin(t * 2.6 + c * 0.7 + r * 0.9) > 0.88);
-
-              ctx.fillStyle = isSpark
-                ? `rgba(34, 197, 94, ${Math.min(0.95, 0.55 + cPulse * 0.4).toFixed(2)})`
-                : `rgba(243, 241, 236, ${Math.min(0.68, 0.12 + lum * 0.54).toFixed(2)})`;
-              ctx.fillText(ch, px, py);
-            }
-          }
-
-          requestAnimationFrame(renderSplitScene);
-        }
-        requestAnimationFrame(renderSplitScene);
-      }
-
-      // =========================================================
-      // 2. ACT 2.1: LIVE 2D COORDINATE POSITIONING BENCH
-      // =========================================================
-      const COORD_NODES = [
-        {
-          id: 'center',
-          short: 'fo9c Core',
-          code: 'Anchor 01 / 06',
-          title: 'fo9c — Center of Gravity',
-          x: 0.14, y: 0.26,
-          assertion: '真正扎实的技术实力不需要冗长的自证——当页面在最初的五秒内呈现克制的秩序、真实的光影与恰到好处的阻尼反馈时，代码本身就已经开口说话。',
-          disciplines: 'Creative Engineering · WebGL2 · Spatial AI · 3D Architecture',
-          proofLabel: 'Selected Works',
-          href: './works.html',
-          linkText: 'Explore Works →',
-          primary: true
-        },
-        {
-          id: 'oasis',
-          short: 'OASIS 3D',
-          code: 'Anchor 02 / 06',
-          title: 'OASIS: Northern Frontier',
-          x: -0.62, y: 0.64,
-          assertion: '网页端三维世界不靠百万面取胜，而是用粗野主义剪影体量、烘焙光照与 2.7MB 内的空气纵深守住空间尺度感。',
-          disciplines: 'Blender · Draco / KTX2 · Custom GLSL Volumetric Fog',
-          proofLabel: 'Case Study 01',
-          href: './works.html#case-01',
-          linkText: 'Inspect OASIS Slicer →'
-        },
-        {
-          id: 'genesis',
-          short: 'Pure-Glyph',
-          code: 'Anchor 03 / 06',
-          title: 'Pure-Glyph Chiaroscuro Engine',
-          x: 0.12, y: 0.78,
-          assertion: '100% 由非重叠等宽代码字符构成明暗光影，不画轮廓线、不叠加原图，用语法密度本身作为光学雕刻介质。',
-          disciplines: 'Canvas 2D · Sobel Edge Kernel · Karman Vortex Wake',
-          proofLabel: 'Homepage Hero',
-          href: './index.html',
-          linkText: 'Return to Genesis Stage →'
-        },
-        {
-          id: 'spatial-ai',
-          short: 'Spatial AI',
-          code: 'Anchor 04 / 06',
-          title: 'Spatial AI Workbench',
-          x: 0.56, y: -0.58,
-          assertion: '把创造性 AI 从单列线性对话框解放出来——在无限二维画布上局部圈选上下文、并置多分支推理与实时 Agent 状态图。',
-          disciplines: 'TypeScript · CRDT Graph · Multi-Agent UX',
-          proofLabel: 'Case Study 02',
-          href: './works.html#case-02',
-          linkText: 'Open Spatial Workbench →'
-        },
-        {
-          id: 'spring',
-          short: 'C2 Motion',
-          code: 'Anchor 05 / 06',
-          title: 'Jerk-Limited C2 Physics',
-          x: 0.72, y: 0.34,
-          assertion: '好的动效在用户眼里应该是“消失的”——用临界阻尼微分方程替代固定时长缓动，让随时打断也保有真实物理重量。',
-          disciplines: '2nd-Order Spring · Jerk Limiting · Interactive Lab',
-          proofLabel: 'Lab Experiment 04',
-          href: './lab.html#exp-04',
-          linkText: 'Test in Spring Lab →'
-        },
-        {
-          id: 'reflow',
-          short: 'Zero-Reflow',
-          code: 'Anchor 06 / 06',
-          title: 'Single-Shell Lockstep Architecture',
-          x: 0.42, y: -0.18,
-          assertion: '用单一标量在单帧 rAF 内同步驱动 GPU clip-path 与 translate3d，彻底消除布局重排与双层半透明残影。',
-          disciplines: 'Zero-Reflow UI · WebGL2 F1 Boundary · Performance',
-          proofLabel: 'Field Note 05',
-          href: './notes.html#note-5',
-          linkText: 'Read Engineering Note →'
-        }
-      ];
-
-      const coordCanvas = document.getElementById('coord-canvas');
-      const nodeSelectorEl = document.getElementById('coord-node-selector');
-      const insCode = document.getElementById('ins-code');
-      const insXY = document.getElementById('ins-xy');
-      const insTitle = document.getElementById('ins-title');
-      const insAssertion = document.getElementById('ins-assertion');
-      const insDisciplines = document.getElementById('ins-disciplines');
-      const insProofLabel = document.getElementById('ins-proof-label');
-      const insLink = document.getElementById('ins-link');
-
-      let activeNodeIdx = 0;
-      let hoverNodeIdx = -1;
-      let coordCursor = { x: -1, y: -1, active: false };
-
-      function selectCoordNode(idx) {
-        activeNodeIdx = idx;
-        const n = COORD_NODES[idx];
-        const fmt = v => (v >= 0 ? `+${v.toFixed(2)}` : v.toFixed(2));
-        insCode.textContent = n.code;
-        insXY.textContent = `X ${fmt(n.x)} · Y ${fmt(n.y)}`;
-        insTitle.textContent = n.title;
-        insAssertion.textContent = n.assertion;
-        insDisciplines.textContent = n.disciplines;
-        insProofLabel.textContent = n.proofLabel;
-        insLink.href = n.href;
-        insLink.textContent = n.linkText;
-
-        Array.from(nodeSelectorEl.children).forEach((btn, i) => {
-          btn.classList.toggle('is-active', i === idx);
-          btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
-        });
-      }
-
-      if (nodeSelectorEl) {
-        nodeSelectorEl.innerHTML = COORD_NODES.map((n, i) =>
-          `<button type="button" class="node-switch-btn${i === 0 ? ' is-active' : ''}" role="tab" aria-selected="${i === 0 ? 'true' : 'false'}" data-node-idx="${i}">${n.short}</button>`
-        ).join('');
-        nodeSelectorEl.addEventListener('click', e => {
-          const btn = e.target.closest('[data-node-idx]');
-          if (btn) selectCoordNode(Number(btn.dataset.nodeIdx));
-        });
-      }
-
-      if (coordCanvas) {
-        const cctx = coordCanvas.getContext('2d');
-
-        function nodeToCanvas(n, w, h) {
-          const padX = 64, padY = 54;
-          const cx = w * 0.5 + n.x * (w * 0.5 - padX);
-          const cy = h * 0.5 - n.y * (h * 0.5 - padY);
-          return [cx, cy];
-        }
-
-        function findNearestNode(mx, my, w, h) {
-          let best = -1, bestD = 34;
-          COORD_NODES.forEach((n, i) => {
-            const [nx, ny] = nodeToCanvas(n, w, h);
-            const d = Math.hypot(mx - nx, my - ny);
-            if (d < bestD) { bestD = d; best = i; }
-          });
-          return best;
-        }
-
-        coordCanvas.addEventListener('mousemove', e => {
-          const r = coordCanvas.getBoundingClientRect();
-          const mx = e.clientX - r.left, my = e.clientY - r.top;
-          coordCursor = { x: mx, y: my, active: true };
-          const hit = findNearestNode(mx, my, r.width, r.height);
-          hoverNodeIdx = hit;
-          coordCanvas.style.cursor = hit >= 0 ? 'pointer' : 'crosshair';
-          if (hit >= 0 && hit !== activeNodeIdx) {
-            selectCoordNode(hit);
-          }
-        });
-        coordCanvas.addEventListener('click', e => {
-          const r = coordCanvas.getBoundingClientRect();
-          const hit = findNearestNode(e.clientX - r.left, e.clientY - r.top, r.width, r.height);
-          if (hit >= 0) selectCoordNode(hit);
-        });
-        coordCanvas.addEventListener('mouseleave', () => {
-          coordCursor.active = false;
-          hoverNodeIdx = -1;
-        });
-
-        function drawCoordPlane(now) {
-          const t = now * 0.001;
-          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-          const w = coordCanvas.clientWidth || 620;
-          const h = coordCanvas.clientHeight || 430;
-          const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
-          if (coordCanvas.width !== pw || coordCanvas.height !== ph) {
-            coordCanvas.width = pw;
-            coordCanvas.height = ph;
-          }
-
-          cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          cctx.fillStyle = '#FAF9F6';
-          cctx.fillRect(0, 0, w, h);
-
-          // Drafting minor grid
-          const step = 36;
-          cctx.strokeStyle = 'rgba(17, 18, 20, 0.055)';
-          cctx.lineWidth = 1;
-          cctx.beginPath();
-          for (let x = (w * 0.5) % step; x < w; x += step) {
-            cctx.moveTo(x, 0); cctx.lineTo(x, h);
-          }
-          for (let y = (h * 0.5) % step; y < h; y += step) {
-            cctx.moveTo(0, y); cctx.lineTo(w, y);
-          }
-          cctx.stroke();
-
-          // Concentric calibration rings around center of gravity
-          const [coreX, coreY] = nodeToCanvas(COORD_NODES[0], w, h);
-          cctx.strokeStyle = 'rgba(22, 163, 74, 0.14)';
-          cctx.setLineDash([4, 5]);
-          [68, 136].forEach(rad => {
-            cctx.beginPath();
-            cctx.arc(coreX, coreY, rad, 0, Math.PI * 2);
-            cctx.stroke();
-          });
-          cctx.setLineDash([]);
-
-          // Main X/Y axes
-          cctx.strokeStyle = 'rgba(17, 18, 20, 0.2)';
-          cctx.lineWidth = 1;
-          cctx.beginPath();
-          cctx.moveTo(0, h * 0.5); cctx.lineTo(w, h * 0.5);
-          cctx.moveTo(w * 0.5, 0); cctx.lineTo(w * 0.5, h);
-          cctx.stroke();
-
-          // Subtle cursor crosshair
-          if (coordCursor.active) {
-            cctx.strokeStyle = 'rgba(17, 18, 20, 0.12)';
-            cctx.setLineDash([3, 4]);
-            cctx.beginPath();
-            cctx.moveTo(coordCursor.x, 0); cctx.lineTo(coordCursor.x, h);
-            cctx.moveTo(0, coordCursor.y); cctx.lineTo(w, coordCursor.y);
-            cctx.stroke();
-            cctx.setLineDash([]);
-          }
-
-          // Connecting lines from core to active node
-          const [actX, actY] = nodeToCanvas(COORD_NODES[activeNodeIdx], w, h);
-          if (activeNodeIdx !== 0) {
-            cctx.strokeStyle = 'rgba(22, 163, 74, 0.45)';
-            cctx.lineWidth = 1.25;
-            cctx.beginPath();
-            cctx.moveTo(coreX, coreY);
-            cctx.lineTo(actX, actY);
-            cctx.stroke();
-          }
-
-          // Nodes
-          cctx.font = '600 10.5px "JetBrains Mono", monospace';
-          COORD_NODES.forEach((n, i) => {
-            const [nx, ny] = nodeToCanvas(n, w, h);
-            const isAct = i === activeNodeIdx;
-            const isHov = i === hoverNodeIdx;
-
-            if (isAct || n.primary) {
-              const pulse = isAct ? (16 + Math.sin(t * 3.2) * 3) : 13;
-              cctx.strokeStyle = isAct ? 'rgba(22, 163, 74, 0.55)' : 'rgba(22, 163, 74, 0.25)';
-              cctx.lineWidth = 1.2;
-              cctx.beginPath();
-              cctx.arc(nx, ny, pulse, 0, Math.PI * 2);
-              cctx.stroke();
-            }
-
-            cctx.fillStyle = isAct ? '#16A34A' : (n.primary ? '#111214' : (isHov ? '#16A34A' : '#111214'));
-            cctx.beginPath();
-            cctx.arc(nx, ny, isAct ? 6.5 : 4.8, 0, Math.PI * 2);
-            cctx.fill();
-
-            cctx.fillStyle = isAct ? '#111214' : '#62605A';
-            cctx.textAlign = nx > w * 0.72 ? 'right' : 'left';
-            cctx.textBaseline = 'middle';
-            const labelOffset = nx > w * 0.72 ? -13 : 13;
-            cctx.fillText(n.short, nx + labelOffset, ny);
-          });
-
-          requestAnimationFrame(drawCoordPlane);
-        }
-        requestAnimationFrame(drawCoordPlane);
-      }
-
-      // =========================================================
-      // 3. ACT 2.2: THREE TASTE CALIBRATION LIVE MICRO-CANVASES
-      // =========================================================
-      const tasteState = {
-        motion: 'fo9c',
-        signal: 'fo9c',
-        spatial: 'fo9c'
-      };
-
-      const TASTE_COPY = {
-        motion: {
-          fo9c: {
-            cap: 'Click canvas to retarget · C2 Damped Spring',
-            note: '贝塞尔缓动在半途打断时会暴露速度断崖；临界阻尼弹簧让每一次转向都保有连续的惯性与质量感。'
-          },
-          default: {
-            cap: 'Click canvas to retarget · Stiff Linear Interpolation',
-            note: '固定步进与僵硬折返缺乏真实质量，高速操作时会出现突兀的启停感。'
-          }
-        },
-        signal: {
-          fo9c: {
-            cap: 'Move pointer to excite · 3.2% Emerald Signal',
-            note: '把强调色严控在 3.2% 左右的信号密度，暖纸与暗室承担 96% 的静谧秩序，绿光只在关键节点呼吸。'
-          },
-          default: {
-            cap: 'Move pointer · Unrestrained Multi-Hue Noise',
-            note: '当页面到处都是高饱和彩色点缀时，真正重要的交互焦点反而被彻底淹没。'
-          }
-        },
-        spatial: {
-          fo9c: {
-            cap: 'Hover branches · Parallel Spatial Context',
-            note: '单列对话流适合问答，却会摧毁发散与并置比较；空间画布让多分支推演与上下文关系一目了然。'
-          },
-          default: {
-            cap: 'Single-Column Chat Stream · Buried History',
-            note: '第 3 轮的灵感与第 18 轮的结论被强行塞进一条竖直气泡流，对比方案只能反复回翻。'
-          }
-        }
-      };
-
-      document.querySelectorAll('[data-taste]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.taste;
-          const val = btn.dataset.val;
-          tasteState[key] = val;
-          document.querySelectorAll(`[data-taste="${key}"]`).forEach(b => {
-            b.classList.toggle('is-active', b.dataset.val === val);
-          });
-          const capEl = document.getElementById(`${key}-caption`);
-          const noteEl = document.getElementById(`${key}-note`);
-          if (capEl) capEl.textContent = TASTE_COPY[key][val].cap;
-          if (noteEl) noteEl.textContent = TASTE_COPY[key][val].note;
-        });
-      });
-
-      // Micro-Canvas 1: Motion Physics
-      const mcMotion = document.getElementById('taste-canvas-motion');
-      const motionSim = { tx: 0.76, x: 0.24, v: 0, a: 0, trail: [], autoTimer: 0 };
-      if (mcMotion) {
-        mcMotion.addEventListener('click', e => {
-          const r = mcMotion.getBoundingClientRect();
-          motionSim.tx = Math.max(0.14, Math.min(0.86, (e.clientX - r.left) / Math.max(1, r.width)));
-          motionSim.autoTimer = 0;
-        });
-      }
-
-      // Micro-Canvas 2: Signal Density
-      const mcSignal = document.getElementById('taste-canvas-signal');
-      const sigPointer = { x: 0.5, y: 0.5, inside: false };
-      if (mcSignal) {
-        mcSignal.addEventListener('mousemove', e => {
-          const r = mcSignal.getBoundingClientRect();
-          sigPointer.x = (e.clientX - r.left) / Math.max(1, r.width);
-          sigPointer.y = (e.clientY - r.top) / Math.max(1, r.height);
-          sigPointer.inside = true;
-        });
-        mcSignal.addEventListener('mouseleave', () => { sigPointer.inside = false; });
-      }
-
-      // Micro-Canvas 3: Spatial AI vs Linear Chat
-      const mcSpatial = document.getElementById('taste-canvas-spatial');
-      const spaPointer = { x: 0.5, y: 0.5, inside: false };
-      if (mcSpatial) {
-        mcSpatial.addEventListener('mousemove', e => {
-          const r = mcSpatial.getBoundingClientRect();
-          spaPointer.x = (e.clientX - r.left) / Math.max(1, r.width);
-          spaPointer.y = (e.clientY - r.top) / Math.max(1, r.height);
-          spaPointer.inside = true;
-        });
-        mcSpatial.addEventListener('mouseleave', () => { spaPointer.inside = false; });
-      }
-
-      function syncCanvas(c, dpr) {
-        const w = c.clientWidth || 360, h = c.clientHeight || 210;
-        const pw = Math.round(w * dpr), ph = Math.round(h * dpr);
-        if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
-        const ctx = c.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        return { ctx, w, h };
-      }
-
-      let tasteLastT = performance.now();
-      function tickTasteCanvases(now) {
-        const dt = Math.min(0.032, Math.max(0.001, (now - tasteLastT) * 0.001));
-        tasteLastT = now;
-        const t = now * 0.001;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-
-        // 1. Motion Canvas
-        if (mcMotion) {
-          const { ctx, w, h } = syncCanvas(mcMotion, dpr);
-          motionSim.autoTimer += dt;
-          if (motionSim.autoTimer > 2.2) {
-            motionSim.autoTimer = 0;
-            motionSim.tx = motionSim.tx > 0.5 ? 0.22 : 0.78;
-          }
-
-          if (tasteState.motion === 'fo9c') {
-            const omega = 11.5;
-            const desA = (motionSim.tx - motionSim.x) * omega * omega - 2 * 0.92 * omega * motionSim.v;
-            motionSim.a += (desA - motionSim.a) * Math.min(1, dt * 26);
-            motionSim.v += motionSim.a * dt;
-            motionSim.x += motionSim.v * dt;
-          } else {
-            const diff = motionSim.tx - motionSim.x;
-            const step = Math.sign(diff) * Math.min(Math.abs(diff), dt * 0.95);
-            motionSim.x += step;
-            motionSim.v = 0;
-            motionSim.a = 0;
-          }
-          motionSim.trail.push(motionSim.x);
-          if (motionSim.trail.length > 72) motionSim.trail.shift();
-
-          ctx.fillStyle = '#141518';
-          ctx.fillRect(0, 0, w, h);
-
-          // Track line
-          const trackY = h * 0.38;
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(28, trackY); ctx.lineTo(w - 28, trackY);
-          ctx.stroke();
-
-          // Target marker
-          const txPx = motionSim.tx * w;
-          ctx.strokeStyle = 'rgba(34, 197, 94, 0.65)';
-          ctx.beginPath();
-          ctx.arc(txPx, trackY, 11, 0, Math.PI * 2);
-          ctx.stroke();
-
-          // Moving puck
-          const px = motionSim.x * w;
-          ctx.fillStyle = tasteState.motion === 'fo9c' ? '#22C55E' : '#F3F1EC';
-          ctx.beginPath();
-          ctx.arc(px, trackY, 7, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Waveform curve underneath
-          ctx.strokeStyle = tasteState.motion === 'fo9c' ? '#22C55E' : 'rgba(243, 241, 236, 0.52)';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          for (let i = 0; i < motionSim.trail.length; i++) {
-            const gx = 28 + (i / 71) * (w - 56);
-            const gy = h * 0.78 - (motionSim.trail[i] - 0.5) * 44;
-            if (i === 0) ctx.moveTo(gx, gy);
-            else ctx.lineTo(gx, gy);
-          }
-          ctx.stroke();
-        }
-
-        // 2. Signal Density Canvas
-        if (mcSignal) {
-          const { ctx, w, h } = syncCanvas(mcSignal, dpr);
-          ctx.fillStyle = '#141518';
-          ctx.fillRect(0, 0, w, h);
-
-          const px = (sigPointer.inside ? sigPointer.x : (0.5 + Math.cos(t * 0.8) * 0.25)) * w;
-          const py = (sigPointer.inside ? sigPointer.y : (0.5 + Math.sin(t * 1.1) * 0.2)) * h;
-          const step = 14;
-          const noisyHues = ['#F43F5E', '#3B82F6', '#A855F7', '#F59E0B', '#06B6D4'];
-
-          for (let y = 14; y < h - 20; y += step) {
-            for (let x = 14; x < w - 10; x += step) {
-              const d = Math.hypot(x - px, y - py);
-              const wave = 0.5 + 0.5 * Math.sin(x * 0.04 + y * 0.03 - t * 2.2);
-              const hval = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
-              const rnd = hval - Math.floor(hval);
-
-              if (tasteState.signal === 'fo9c') {
-                const isSignal = (d < 52 && rnd > 0.86) || rnd > 0.968;
-                ctx.fillStyle = isSignal
-                  ? '#22C55E'
-                  : `rgba(243, 241, 236, ${(0.12 + wave * 0.34).toFixed(2)})`;
-                const r = isSignal ? 2.5 : (1.1 + wave * 1.1);
-                ctx.beginPath();
-                ctx.arc(x, y, r, 0, Math.PI * 2);
-                ctx.fill();
-              } else {
-                const col = noisyHues[Math.floor((rnd * 10 + t * 1.5)) % noisyHues.length];
-                ctx.fillStyle = col;
-                ctx.globalAlpha = 0.55 + wave * 0.35;
-                ctx.beginPath();
-                ctx.arc(x, y, 2.2 + wave * 1.4, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.globalAlpha = 1;
-              }
-            }
-          }
-        }
-
-        // 3. Spatial Canvas vs Linear Chat
-        if (mcSpatial) {
-          const { ctx, w, h } = syncCanvas(mcSpatial, dpr);
-          ctx.fillStyle = '#141518';
-          ctx.fillRect(0, 0, w, h);
-
-          if (tasteState.spatial === 'fo9c') {
-            // Spatial branching DAG
-            const nodes = [
-              { x: w * 0.2, y: h * 0.46, w: 68, h: 28, label: 'SEED' },
-              { x: w * 0.5, y: h * 0.26, w: 72, h: 26, label: 'OPT A' },
-              { x: w * 0.5, y: h * 0.64, w: 72, h: 26, label: 'OPT B' },
-              { x: w * 0.81, y: h * 0.44, w: 68, h: 28, label: 'MERGE' }
-            ];
-            const edges = [[0, 1], [0, 2], [1, 3], [2, 3]];
-
-            edges.forEach(([a, b], idx) => {
-              const na = nodes[a], nb = nodes[b];
-              const x0 = na.x + na.w * 0.5, y0 = na.y;
-              const x3 = nb.x - nb.w * 0.5, y3 = nb.y;
-              ctx.strokeStyle = 'rgba(243, 241, 236, 0.24)';
-              ctx.lineWidth = 1.2;
-              ctx.beginPath();
-              ctx.moveTo(x0, y0);
-              ctx.bezierCurveTo(x0 + 26, y0, x3 - 26, y3, x3, y3);
-              ctx.stroke();
-
-              const pt = (t * 0.55 + idx * 0.23) % 1;
-              const u = 1 - pt;
-              const bx = u*u*u*x0 + 3*u*u*pt*(x0+26) + 3*u*pt*pt*(x3-26) + pt*pt*pt*x3;
-              const by = u*u*u*y0 + 3*u*u*pt*y0 + 3*u*pt*pt*y3 + pt*pt*pt*y3;
-              ctx.fillStyle = '#22C55E';
-              ctx.beginPath();
-              ctx.arc(bx, by, 2.8, 0, Math.PI * 2);
-              ctx.fill();
-            });
-
-            ctx.font = '600 9.5px "JetBrains Mono", monospace';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            nodes.forEach((n, i) => {
-              const dist = spaPointer.inside ? Math.hypot(spaPointer.x * w - n.x, spaPointer.y * h - n.y) : 999;
-              const lit = dist < 44 || i === 3;
-              ctx.fillStyle = '#1D1F24';
-              ctx.strokeStyle = lit ? '#22C55E' : 'rgba(255,255,255,0.22)';
-              ctx.lineWidth = 1.1;
-              ctx.beginPath();
-              ctx.roundRect(n.x - n.w * 0.5, n.y - n.h * 0.5, n.w, n.h, 6);
-              ctx.fill();
-              ctx.stroke();
-              ctx.fillStyle = lit ? '#22C55E' : '#F3F1EC';
-              ctx.fillText(n.label, n.x, n.y);
-            });
-          } else {
-            // Linear scrolling chat stack
-            const scrollY = (t * 18) % 34;
-            const colW = Math.min(200, w * 0.6);
-            const leftX = (w - colW) * 0.5;
-            for (let i = 0; i < 6; i++) {
-              const y = 18 + i * 34 - scrollY;
-              if (y < -20 || y > h - 22) continue;
-              const isUser = i % 2 === 0;
-              const bw = isUser ? colW * 0.58 : colW * 0.85;
-              const bx = isUser ? leftX + colW - bw : leftX;
-              ctx.fillStyle = isUser ? 'rgba(243, 241, 236, 0.18)' : 'rgba(255, 255, 255, 0.07)';
-              ctx.beginPath();
-              ctx.roundRect(bx, y, bw, 22, 6);
-              ctx.fill();
-            }
-          }
-        }
-
-        requestAnimationFrame(tickTasteCanvases);
-      }
-      requestAnimationFrame(tickTasteCanvases);
-
-      // =========================================================
-      // 4. ACT 3.2: MENTAL DIET FOOTNOTE SWITCHER
-      // =========================================================
-      const DIET_NOTES = [
-        {
-          label: 'Personal Note · 01 / 05',
-          text: '首页那句“How do you code like you\'re running out of time?”并非焦虑宣言，而是凌晨两点窗外彻底安静下来时，带着一丝自嘲的浪漫执念——把热爱倾注进每一帧细节。'
-        },
-        {
-          label: 'Personal Note · 02 / 05',
-          text: '粗野主义建筑教会我“体量与阴影比装饰更有力量”。这也是 OASIS 与整套网站视觉体系的根源：用清晰的几何比例和留白建立秩序，而非堆砌装饰元素。'
-        },
-        {
-          label: 'Personal Note · 03 / 05',
-          text: '两根指尖之间悬停的 2.00 cm 间隙，是我对“软件体验”最好的隐喻——左边是人类直觉与物理现实，右边是确定性代码，好的产品恰好点亮它们相触的那一刻。'
-        },
-        {
-          label: 'Personal Note · 04 / 05',
-          text: '写 GLSL 改变了我对屏幕的看法：像素不再是静态色块，而是受数学、场与时间雕塑的光学材料。哪怕只是一条 4.5px 的微点阵边界，也能承载情绪。'
-        },
-        {
-          label: 'Personal Note · 05 / 05',
-          text: '等宽字体的对齐秩序与实心呼吸光标带来一种近乎建筑图纸的冷静感。凌晨两点，没有消息轰炸，只有清晰的逻辑和可被验证的进步。'
-        }
-      ];
-
-      const dietCards = Array.from(document.querySelectorAll('#diet-strip .diet-card'));
-      const dietFnLabel = document.getElementById('diet-fn-label');
-      const dietFnText = document.getElementById('diet-fn-text');
-
-      dietCards.forEach(card => {
-        card.addEventListener('click', () => {
-          const idx = Number(card.dataset.diet) || 0;
-          dietCards.forEach((c, i) => {
-            c.classList.toggle('is-active', i === idx);
-            c.setAttribute('aria-selected', i === idx ? 'true' : 'false');
-          });
-          if (dietFnLabel && DIET_NOTES[idx]) dietFnLabel.textContent = DIET_NOTES[idx].label;
-          if (dietFnText && DIET_NOTES[idx]) dietFnText.textContent = DIET_NOTES[idx].text;
-        });
-      });
-
-      // =========================================================
-      // 5. RESUME / CV MODAL (PRINT / SAVE PDF + ESCAPE + HASH)
-      // =========================================================
-      const resumeModal = document.getElementById('resume-modal');
-      const openResumeBtn = document.getElementById('open-resume-btn');
-      const closeResumeBtn = document.getElementById('close-resume-btn');
-      const printResumeBtn = document.getElementById('print-resume-btn');
-
-      function setResumeOpen(open) {
-        if (!resumeModal) return;
-        resumeModal.classList.toggle('is-open', open);
-        resumeModal.setAttribute('aria-hidden', open ? 'false' : 'true');
-      }
-
-      openResumeBtn?.addEventListener('click', () => setResumeOpen(true));
-      closeResumeBtn?.addEventListener('click', () => setResumeOpen(false));
-      printResumeBtn?.addEventListener('click', () => window.print());
-      resumeModal?.addEventListener('click', e => {
-        if (e.target === resumeModal) setResumeOpen(false);
-      });
-      window.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && resumeModal?.classList.contains('is-open')) {
-          setResumeOpen(false);
-        }
-      });
-
-      if (window.location.hash === '#resume') {
-        requestAnimationFrame(() => setResumeOpen(true));
-      }
-    })();
-  </script>
-  <script type="module" src="/src/about-proposals.ts"></script>
+  <script src="./fo9c-core.js?v=46"></script>
+  <script type="module" src="/src/about-page.ts"></script>
 </body>
 </html>
