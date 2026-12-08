@@ -92,7 +92,9 @@ interface WorkItem {
   category: Exclude<ProductCategory, 'all'>;
   categoryLabel: string;
   year: string;
+  date: string;
   role: string;
+  scopeLines: string[];
   status: string;
   metric: string;
   stack: string;
@@ -235,7 +237,9 @@ const WORKS: WorkItem[] = [
     category: 'websites',
     categoryLabel: 'Websites',
     year: '2026',
-    role: 'Shader Author · Physics & WebGL2',
+    date: '2026-03-18',
+    role: 'Shader Author, Physics & WebGL2',
+    scopeLines: ['Websites', 'GLSL Shaders & WebGL2'],
     status: 'Open-Source Live WebGL',
     metric: '50 KB · 60 FPS · 0 Deps',
     stack: 'WebGL2 · GLSL Ray Marching · Schwarzschild Metric · Volumetric Disk',
@@ -392,7 +396,9 @@ const WORKS: WorkItem[] = [
     category: 'agentic',
     categoryLabel: 'Agentic Apps',
     year: '2026',
+    date: '2026-02-11',
     role: 'Product Design & Architecture',
+    scopeLines: ['Agentic Apps', 'Product Design & Architecture'],
     status: 'Independent Product',
     metric: '3.2× Debug Speed',
     stack: 'TypeScript · Streaming DAG · SSE · WebGL Canvas',
@@ -463,7 +469,9 @@ const WORKS: WorkItem[] = [
     category: 'agentic',
     categoryLabel: 'Agentic Apps',
     year: '2026',
-    role: 'Founder · Design & Engineering',
+    date: '2026-01-24',
+    role: 'Design & Engineering',
+    scopeLines: ['Agentic Apps', 'Spatial Design & Engineering'],
     status: 'Live Beta SaaS',
     metric: '1,000+ Nodes @ 60fps',
     stack: 'TypeScript · Quadtree Viewport · CRDT · Canvas2D',
@@ -530,7 +538,9 @@ const WORKS: WorkItem[] = [
     category: 'websites',
     categoryLabel: 'Websites',
     year: '2026',
-    role: 'Worldbuilding · Shaders · 3D Pipeline',
+    date: '2026-01-09',
+    role: 'Worldbuilding, Shaders & 3D Pipeline',
+    scopeLines: ['Websites', 'Worldbuilding & 3D Shaders'],
     status: 'Flagship WebGL World',
     metric: '2.7 MB · 120 FPS',
     stack: 'Blender · Three.js · Draco/KTX2 · Custom GLSL Fog',
@@ -611,7 +621,9 @@ const WORKS: WorkItem[] = [
     category: 'software',
     categoryLabel: 'Software',
     year: '2025',
+    date: '2025-11-14',
     role: 'Design Systems & Motion Engine',
+    scopeLines: ['Software', 'Design Systems & Motion'],
     status: 'Open-Spec Architecture',
     metric: '< 0.4ms Jitter',
     stack: 'Spring Physics · Jerk-Limited Solver · TypeScript',
@@ -675,7 +687,9 @@ const WORKS: WorkItem[] = [
     category: 'websites',
     categoryLabel: 'Websites',
     year: '2026',
+    date: '2026-02-28',
     role: 'Shader Author & Creative Coding',
+    scopeLines: ['Websites', 'Shader Author & Creative Code'],
     status: 'Interactive Engine',
     metric: 'Single-Pass Sobel',
     stack: 'WebGL2 · GLSL · Sobel Edge Kernel · Domain-Warped FBM',
@@ -735,8 +749,10 @@ const WORKS: WorkItem[] = [
     category: 'software',
     categoryLabel: 'Software',
     year: '2026',
-    role: 'Industrial 3D · Embedded UI · Web Audio',
-    status: 'Hardware Prototype & Web 3D',
+    date: '2026-03-04',
+    role: 'Industrial 3D, Embedded UI & Web Audio',
+    scopeLines: ['Software', 'Industrial 3D & Embedded UI'],
+    status: 'Hardware Prototype',
     metric: '250+ Instanced Parts',
     stack: 'Three.js PBR · GTAO · Procedural Normal Maps · Web Audio',
     heroImage: imgFieldH3,
@@ -807,12 +823,25 @@ function filterWorks(cat: ProductCategory): WorkItem[] {
   return cat === 'all' ? WORKS : WORKS.filter((w) => w.category === cat);
 }
 
-function formatInlinePlateRefs(text: string): string {
-  return text.replace(/\[\[(\d):([^\]]+)\]\]/g, (_, idx: string, label: string) => {
-    const plateNum = String(idx).padStart(2, '0');
-    const activeCls = idx === '1' ? ' is-active' : '';
-    return `<button type="button" class="ws-inline-jump${activeCls}" data-jump="ws-plate-${idx}"><span>${label}</span><sup class="ws-mono">${plateNum}</sup></button>`;
-  });
+function stripInlinePlateRefs(text: string): string {
+  return text
+    .replace(/\[\[\d:([^\]]+)\]\]/g, '$1')
+    .replace(/([\u4e00-\u9fff])\s+([\u4e00-\u9fff（])/g, '$1$2')
+    .replace(/([\u4e00-\u9fff）])\s+([\u4e00-\u9fff])/g, '$1$2');
+}
+
+function formatShortUrl(url: string): string {
+  return url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+}
+
+function getCompactBodyParagraph(item: WorkItem): string {
+  const cleaned = item.narrative.map((p) => stripInlinePlateRefs(p).trim()).filter(Boolean);
+  if (cleaned.length === 0) return '';
+  // Combine first two key sentences cleanly so single-screen vertical height stays strictly bounded
+  const primary = cleaned[1] || cleaned[0];
+  const secondary = cleaned[2] || '';
+  const merged = secondary && primary.length < 78 ? `${primary} ${secondary}` : primary;
+  return merged;
 }
 
 function getLang(): 'en' | 'zh' {
@@ -982,9 +1011,12 @@ function renderCaseStudyView(
     }
   }
 
-  const narrativeHtml = item.narrative
-    .map((para) => `<p class="ws-case-prose">${formatInlinePlateRefs(para)}</p>`)
-    .join('');
+  const prevWork = WORKS[(currentIdx - 1 + WORKS.length) % WORKS.length];
+  const nextWork = WORKS[(currentIdx + 1) % WORKS.length];
+
+  // Clean, single-viewport uninterrupted narrative (zero inline jump links or superscripts)
+  const leadParagraph = item.summary;
+  const bodyParagraph = getCompactBodyParagraph(item);
 
   // Unified gallery dataset for Fullscreen Darkroom Lightbox
   const lightboxItems: Array<{ src: string; title: string; spec: string }> = [];
@@ -1008,38 +1040,40 @@ function renderCaseStudyView(
       }
     });
   }
+  if (lightboxItems.length === 0) {
+    lightboxItems.push(
+      { src: item.heroImage, title: item.title, spec: `${item.categoryLabel} · ${item.year}` },
+      { src: item.secondaryImage, title: `${item.title} — Companion`, spec: item.metric }
+    );
+  }
 
-  const leftActionsHtml = item.externalLinks
+  const linkRowValueHtml = item.externalLinks
     ? `
-      <div class="ws-case-actions">
-        <a
-          href="${item.externalLinks.liveUrl}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ws-case-launch-btn ws-mono"
-        >
-          <span>${isZh ? '访问在线黑洞网站' : 'Visit Live Website'}</span>
+      <div class="ws-spec-links">
+        <a href="${item.externalLinks.liveUrl}" target="_blank" rel="noopener noreferrer" class="ws-spec-link">
+          <span>${formatShortUrl(item.externalLinks.liveUrl)}</span>
           <span aria-hidden="true">↗</span>
         </a>
-        <div class="ws-case-links-row ws-mono">
-          <a
-            href="${item.externalLinks.repoUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ws-case-ext-link"
-          >
-            <span>${isZh ? 'GitHub 开源仓库' : 'GitHub Repository'}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <span class="ws-case-link-sep" aria-hidden="true">·</span>
-          <button type="button" class="ws-case-ext-btn" id="ws-open-lightbox-left">
-            <span>${isZh ? '暗室全屏画册' : 'HD Lightbox'}</span>
-            <span aria-hidden="true">⤢</span>
-          </button>
-        </div>
+        <a href="${item.externalLinks.repoUrl}" target="_blank" rel="noopener noreferrer" class="ws-spec-link">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
       </div>
     `
-    : '';
+    : `
+      <div class="ws-spec-links">
+        <button type="button" class="ws-spec-btn" data-open-lightbox>
+          <span>${isZh ? '暗室大图' : 'Inspect'}</span>
+          <span aria-hidden="true">⤢</span>
+        </button>
+      </div>
+    `;
+
+  const scopeValueHtml = `
+    <div class="ws-spec-stack">
+      ${item.scopeLines.map((line) => `<span>${line}</span>`).join('')}
+    </div>
+  `;
 
   // PLATE 01: Full-Bleed 70mm Editorial Cinema Showreel (high-res animated motion loop)
   const plate1Html =
@@ -1201,31 +1235,48 @@ function renderCaseStudyView(
       `;
 
   stage.innerHTML = `
-    <div class="ws-case">
+    <div class="ws-case" id="ws-case-root">
       <div class="ws-case-shell">
         <aside class="ws-case-left" aria-label="Project overview and specifications">
           <div class="ws-case-sticky">
-            <div class="ws-case-left-top">
-              <div class="ws-case-backrow">
-                <button type="button" class="ws-back-link" id="ws-case-back">← 返回作品目录</button>
-                <span class="ws-mono ws-muted-d">${item.num} / 0${WORKS.length}</span>
+            <div class="ws-top-bar">
+              <button type="button" class="ws-back-link" id="ws-case-back">
+                <span aria-hidden="true">←</span>
+                <span>${isZh ? '所有项目' : 'All Works'}</span>
+              </button>
+              <div class="ws-top-nav">
+                <button type="button" class="ws-nav-arrow" data-open-work="${prevWork.id}" aria-label="${isZh ? '上一个作品' : 'Previous work'}" title="${prevWork.title}">←</button>
+                <span class="ws-nav-idx ws-mono">${item.num} / 0${WORKS.length}</span>
+                <button type="button" class="ws-nav-arrow" data-open-work="${nextWork.id}" aria-label="${isZh ? '下一个作品' : 'Next work'}" title="${nextWork.title}">→</button>
               </div>
+            </div>
 
-              <div class="ws-case-heading">
-                <div class="ws-case-meta-line ws-mono">
-                  <span>${item.categoryLabel}</span>
-                  <span>·</span>
-                  <span>${item.year}</span>
-                </div>
-                <h1 class="ws-case-title">${item.title}</h1>
-                <p class="ws-case-lead">${item.subtitle}</p>
+            <div class="ws-title-block">
+              <h1 class="ws-case-title">${item.title}</h1>
+            </div>
+
+            <dl class="ws-spec-table" aria-label="${isZh ? '项目参数规范' : 'Project specifications'}">
+              <div class="ws-spec-row">
+                <dt class="ws-spec-key">${isZh ? '项目' : 'Project'}</dt>
+                <dd class="ws-spec-val">${item.status}</dd>
               </div>
-
-              ${leftActionsHtml}
-
-              <div class="ws-case-narrative">
-                ${narrativeHtml}
+              <div class="ws-spec-row">
+                <dt class="ws-spec-key">${isZh ? '日期' : 'Date'}</dt>
+                <dd class="ws-spec-val ws-mono">${item.date}</dd>
               </div>
+              <div class="ws-spec-row">
+                <dt class="ws-spec-key">${isZh ? '范围' : 'Scope'}</dt>
+                <dd class="ws-spec-val">${scopeValueHtml}</dd>
+              </div>
+              <div class="ws-spec-row">
+                <dt class="ws-spec-key">${isZh ? '链接' : 'Link'}</dt>
+                <dd class="ws-spec-val">${linkRowValueHtml}</dd>
+              </div>
+            </dl>
+
+            <div class="ws-narrative-block">
+              <p class="ws-prose-lead">${leadParagraph}</p>
+              ${bodyParagraph ? `<p class="ws-prose-body">${bodyParagraph}</p>` : ''}
             </div>
           </div>
         </aside>
@@ -1339,18 +1390,8 @@ function renderCaseStudyView(
     cleanups.push(() => btn.removeEventListener('click', fn));
   });
 
-  const jumpBtns = Array.from(stage.querySelectorAll<HTMLButtonElement>('[data-jump]'));
-  jumpBtns.forEach((btn) => {
-    const fn = () => {
-      const target = document.getElementById(btn.dataset.jump || '');
-      if (target) {
-        playDetentClick(1.12);
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    };
-    btn.addEventListener('click', fn);
-    cleanups.push(() => btn.removeEventListener('click', fn));
-  });
+  const existingVerDock = document.getElementById('ws-case-ver-dock');
+  if (existingVerDock) existingVerDock.remove();
 
   // Fullscreen Darkroom HD Lightbox (Pure photography/render inspection)
   let lightboxEl: HTMLElement | null = null;
@@ -1531,13 +1572,12 @@ function renderCaseStudyView(
     cleanups.push(() => cancelAnimationFrame(rafId));
   }
 
-  // Left dossier lightbox button & Plate 04 monograph cards
-  const leftLbBtn = stage.querySelector<HTMLButtonElement>('#ws-open-lightbox-left');
-  if (leftLbBtn) {
+  // Left dossier lightbox trigger buttons & Plate 04 monograph cards
+  stage.querySelectorAll<HTMLButtonElement>('[data-open-lightbox]').forEach((btn) => {
     const fn = () => openLightboxAt(activeCinemaIdx);
-    leftLbBtn.addEventListener('click', fn);
-    cleanups.push(() => leftLbBtn.removeEventListener('click', fn));
-  }
+    btn.addEventListener('click', fn);
+    cleanups.push(() => btn.removeEventListener('click', fn));
+  });
 
   stage.querySelectorAll<HTMLButtonElement>('[data-lightbox-src]').forEach((card) => {
     const fn = () => {
@@ -1614,26 +1654,6 @@ function renderCaseStudyView(
     }
   }
 
-  const plates = ['ws-plate-1', 'ws-plate-2', 'ws-plate-3', 'ws-plate-4']
-    .map((id) => document.getElementById(id))
-    .filter((el): el is HTMLElement => Boolean(el));
-
-  let io: IntersectionObserver | null = null;
-  if ('IntersectionObserver' in window && plates.length > 0) {
-    io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.id;
-            jumpBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.jump === id));
-          }
-        });
-      },
-      { rootMargin: '-20% 0px -58% 0px', threshold: 0.05 }
-    );
-    plates.forEach((p) => io?.observe(p));
-  }
-
   const onKey = (e: KeyboardEvent) => {
     if (lightboxEl) {
       if (e.key === 'Escape') {
@@ -1655,7 +1675,6 @@ function renderCaseStudyView(
   cleanups.push(() => window.removeEventListener('keydown', onKey));
 
   return () => {
-    io?.disconnect();
     cleanups.forEach((fn) => fn());
   };
 }

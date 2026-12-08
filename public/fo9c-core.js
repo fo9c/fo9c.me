@@ -56,49 +56,49 @@
     applySiteLang(next);
   }
 
-  // Locked site palette: Crisp Paper (#FFFFFF / #F6F5F1) <-> Matte Dark Charcoal (#16171A / #1D1F24)
-  document.documentElement.dataset.paper = 'white';
-  document.documentElement.dataset.dark = 'charcoal';
+  // Locked site palette: Chalk Paper (#F7F7F5 / #FFFFFF) <-> Pure Graphite (#121212 / #1A1A1A)
+  document.documentElement.dataset.paper = 'chalk';
+  document.documentElement.dataset.dark = 'graphite';
 
   function getSitePaper() {
-    return 'white';
+    return 'chalk';
   }
 
   function getPaperHex() {
-    return '#FFFFFF';
+    return '#F7F7F5';
   }
 
   function getPaperElevatedHex() {
-    return '#F6F5F1';
+    return '#FFFFFF';
   }
 
   function getPaperRgbVec() {
-    return [1.0, 1.0, 1.0];
+    return [247 / 255, 247 / 255, 245 / 255];
   }
 
   function getSiteDark() {
-    return 'charcoal';
+    return 'graphite';
   }
 
   function getDarkHex() {
-    return '#16171A';
+    return '#121212';
   }
 
   function getDarkElevatedHex() {
-    return '#1D1F24';
+    return '#1A1A1A';
   }
 
   function getDarkRgbVec() {
-    return [22 / 255, 23 / 255, 26 / 255];
+    return [18 / 255, 18 / 255, 18 / 255];
   }
 
   function resolvePaperBoundHex(rawHex) {
     const clean = (rawHex || '').trim().toUpperCase();
-    if (clean === '#F3F1EC' || clean === '#FFFFFF') {
-      return '#FFFFFF';
+    if (clean === '#F3F1EC' || clean === '#FFFFFF' || clean === '#F7F7F5') {
+      return '#F7F7F5';
     }
-    if (clean === '#16171A' || clean === '#0B0C0E' || clean === '#000000' || clean === '#111214') {
-      return '#16171A';
+    if (clean === '#16171A' || clean === '#121212' || clean === '#0B0C0E' || clean === '#000000' || clean === '#111214') {
+      return '#121212';
     }
     return rawHex;
   }
@@ -106,12 +106,12 @@
   let repaintBoundariesForPaper = null;
 
   function setSitePaper() {
-    document.documentElement.dataset.paper = 'white';
+    document.documentElement.dataset.paper = 'chalk';
     if (typeof repaintBoundariesForPaper === 'function') repaintBoundariesForPaper();
   }
 
   function setSiteDark() {
-    document.documentElement.dataset.dark = 'charcoal';
+    document.documentElement.dataset.dark = 'graphite';
     if (typeof repaintBoundariesForPaper === 'function') repaintBoundariesForPaper();
   }
 
@@ -651,6 +651,22 @@ void main() {
 
     // Lockstep Single-Shell Header Geometry & Spring
     const hShellEl = header.querySelector('.h-shell');
+    if (hShellEl && !hShellEl.querySelector('.h-shell-fx')) {
+      const layersFrag = document.createDocumentFragment();
+      ['h-shell-fx', 'h-shell-mask-top', 'h-shell-mask-bot', 'h-shell-dock-cover'].forEach(cls => {
+        const d = document.createElement('div');
+        d.className = cls;
+        d.setAttribute('aria-hidden', 'true');
+        layersFrag.appendChild(d);
+      });
+      hShellEl.insertBefore(layersFrag, hShellEl.firstChild);
+    }
+    if (hShellEl) hShellEl.classList.add('is-fx-ready');
+
+    const hShellFxEl = header.querySelector('.h-shell-fx');
+    const hMaskTopEl = header.querySelector('.h-shell-mask-top');
+    const hMaskBotEl = header.querySelector('.h-shell-mask-bot');
+    const hDockCoverEl = header.querySelector('.h-shell-dock-cover');
     const barLineEl = header.querySelector('.h-bar-line');
     const pillRingEl = header.querySelector('.h-pill-ring');
     const pillShadowEl = header.querySelector('.h-pill-shadow');
@@ -683,6 +699,10 @@ void main() {
         : (hdrGeom.shiftC * c);
 
       hShellEl.style.clipPath = `inset(${topI.toFixed(2)}px ${sideI.toFixed(2)}px ${botI.toFixed(2)}px ${sideI.toFixed(2)}px round ${rad.toFixed(2)}px)`;
+      if (hDockCoverEl) {
+        const fxReveal = Math.max(0, Math.min(1, (c - 0.55) / 0.45));
+        hDockCoverEl.style.opacity = (1 - fxReveal).toFixed(3);
+      }
       brandEl.style.transform = `translate3d(${(hdrGeom.shiftL * c).toFixed(2)}px, ${yShift.toFixed(2)}px, 0)`;
       centerSlotEl.style.transform = `translate3d(${slotShiftX.toFixed(2)}px, ${yShift.toFixed(2)}px, 0)`;
       rightEl.style.transform = `translate3d(${(hdrGeom.shiftR * c).toFixed(2)}px, ${yShift.toFixed(2)}px, 0)`;
@@ -814,16 +834,144 @@ void main() {
       headerDockController(pend.docked, pend.opts);
     }
 
+    // Continuous 1:1 Pixel-Locked Dark-Section Spatial Masking:
+    // Computes the exact vertical intersection [darkTop, darkBot] of dark bands with the 62px header strip.
+    // Every pixel over light sections OR WebGL wave boundaries is covered 100% by solid #0D0D0E
+    // with a 12px inward feather inside dark bands -> ZERO boolean jump, ZERO white leakage.
+    const DARK_BAND_SEL = [
+      '.seam-dark-room',
+      '.ab-dark-room',
+      '.ab-hero',
+      '.finale-room',
+      'footer[data-fo9c-footer]',
+      '.wk-practice',
+      '.wk-rail',
+      '.wk-curtains',
+      '.wk-chapters',
+      '.ws-case',
+      '.ar-runway',
+      '.pw-section',
+      '.lab-refs-sec',
+      '.c25-sec',
+      '.lab-terminal-hero',
+      '.h3-stage'
+    ].join(',');
+
+    function computeDarkVerticalSpan() {
+      const SHELL_H = 62;
+
+      if (document.body.classList.contains('is-dark-reading')) {
+        return { hasDark: true, top: 0, bot: SHELL_H };
+      }
+
+      const darkEls = document.querySelectorAll(DARK_BAND_SEL);
+      let minTop = SHELL_H;
+      let maxBot = 0;
+      let hasDark = false;
+
+      for (let i = 0; i < darkEls.length; i++) {
+        const el = darkEls[i];
+        const r = el.getBoundingClientRect();
+        if (r.height < 2 || r.width < 2) continue;
+        if (r.bottom <= 0 || r.top >= SHELL_H) continue;
+        hasDark = true;
+        const clampedTop = Math.max(0, r.top);
+        const clampedBot = Math.min(SHELL_H, r.bottom);
+        if (clampedTop < minTop) minTop = clampedTop;
+        if (clampedBot > maxBot) maxBot = clampedBot;
+      }
+
+      return { hasDark, top: minTop, bot: maxBot };
+    }
+
+    const FEATHER_PX = 12;
+    let lastMaskSig = '';
+
+    function syncHeaderSurfaceBg() {
+      const SHELL_H = 62;
+      const span = computeDarkVerticalSpan();
+      const isPillNow = header.classList.contains('is-pill');
+
+      let fxTop = SHELL_H;
+      let fxBot = 0;
+      let hasDarkOverlap = false;
+
+      if (span.hasDark && span.bot > span.top + 0.5) {
+        hasDarkOverlap = true;
+        fxTop = span.top;
+        fxBot = Math.max(0, SHELL_H - span.bot);
+      }
+
+      const sig = `${hasDarkOverlap ? 1 : 0}|${fxTop.toFixed(1)}|${fxBot.toFixed(1)}|${isPillNow ? 1 : 0}`;
+      if (sig !== lastMaskSig) {
+        lastMaskSig = sig;
+
+        if (hShellFxEl) {
+          hShellFxEl.style.visibility = hasDarkOverlap ? 'visible' : 'hidden';
+        }
+
+        if (hMaskTopEl && hMaskBotEl) {
+          if (!hasDarkOverlap) {
+            hMaskTopEl.style.height = `${SHELL_H}px`;
+            hMaskTopEl.style.background = '#0D0D0E';
+            hMaskBotEl.style.height = '0px';
+          } else {
+            if (fxTop <= 0.25) {
+              hMaskTopEl.style.height = '0px';
+            } else {
+              const stopTop = fxTop + FEATHER_PX;
+              const hTop = Math.min(SHELL_H, stopTop);
+              hMaskTopEl.style.height = `${hTop.toFixed(1)}px`;
+              hMaskTopEl.style.background = `linear-gradient(180deg, #0D0D0E 0px, #0D0D0E ${fxTop.toFixed(1)}px, rgba(13, 13, 14, 0) ${stopTop.toFixed(1)}px)`;
+            }
+
+            if (fxBot <= 0.25) {
+              hMaskBotEl.style.height = '0px';
+            } else {
+              const stopBot = fxBot + FEATHER_PX;
+              const hBot = Math.min(SHELL_H, stopBot);
+              hMaskBotEl.style.height = `${hBot.toFixed(1)}px`;
+              hMaskBotEl.style.background = `linear-gradient(0deg, #0D0D0E 0px, #0D0D0E ${fxBot.toFixed(1)}px, rgba(13, 13, 14, 0) ${stopBot.toFixed(1)}px)`;
+            }
+          }
+        }
+      }
+    }
+
+    const origUpdateHeaderState = updateHeaderState;
+    updateHeaderState = function (immediate) {
+      origUpdateHeaderState(immediate);
+      syncHeaderSurfaceBg();
+    };
+
+    if (typeof MutationObserver !== 'undefined') {
+      const surfaceObs = new MutationObserver(() => syncHeaderSurfaceBg());
+      surfaceObs.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-works-surface'] });
+      const worksStage = document.getElementById('works-showcase-stage');
+      if (worksStage) {
+        surfaceObs.observe(worksStage, { childList: true });
+      }
+      const heroFixed = document.getElementById('hero-fixed-stage');
+      if (heroFixed) {
+        surfaceObs.observe(heroFixed, { attributes: true, attributeFilter: ['style'] });
+      }
+    }
+
     measureHeaderPill();
     updateHeaderState(true);
-    document.fonts?.ready?.then(measureHeaderPill);
+    document.fonts?.ready?.then(() => {
+      measureHeaderPill();
+      syncHeaderSurfaceBg();
+    });
 
-    window.addEventListener('resize', measureHeaderPill);
-    if (isMorphMode) {
-      window.addEventListener('scroll', () => {
-        updateHeaderState(false);
-      }, { passive: true });
-    }
+    window.addEventListener('resize', () => {
+      measureHeaderPill();
+      syncHeaderSurfaceBg();
+    });
+    window.addEventListener('scroll', () => {
+      if (isMorphMode) updateHeaderState(false);
+      else syncHeaderSurfaceBg();
+    }, { passive: true });
   }
 
   // =========================================================
@@ -3096,6 +3244,7 @@ void main() {
     initWallsAndFooter();
     initBoundaries();
     applySiteLang(currentLang);
+    window.dispatchEvent(new Event('scroll'));
   }
 
   if (document.getElementById('morph-header')) {

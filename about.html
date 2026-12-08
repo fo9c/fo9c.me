@@ -8,33 +8,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./fo9c-core.css?v=51" />
+  <link rel="stylesheet" href="./fo9c-core.css?v=60" />
   <script>try{var l=localStorage.getItem('fo9c-lang-v1');document.documentElement.dataset.lang=l==='zh'?'zh':'en';}catch(e){}</script>
   <style>
     /* =========================================================================
-       FO9C ABOUT MONOGRAPH — LAMA LAMA CHARCOAL (#16171A) <-> PAPER (#FFFFFF)
+       FO9C ABOUT MONOGRAPH — PURE GRAPHITE (#121212) <-> CHALK PAPER (#F7F7F5)
        Typography: Space Grotesk (Display) + Inter (Prose) + JetBrains Mono (Index/Tabular)
        ========================================================================= */
     :root {
-      --ab-black: var(--dark-room, #16171A);
-      --ab-surface: var(--dark-elevated, #1D1F24);
-      --ab-white: #FFFFFF;
-      --ab-ink: #16171A;
+      --ab-black: var(--dark-room, #121212);
+      --ab-surface: var(--dark-elevated, #1A1A1A);
+      --ab-white: var(--paper, #F7F7F5);
+      --ab-ink: var(--ink, #141414);
       --ab-ink-body: rgba(22, 23, 26, 0.78);
-      --ab-ink-muted: rgba(22, 23, 26, 0.50);
-      --ab-ink-line: rgba(22, 23, 26, 0.11);
-      --ab-ink-line-strong: rgba(22, 23, 26, 0.24);
+      --ab-ink-muted: var(--muted, rgba(22, 23, 26, 0.50));
+      --ab-ink-line: var(--line, rgba(22, 23, 26, 0.11));
+      --ab-ink-line-strong: var(--line-strong, rgba(22, 23, 26, 0.24));
       --ab-dark-ink: #F4F2EE;
       --ab-dark-body: rgba(244, 242, 238, 0.74);
       --ab-dark-muted: rgba(244, 242, 238, 0.48);
       --ab-dark-line: rgba(244, 242, 238, 0.13);
       --ab-dark-line-strong: rgba(244, 242, 238, 0.26);
-      --ab-accent: #22C55E;
+      --ab-accent: var(--green, #22C55E);
       --ab-font-display: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
       --ab-font-body: 'Inter', 'PingFang SC', -apple-system, sans-serif;
       --ab-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --ab-max: 1380px;
-      --ab-pad-x: clamp(20px, 4vw, 56px);
+      --ab-max: var(--page-wrap-max, calc(1380px + clamp(28px, 5vw, 68px) * 2));
+      --ab-pad-x: var(--page-gutter, clamp(28px, 5vw, 68px));
     }
 
     html {
@@ -2401,7 +2401,7 @@
     </div>
   </div>
 
-  <script src="./fo9c-core.js?v=51"></script>
+  <script src="./fo9c-core.js?v=60"></script>
   <script type="module" src="/src/about-page.ts"></script>
 </body>
 </html>

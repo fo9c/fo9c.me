@@ -5,47 +5,8 @@ import {
   type BackdropMode,
   type NotesBackdropController
 } from './notes-visuals';
-import { HOVER_STYLES, wireNotesHoverEffects, type HoverStyleId } from './notes-hover';
-
-type LayoutSchemeId = 'poster' | 'split-poster' | 'spine-poster' | 'stamp-poster';
-
-const LAYOUT_SCHEMES: Array<{
-  id: LayoutSchemeId;
-  num: string;
-  label: string;
-  subtitle: string;
-}> = [
-  {
-    id: 'poster',
-    num: '01',
-    label: '巨幅',
-    subtitle: '瑞士全幅大字报刊首 · 03 编年吸顶年份轨 + 7/5 错落画报'
-  },
-  {
-    id: 'split-poster',
-    num: '02',
-    label: '嵌图',
-    subtitle: '巨幅报头直嵌头条画幅 · 03 编年轨 + 8/4 宽竖画幅错落'
-  },
-  {
-    id: 'spine-poster',
-    num: '03',
-    label: '错层',
-    subtitle: 'NO / TES 错层巨标 + 右侧目录索引 · 03 经典编年画报'
-  },
-  {
-    id: 'stamp-poster',
-    num: '04',
-    label: '墨印',
-    subtitle: '超巨幅字标撞色黑墨印章块 · 03 编年三栏/双栏交替错落'
-  }
-];
-
-const BACKDROP_MODES: Array<{ id: BackdropMode; label: string }> = [
-  { id: 'laminar', label: '丝流' },
-  { id: 'cascade', label: '落矩' },
-  { id: 'ripple', label: '潮汐' }
-];
+import { wireNotesHoverEffects, type HoverStyleId } from './notes-hover';
+import { NOTES_ART_SCHEMES, mountNotesArtWordmark, type NotesArtId } from './notes-wordmark';
 
 function formatInlineCode(text: string): string {
   return text.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -63,9 +24,39 @@ export function initNotesApp(): void {
 
   if (!stageEl || !readerEl || !articleEl || !tocListEl || !readHairEl || !dockEl) return;
 
-  let activeScheme: LayoutSchemeId = 'poster';
-  let activeHover: HoverStyleId = 'fluid-wave';
-  let activeBg: BackdropMode = 'laminar';
+  type NotesLayoutId = 'swiss-matrix' | 'atelier-index' | 'monograph-spread' | 'exhibition-wall';
+
+  const NOTES_LAYOUTS: Array<{ id: NotesLayoutId; code: string; label: string; desc: string }> = [
+    {
+      id: 'swiss-matrix',
+      code: 'A',
+      label: '瑞士网格',
+      desc: '1px 细线建筑网格报版：顶行左右对开特写 + 下方等高三列标本矩阵，零圆角卡片'
+    },
+    {
+      id: 'atelier-index',
+      code: 'B',
+      label: '策展画板',
+      desc: '左侧规整馆藏目录账本 + 右侧固定画框，悬停篇目实时切换高精版画与技术标牌'
+    },
+    {
+      id: 'monograph-spread',
+      code: 'C',
+      label: '对开书页',
+      desc: '贯穿整页的 1px 书脊中线，左页编目正文、右页版画图版，呼应 Notes 字母内书页意象'
+    },
+    {
+      id: 'exhibition-wall',
+      code: 'D',
+      label: '画册双轨',
+      desc: '21:9 巨幅首篇序幕 + 底部三栏建筑说明条 + 下方严格齐平的双列展览图谱'
+    }
+  ];
+
+  let activeArt: NotesArtId = 'p-balanced';
+  let activeLayout: NotesLayoutId = 'swiss-matrix';
+  const activeHover: HoverStyleId = 'fluid-wave';
+  const activeBg: BackdropMode = 'laminar';
   let activeTopic: NotesTopic = 'all';
   let searchQuery = '';
   let searchOpen = false;
@@ -74,6 +65,7 @@ export function initNotesApp(): void {
 
   let readerFigureCleanup: (() => void) | null = null;
   let hoverEffectsCleanup: (() => void) | null = null;
+  let wordmarkCleanup: (() => void) | null = null;
   let tocLinks: HTMLAnchorElement[] = [];
   let sectionEls: HTMLElement[] = [];
 
@@ -92,6 +84,13 @@ export function initNotesApp(): void {
     if (hoverEffectsCleanup) {
       hoverEffectsCleanup();
       hoverEffectsCleanup = null;
+    }
+  }
+
+  function clearWordmark() {
+    if (wordmarkCleanup) {
+      wordmarkCleanup();
+      wordmarkCleanup = null;
     }
   }
 
@@ -166,69 +165,171 @@ export function initNotesApp(): void {
     `;
   }
 
-  function renderSpreadCard(item: NoteArticle, spanCls: string, idx: number, aspectClass = ''): string {
-    return `
-      <article class="mz-card ${spanCls}" data-open-note="${item.id}" role="button" tabindex="0">
-        <div class="mz-media ${aspectClass}">
-          <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
-          <div class="mz-media-overlay tabular">
-            <span>${item.index}</span>
-            <span>${item.metricValue}</span>
+  // -------------------------------------------------------------------------
+  // LAYOUT A · 瑞士网格 (Swiss 1px-Hairline Print Matrix — Zero Rounded Boxes)
+  // -------------------------------------------------------------------------
+  function renderSwissMatrix(list: NoteArticle[]): string {
+    const [lead, ...rest] = list;
+    const leadHtml = `
+      <article class="mz-card sm-lead" data-open-note="${lead.id}" role="button" tabindex="0">
+        <div class="sm-lead-copy">
+          <div class="sm-lead-top">
+            <span class="sm-big-idx tabular">${lead.index}</span>
+            <div class="sm-lead-meta tabular">
+              <span>${lead.date}</span>
+              <span>${lead.topic}</span>
+            </div>
+          </div>
+          <div class="sm-lead-mid">
+            <h2 class="sm-lead-title">${lead.title}</h2>
+            <p class="sm-lead-deck">${lead.deck}</p>
+          </div>
+          <div class="sm-lead-foot tabular">
+            <span class="sm-spec"><em>${lead.metricLabel}</em> ${lead.metricValue}</span>
+            <span class="sm-arrow">阅读手记 <span>→</span></span>
           </div>
         </div>
-        <div class="mz-copy">
-          <div class="mz-meta tabular">
-            <span>${item.date}</span>
-            <span aria-hidden="true">·</span>
-            <span class="mz-topic">${item.topic}</span>
-            <span aria-hidden="true">·</span>
-            <span>${item.readTime}</span>
+        <div class="sm-lead-plate">
+          <div class="mz-media sm-plate-box">
+            <img src="${lead.coverImage}" alt="${lead.coverAlt}" loading="eager" />
           </div>
-          <h2 class="mz-title">${item.title}</h2>
-          <p class="mz-deck">${item.deck}</p>
         </div>
       </article>
     `;
+
+    const gridHtml = rest.length
+      ? `
+      <div class="sm-grid">
+        ${rest
+          .map(
+            (item, idx) => `
+          <article class="mz-card sm-cell" data-open-note="${item.id}" role="button" tabindex="0">
+            <div class="sm-cell-head tabular">
+              <span class="sm-cell-idx">${item.index}</span>
+              <span class="sm-cell-date">${item.date}</span>
+              <span class="sm-cell-topic">${item.topic}</span>
+            </div>
+            <div class="mz-media sm-plate-box sm-cell-plate">
+              <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 3 ? 'eager' : 'lazy'}" />
+            </div>
+            <h2 class="sm-cell-title">${item.title}</h2>
+            <p class="sm-cell-deck">${item.deck}</p>
+            <div class="sm-cell-foot tabular">
+              <span>${item.metricLabel} · ${item.metricValue}</span>
+              <span class="sm-cell-go">↗</span>
+            </div>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    `
+      : '';
+
+    return `<div class="sm-wrap">${leadHtml}${gridHtml}</div>`;
   }
 
-  // Shared 03 Chronological Sticky Year-Rail + Staggered Architectural Magazine Spread
-  function renderChronicleBody(
-    list: NoteArticle[],
-    pattern: Array<{ span: string; aspect?: string }>,
-    railVariant: 'classic' | 'gallery' | 'tri' = 'classic'
-  ): string {
-    if (list.length === 0) {
-      return '<div class="notes-empty is-visible">当前筛选条件下暂无对应手记。</div>';
-    }
-
-    const byYear = new Map<string, NoteArticle[]>();
-    list.forEach((item) => {
-      if (!byYear.has(item.year)) byYear.set(item.year, []);
-      byYear.get(item.year)!.push(item);
-    });
-
+  // -------------------------------------------------------------------------
+  // LAYOUT B · 策展画板 (Museum Typography Ledger + Sticky Live Gallery Plate)
+  // -------------------------------------------------------------------------
+  function renderAtelierIndex(list: NoteArticle[]): string {
+    const first = list[0];
     return `
-      <div class="ch-chapters is-variant-${railVariant}">
-        ${Array.from(byYear.entries())
-          .map(
-            ([year, items]) => `
-          <section class="ch-section" aria-label="${year} Archive">
-            <aside class="ch-year-rail">
-              <div class="ch-year-sticky">
-                <span class="ch-year-num tabular">${year}</span>
-                <span class="ch-year-count tabular">${String(items.length).padStart(2, '0')} Essays</span>
-                <span class="ch-year-sub">Chronicle</span>
-              </div>
-            </aside>
-            <div class="ch-spread mz-focus-grid">
-              ${items
-                .map((item, i) => {
-                  const slot = pattern[i % pattern.length];
-                  return renderSpreadCard(item, slot.span, i, slot.aspect || '');
-                })
-                .join('')}
+      <div class="at-wrap" data-atelier-root>
+        <div class="at-ledger">
+          <div class="at-ledger-head tabular">
+            <span>NO.</span>
+            <span>篇目 / ESSAY</span>
+            <span>领域</span>
+            <span class="at-align-r">日期</span>
+          </div>
+          <div class="at-rows">
+            ${list
+              .map(
+                (item, idx) => `
+              <article
+                class="at-row${idx === 0 ? ' is-preview' : ''}"
+                data-open-note="${item.id}"
+                data-atelier-row="${item.id}"
+                role="button"
+                tabindex="0"
+              >
+                <span class="at-idx tabular">${item.index}</span>
+                <div class="at-main">
+                  <h2 class="at-title">${item.title}</h2>
+                  <p class="at-deck">${item.deck}</p>
+                </div>
+                <span class="at-topic">${item.topic}</span>
+                <div class="at-date-col tabular">
+                  <span>${item.date}</span>
+                  <span class="at-read">${item.shortRead}</span>
+                </div>
+              </article>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+
+        <aside class="at-stage" aria-label="Selected essay preview">
+          <div class="mz-card at-frame" data-atelier-frame data-open-note="${first.id}" role="button" tabindex="0">
+            <div class="at-frame-top tabular">
+              <span data-at-fig>FIG. ${first.index}</span>
+              <span data-at-meta>${first.year} · ${first.topic}</span>
             </div>
-          </section>
+            <div class="mz-media at-frame-media">
+              <img data-at-img src="${first.coverImage}" alt="${first.coverAlt}" />
+            </div>
+            <div class="at-frame-cap">
+              <div class="at-frame-figtitle" data-at-title>${first.figureTitle}</div>
+              <div class="at-frame-foot tabular">
+                <span data-at-metric>${first.metricLabel} · ${first.metricValue}</span>
+                <span class="sm-arrow">阅读 <span>↗</span></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  // -------------------------------------------------------------------------
+  // LAYOUT C · 对开书页 (Continuous Center Book-Fold Spine Monograph Spreads)
+  // -------------------------------------------------------------------------
+  function renderMonographSpread(list: NoteArticle[]): string {
+    return `
+      <div class="ms-wrap">
+        ${list
+          .map(
+            (item, idx) => `
+          <article class="mz-card ms-spread" data-open-note="${item.id}" role="button" tabindex="0">
+            <div class="ms-left-page">
+              <div class="ms-folio-head tabular">
+                <span class="ms-num">${item.index}</span>
+                <div class="ms-folio-meta">
+                  <span>${item.date}</span>
+                  <span>${item.topic} · ${item.readTime}</span>
+                </div>
+              </div>
+              <div class="ms-folio-body">
+                <h2 class="ms-title">${item.title}</h2>
+                <p class="ms-deck">${item.deck}</p>
+              </div>
+              <div class="ms-folio-foot tabular">
+                <span class="ms-metric"><em>${item.metricLabel}</em> ${item.metricValue}</span>
+                <span class="sm-arrow">翻阅全文 <span>→</span></span>
+              </div>
+            </div>
+            <div class="ms-right-page">
+              <div class="mz-media sm-plate-box ms-plate">
+                <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+              </div>
+              <div class="ms-plate-cap tabular">
+                <span>FIG. ${item.index}</span>
+                <span>${item.figureTitle}</span>
+              </div>
+            </div>
+          </article>
         `
           )
           .join('')}
@@ -236,7 +337,122 @@ export function initNotesApp(): void {
     `;
   }
 
-  function wireStageInteractions(root: HTMLElement) {
+  // -------------------------------------------------------------------------
+  // LAYOUT D · 画册双轨 (21:9 Monumental Hero + Precision 2-Col Exhibition Wall)
+  // -------------------------------------------------------------------------
+  function renderExhibitionWall(list: NoteArticle[]): string {
+    const [hero, ...rest] = list;
+    const heroHtml = `
+      <article class="mz-card ew-hero" data-open-note="${hero.id}" role="button" tabindex="0">
+        <div class="mz-media sm-plate-box ew-hero-plate">
+          <img src="${hero.coverImage}" alt="${hero.coverAlt}" loading="eager" />
+        </div>
+        <div class="ew-hero-ledger">
+          <div class="ew-hero-numcol tabular">
+            <span class="ew-big-idx">${hero.index}</span>
+            <span class="ew-year">${hero.year}</span>
+          </div>
+          <div class="ew-hero-main">
+            <h2 class="ew-hero-title">${hero.title}</h2>
+            <p class="ew-hero-deck">${hero.deck}</p>
+          </div>
+          <div class="ew-hero-specs tabular">
+            <div class="ew-spec-row"><span>领域</span><span>${hero.topic}</span></div>
+            <div class="ew-spec-row"><span>日期</span><span>${hero.date}</span></div>
+            <div class="ew-spec-row"><span>${hero.metricLabel}</span><span>${hero.metricValue}</span></div>
+            <div class="ew-spec-cta">阅读全文 <span>→</span></div>
+          </div>
+        </div>
+      </article>
+    `;
+
+    const pairsHtml = rest.length
+      ? `
+      <div class="ew-grid">
+        ${rest
+          .map(
+            (item, idx) => `
+          <article class="mz-card ew-item" data-open-note="${item.id}" role="button" tabindex="0">
+            <div class="mz-media sm-plate-box ew-plate">
+              <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+            </div>
+            <div class="ew-item-body">
+              <span class="ew-item-idx tabular">${item.index}</span>
+              <div class="ew-item-copy">
+                <h2 class="ew-item-title">${item.title}</h2>
+                <p class="ew-item-deck">${item.deck}</p>
+                <div class="ew-item-foot tabular">
+                  <span>${item.date} · ${item.topic} · ${item.shortRead}</span>
+                  <span class="sm-cell-go">↗</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    `
+      : '';
+
+    return `<div class="ew-wrap">${heroHtml}${pairsHtml}</div>`;
+  }
+
+  function renderEditorialBody(list: NoteArticle[]): string {
+    if (list.length === 0) {
+      return '<div class="notes-empty is-visible">当前筛选条件下暂无对应手记。</div>';
+    }
+    if (activeLayout === 'atelier-index') return renderAtelierIndex(list);
+    if (activeLayout === 'monograph-spread') return renderMonographSpread(list);
+    if (activeLayout === 'exhibition-wall') return renderExhibitionWall(list);
+    return renderSwissMatrix(list);
+  }
+
+  function wireAtelierPreview(root: HTMLElement, list: NoteArticle[]) {
+    const atRoot = root.querySelector<HTMLElement>('[data-atelier-root]');
+    if (!atRoot) return;
+
+    const frame = atRoot.querySelector<HTMLElement>('[data-atelier-frame]');
+    const imgEl = atRoot.querySelector<HTMLImageElement>('[data-at-img]');
+    const figEl = atRoot.querySelector<HTMLElement>('[data-at-fig]');
+    const metaEl = atRoot.querySelector<HTMLElement>('[data-at-meta]');
+    const titleEl = atRoot.querySelector<HTMLElement>('[data-at-title]');
+    const metricEl = atRoot.querySelector<HTMLElement>('[data-at-metric]');
+    const rows = Array.from(atRoot.querySelectorAll<HTMLElement>('[data-atelier-row]'));
+
+    const byId = new Map(list.map((a) => [a.id, a]));
+    let currentPreviewId = list[0]?.id || '';
+
+    const setPreview = (id: string) => {
+      if (!id || id === currentPreviewId) return;
+      const art = byId.get(id);
+      if (!art) return;
+      currentPreviewId = id;
+
+      rows.forEach((r) => r.classList.toggle('is-preview', r.dataset.atelierRow === id));
+      if (frame) frame.dataset.openNote = art.id;
+      if (imgEl) {
+        imgEl.classList.add('is-swapping');
+        window.setTimeout(() => {
+          imgEl.src = art.coverImage;
+          imgEl.alt = art.coverAlt;
+          imgEl.classList.remove('is-swapping');
+        }, 90);
+      }
+      if (figEl) figEl.textContent = `FIG. ${art.index}`;
+      if (metaEl) metaEl.textContent = `${art.year} · ${art.topic}`;
+      if (titleEl) titleEl.textContent = art.figureTitle;
+      if (metricEl) metricEl.textContent = `${art.metricLabel} · ${art.metricValue}`;
+    };
+
+    rows.forEach((row) => {
+      const id = row.dataset.atelierRow || '';
+      row.addEventListener('pointerenter', () => setPreview(id));
+      row.addEventListener('focus', () => setPreview(id));
+    });
+  }
+
+  function wireStageInteractions(root: HTMLElement, list: NoteArticle[]) {
     root.querySelectorAll<HTMLButtonElement>('[data-topic]').forEach((btn) => {
       btn.addEventListener('click', () => {
         activeTopic = (btn.dataset.topic as NotesTopic) || 'all';
@@ -280,218 +496,48 @@ export function initNotesApp(): void {
       });
     });
 
+    wireAtelierPreview(root, list);
     applyHoverEffects();
   }
 
-  // =========================================================================
-  // VARIANT 01: MONUMENTAL SWISS BROADSHEET POSTER ("大字报") × 03 CHRONICLE
-  // =========================================================================
-  function renderPosterBroadsheet(list: NoteArticle[]) {
-    const pattern = [
-      { span: 'mz-span-12-split' },
-      { span: 'mz-span-7' },
-      { span: 'mz-span-5 mz-offset' },
-      { span: 'mz-span-5' },
-      { span: 'mz-span-7 mz-offset' }
-    ];
-
-    stageEl!.innerHTML = `
-      <section class="notes-wide">
-        <header class="mh-poster">
-          <div class="mh-p-dateline tabular">
-            <span>FO9C MONOGRAPH PRESS · VOL. IV</span>
-            <span>CODE &amp; REALITY FIELD LOGS</span>
-            <span>2025 — 2026 · ${String(NOTES_ARTICLES.length).padStart(2, '0')} ESSAYS</span>
-          </div>
-
-          <div class="mh-p-hero">
-            <h1 class="mh-p-giant">NOTES<span class="mh-p-dot">.</span></h1>
-            <div class="mh-p-aside">
-              <span class="mh-p-kicker tabular">工程与设计手记</span>
-              <p class="mh-p-thesis">
-                记录实时图形着色、物理弹簧阻尼、三维空间轻量化与交互系统架构的第一手实验笔记。
-              </p>
-            </div>
-          </div>
-
-          <div class="mh-p-pressrule" aria-hidden="true"></div>
-
-          <div class="mh-p-bar">
-            <div class="quiet-topics" role="tablist" aria-label="Filter notes by topic">
-              ${renderTopicButtons(false)}
-            </div>
-            ${renderSearchControl(list.length)}
-          </div>
-        </header>
-
-        ${renderChronicleBody(list, pattern, 'classic')}
-      </section>
-    `;
-
-    wireStageInteractions(stageEl!);
+  function mountCurrentWordmark() {
+    clearWordmark();
+    const mountEl = document.getElementById('notes-art-mount');
+    if (!mountEl) return;
+    wordmarkCleanup = mountNotesArtWordmark(mountEl, activeArt);
   }
 
   // =========================================================================
-  // VARIANT 02: INSET-PLATE SPLIT POSTER ("嵌图大字报") × 03 8/4 GALLERY SPREAD
+  // CLEAN LEFT-ALIGNED NOTES INDEX (01 Parametric Wordmark + 4 Editorial Grids)
   // =========================================================================
-  function renderSplitPoster(list: NoteArticle[]) {
-    const leadItem = list[0] || NOTES_ARTICLES[0];
-    const galleryPattern = [
-      { span: 'mz-span-8', aspect: 'is-wide' },
-      { span: 'mz-span-4 mz-offset-lg', aspect: 'is-tall' },
-      { span: 'mz-span-4', aspect: 'is-tall' },
-      { span: 'mz-span-8 mz-offset', aspect: 'is-wide' },
-      { span: 'mz-span-6' },
-      { span: 'mz-span-6 mz-offset' }
-    ];
-
-    stageEl!.innerHTML = `
-      <section class="notes-wide">
-        <header class="mh-cut">
-          <div class="mh-cut-top">
-            <h1 class="mh-cut-word">NOTE<span class="mh-cut-s">S</span></h1>
-            <article class="mh-cut-inset" data-open-note="${leadItem.id}" role="button" tabindex="0" title="打开头条手记">
-              <div class="mh-cut-plate">
-                <img src="${leadItem.coverImage}" alt="${leadItem.coverAlt}" loading="eager" />
-              </div>
-              <div class="mh-cut-inset-meta tabular">
-                <span class="mh-cut-tag">Lead · ${leadItem.index}</span>
-                <span class="mh-cut-title">${leadItem.title}</span>
-              </div>
-            </article>
-          </div>
-
-          <div class="mh-cut-subrow">
-            <p class="mh-cut-italic">
-              <em>Field Monographs</em>
-              <span>&amp; Interactive Visual Essays</span>
-            </p>
-            <div class="mh-cut-index tabular">
-              <span class="mh-cut-big-num">${String(list.length).padStart(2, '0')}</span>
-              <span class="mh-cut-big-cap">PUBLISHED<br/>MONOGRAPHS</span>
-            </div>
-          </div>
-
-          <div class="quiet-filter-bar mh-cut-bar">
-            <div class="quiet-topics" role="tablist" aria-label="Filter notes by topic">
-              ${renderTopicButtons(false)}
-            </div>
-            ${renderSearchControl(list.length)}
-          </div>
-        </header>
-
-        ${renderChronicleBody(list, galleryPattern, 'gallery')}
-      </section>
-    `;
-
-    wireStageInteractions(stageEl!);
-  }
-
-  // =========================================================================
-  // VARIANT 03: STAGGERED ARCHITECTURAL POSTER ("错层海报 NO / TES") × 03 CHRONICLE
-  // =========================================================================
-  function renderSpinePoster(list: NoteArticle[]) {
-    const pattern = [
-      { span: 'mz-span-12-split' },
-      { span: 'mz-span-7' },
-      { span: 'mz-span-5 mz-offset' },
-      { span: 'mz-span-5' },
-      { span: 'mz-span-7 mz-offset' }
-    ];
-
-    stageEl!.innerHTML = `
-      <section class="notes-wide">
-        <header class="mh-spine">
-          <div class="mh-sp-sculpture">
-            <div class="mh-sp-row">
-              <span class="mh-sp-glyph">NO</span>
-              <span class="mh-sp-rule" aria-hidden="true"></span>
-              <span class="mh-sp-note tabular">VOL. 04<br/>2025 — 2026</span>
-            </div>
-            <div class="mh-sp-row is-second">
-              <span class="mh-sp-cn">手记与<br/>实验档案</span>
-              <h1 class="mh-sp-glyph">TES<span class="mh-p-dot">.</span></h1>
-            </div>
-          </div>
-
-          <div class="mh-sp-ledger">
-            <div class="mh-sp-ledger-head tabular">
-              <span>ARCHIVE INDEX</span>
-              <span>${String(NOTES_ARTICLES.length).padStart(2, '0')} LIVE FIGURES</span>
-            </div>
-            <nav class="mh-cin-topics" role="tablist" aria-label="Filter notes by topic">
-              ${renderTopicButtons(true)}
-            </nav>
-            <div class="mh-sp-search">
-              ${renderSearchControl(list.length)}
-            </div>
-          </div>
-        </header>
-
-        ${renderChronicleBody(list, pattern, 'classic')}
-      </section>
-    `;
-
-    wireStageInteractions(stageEl!);
-  }
-
-  // =========================================================================
-  // VARIANT 04: INK-STAMP MANIFESTO POSTER ("墨印刊首") × 03 TRI-CADENCE CHRONICLE
-  // =========================================================================
-  function renderStampPoster(list: NoteArticle[]) {
-    const triPattern = [
-      { span: 'mz-span-4', aspect: 'is-square-ish' },
-      { span: 'mz-span-4 mz-offset', aspect: 'is-tall' },
-      { span: 'mz-span-4', aspect: 'is-square-ish' },
-      { span: 'mz-span-7', aspect: 'is-wide' },
-      { span: 'mz-span-5 mz-offset', aspect: 'is-square-ish' }
-    ];
-
-    stageEl!.innerHTML = `
-      <section class="notes-wide">
-        <header class="mh-stamp">
-          <div class="mh-st-top">
-            <div class="mh-st-left">
-              <h1 class="mh-st-giant">Notes</h1>
-              <p class="mh-st-subline">
-                <em>Code &amp; Reality</em> — 关于着色器、物理动效、空间交互与系统克制的设计论集
-              </p>
-            </div>
-
-            <aside class="mh-st-block tabular" aria-label="Archive Edition">
-              <div class="mh-st-block-row">
-                <span>EDITION</span>
-                <span class="mh-st-green">NO. 04</span>
-              </div>
-              <div class="mh-st-block-num">${String(NOTES_ARTICLES.length).padStart(2, '0')}</div>
-              <div class="mh-st-block-foot">
-                <span>ESSAYS &amp; LIVE DEMOS</span>
-                <span>2025 — 2026</span>
-              </div>
-            </aside>
-          </div>
-
-          <div class="quiet-filter-bar mh-st-bar">
-            <div class="quiet-topics" role="tablist" aria-label="Filter notes by topic">
-              ${renderTopicButtons(false)}
-            </div>
-            ${renderSearchControl(list.length)}
-          </div>
-        </header>
-
-        ${renderChronicleBody(list, triPattern, 'tri')}
-      </section>
-    `;
-
-    wireStageInteractions(stageEl!);
-  }
-
   function renderCurrentScheme() {
+    clearWordmark();
     const list = getFiltered();
-    if (activeScheme === 'poster') renderPosterBroadsheet(list);
-    else if (activeScheme === 'split-poster') renderSplitPoster(list);
-    else if (activeScheme === 'spine-poster') renderSpinePoster(list);
-    else renderStampPoster(list);
+
+    stageEl!.innerHTML = `
+      <section class="notes-wide">
+        <header class="mh-clean">
+          <div class="mh-clean-head">
+            <h1 class="mh-art-heading">
+              <span class="sr-only">Notes</span>
+              <div class="notes-art-mount" id="notes-art-mount"></div>
+            </h1>
+          </div>
+
+          <div class="mh-clean-bar">
+            <div class="quiet-topics" role="tablist" aria-label="Filter notes by topic">
+              ${renderTopicButtons(false)}
+            </div>
+            ${renderSearchControl(list.length)}
+          </div>
+        </header>
+
+        ${renderEditorialBody(list)}
+      </section>
+    `;
+
+    mountCurrentWordmark();
+    wireStageInteractions(stageEl!, list);
     syncAppearance();
   }
 
@@ -502,6 +548,7 @@ export function initNotesApp(): void {
     const article = NOTES_ARTICLES.find((a) => a.id === noteId);
     if (!article) return showDirectory(updateHash);
 
+    clearWordmark();
     clearHoverEffects();
     clearReaderFigure();
     activeArticle = article;
@@ -695,69 +742,53 @@ export function initNotesApp(): void {
     });
   }
 
-  // Floating Studio Dock: 4 Poster Layouts + 4 Card Hover Effects + 3 Micro-Square Rhythms
+  // Floating Studio Dock: 01 Wordmark Parameters (5) + Editorial Body Layouts (4)
   function renderDock() {
     dockEl!.innerHTML = `
       <div class="scheme-dock-inner">
-        <div class="dock-group" role="tablist" aria-label="Notes Poster & Chronicle Variants">
-          ${LAYOUT_SCHEMES.map(
-            (s) => `
-            <button type="button" class="scheme-tab${activeScheme === s.id ? ' is-active' : ''}" data-scheme-pick="${s.id}" title="${s.subtitle}">
-              <span class="scheme-num tabular">${s.num}</span>
-              <span class="scheme-name">${s.label}</span>
+        <span class="dock-bg-label">01 参数</span>
+        <div class="dock-group" role="tablist" aria-label="01 Wordmark Parameter Options">
+          ${NOTES_ART_SCHEMES.map(
+            (a) => `
+            <button type="button" class="scheme-tab${activeArt === a.id ? ' is-active' : ''}" data-art-pick="${a.id}" title="${a.tag} — ${a.desc}">
+              <span class="scheme-num tabular">${a.num}</span>
+              <span class="scheme-name">${a.label}</span>
             </button>
           `
           ).join('')}
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
-        <div class="dock-hover-group" role="tablist" aria-label="Card Hover Effect Style">
-          <span class="dock-bg-label">悬停</span>
-          ${HOVER_STYLES.map(
-            (h) => `
-            <button type="button" class="hover-tab${activeHover === h.id ? ' is-active' : ''}" data-hover-pick="${h.id}" title="${h.desc}">${h.label}</button>
-          `
-          ).join('')}
-        </div>
-        <span class="dock-sep" aria-hidden="true"></span>
-        <div class="dock-bg-group" role="tablist" aria-label="Micro-Square Luminance Field">
-          <span class="dock-bg-label">微格</span>
-          ${BACKDROP_MODES.map(
-            (b) => `
-            <button type="button" class="bg-tab${activeBg === b.id ? ' is-active' : ''}" data-bg-pick="${b.id}">${b.label}</button>
+        <span class="dock-bg-label">正文排列</span>
+        <div class="dock-group" role="tablist" aria-label="Editorial Body Layout Options">
+          ${NOTES_LAYOUTS.map(
+            (l) => `
+            <button type="button" class="layout-tab${activeLayout === l.id ? ' is-active' : ''}" data-layout-pick="${l.id}" title="${l.desc}">
+              <span class="scheme-num tabular">${l.code}</span>
+              <span class="scheme-name">${l.label}</span>
+            </button>
           `
           ).join('')}
         </div>
       </div>
     `;
 
-    dockEl!.querySelectorAll<HTMLButtonElement>('[data-scheme-pick]').forEach((btn) => {
+    dockEl!.querySelectorAll<HTMLButtonElement>('[data-art-pick]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const next = btn.dataset.schemePick as LayoutSchemeId;
-        if (!next || next === activeScheme) return;
-        activeScheme = next;
+        const next = btn.dataset.artPick as NotesArtId;
+        if (!next || next === activeArt) return;
+        activeArt = next;
         renderDock();
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        mountCurrentWordmark();
+      });
+    });
+
+    dockEl!.querySelectorAll<HTMLButtonElement>('[data-layout-pick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.layoutPick as NotesLayoutId;
+        if (!next || next === activeLayout) return;
+        activeLayout = next;
+        renderDock();
         renderCurrentScheme();
-      });
-    });
-
-    dockEl!.querySelectorAll<HTMLButtonElement>('[data-hover-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextHover = btn.dataset.hoverPick as HoverStyleId;
-        if (!nextHover || nextHover === activeHover) return;
-        activeHover = nextHover;
-        renderDock();
-        applyHoverEffects();
-      });
-    });
-
-    dockEl!.querySelectorAll<HTMLButtonElement>('[data-bg-pick]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextBg = btn.dataset.bgPick as BackdropMode;
-        if (!nextBg || nextBg === activeBg) return;
-        activeBg = nextBg;
-        renderDock();
-        syncAppearance();
       });
     });
   }
