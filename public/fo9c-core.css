@@ -26,10 +26,35 @@
   --font-display: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
   --font-body: 'Inter', 'PingFang SC', -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
-  /* Site-wide Horizontal Grid System (Anchored to Homepage "I'm fo9c" Intro) */
-  --page-gutter: clamp(28px, 5vw, 68px);
-  --page-max: 1380px;
-  --page-wrap-max: calc(var(--page-max) + var(--page-gutter) * 2);
+  /* Site-wide Percentage-Driven Grid & Fluid Typography System
+     Proportional margins (~4.2% each side) + fluid typography calibrated from mobile to 2K/ultrawide */
+  --page-gutter: clamp(20px, 4.2vw, 108px);
+  --page-max: 100%;
+  --page-wrap-max: 100%;
+
+  /* Adaptive Font Sizes */
+  --type-statement-en: clamp(1.65rem, 0.92rem + 2.02vw, 4.15rem);
+  --type-statement-zh: clamp(1.38rem, 0.84rem + 1.62vw, 3.35rem);
+  --type-section-h2: clamp(1.85rem, 1rem + 2.1vw, 3.95rem);
+  --type-body: clamp(0.88rem, 0.76rem + 0.28vw, 1.18rem);
+  --type-caption: clamp(0.74rem, 0.68rem + 0.16vw, 0.92rem);
+  --type-mono: clamp(0.64rem, 0.58rem + 0.14vw, 0.78rem);
+
+  /* Adaptive Letter-Spacing (Scales with viewport & character density instead of fixed px/em) */
+  --track-hero: clamp(-5.4px, calc(0.25px - 0.34vw), -1.35px);
+  --track-display: clamp(-2.2px, calc(0.1px - 0.105vw), -0.35px);
+  --track-display-zh: clamp(-0.4px, calc(-0.55px + 0.055vw), 0.65px);
+  --track-sub: clamp(-0.75px, calc(0.05px - 0.042vw), -0.1px);
+  --track-body: clamp(-0.12px, calc(-0.18px + 0.018vw), 0.18px);
+  --track-body-zh: clamp(0.1px, 0.035vw, 0.7px);
+  --track-mono: clamp(0.45px, calc(0.15px + 0.065vw), 1.45px);
+  --nav-gutter: clamp(16px, 2.2vw, 40px);
+
+  /* Editorial First-Line Indent & Percentage Column Measure */
+  --editorial-indent: clamp(2.4rem, 0.85rem + 4.6vw, 8.2rem);
+  --editorial-indent-zh: clamp(2.1rem, 0.75rem + 4.0vw, 7.0rem);
+  --measure-en: 100%;
+  --measure-zh: 100%;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -186,7 +211,7 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 28px;
+  padding: 0 var(--nav-gutter);
   z-index: 2;
   pointer-events: none;
 }
@@ -552,9 +577,9 @@ html[data-lang="en"] [data-lang-panel="zh"] {
 
 .md-title {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3.2vw, 40px);
+  font-size: clamp(24px, 3vw, 40px);
   font-weight: 600;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--track-display);
   color: #FFFFFF;
 }
 
@@ -770,10 +795,10 @@ html[data-lang="en"] [data-lang-panel="zh"] {
   position: relative;
   display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(22px, 2.2vw, 30px);
+  font-size: clamp(20px, 2.15vw, 30px);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: var(--track-sub);
   color: #F4F2EE;
   padding-bottom: 5px;
   border-bottom: 1px solid rgba(244, 242, 238, 0.24);
@@ -788,10 +813,11 @@ html[data-lang="en"] [data-lang-panel="zh"] {
 
 .ft-lead {
   font-family: var(--font-body);
-  font-size: 14.5px;
+  font-size: var(--type-body);
   line-height: 1.65;
+  letter-spacing: var(--track-body);
   color: rgba(244, 242, 238, 0.58);
-  max-width: 320px;
+  max-width: 34ch;
 }
 
 /* Zero-Shift Locked Morph Architecture (used for email copy token & hit-target geometry) */

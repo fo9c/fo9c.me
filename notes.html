@@ -290,46 +290,59 @@
       justify-content: flex-start;
     }
 
-    /* Clean Progressive Book-Page Wordmark — Pure Inter SemiBold + Laser-Flat Baseline SVG N */
-    .nm-word {
-      --nm-cap: 0.727em;
-      display: inline-flex;
-      align-items: baseline;
-      font-family: 'Inter', 'PingFang SC', -apple-system, sans-serif;
-      font-size: clamp(86px, 14.2vw, 206px);
-      font-weight: 600;
-      line-height: 0.92;
-      letter-spacing: -0.048em;
+    /* All-Letter Procedural / Architectural Notes Wordmarks (Flush Left) */
+    .nm-proc-wrap {
+      display: block;
+      width: min(100%, clamp(320px, 46vw, 660px));
       color: var(--notes-ink);
       user-select: none;
       cursor: default;
     }
-    .nm-ch {
-      display: inline-block;
-    }
-    .nm-glyph {
-      display: inline-block;
-      vertical-align: baseline;
-      height: var(--nm-cap);
-      width: auto;
-      flex-shrink: 0;
+    .nm-proc-svg {
+      display: block;
+      width: 100%;
+      height: auto;
       overflow: visible;
     }
-
-    /* Optical kerning between embedded-book N and lowercase `o` */
-    .nm-glyph-n-tight { margin-right: 0.024em; }
-
-    /* 01 · 右脊内翻 (5 Parametric Presets) — inner leaves fan softly further inward */
-    .nm-in-leaf {
-      transform-box: view-box;
-      transform-origin: 57px 68px;
-      transition: transform 0.44s cubic-bezier(0.16, 1, 0.3, 1);
+    .nm-matrix-canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 436 / 138;
+      cursor: crosshair;
     }
-    .nm-word.is-art-inner-curl:hover .nm-in-1 { transform: rotate(-1.1deg); }
-    .nm-word.is-art-inner-curl:hover .nm-in-2 { transform: rotate(-2.3deg); }
-    .nm-word.is-art-inner-curl:hover .nm-in-3 { transform: rotate(-3.6deg); }
-    .nm-word.is-art-inner-curl:hover .nm-in-4 { transform: rotate(-5.0deg); }
-    .nm-word.is-art-inner-curl:hover .nm-in-5 { transform: rotate(-6.4deg); }
+
+    /* 01 · 横格纸韵 hover wave */
+    .nm-rbar {
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--bar-i, 0) * 10ms);
+    }
+    .nm-proc-wrap.is-proc-ruled:hover .nm-rbar {
+      transform: translateX(calc((var(--bar-i, 0) - 10) * 0.24px));
+    }
+
+    /* 02 · 叠页重影 hover spread */
+    .nm-fs-layer {
+      transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+    }
+    .nm-proc-wrap.is-proc-folio:hover .nm-fs-1 { transform: translate(5.2px, -3.2px); opacity: 0.64; }
+    .nm-proc-wrap.is-proc-folio:hover .nm-fs-2 { transform: translate(10.8px, -6.8px); opacity: 0.38; }
+    .nm-proc-wrap.is-proc-folio:hover .nm-fs-3 { transform: translate(17.0px, -10.8px); opacity: 0.20; }
+
+    /* 03 · 纸雕模数 hover sheen */
+    .nm-st-rule {
+      transition: opacity 0.3s ease;
+    }
+    .nm-proc-wrap.is-proc-stencil:hover .nm-st-rule {
+      opacity: 0.36;
+    }
+
+    /* 05 · 等高线谱 hover breath */
+    .nm-iso-ring {
+      transition: opacity 0.36s ease;
+    }
+    .nm-proc-wrap.is-proc-iso:hover .nm-iso-1 { opacity: 0.32; }
+    .nm-proc-wrap.is-proc-iso:hover .nm-iso-2 { opacity: 0.18; }
+    .nm-proc-wrap.is-proc-iso:hover .nm-iso-3 { opacity: 0.10; }
 
     .mh-clean-bar {
       display: flex;
@@ -340,6 +353,149 @@
       padding: 14px 0;
       border-top: 1px solid var(--notes-rule-strong);
       border-bottom: 1px solid var(--notes-rule);
+    }
+
+    /* =====================================================================
+       FLUSH-LEFT STICKY YEAR RAIL + RIGHT EDITORIAL STAGE (Shared Spine)
+       ===================================================================== */
+    .yr-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(54px, 7vw, 92px);
+    }
+    .yr-section {
+      display: grid;
+      grid-template-columns: clamp(96px, 9.5vw, 132px) minmax(0, 1fr);
+      gap: clamp(22px, 3vw, 44px);
+      align-items: start;
+      padding-top: clamp(24px, 3vw, 34px);
+      border-top: 1px solid var(--notes-ink);
+    }
+    .yr-sticky {
+      position: sticky;
+      top: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .yr-num {
+      font-family: var(--font-editorial);
+      font-size: clamp(32px, 3.3vw, 46px);
+      font-weight: 600;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      color: var(--notes-ink);
+    }
+    .yr-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--notes-faint);
+    }
+    .yr-stage {
+      min-width: 0;
+    }
+    .sm-wrap.is-in-rail,
+    .ms-wrap.is-in-rail {
+      border-top: none;
+    }
+    .sm-wrap.is-in-rail .sm-lead-copy {
+      padding-top: 4px;
+    }
+    .sm-wrap.is-in-rail .sm-lead-plate {
+      padding-top: 4px;
+    }
+    .sm-grid.is-two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm-grid.is-two-col .sm-cell:nth-child(3n + 1) { padding-left: clamp(20px, 2.3vw, 30px); }
+    .sm-grid.is-two-col .sm-cell:nth-child(3n) { padding-right: clamp(20px, 2.3vw, 30px); border-right: 1px solid var(--notes-rule); }
+    .sm-grid.is-two-col .sm-cell:nth-child(odd) { padding-left: 0; }
+    .sm-grid.is-two-col .sm-cell:nth-child(even) { padding-right: 0; border-right: none; }
+    .sm-grid.is-two-col .sm-cell:nth-last-child(-n + 3) { border-bottom: 1px solid var(--notes-rule); }
+    .sm-grid.is-two-col .sm-cell:nth-last-child(-n + 2) { border-bottom: none; }
+    .at-wrap.is-in-rail {
+      grid-template-columns: minmax(0, 1.24fr) clamp(280px, 29vw, 396px);
+      gap: clamp(24px, 3vw, 46px);
+    }
+    .ew-hero.is-in-rail {
+      padding-top: 0;
+    }
+
+    /* =====================================================================
+       RIGHT LAYOUT E · 极简编目 (Ultra-Clean Swiss Contact Rows + Inline Plate)
+       ===================================================================== */
+    .el-wrap {
+      border-bottom: 1px solid var(--notes-rule-strong);
+    }
+    .el-row {
+      display: grid;
+      grid-template-columns: 46px minmax(0, 1fr) clamp(152px, 16vw, 212px);
+      gap: clamp(18px, 2.4vw, 34px);
+      align-items: center;
+      padding: clamp(20px, 2.4vw, 28px) 0;
+      border-bottom: 1px solid var(--notes-rule);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .el-row:first-child { padding-top: 4px; }
+    .el-row:last-child { border-bottom: none; }
+    .el-row:hover {
+      background: rgba(20, 20, 20, 0.016);
+    }
+    .el-idx {
+      font-family: var(--font-editorial);
+      font-size: clamp(22px, 2.1vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      color: var(--notes-faint);
+      align-self: start;
+      padding-top: 2px;
+      transition: color 0.2s ease;
+    }
+    .el-row:hover .el-idx {
+      color: var(--notes-ink);
+    }
+    .el-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--notes-faint);
+      margin-bottom: 8px;
+    }
+    .el-topic {
+      color: var(--notes-ink);
+      font-weight: 500;
+    }
+    .el-title {
+      font-family: var(--font-editorial);
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-weight: 600;
+      line-height: 1.26;
+      letter-spacing: -0.028em;
+      color: var(--notes-ink);
+      margin: 0 0 8px;
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .el-row:hover .el-title {
+      transform: translateX(4px);
+    }
+    .el-deck {
+      font-family: var(--font-ui);
+      font-size: 13.5px;
+      line-height: 1.66;
+      color: var(--notes-muted);
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .el-thumb img {
+      aspect-ratio: 16 / 10;
     }
 
     /* =====================================================================
@@ -1877,21 +2033,21 @@
       .reader-frame { grid-template-columns: minmax(0, 860px); justify-content: center; }
       .margin-rail, .margin-right { display: none; }
       .mobile-back-row { display: flex; }
-      .sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm-cell:nth-child(3n + 1) { padding-left: clamp(20px, 2.3vw, 30px); }
-      .sm-cell:nth-child(3n) { padding-right: clamp(20px, 2.3vw, 30px); border-right: 1px solid var(--notes-rule); }
-      .sm-cell:nth-child(odd) { padding-left: 0; }
-      .sm-cell:nth-child(even) { padding-right: 0; border-right: none; }
-      .at-wrap { grid-template-columns: 1fr; }
+      .yr-section { grid-template-columns: 1fr; gap: 20px; }
+      .yr-sticky { position: static; flex-direction: row; align-items: baseline; gap: 12px; }
+      .at-wrap,
+      .at-wrap.is-in-rail { grid-template-columns: 1fr; }
       .at-stage { position: static; order: -1; }
     }
 
     @media (max-width: 860px) {
       .sm-lead,
       .sm-grid,
+      .sm-grid.is-two-col,
       .ms-spread,
       .ew-hero-ledger,
-      .ew-grid {
+      .ew-grid,
+      .el-row {
         grid-template-columns: 1fr;
       }
       .sm-lead-copy,
@@ -1927,6 +2083,9 @@
         border-top: 1px solid var(--notes-rule-strong);
         padding-left: 0;
         padding-top: 16px;
+      }
+      .el-thumb-col {
+        max-width: 240px;
       }
       .art-pager { grid-template-columns: 1fr; }
       .art-pager-btn.is-next { text-align: left; align-items: flex-start; }

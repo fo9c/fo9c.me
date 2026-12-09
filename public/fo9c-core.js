@@ -261,6 +261,14 @@ void main() {
 
   if (uIsBoundary < 0.5) {
     fragColor = vec4(outCol, outAlpha);
+  } else if (uIsBoundary > 1.5) {
+    float darkDotR = m * 0.78;
+    float darkDotMask = 1.0 - smoothstep(max(0.0, darkDotR - 0.11), darkDotR + 0.11, dist);
+    float solidBlend = smoothstep(0.76, 0.96, m);
+    float curtainAlpha = max(darkDotMask * smoothstep(0.02, 0.22, m), solidBlend);
+    float glint = (hash2(cell + uSeed) > 0.968 && m > 0.24 && m < 0.74) ? 1.0 : 0.0;
+    vec3 curtainCol = mix(uColorB, vec3(0.1333, 0.7725, 0.3686), glint * (1.0 - solidBlend));
+    fragColor = vec4(curtainCol, curtainAlpha);
   } else {
     fragColor = vec4(mix(uColorB, outCol, outAlpha), 1.0);
   }
@@ -987,12 +995,14 @@ void main() {
       const renderer = createWaveShaderRenderer(sc);
       const rawFrom = sc.dataset.from || '#16171A';
       const rawTo = sc.dataset.to || '#F3F1EC';
+      const transparentTop = rawFrom.trim().toLowerCase() === 'transparent';
       const entry = {
         canvas: sc,
         renderer,
         rawFrom,
         rawTo,
-        from: hexToRgbVec(resolvePaperBoundHex(rawFrom)),
+        transparentTop,
+        from: hexToRgbVec(transparentTop ? '#FFFFFF' : resolvePaperBoundHex(rawFrom)),
         to: hexToRgbVec(resolvePaperBoundHex(rawTo)),
         seed: idx * 17.3 + 3.0
       };
@@ -1011,7 +1021,7 @@ void main() {
           dpr,
           time: tSec,
           prog: 0.5,
-          isBoundary: 1.0,
+          isBoundary: entry.transparentTop ? 2.0 : 1.0,
           colorA: entry.from,
           colorB: entry.to,
           seed: entry.seed,
@@ -1024,7 +1034,7 @@ void main() {
       const tSec = performance.now() * 0.001;
       for (let i = 0; i < boundaryEntries.length; i++) {
         const e = boundaryEntries[i];
-        e.from = hexToRgbVec(resolvePaperBoundHex(e.rawFrom));
+        e.from = hexToRgbVec(e.transparentTop ? '#FFFFFF' : resolvePaperBoundHex(e.rawFrom));
         e.to = hexToRgbVec(resolvePaperBoundHex(e.rawTo));
         paintEntry(e, tSec);
       }

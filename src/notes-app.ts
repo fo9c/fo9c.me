@@ -24,37 +24,43 @@ export function initNotesApp(): void {
 
   if (!stageEl || !readerEl || !articleEl || !tocListEl || !readHairEl || !dockEl) return;
 
-  type NotesLayoutId = 'swiss-matrix' | 'atelier-index' | 'monograph-spread' | 'exhibition-wall';
+  type NotesLayoutId = 'yr-swiss' | 'yr-spread' | 'yr-atelier' | 'yr-wall' | 'yr-ledger';
 
   const NOTES_LAYOUTS: Array<{ id: NotesLayoutId; code: string; label: string; desc: string }> = [
     {
-      id: 'swiss-matrix',
+      id: 'yr-swiss',
       code: 'A',
       label: '瑞士网格',
-      desc: '1px 细线建筑网格报版：顶行左右对开特写 + 下方等高三列标本矩阵，零圆角卡片'
+      desc: '左对齐年份轨 + 右侧 1px 细线瑞士报版：首篇对开特写，后续严格等高双列细线矩阵'
     },
     {
-      id: 'atelier-index',
+      id: 'yr-spread',
       code: 'B',
-      label: '策展画板',
-      desc: '左侧规整馆藏目录账本 + 右侧固定画框，悬停篇目实时切换高精版画与技术标牌'
-    },
-    {
-      id: 'monograph-spread',
-      code: 'C',
       label: '对开书页',
-      desc: '贯穿整页的 1px 书脊中线，左页编目正文、右页版画图版，呼应 Notes 字母内书页意象'
+      desc: '左对齐年份轨 + 右侧贯通书脊中线的对开画册：左页正文编目、右页无圆角版画与图注'
     },
     {
-      id: 'exhibition-wall',
+      id: 'yr-atelier',
+      code: 'C',
+      label: '策展画板',
+      desc: '左对齐年份轨 + 右侧馆藏目录账本与固定画框，悬停篇目实时切换高精版画与参数标牌'
+    },
+    {
+      id: 'yr-wall',
       code: 'D',
-      label: '画册双轨',
-      desc: '21:9 巨幅首篇序幕 + 底部三栏建筑说明条 + 下方严格齐平的双列展览图谱'
+      label: '展墙双轨',
+      desc: '左对齐年份轨 + 右侧 21:9 首篇序幕与严格齐平双列展墙，零参差错位'
+    },
+    {
+      id: 'yr-ledger',
+      code: 'E',
+      label: '极简编目',
+      desc: '左对齐年份轨 + 右侧出版级横向编目条：编号、标题导语、技术指标与右端内嵌版画一目了然'
     }
   ];
 
-  let activeArt: NotesArtId = 'p-balanced';
-  let activeLayout: NotesLayoutId = 'swiss-matrix';
+  let activeArt: NotesArtId = 'ruled-bars';
+  let activeLayout: NotesLayoutId = 'yr-swiss';
   const activeHover: HoverStyleId = 'fluid-wave';
   const activeBg: BackdropMode = 'laminar';
   let activeTopic: NotesTopic = 'all';
@@ -112,7 +118,6 @@ export function initNotesApp(): void {
     });
   }
 
-  // Feed scroll phase strictly to the micro-square wave motion — NO black/white page fade!
   function syncScrollPhase() {
     if (!readerEl!.hidden) return;
     const maxScroll = Math.max(420, document.documentElement.scrollHeight - window.innerHeight);
@@ -129,7 +134,6 @@ export function initNotesApp(): void {
       backdropCtrl?.setDarkness(readerDarkMode ? 1 : 0);
       backdropCtrl?.setScrollRatio(0.25);
     } else {
-      // Notes index stays pure, steady Warm Paper (#F3F1EC) top to bottom
       document.body.classList.remove('is-dark-reading');
       backdropCtrl?.setDarkness(0);
       syncScrollPhase();
@@ -165,11 +169,37 @@ export function initNotesApp(): void {
     `;
   }
 
+  // Group articles chronologically by year for the flush-left sticky Year Rail
+  function groupByYear(list: NoteArticle[]): Array<[string, NoteArticle[]]> {
+    const map = new Map<string, NoteArticle[]>();
+    list.forEach((item) => {
+      if (!map.has(item.year)) map.set(item.year, []);
+      map.get(item.year)!.push(item);
+    });
+    return Array.from(map.entries());
+  }
+
+  function wrapYearChapter(year: string, count: number, rightContentHtml: string): string {
+    return `
+      <section class="yr-section" aria-label="${year} Archive">
+        <aside class="yr-rail">
+          <div class="yr-sticky">
+            <span class="yr-num tabular">${year}</span>
+            <span class="yr-count tabular">${String(count).padStart(2, '0')} 篇</span>
+          </div>
+        </aside>
+        <div class="yr-stage">
+          ${rightContentHtml}
+        </div>
+      </section>
+    `;
+  }
+
   // -------------------------------------------------------------------------
-  // LAYOUT A · 瑞士网格 (Swiss 1px-Hairline Print Matrix — Zero Rounded Boxes)
+  // RIGHT LAYOUT A · 瑞士网格 (Lead Diptych + Precision 2-Col 1px Hairline Matrix)
   // -------------------------------------------------------------------------
-  function renderSwissMatrix(list: NoteArticle[]): string {
-    const [lead, ...rest] = list;
+  function renderRightSwiss(items: NoteArticle[]): string {
+    const [lead, ...rest] = items;
     const leadHtml = `
       <article class="mz-card sm-lead" data-open-note="${lead.id}" role="button" tabindex="0">
         <div class="sm-lead-copy">
@@ -199,7 +229,7 @@ export function initNotesApp(): void {
 
     const gridHtml = rest.length
       ? `
-      <div class="sm-grid">
+      <div class="sm-grid is-two-col">
         ${rest
           .map(
             (item, idx) => `
@@ -210,7 +240,7 @@ export function initNotesApp(): void {
               <span class="sm-cell-topic">${item.topic}</span>
             </div>
             <div class="mz-media sm-plate-box sm-cell-plate">
-              <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 3 ? 'eager' : 'lazy'}" />
+              <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
             </div>
             <h2 class="sm-cell-title">${item.title}</h2>
             <p class="sm-cell-deck">${item.deck}</p>
@@ -226,16 +256,60 @@ export function initNotesApp(): void {
     `
       : '';
 
-    return `<div class="sm-wrap">${leadHtml}${gridHtml}</div>`;
+    return `<div class="sm-wrap is-in-rail">${leadHtml}${gridHtml}</div>`;
   }
 
   // -------------------------------------------------------------------------
-  // LAYOUT B · 策展画板 (Museum Typography Ledger + Sticky Live Gallery Plate)
+  // RIGHT LAYOUT B · 对开书页 (Continuous Center Book-Fold Spine Spreads)
   // -------------------------------------------------------------------------
-  function renderAtelierIndex(list: NoteArticle[]): string {
-    const first = list[0];
+  function renderRightSpread(items: NoteArticle[]): string {
     return `
-      <div class="at-wrap" data-atelier-root>
+      <div class="ms-wrap is-in-rail">
+        ${items
+          .map(
+            (item, idx) => `
+          <article class="mz-card ms-spread" data-open-note="${item.id}" role="button" tabindex="0">
+            <div class="ms-left-page">
+              <div class="ms-folio-head tabular">
+                <span class="ms-num">${item.index}</span>
+                <div class="ms-folio-meta">
+                  <span>${item.date}</span>
+                  <span>${item.topic} · ${item.readTime}</span>
+                </div>
+              </div>
+              <div class="ms-folio-body">
+                <h2 class="ms-title">${item.title}</h2>
+                <p class="ms-deck">${item.deck}</p>
+              </div>
+              <div class="ms-folio-foot tabular">
+                <span class="ms-metric"><em>${item.metricLabel}</em> ${item.metricValue}</span>
+                <span class="sm-arrow">翻阅全文 <span>→</span></span>
+              </div>
+            </div>
+            <div class="ms-right-page">
+              <div class="mz-media sm-plate-box ms-plate">
+                <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+              </div>
+              <div class="ms-plate-cap tabular">
+                <span>FIG. ${item.index}</span>
+                <span>${item.figureTitle}</span>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  // -------------------------------------------------------------------------
+  // RIGHT LAYOUT C · 策展画板 (Typography Ledger + Sticky Live Gallery Plate per Year)
+  // -------------------------------------------------------------------------
+  function renderRightAtelier(items: NoteArticle[]): string {
+    const first = items[0];
+    return `
+      <div class="at-wrap is-in-rail" data-atelier-root>
         <div class="at-ledger">
           <div class="at-ledger-head tabular">
             <span>NO.</span>
@@ -244,7 +318,7 @@ export function initNotesApp(): void {
             <span class="at-align-r">日期</span>
           </div>
           <div class="at-rows">
-            ${list
+            ${items
               .map(
                 (item, idx) => `
               <article
@@ -294,63 +368,19 @@ export function initNotesApp(): void {
   }
 
   // -------------------------------------------------------------------------
-  // LAYOUT C · 对开书页 (Continuous Center Book-Fold Spine Monograph Spreads)
+  // RIGHT LAYOUT D · 展墙双轨 (21:9 Hero + Strict Equal-Baseline 2-Col Exhibition Wall)
   // -------------------------------------------------------------------------
-  function renderMonographSpread(list: NoteArticle[]): string {
-    return `
-      <div class="ms-wrap">
-        ${list
-          .map(
-            (item, idx) => `
-          <article class="mz-card ms-spread" data-open-note="${item.id}" role="button" tabindex="0">
-            <div class="ms-left-page">
-              <div class="ms-folio-head tabular">
-                <span class="ms-num">${item.index}</span>
-                <div class="ms-folio-meta">
-                  <span>${item.date}</span>
-                  <span>${item.topic} · ${item.readTime}</span>
-                </div>
-              </div>
-              <div class="ms-folio-body">
-                <h2 class="ms-title">${item.title}</h2>
-                <p class="ms-deck">${item.deck}</p>
-              </div>
-              <div class="ms-folio-foot tabular">
-                <span class="ms-metric"><em>${item.metricLabel}</em> ${item.metricValue}</span>
-                <span class="sm-arrow">翻阅全文 <span>→</span></span>
-              </div>
-            </div>
-            <div class="ms-right-page">
-              <div class="mz-media sm-plate-box ms-plate">
-                <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
-              </div>
-              <div class="ms-plate-cap tabular">
-                <span>FIG. ${item.index}</span>
-                <span>${item.figureTitle}</span>
-              </div>
-            </div>
-          </article>
-        `
-          )
-          .join('')}
-      </div>
-    `;
-  }
-
-  // -------------------------------------------------------------------------
-  // LAYOUT D · 画册双轨 (21:9 Monumental Hero + Precision 2-Col Exhibition Wall)
-  // -------------------------------------------------------------------------
-  function renderExhibitionWall(list: NoteArticle[]): string {
-    const [hero, ...rest] = list;
+  function renderRightWall(items: NoteArticle[]): string {
+    const [hero, ...rest] = items;
     const heroHtml = `
-      <article class="mz-card ew-hero" data-open-note="${hero.id}" role="button" tabindex="0">
+      <article class="mz-card ew-hero is-in-rail" data-open-note="${hero.id}" role="button" tabindex="0">
         <div class="mz-media sm-plate-box ew-hero-plate">
           <img src="${hero.coverImage}" alt="${hero.coverAlt}" loading="eager" />
         </div>
         <div class="ew-hero-ledger">
           <div class="ew-hero-numcol tabular">
             <span class="ew-big-idx">${hero.index}</span>
-            <span class="ew-year">${hero.year}</span>
+            <span class="ew-year">${hero.date}</span>
           </div>
           <div class="ew-hero-main">
             <h2 class="ew-hero-title">${hero.title}</h2>
@@ -358,7 +388,6 @@ export function initNotesApp(): void {
           </div>
           <div class="ew-hero-specs tabular">
             <div class="ew-spec-row"><span>领域</span><span>${hero.topic}</span></div>
-            <div class="ew-spec-row"><span>日期</span><span>${hero.date}</span></div>
             <div class="ew-spec-row"><span>${hero.metricLabel}</span><span>${hero.metricValue}</span></div>
             <div class="ew-spec-cta">阅读全文 <span>→</span></div>
           </div>
@@ -398,57 +427,104 @@ export function initNotesApp(): void {
     return `<div class="ew-wrap">${heroHtml}${pairsHtml}</div>`;
   }
 
+  // -------------------------------------------------------------------------
+  // RIGHT LAYOUT E · 极简编目 (Ultra-Clean Swiss Contact Rows with Inline Right Plate)
+  // -------------------------------------------------------------------------
+  function renderRightLedger(items: NoteArticle[]): string {
+    return `
+      <div class="el-wrap">
+        ${items
+          .map(
+            (item, idx) => `
+          <article class="mz-card el-row" data-open-note="${item.id}" role="button" tabindex="0">
+            <span class="el-idx tabular">${item.index}</span>
+            <div class="el-copy">
+              <div class="el-meta tabular">
+                <span>${item.date}</span>
+                <span aria-hidden="true">/</span>
+                <span class="el-topic">${item.topic}</span>
+                <span aria-hidden="true">/</span>
+                <span>${item.metricLabel} ${item.metricValue}</span>
+              </div>
+              <h2 class="el-title">${item.title}</h2>
+              <p class="el-deck">${item.deck}</p>
+            </div>
+            <div class="el-thumb-col">
+              <div class="mz-media sm-plate-box el-thumb">
+                <img src="${item.coverImage}" alt="${item.coverAlt}" loading="${idx < 3 ? 'eager' : 'lazy'}" />
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
   function renderEditorialBody(list: NoteArticle[]): string {
     if (list.length === 0) {
       return '<div class="notes-empty is-visible">当前筛选条件下暂无对应手记。</div>';
     }
-    if (activeLayout === 'atelier-index') return renderAtelierIndex(list);
-    if (activeLayout === 'monograph-spread') return renderMonographSpread(list);
-    if (activeLayout === 'exhibition-wall') return renderExhibitionWall(list);
-    return renderSwissMatrix(list);
+
+    const years = groupByYear(list);
+    return `
+      <div class="yr-chapters">
+        ${years
+          .map(([year, items]) => {
+            let rightHtml = '';
+            if (activeLayout === 'yr-spread') rightHtml = renderRightSpread(items);
+            else if (activeLayout === 'yr-atelier') rightHtml = renderRightAtelier(items);
+            else if (activeLayout === 'yr-wall') rightHtml = renderRightWall(items);
+            else if (activeLayout === 'yr-ledger') rightHtml = renderRightLedger(items);
+            else rightHtml = renderRightSwiss(items);
+            return wrapYearChapter(year, items.length, rightHtml);
+          })
+          .join('')}
+      </div>
+    `;
   }
 
   function wireAtelierPreview(root: HTMLElement, list: NoteArticle[]) {
-    const atRoot = root.querySelector<HTMLElement>('[data-atelier-root]');
-    if (!atRoot) return;
-
-    const frame = atRoot.querySelector<HTMLElement>('[data-atelier-frame]');
-    const imgEl = atRoot.querySelector<HTMLImageElement>('[data-at-img]');
-    const figEl = atRoot.querySelector<HTMLElement>('[data-at-fig]');
-    const metaEl = atRoot.querySelector<HTMLElement>('[data-at-meta]');
-    const titleEl = atRoot.querySelector<HTMLElement>('[data-at-title]');
-    const metricEl = atRoot.querySelector<HTMLElement>('[data-at-metric]');
-    const rows = Array.from(atRoot.querySelectorAll<HTMLElement>('[data-atelier-row]'));
-
     const byId = new Map(list.map((a) => [a.id, a]));
-    let currentPreviewId = list[0]?.id || '';
+    root.querySelectorAll<HTMLElement>('[data-atelier-root]').forEach((atRoot) => {
+      const frame = atRoot.querySelector<HTMLElement>('[data-atelier-frame]');
+      const imgEl = atRoot.querySelector<HTMLImageElement>('[data-at-img]');
+      const figEl = atRoot.querySelector<HTMLElement>('[data-at-fig]');
+      const metaEl = atRoot.querySelector<HTMLElement>('[data-at-meta]');
+      const titleEl = atRoot.querySelector<HTMLElement>('[data-at-title]');
+      const metricEl = atRoot.querySelector<HTMLElement>('[data-at-metric]');
+      const rows = Array.from(atRoot.querySelectorAll<HTMLElement>('[data-atelier-row]'));
 
-    const setPreview = (id: string) => {
-      if (!id || id === currentPreviewId) return;
-      const art = byId.get(id);
-      if (!art) return;
-      currentPreviewId = id;
+      let currentPreviewId = rows[0]?.dataset.atelierRow || '';
 
-      rows.forEach((r) => r.classList.toggle('is-preview', r.dataset.atelierRow === id));
-      if (frame) frame.dataset.openNote = art.id;
-      if (imgEl) {
-        imgEl.classList.add('is-swapping');
-        window.setTimeout(() => {
-          imgEl.src = art.coverImage;
-          imgEl.alt = art.coverAlt;
-          imgEl.classList.remove('is-swapping');
-        }, 90);
-      }
-      if (figEl) figEl.textContent = `FIG. ${art.index}`;
-      if (metaEl) metaEl.textContent = `${art.year} · ${art.topic}`;
-      if (titleEl) titleEl.textContent = art.figureTitle;
-      if (metricEl) metricEl.textContent = `${art.metricLabel} · ${art.metricValue}`;
-    };
+      const setPreview = (id: string) => {
+        if (!id || id === currentPreviewId) return;
+        const art = byId.get(id);
+        if (!art) return;
+        currentPreviewId = id;
 
-    rows.forEach((row) => {
-      const id = row.dataset.atelierRow || '';
-      row.addEventListener('pointerenter', () => setPreview(id));
-      row.addEventListener('focus', () => setPreview(id));
+        rows.forEach((r) => r.classList.toggle('is-preview', r.dataset.atelierRow === id));
+        if (frame) frame.dataset.openNote = art.id;
+        if (imgEl) {
+          imgEl.classList.add('is-swapping');
+          window.setTimeout(() => {
+            imgEl.src = art.coverImage;
+            imgEl.alt = art.coverAlt;
+            imgEl.classList.remove('is-swapping');
+          }, 90);
+        }
+        if (figEl) figEl.textContent = `FIG. ${art.index}`;
+        if (metaEl) metaEl.textContent = `${art.year} · ${art.topic}`;
+        if (titleEl) titleEl.textContent = art.figureTitle;
+        if (metricEl) metricEl.textContent = `${art.metricLabel} · ${art.metricValue}`;
+      };
+
+      rows.forEach((row) => {
+        const id = row.dataset.atelierRow || '';
+        row.addEventListener('pointerenter', () => setPreview(id));
+        row.addEventListener('focus', () => setPreview(id));
+      });
     });
   }
 
@@ -742,12 +818,12 @@ export function initNotesApp(): void {
     });
   }
 
-  // Floating Studio Dock: 01 Wordmark Parameters (5) + Editorial Body Layouts (4)
+  // Floating Studio Dock: 5 All-Letter Procedural Wordmarks + 5 Year-Rail Editorial Layouts
   function renderDock() {
     dockEl!.innerHTML = `
       <div class="scheme-dock-inner">
-        <span class="dock-bg-label">01 参数</span>
-        <div class="dock-group" role="tablist" aria-label="01 Wordmark Parameter Options">
+        <span class="dock-bg-label">Notes 字标</span>
+        <div class="dock-group" role="tablist" aria-label="Procedural Notes Wordmark Options">
           ${NOTES_ART_SCHEMES.map(
             (a) => `
             <button type="button" class="scheme-tab${activeArt === a.id ? ' is-active' : ''}" data-art-pick="${a.id}" title="${a.tag} — ${a.desc}">
