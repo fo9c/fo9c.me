@@ -1,15 +1,19 @@
 /* ============================================================================
-   fo9c — Press-and-Hold Code-Rendering Reveal Engine for Editorial Plates
-   Press and hold any showcase image (.ed-tall-plate / .ed-short-plate) to
-   dissolve the photograph 1:1 into the homepage's living ASCII/code glyph matrix
-   expanding radially from the pointer with an emerald syntax frontier.
+   fo9c — Locked Scheme 02: Crisp Film-Grain Organic Code Reveal
+   - Separate tunable enter (hold) & exit (release) speed parameters
+   - Retina-crisp, integer-pixel-snapped JetBrains Mono glyphs matching Hero DNA
    ============================================================================ */
+
+export const PLATE_SPEED_CONFIG = {
+  enterSec: 1.0, // 按住进入完整渲染耗时（秒）
+  exitSec: 0.5,  // 松手退出复原耗时（秒）
+};
 
 const HEAVY_GLYPHS = ['█', '▓', '#', '@', '%'];
 const MID_GLYPHS = ['&', '#', '=', '+', '*', '{', '}'];
 const SOFT_GLYPHS = ['/', '\\', ';', ':', '-', '~', '(', ')'];
-const LIGHT_GLYPHS = ['·', ':', '.', '\''];
-const SYNTAX_CHARS = '<>{}[]()/*+-=;:_~^|01';
+const LIGHT_GLYPHS = ['·', ':', '.'];
+const SYNTAX_CHARS = '<>{}[]()/*+-=;:~';
 
 interface SampleGrid {
   cols: number;
@@ -18,24 +22,55 @@ interface SampleGrid {
   ch: number;
   w: number;
   h: number;
+  rCol: Uint8Array;
+  gCol: Uint8Array;
+  bCol: Uint8Array;
   lum: Float32Array;
   edge: Float32Array;
+  softNoise: Float32Array;
 }
 
-function pseudo(n: number): number {
-  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+function hash2(x: number, y: number): number {
+  const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
   return s - Math.floor(s);
 }
 
-function sampleImageToGrid(
-  img: HTMLImageElement,
-  w: number,
-  h: number
-): SampleGrid | null {
+function valueNoise2D(x: number, y: number): number {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const fx = x - ix;
+  const fy = y - iy;
+  const ux = fx * fx * (3 - 2 * fx);
+  const uy = fy * fy * (3 - 2 * fy);
+  const a = hash2(ix, iy);
+  const b = hash2(ix + 1, iy);
+  const c = hash2(ix, iy + 1);
+  const d = hash2(ix + 1, iy + 1);
+  return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+}
+
+function fbm2D(x: number, y: number): number {
+  let v = 0;
+  let amp = 0.54;
+  let freq = 1;
+  for (let i = 0; i < 4; i++) {
+    v += amp * valueNoise2D(x * freq, y * freq);
+    freq *= 2.04;
+    amp *= 0.48;
+  }
+  return v;
+}
+
+function smoothstep(edge0: number, edge1: number, x: number): number {
+  const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+  return t * t * (3 - 2 * t);
+}
+
+function sampleImageToGrid(img: HTMLImageElement, w: number, h: number): SampleGrid | null {
   if (!img.complete || img.naturalWidth === 0 || w < 8 || h < 8) return null;
 
-  const cw = w > 520 ? 7.5 : 6.5;
-  const ch = w > 520 ? 11.0 : 9.5;
+  const cw = w > 520 ? 9 : 8;
+  const ch = w > 520 ? 12 : 11;
   const cols = Math.max(12, Math.ceil(w / cw));
   const rows = Math.max(12, Math.ceil(h / ch));
 
@@ -45,7 +80,6 @@ function sampleImageToGrid(
   const octx = off.getContext('2d', { willReadFrequently: true });
   if (!octx) return null;
 
-  // Compute exact object-fit: cover source crop so code glyphs lock 1:1 with the photo
   const natW = img.naturalWidth;
   const natH = img.naturalHeight;
   const natAspect = natW / natH;
@@ -68,15 +102,35 @@ function sampleImageToGrid(
     octx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows);
     const { data } = octx.getImageData(0, 0, cols, rows);
     const total = cols * rows;
+    const rCol = new Uint8Array(total);
+    const gCol = new Uint8Array(total);
+    const bCol = new Uint8Array(total);
     const lum = new Float32Array(total);
     const edge = new Float32Array(total);
+    const softNoise = new Float32Array(total);
 
-    for (let i = 0; i < total; i++) {
-      const idx = i * 4;
-      lum[i] = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+    const seedOffset = (natW % 31) * 0.67;
+
+    for (let r = 0; r < rows; r++) {
+      const ny = r / rows;
+      for (let c = 0; c < cols; c++) {
+        const nx = c / cols;
+        const i = r * cols + c;
+        const idx = i * 4;
+        const R = data[idx];
+        const G = data[idx + 1];
+        const B = data[idx + 2];
+        rCol[i] = R;
+        gCol[i] = G;
+        bCol[i] = B;
+        lum[i] = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+
+        const wx = fbm2D(nx * 2.2 + seedOffset, ny * 2.2 + 1.3);
+        const wy = fbm2D(nx * 2.2 + 5.1, ny * 2.2 + seedOffset);
+        softNoise[i] = fbm2D(nx * 2.3 + wx * 1.15, ny * 2.3 + wy * 1.15);
+      }
     }
 
-    // Sobel edge magnitude so typography, hardware silhouettes & architectural lines glow sharply
     for (let r = 1; r < rows - 1; r++) {
       for (let c = 1; c < cols - 1; c++) {
         const tl = lum[(r - 1) * cols + (c - 1)];
@@ -89,21 +143,20 @@ function sampleImageToGrid(
         const br = lum[(r + 1) * cols + (c + 1)];
         const gx = -tl - 2 * ml - bl + tr + 2 * mr + br;
         const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
-        edge[r * cols + c] = Math.min(1.0, Math.hypot(gx, gy) * 1.45);
+        edge[r * cols + c] = Math.min(1, Math.hypot(gx, gy) * 1.45);
       }
     }
 
-    return { cols, rows, cw, ch, w, h, lum, edge };
+    return { cols, rows, cw, ch, w, h, rCol, gCol, bCol, lum, edge, softNoise };
   } catch {
     return null;
   }
 }
 
-function attachCodeHoldEffect(plate: HTMLElement): void {
+function attachFilmCodeReveal(plate: HTMLElement): void {
   const foundImg = plate.querySelector<HTMLImageElement>('img');
   if (!foundImg) return;
   const img: HTMLImageElement = foundImg;
-
   img.draggable = false;
 
   const canvas = document.createElement('canvas');
@@ -116,17 +169,15 @@ function attachCodeHoldEffect(plate: HTMLElement): void {
   const ctx: CanvasRenderingContext2D = foundCtx;
 
   let grid: SampleGrid | null = null;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let dpr = Math.min(window.devicePixelRatio || 1, 3);
   let width = 0;
   let height = 0;
 
   let isHolding = false;
-  let progress = 0; // 0 = pure photograph, 1 = full code-rendered matrix
+  let activePointerId: number | null = null;
+  let reveal = 0;
   let originX = 0.5;
   let originY = 0.5;
-  let pointerX = 0.5;
-  let pointerY = 0.5;
-  let activePointerId: number | null = null;
 
   let rafId = 0;
   let lastTime = 0;
@@ -142,7 +193,7 @@ function attachCodeHoldEffect(plate: HTMLElement): void {
     if (!grid || Math.abs(nextW - width) > 2 || Math.abs(nextH - height) > 2) {
       width = nextW;
       height = nextH;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       grid = sampleImageToGrid(img, width, height);
@@ -156,13 +207,16 @@ function attachCodeHoldEffect(plate: HTMLElement): void {
     lastTime = now;
     elapsed += dt;
 
-    // Smooth asymmetric hold-to-code expansion & release-to-photo recovery
-    const target = isHolding ? 1 : 0;
-    const speed = isHolding ? 4.8 : 5.6;
-    progress += (target - progress) * (1 - Math.exp(-speed * dt));
+    if (isHolding) {
+      const enterDur = Math.max(0.05, PLATE_SPEED_CONFIG.enterSec);
+      reveal = Math.min(1, reveal + dt / enterDur);
+    } else {
+      const exitDur = Math.max(0.04, PLATE_SPEED_CONFIG.exitSec);
+      reveal = Math.max(0, reveal - dt / exitDur);
+    }
 
-    if (!isHolding && progress < 0.004) {
-      progress = 0;
+    if (!isHolding && reveal <= 0.004) {
+      reveal = 0;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       plate.classList.remove('is-code-active');
@@ -175,122 +229,96 @@ function attachCodeHoldEffect(plate: HTMLElement): void {
       return;
     }
 
-    const { cols, rows, cw, ch, w, h, lum, edge } = grid;
-    const ox = originX * w;
-    const oy = originY * h;
-    const pxCur = pointerX * w;
-    const pyCur = pointerY * h;
+    const { cols, rows, cw, ch, w, h, rCol, gCol, bCol, lum, edge, softNoise } = grid;
 
-    // Max distance from origin to farthest corner so radius = 1 covers entire plate
-    const maxR = Math.max(
-      Math.hypot(ox, oy),
-      Math.hypot(w - ox, oy),
-      Math.hypot(ox, h - oy),
-      Math.hypot(w - ox, h - oy)
-    );
-    const waveBand = Math.max(44, maxR * 0.13);
-    const activeRadius = progress * (maxR + waveBand);
+    // Enter uses smooth S-curve; Exit uses direct zero-plateau ease-out so release feels immediately responsive
+    const sweepVal = isHolding
+      ? reveal * reveal * (3 - 2 * reveal)
+      : Math.pow(reveal, 0.82);
+    const masterFade = isHolding
+      ? smoothstep(0.0, 0.20, reveal)
+      : Math.min(1, reveal * 1.15);
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    // Clip dark-room code backing to expanding radial aperture from press point
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(ox, oy, Math.max(0, activeRadius), 0, Math.PI * 2);
-    ctx.clip();
-
-    // Deep dark-room graphite backdrop matching #121212
-    const bgAlpha = Math.min(0.97, 0.25 + progress * 0.78);
-    ctx.fillStyle = `rgba(14, 15, 17, ${bgAlpha.toFixed(3)})`;
-    ctx.fillRect(0, 0, w, h);
-
-    // Subtle scan/matrix micro-tick tempo mirroring homepage Genesis engine
-    const slowTick = Math.floor(elapsed * 4.5);
-    const fastTick = Math.floor(elapsed * 14.0);
-    const fontSize = Math.max(8, Math.round(ch * 0.88));
+    // Crisp integer font size & medium weight for sharp, legible Retina characters
+    const fontSize = w > 520 ? 11 : 10;
     ctx.font = `500 ${fontSize}px "JetBrains Mono", "SF Mono", Menlo, monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    const wakeRadius = Math.max(84, Math.min(w, h) * 0.22);
+    const slowTick = Math.floor(elapsed * 3.2);
+    const sweep = sweepVal * 1.38;
+    const halfCw = cw * 0.5;
+    const halfCh = ch * 0.5;
 
     for (let r = 0; r < rows; r++) {
-      const cy = r * ch + ch * 0.5;
+      const ny = r / rows;
+      const cy = Math.round(r * ch + halfCh);
+      const tileY = r * ch;
       for (let c = 0; c < cols; c++) {
-        const cx = c * cw + cw * 0.5;
-        const distOrigin = Math.hypot(cx - ox, cy - oy);
-        if (distOrigin > activeRadius) continue;
+        const nx = c / cols;
+        const i = r * cols + c;
 
-        const idx = r * cols + c;
-        const L = lum[idx];
-        const E = edge[idx];
+        const L = lum[i];
+        const E = edge[i];
+        const dist = Math.hypot(nx - originX, ny - originY);
 
-        // Distance inside the expanding frontier (0 at edge -> 1 deep inside)
-        const dEdge = activeRadius - distOrigin;
-        const frontier = Math.max(0, 1 - dEdge / waveBand);
-        const cellAlpha = Math.min(1, dEdge / (waveBand * 0.42));
+        // Organic film-grain cross-dissolve field (soft fBM + highlight luminance + gentle radial bias)
+        const field = softNoise[i] * 0.58 + (1 - L) * 0.26 + dist * 0.16;
+        const cellMask = smoothstep(field - 0.30, field + 0.20, sweep) * masterFade;
+        if (cellMask < 0.03) continue;
 
-        // Pointer wake while dragging during hold
-        const distPtr = Math.hypot(cx - pxCur, cy - pyCur);
-        const wake = isHolding ? Math.max(0, 1 - distPtr / wakeRadius) : 0;
+        const tileX = c * cw;
+        const cx = Math.round(tileX + halfCw);
 
-        // Luminous value + crisp edge emphasis (tailored for dark-room #121212 ground)
-        const signal = Math.min(1, Math.pow(L, 0.86) * 0.86 + E * 0.58 + frontier * 0.26 + wake * 0.16);
-        if (signal < 0.08 && frontier < 0.25) continue;
+        // Clean deep graphite backing (0.91 max) so characters stay razor-sharp without blurry photo bleed
+        const bgAlpha = cellMask * 0.91;
+        ctx.fillStyle = `rgba(14, 15, 17, ${bgAlpha.toFixed(3)})`;
+        ctx.fillRect(tileX, tileY, cw, ch);
 
-        const jit = pseudo(c * 13.7 + r * 29.3);
-        const isSpark = frontier > 0.46 || (wake > 0.48 && E > 0.16);
-        const isMetab = jit < (0.08 + frontier * 0.55 + wake * 0.35);
+        const signal = Math.min(1, Math.pow(L, 0.82) * 0.88 + E * 0.56);
+        if (signal < 0.07) {
+          if (((c + r) & 1) === 0 && cellMask > 0.4) {
+            ctx.fillStyle = `rgba(130, 128, 124, ${(0.22 * cellMask).toFixed(2)})`;
+            ctx.fillText('·', cx, cy);
+          }
+          continue;
+        }
+
+        const R = rCol[i];
+        const G = gCol[i];
+        const B = bCol[i];
+        const frontier = cellMask * (1 - cellMask) * 4;
+        const jit = hash2(c * 13.7, r * 29.3);
+        const isMetab = jit < (0.045 + frontier * 0.20);
 
         let glyph: string;
-        if (isSpark) {
-          glyph = SYNTAX_CHARS[(c * 3 + r * 5 + fastTick) % SYNTAX_CHARS.length];
-        } else if (signal > 0.76) {
+        if (frontier > 0.62 && E > 0.18) {
+          glyph = SYNTAX_CHARS[(c * 3 + r + slowTick) % SYNTAX_CHARS.length];
+        } else if (signal > 0.72) {
           glyph = HEAVY_GLYPHS[(c * 3 + r + (isMetab ? slowTick : 0)) % HEAVY_GLYPHS.length];
-        } else if (signal > 0.50) {
+        } else if (signal > 0.45) {
           glyph = MID_GLYPHS[(c + r * 3 + (isMetab ? slowTick : 0)) % MID_GLYPHS.length];
-        } else if (signal > 0.26) {
+        } else if (signal > 0.22) {
           glyph = SOFT_GLYPHS[(c + r * 2 + (isMetab ? slowTick : 0)) % SOFT_GLYPHS.length];
         } else {
-          if (((c + r) & 1) !== 0 && E < 0.14 && frontier < 0.2) continue;
+          if (((c + r) & 1) !== 0 && E < 0.14) continue;
           glyph = LIGHT_GLYPHS[(c + r) % LIGHT_GLYPHS.length];
         }
 
-        if (frontier > 0.42 || (wake > 0.52 && E > 0.20)) {
-          const emAlpha = Math.min(1, (0.58 + frontier * 0.42 + wake * 0.3) * cellAlpha);
-          ctx.fillStyle = `rgba(34, 197, 94, ${emAlpha.toFixed(2)})`;
-        } else if (signal > 0.76) {
-          const a = Math.min(0.96, (0.78 + (signal - 0.76) * 0.8) * cellAlpha);
-          ctx.fillStyle = `rgba(244, 242, 238, ${a.toFixed(2)})`;
-        } else if (signal > 0.50) {
-          const a = Math.min(0.82, (0.48 + (signal - 0.50) * 1.1) * cellAlpha);
-          ctx.fillStyle = `rgba(226, 224, 218, ${a.toFixed(2)})`;
-        } else if (signal > 0.26) {
-          const a = Math.min(0.56, (0.24 + (signal - 0.26) * 1.0) * cellAlpha);
-          ctx.fillStyle = `rgba(184, 182, 176, ${a.toFixed(2)})`;
-        } else {
-          const a = Math.min(0.32, 0.22 * cellAlpha);
-          ctx.fillStyle = `rgba(128, 126, 122, ${a.toFixed(2)})`;
-        }
-
+        // Preserve subtle warm original color tone with high crispness & contrast
+        const cr = Math.min(255, Math.round(R * 0.62 + 104));
+        const cg = Math.min(255, Math.round(G * 0.62 + 102));
+        const cb = Math.min(255, Math.round(B * 0.60 + 96));
+        const glyphAlpha = Math.min(0.98, (0.36 + signal * 0.66) * cellMask);
+        ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${glyphAlpha.toFixed(2)})`;
         ctx.fillText(glyph, cx, cy);
       }
     }
 
-    // Crisp breathing emerald cursor block at pointer while holding (signature fo9c mark)
-    if (isHolding && progress > 0.18) {
-      const breath = 0.38 + 0.62 * (0.5 + 0.5 * Math.cos(elapsed * 4.2));
-      ctx.fillStyle = `rgba(34, 197, 94, ${(breath * progress).toFixed(2)})`;
-      ctx.shadowColor = 'rgba(34, 197, 94, 0.75)';
-      ctx.shadowBlur = 10;
-      ctx.fillRect(pxCur - 3, pyCur - 5.5, 6, 11);
-      ctx.shadowBlur = 0;
-    }
-
-    ctx.restore();
-
-    if (isHolding || progress > 0.004) {
+    if (isHolding || reveal > 0.005) {
       rafId = requestAnimationFrame(renderFrame);
     }
   }
@@ -302,32 +330,31 @@ function attachCodeHoldEffect(plate: HTMLElement): void {
     }
   }
 
-  function updateCoords(e: PointerEvent, setOrigin: boolean): void {
-    const rect = plate.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return;
-    const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-    pointerX = nx;
-    pointerY = ny;
-    if (setOrigin) {
-      originX = nx;
-      originY = ny;
+  function releaseNow(): void {
+    window.clearTimeout(holdTimer);
+    activePointerId = null;
+    if (isHolding) {
+      isHolding = false;
+      startLoop();
     }
   }
 
-  function beginHold(e: PointerEvent): void {
+  plate.addEventListener('pointerdown', (e: PointerEvent) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     activePointerId = e.pointerId;
-    updateCoords(e, true);
+    const rect = plate.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      originX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      originY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    }
     ensureSampled();
 
-    // Slight touch-safe delay (60ms) so fast vertical page scrolls on touch don't misfire; instant for mouse
     window.clearTimeout(holdTimer);
     if (e.pointerType === 'mouse') {
       try {
         plate.setPointerCapture(e.pointerId);
       } catch {
-        // ignore if capture unavailable
+        // ignore
       }
       isHolding = true;
       plate.classList.add('is-code-active');
@@ -338,42 +365,29 @@ function attachCodeHoldEffect(plate: HTMLElement): void {
         isHolding = true;
         plate.classList.add('is-code-active');
         startLoop();
-      }, 65);
+      }, 60);
     }
-  }
+  });
 
-  function moveHold(e: PointerEvent): void {
-    if (activePointerId !== e.pointerId) return;
-    updateCoords(e, false);
-  }
-
-  function endHold(e: PointerEvent): void {
+  plate.addEventListener('pointerup', (e: PointerEvent) => {
     if (activePointerId !== null && e.pointerId !== activePointerId) return;
-    window.clearTimeout(holdTimer);
-    activePointerId = null;
-    if (isHolding) {
-      isHolding = false;
-      startLoop();
-    }
-  }
+    releaseNow();
+  });
 
-  plate.addEventListener('pointerdown', beginHold);
-  plate.addEventListener('pointermove', moveHold);
-  plate.addEventListener('pointerup', endHold);
-  plate.addEventListener('pointercancel', endHold);
-  plate.addEventListener('lostpointercapture', () => {
-    window.clearTimeout(holdTimer);
-    activePointerId = null;
-    if (isHolding) {
-      isHolding = false;
-      startLoop();
+  plate.addEventListener('pointercancel', releaseNow);
+  plate.addEventListener('lostpointercapture', releaseNow);
+  plate.addEventListener('pointerleave', (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' && !plate.hasPointerCapture(e.pointerId)) {
+      releaseNow();
     }
   });
   plate.addEventListener('contextmenu', (e) => {
     if (isHolding) e.preventDefault();
   });
 
-  // Invalidate cached sample grid on resize
+  // Safety release if window loses focus while holding
+  window.addEventListener('blur', releaseNow);
+
   if (typeof ResizeObserver !== 'undefined') {
     const ro = new ResizeObserver(() => {
       grid = null;
@@ -384,7 +398,7 @@ function attachCodeHoldEffect(plate: HTMLElement): void {
 
 function bootPlateCodeReveal(): void {
   const plates = document.querySelectorAll<HTMLElement>('.ed-tall-plate, .ed-short-plate');
-  plates.forEach(attachCodeHoldEffect);
+  plates.forEach(attachFilmCodeReveal);
 }
 
 if (document.readyState === 'loading') {

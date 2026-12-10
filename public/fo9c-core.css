@@ -663,6 +663,12 @@ html[data-lang="en"] [data-lang-panel="zh"] {
   height: 100%;
 }
 
+.section-boundary--hero-top {
+  height: 460px;
+  margin-top: -340px;
+  margin-bottom: -2px;
+}
+
 .ambient-type-wall {
   position: absolute;
   top: 0;
@@ -682,9 +688,23 @@ html[data-lang="en"] [data-lang-panel="zh"] {
 }
 
 .seam-dark-room > .ambient-type-wall {
-  height: clamp(132px, 18vh, 196px);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, #000 32%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, #000 32%, transparent 100%);
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  height: auto;
+  max-width: var(--page-max);
+  margin: -92px auto clamp(64px, 9.5vh, 120px);
+  overflow: visible;
+  z-index: 2;
+  will-change: transform;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.72) 45%, #000 72%, #000 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.14) 0%, rgba(0, 0, 0, 0.72) 45%, #000 72%, #000 100%);
+}
+
+.seam-dark-room > .ambient-type-wall.has-wave-mask {
+  mask-image: url(#fo9c-seam-wave-mask);
+  -webkit-mask-image: url(#fo9c-seam-wave-mask);
 }
 
 .ambient-wall-base,
@@ -695,6 +715,20 @@ html[data-lang="en"] [data-lang-panel="zh"] {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+}
+
+.seam-dark-room > .ambient-type-wall > .ambient-wall-base {
+  position: relative;
+  inset: auto;
+  padding: 0;
+  display: block;
+}
+
+.seam-dark-room > .ambient-type-wall > .ambient-wall-lit {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  display: block;
 }
 
 .ambient-wall-inner {
@@ -1088,7 +1122,7 @@ html[data-lang="en"] [data-lang-panel="zh"] {
 }
 
 .ft-copy-sym {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  font-family: var(--font-body);
   font-size: 1.06em;
   font-weight: 400;
   line-height: 1;
@@ -1269,3 +1303,126 @@ html[data-lang="en"] [data-lang-panel="zh"] {
     font-size: clamp(10.5px, 3vw, 12.5px);
   }
 }
+
+/* =========================================================================
+   FINAL LOCKED SITE-WIDE TYPOGRAPHY ARCHITECTURE (04 INTER + PLEX)
+   - Global Base:           Inter (300/500) + Noto Sans SC + IBM Plex Mono
+   - Space Grotesk Lock:    Hero H1 ("Code & Reality.") + Footer Giant Signature
+   - Footer Lock (00 Orig): Entire footer[data-fo9c-footer] / .finale-room preserved
+                            verbatim on 00 Original (Space Grotesk + Inter + JetBrains Mono)
+   ========================================================================= */
+
+:root {
+  --font-display: 'Inter', 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans SC', 'SF Mono', Menlo, monospace;
+
+  --type-statement-en: clamp(1.50rem, 0.84rem + 1.78vw, 3.66rem);
+  --type-statement-zh: clamp(1.26rem, 0.78rem + 1.42vw, 2.98rem);
+  --track-display: 0.012em;
+  --track-display-zh: 0.095em;
+  --track-body: 0.014em;
+  --track-body-zh: 0.062em;
+  --track-mono: clamp(0.4px, calc(0.14px + 0.055vw), 1.25px);
+  --editorial-indent: 0px;
+  --editorial-indent-zh: 0px;
+}
+
+/* 1. Space Grotesk Locked Role: Hero Headline ("Code & Reality.") */
+html body .hero-anchor-bl h1 {
+  font-family: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
+  font-weight: 700;
+  line-height: 0.89;
+  letter-spacing: clamp(-5.4px, calc(0.25px - 0.34vw), -1.35px);
+}
+
+/* 2. 04 Rail Editorial Rhythm & Subpage Sync (Inter 300/500 + Noto Sans SC + IBM Plex Mono) */
+html body .ws-case-title {
+  font-family: var(--font-display);
+}
+html body .ws-back-link,
+html body .ws-prose-lead,
+html body .ws-prose-body,
+html body .pw-pill-btn {
+  font-family: var(--font-body);
+}
+
+html body .preface-v1-aside {
+  justify-content: flex-start;
+  gap: 36px;
+}
+html body .preface-v1-lead {
+  font-weight: 300;
+  line-height: 1.34;
+  color: rgba(244, 242, 238, 0.54);
+  font-feature-settings: "cv01" 1, "ss01" 1;
+}
+html body .preface-v1-lead.is-zh {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.66;
+}
+html body .preface-v1-lead .v1-em {
+  font-weight: 500;
+  color: #FFFFFF;
+}
+html body .preface-v1-note {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(0.75rem, 0.69rem + 0.14vw, 0.87rem);
+  line-height: 1.94;
+  letter-spacing: 0.016em;
+  color: rgba(244, 242, 238, 0.58);
+}
+html body .preface-v1-note.is-zh {
+  font-family: var(--font-mono);
+  line-height: 1.98;
+  letter-spacing: 0.05em;
+}
+html body .ed-statement {
+  font-weight: 500;
+  line-height: 1.36;
+  font-feature-settings: "cv01" 1, "ss01" 1;
+}
+html body .ed-statement.is-zh {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.68;
+}
+html body .ed-statement .ed-dim {
+  font-weight: 300;
+  color: rgba(244, 242, 238, 0.48);
+}
+html body .sec-head h2,
+html body .lab-head h2 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* 3. Footer Locked Verbatim to 00 Original (Immutable: Space Grotesk + Inter + JetBrains Mono) */
+footer[data-fo9c-footer],
+.finale-room {
+  --font-display: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
+  --font-body: 'Inter', 'PingFang SC', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+  --track-hero: clamp(-5.4px, calc(0.25px - 0.34vw), -1.35px);
+  --track-display: clamp(-2.2px, calc(0.1px - 0.105vw), -0.35px);
+  --track-display-zh: clamp(-0.4px, calc(-0.55px + 0.055vw), 0.65px);
+  --track-sub: clamp(-0.75px, calc(0.05px - 0.042vw), -0.1px);
+  --track-body: clamp(-0.12px, calc(-0.18px + 0.018vw), 0.18px);
+  --track-body-zh: clamp(0.1px, 0.035vw, 0.7px);
+  --track-mono: clamp(0.45px, calc(0.15px + 0.065vw), 1.45px);
+  font-family: var(--font-body);
+}
+.finale-room .ft-sig-pole,
+.finale-room .ft-sig-amp {
+  font-family: 'Space Grotesk', 'PingFang SC', -apple-system, sans-serif;
+  font-weight: 700;
+}
+.finale-room .ft-copy-sym {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+
+
+

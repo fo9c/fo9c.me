@@ -56,6 +56,26 @@
     applySiteLang(next);
   }
 
+  // =========================================================
+  // FINAL LOCKED SITE-WIDE FONT LOADER
+  // =========================================================
+  const SITE_TYPO_FONTS_URL = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap';
+
+  function ensureSiteTypoFonts() {
+    if (document.getElementById('fo9c-site-fonts')) return;
+    const existingLinks = Array.from(document.querySelectorAll('link[rel="stylesheet"]'));
+    const alreadyLoaded = existingLinks.some(l => {
+      const h = l.getAttribute('href') || '';
+      return h.includes('Manrope') && h.includes('IBM+Plex+Mono') && h.includes('Space+Grotesk') && h.includes('JetBrains+Mono');
+    });
+    if (alreadyLoaded) return;
+    const link = document.createElement('link');
+    link.id = 'fo9c-site-fonts';
+    link.rel = 'stylesheet';
+    link.href = SITE_TYPO_FONTS_URL;
+    document.head.appendChild(link);
+  }
+
   // Locked site palette: Chalk Paper (#F7F7F5 / #FFFFFF) <-> Pure Graphite (#121212 / #1A1A1A)
   document.documentElement.dataset.paper = 'chalk';
   document.documentElement.dataset.dark = 'graphite';
@@ -104,6 +124,88 @@
   }
 
   let repaintBoundariesForPaper = null;
+  let syncSeamWallWave = null;
+  let lastHeroWaveState = null;
+
+  function glslMod(x, y) {
+    return x - y * Math.floor(x / y);
+  }
+  function glslFract(x) {
+    return x - Math.floor(x);
+  }
+  function glslPermute(x) {
+    return glslMod(((x * 34.0) + 1.0) * x, 289.0);
+  }
+  function glslSmoothstep(edge0, edge1, x) {
+    const t = Math.max(0.0, Math.min(1.0, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3.0 - 2.0 * t);
+  }
+  function glslSnoise(vx, vy) {
+    const Cx = 0.211324865405187;
+    const Cy = 0.366025403784439;
+    const Cz = -0.577350269189626;
+    const Cw = 0.024390243902439;
+    const dotV = (vx + vy) * Cy;
+    let ix = Math.floor(vx + dotV);
+    let iy = Math.floor(vy + dotV);
+    const dotI = (ix + iy) * Cx;
+    const x0x = vx - ix + dotI;
+    const x0y = vy - iy + dotI;
+    const i1x = x0x > x0y ? 1.0 : 0.0;
+    const i1y = x0x > x0y ? 0.0 : 1.0;
+    const x12x = x0x + Cx - i1x;
+    const x12y = x0y + Cx - i1y;
+    const x12z = x0x + Cz;
+    const x12w = x0y + Cz;
+    ix = glslMod(ix, 289.0);
+    iy = glslMod(iy, 289.0);
+    const p0 = glslPermute(glslPermute(iy) + ix);
+    const p1 = glslPermute(glslPermute(iy + i1y) + ix + i1x);
+    const p2 = glslPermute(glslPermute(iy + 1.0) + ix + 1.0);
+    let m0 = Math.max(0.5 - (x0x * x0x + x0y * x0y), 0.0);
+    let m1 = Math.max(0.5 - (x12x * x12x + x12y * x12y), 0.0);
+    let m2 = Math.max(0.5 - (x12z * x12z + x12w * x12w), 0.0);
+    m0 = m0 * m0; m0 = m0 * m0;
+    m1 = m1 * m1; m1 = m1 * m1;
+    m2 = m2 * m2; m2 = m2 * m2;
+    const x0 = 2.0 * glslFract(p0 * Cw) - 1.0;
+    const x1 = 2.0 * glslFract(p1 * Cw) - 1.0;
+    const x2 = 2.0 * glslFract(p2 * Cw) - 1.0;
+    const h0 = Math.abs(x0) - 0.5;
+    const h1 = Math.abs(x1) - 0.5;
+    const h2 = Math.abs(x2) - 0.5;
+    const a0 = x0 - Math.floor(x0 + 0.5);
+    const a1 = x1 - Math.floor(x1 + 0.5);
+    const a2 = x2 - Math.floor(x2 + 0.5);
+    m0 *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h0 * h0);
+    m1 *= 1.79284291400159 - 0.85373472095314 * (a1 * a1 + h1 * h1);
+    m2 *= 1.79284291400159 - 0.85373472095314 * (a2 * a2 + h2 * h2);
+    const g0 = a0 * x0x + h0 * x0y;
+    const g1 = a1 * x12x + h1 * x12y;
+    const g2 = a2 * x12z + h2 * x12w;
+    return 130.0 * (m0 * g0 + m1 * g1 + m2 * g2);
+  }
+  function evalHeroWaveSample(pxX, canvasH, fxU) {
+    const u = Math.max(0.0, Math.min(1.0, fxU));
+    const expand = glslSmoothstep(0.02, 0.54, u);
+    const rise = glslSmoothstep(0.05, 0.94, u);
+    const topTaper = 1.0 - 0.18 * glslSmoothstep(0.78, 1.0, u);
+    const x = pxX / Math.max(640.0, canvasH * 1.45);
+    const ph = u * 4.4;
+    const w1 = Math.sin(x * 3.7 + ph * 0.92 + 0.35) * 0.105;
+    const w2 = Math.cos(x * 6.9 - ph * 1.24 + 1.80) * 0.062;
+    const w3 = Math.sin(x * 12.2 + ph * 1.68 - 0.85) * 0.026;
+    const organicSwell = glslSnoise(x * 1.55 + ph * 0.24, u * 1.45 + 2.3) * 0.115;
+    const baseSurfaceY = 0.095 + (0.56 - 0.095) * rise;
+    const waveAmp = 0.18 + (1.0 - 0.18) * expand;
+    const surfaceY = Math.max(0.05, Math.min(0.86, baseSurfaceY + (w1 + w2 + w3 + organicSwell) * waveAmp));
+    const menWave =
+      0.045 * Math.sin(x * 5.0 - ph * 0.88 + 1.1) +
+      0.032 * glslSnoise(x * 2.0 - ph * 0.16, u * 1.1 + 7.4);
+    const rawMen = (0.052 + (0.22 - 0.052) * expand + menWave * expand) * topTaper;
+    const meniscus = Math.max(0.042, Math.min(0.31, rawMen));
+    return { surfaceY, meniscus, rise };
+  }
 
   function setSitePaper() {
     document.documentElement.dataset.paper = 'chalk';
@@ -149,6 +251,9 @@ uniform float uIsBoundary;
 uniform vec3 uColorA;
 uniform vec3 uColorB;
 uniform float uSeed;
+uniform vec4 uScrollFX;
+uniform vec4 uHeroRect;
+uniform sampler2D uFluidTex;
 
 float hash2(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -204,10 +309,88 @@ vec3 sampleSource(vec2 sUv) {
   return uColorA;
 }
 
+float bayer4(vec2 p) {
+  vec2 c = mod(floor(p), 4.0);
+  int idx = int(c.y) * 4 + int(c.x);
+  if (idx == 0)  return  0.0 / 16.0;
+  if (idx == 1)  return  8.0 / 16.0;
+  if (idx == 2)  return  2.0 / 16.0;
+  if (idx == 3)  return 10.0 / 16.0;
+  if (idx == 4)  return 12.0 / 16.0;
+  if (idx == 5)  return  4.0 / 16.0;
+  if (idx == 6)  return 14.0 / 16.0;
+  if (idx == 7)  return  6.0 / 16.0;
+  if (idx == 8)  return  3.0 / 16.0;
+  if (idx == 9)  return 11.0 / 16.0;
+  if (idx == 10) return  1.0 / 16.0;
+  if (idx == 11) return  9.0 / 16.0;
+  if (idx == 12) return 15.0 / 16.0;
+  if (idx == 13) return  7.0 / 16.0;
+  if (idx == 14) return 13.0 / 16.0;
+  return 5.0 / 16.0;
+}
+
 void main() {
   vec2 uv = vUv;
   vec2 fragPx = gl_FragCoord.xy / max(0.5, uDpr);
 
+  float fxMode = uScrollFX.x;
+  float fxU = clamp(uScrollFX.y, 0.0, 1.0);
+
+  // =========================================================================
+  // TOP HOMEPAGE BAND ONLY: LOCKED 01 SWISS HALFTONE ON 1:1 SCROLL FLUID WAVE
+  // Zero physics bounce, zero idle animation; strictly monotonic top-to-bottom.
+  // =========================================================================
+  if (uIsBoundary > 1.5 && fxMode > 0.5) {
+    float expand = smoothstep(0.02, 0.54, fxU);
+    float rise = smoothstep(0.05, 0.94, fxU);
+    float topTaper = 1.0 - 0.18 * smoothstep(0.78, 1.0, fxU);
+
+    vec2 pitchVec = vec2(5.5, 5.5);
+    vec2 cell = floor(fragPx / pitchVec);
+    vec2 local = fract(fragPx / pitchVec) - 0.5;
+    vec2 cellCenterPx = (cell + 0.5) * pitchVec;
+    vec2 cellUv = cellCenterPx / max(vec2(1.0), uRes);
+
+    // Pure 1:1 scroll-driven irregular wave silhouette (zero uTime, zero spring wobble)
+    float x = cellCenterPx.x / max(640.0, uRes.y * 1.45);
+    float ph = fxU * 4.4;
+
+    float w1 = sin(x * 3.7 + ph * 0.92 + 0.35) * 0.105;
+    float w2 = cos(x * 6.9 - ph * 1.24 + 1.80) * 0.062;
+    float w3 = sin(x * 12.2 + ph * 1.68 - 0.85) * 0.026;
+    float organicSwell = snoise(vec2(x * 1.55 + ph * 0.24, fxU * 1.45 + 2.3)) * 0.115;
+
+    float baseSurfaceY = mix(0.095, 0.56, rise);
+    float waveAmp = mix(0.18, 1.0, expand);
+    float surfaceY = clamp(baseSurfaceY + (w1 + w2 + w3 + organicSwell) * waveAmp, 0.05, 0.86);
+
+    float menWave =
+      0.045 * sin(x * 5.0 - ph * 0.88 + 1.1) +
+      0.032 * snoise(vec2(x * 2.0 - ph * 0.16, fxU * 1.1 + 7.4));
+    float meniscus = clamp((mix(0.052, 0.22, expand) + menWave * expand) * topTaper, 0.042, 0.31);
+
+    // Strictly monotonic top-to-bottom graduation (Hero above -> solid #121212 below)
+    float d = smoothstep(surfaceY + meniscus, surfaceY - meniscus, cellUv.y);
+    d = max(d, 1.0 - smoothstep(0.0, 0.015, cellUv.y));
+    d *= (1.0 - smoothstep(0.92, 0.995, cellUv.y));
+
+    // Locked 01 | Classic Swiss Halftone Dual (dark dots -> diamond lattice -> bright pinholes -> solid)
+    float field = 0.5 * (1.0 - 0.5 * (cos(local.x * 6.2831853) + cos(local.y * 6.2831853)));
+    float aa = max(0.032, fwidth(field) * 1.15);
+    float alpha = 1.0 - smoothstep(d - aa, d + aa, field);
+
+    if (d <= 0.002) alpha = 0.0;
+    if (d >= 0.996) alpha = 1.0;
+
+    fragColor = vec4(uColorB, alpha);
+    return;
+  }
+
+  // =========================================================================
+  // LOWER SECTION BOUNDARIES & OTHER PAGES (Unchanged Original F1 Wave)
+  // =========================================================================
+  float pitch = 4.5;
   vec2 q = vec2(
     fbm(uv * vec2(2.6, 1.8) + vec2(uTime * 0.16 + uSeed, -uTime * 0.22)),
     fbm(uv * vec2(2.6, 1.8) + vec2(-uTime * 0.14, uTime * 0.19 - uSeed) + 5.2)
@@ -242,7 +425,6 @@ void main() {
     texColor = uColorA;
   }
 
-  float pitch = 4.5;
   vec2 cell = floor(fragPx / pitch);
   vec2 local = fract(fragPx / pitch) - 0.5;
   vec2 cellUv = ((cell + 0.5) * pitch) / max(vec2(1.0), uRes);
@@ -325,8 +507,20 @@ void main() {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([243, 241, 236, 255]));
     let texW = 0, texH = 0;
 
+    // 128x1 Linear Fluid Heightfield Texture (R = surfaceY, G = meniscusHalf)
+    const fluidTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, fluidTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([32, 20, 128, 255]));
+    let fluidTexW = 0;
+
     const u = {
       uTex: gl.getUniformLocation(prog, 'uTex'),
+      uFluidTex: gl.getUniformLocation(prog, 'uFluidTex'),
       uRes: gl.getUniformLocation(prog, 'uRes'),
       uDpr: gl.getUniformLocation(prog, 'uDpr'),
       uTime: gl.getUniformLocation(prog, 'uTime'),
@@ -334,7 +528,9 @@ void main() {
       uIsBoundary: gl.getUniformLocation(prog, 'uIsBoundary'),
       uColorA: gl.getUniformLocation(prog, 'uColorA'),
       uColorB: gl.getUniformLocation(prog, 'uColorB'),
-      uSeed: gl.getUniformLocation(prog, 'uSeed')
+      uSeed: gl.getUniformLocation(prog, 'uSeed'),
+      uScrollFX: gl.getUniformLocation(prog, 'uScrollFX'),
+      uHeroRect: gl.getUniformLocation(prog, 'uHeroRect')
     };
 
     return {
@@ -375,7 +571,19 @@ void main() {
           }
         }
 
+        if (opts.fluidData && opts.fluidWidth) {
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, fluidTex);
+          if (fluidTexW !== opts.fluidWidth) {
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, opts.fluidWidth, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, opts.fluidData);
+            fluidTexW = opts.fluidWidth;
+          } else {
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, opts.fluidWidth, 1, gl.RGBA, gl.UNSIGNED_BYTE, opts.fluidData);
+          }
+        }
+
         gl.uniform1i(u.uTex, 0);
+        if (u.uFluidTex) gl.uniform1i(u.uFluidTex, 1);
         gl.uniform2f(u.uRes, opts.width, opts.height);
         gl.uniform1f(u.uDpr, opts.dpr);
         gl.uniform1f(u.uTime, opts.time);
@@ -384,6 +592,14 @@ void main() {
         gl.uniform3fv(u.uColorA, opts.colorA);
         gl.uniform3fv(u.uColorB, opts.colorB);
         gl.uniform1f(u.uSeed, opts.seed);
+        if (u.uScrollFX) {
+          const fx = opts.scrollFX || [0, 0, 0, 0];
+          gl.uniform4f(u.uScrollFX, fx[0], fx[1], fx[2], fx[3]);
+        }
+        if (u.uHeroRect) {
+          const hr = opts.heroRect || [0, 0, 0, 0];
+          gl.uniform4f(u.uHeroRect, hr[0], hr[1], hr[2], hr[3]);
+        }
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
     };
@@ -976,6 +1192,10 @@ void main() {
       measureHeaderPill();
       syncHeaderSurfaceBg();
     });
+    window.addEventListener('fo9c:typochange', () => {
+      measureHeaderPill();
+      syncHeaderSurfaceBg();
+    });
     window.addEventListener('scroll', () => {
       if (isMorphMode) updateHeaderState(false);
       else syncHeaderSurfaceBg();
@@ -996,12 +1216,14 @@ void main() {
       const rawFrom = sc.dataset.from || '#16171A';
       const rawTo = sc.dataset.to || '#F3F1EC';
       const transparentTop = rawFrom.trim().toLowerCase() === 'transparent';
+      const heroScrollBand = sc.dataset.heroScrollBand === '1';
       const entry = {
         canvas: sc,
         renderer,
         rawFrom,
         rawTo,
         transparentTop,
+        heroScrollBand,
         from: hexToRgbVec(transparentTop ? '#FFFFFF' : resolvePaperBoundHex(rawFrom)),
         to: hexToRgbVec(resolvePaperBoundHex(rawTo)),
         seed: idx * 17.3 + 3.0
@@ -1011,9 +1233,23 @@ void main() {
 
     function paintEntry(entry, tSec) {
       const sc = entry.canvas;
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, entry.heroScrollBand ? 2 : 1.5);
       const w = sc.clientWidth || window.innerWidth;
       const h = sc.clientHeight || 300;
+      let scrollFX = [0, 0, 0, 0];
+
+      if (entry.heroScrollBand) {
+        const vh = window.innerHeight || 900;
+        const rect = sc.getBoundingClientRect();
+        const rawU = (vh + 120 - rect.bottom) / Math.max(1, vh + 120);
+        const u = Math.max(0, Math.min(1, rawU));
+        scrollFX = [1, u, 0, 0];
+        lastHeroWaveState = { u, rect };
+        if (typeof syncSeamWallWave === 'function') {
+          syncSeamWallWave(u, rect);
+        }
+      }
+
       if (entry.renderer) {
         entry.renderer.render({
           width: w,
@@ -1025,6 +1261,7 @@ void main() {
           colorA: entry.from,
           colorB: entry.to,
           seed: entry.seed,
+          scrollFX,
           sourceCanvas: null
         });
       }
@@ -2211,6 +2448,11 @@ void main() {
       ensureLoop();
     }
 
+    // Footer giant fluid signature locked verbatim to 00 Original (Space Grotesk + JetBrains Mono)
+    function getFooterTypoMetrics() {
+      return { stemWeight: 700, extWeight: 600, ampWeight: 700, stemTrack: -0.052, extTrack: -0.018 };
+    }
+
     function fontStr(size, weight, isMono) {
       return isMono
         ? `${weight} ${size}px "JetBrains Mono", ui-monospace, monospace`
@@ -2236,6 +2478,7 @@ void main() {
 
       maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      const ftMetrics = getFooterTypoMetrics();
       const poleBounds = {};
       ['l', 'r'].forEach(key => {
         const w = WORDS[key];
@@ -2250,8 +2493,8 @@ void main() {
             const c = w.chars[i];
             const isExt = c.kind === 'ext';
             const fSize = isExt ? sz * 0.70 : sz;
-            const weight = isExt ? 600 : 700;
-            const track = isExt ? fSize * -0.018 : (c.kind === 'dot' ? sz * 0.01 : sz * -0.052);
+            const weight = isExt ? ftMetrics.extWeight : ftMetrics.stemWeight;
+            const track = isExt ? fSize * ftMetrics.extTrack : (c.kind === 'dot' ? sz * 0.01 : sz * ftMetrics.stemTrack);
             maskCtx.font = fontStr(fSize, weight, false);
             const adv = maskCtx.measureText(c.ch).width;
             items.push({
@@ -2273,7 +2516,7 @@ void main() {
           measured = measureAt(baseSize);
         }
 
-        maskCtx.font = fontStr(baseSize, 700, false);
+        maskCtx.font = fontStr(baseSize, ftMetrics.stemWeight, false);
         const metrics = maskCtx.measureText('fo9c');
         const ascent = metrics.actualBoundingBoxAscent || baseSize * 0.72;
         const descent = metrics.actualBoundingBoxDescent || baseSize * 0.08;
@@ -2307,7 +2550,7 @@ void main() {
       const ampW = WORDS.amp;
       const ampCs = window.getComputedStyle ? window.getComputedStyle(ampBtn) : null;
       const ampSize = parseFloat(ampCs && ampCs.fontSize) || Math.min(440, Math.max(120, innerW * 0.30));
-      maskCtx.font = fontStr(ampSize, 700, false);
+      maskCtx.font = fontStr(ampSize, ftMetrics.ampWeight, false);
       const ampMetrics = maskCtx.measureText('&');
       const ampAscent = ampMetrics.actualBoundingBoxAscent || ampSize * 0.72;
       const ampDescent = ampMetrics.actualBoundingBoxDescent || ampSize * 0.06;
@@ -2320,7 +2563,7 @@ void main() {
         ch: '&',
         kind: 'amp',
         fSize: ampSize,
-        weight: 700,
+        weight: ftMetrics.ampWeight,
         cx: midX,
         baselineY: ampBaselineY
       }];
@@ -2780,6 +3023,7 @@ void main() {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncAndDraw);
     }
+    window.addEventListener('fo9c:typochange', syncAndDraw);
 
     if (typeof ResizeObserver !== 'undefined') {
       const ro = new ResizeObserver(syncAndDraw);
@@ -2870,7 +3114,15 @@ void main() {
           const boxW = baseBody.getBoundingClientRect().width;
           if (boxW < 240) return;
 
-          const idealFs = boxW >= 1260 ? 11.4 : 10.6;
+          // Scale ideal font-size proportionally with container width so the paragraph keeps
+          // a consistent ~5-line editorial rhythm across narrow, laptop, and ultrawide screens.
+          const isSeamWall = !!(el.parentElement && el.parentElement.classList.contains('seam-dark-room'));
+          const idealFs = isSeamWall
+            ? Math.max(8.6, Math.min(18.0, boxW * 0.0085))
+            : (boxW >= 1260 ? 11.4 : 10.6);
+          const minFs = Math.max(8.0, idealFs - 1.8);
+          const maxFs = Math.min(19.2, idealFs + 1.8);
+
           const range = document.createRange();
           baseBody.style.textAlign = 'left';
           baseBody.style.textAlignLast = 'left';
@@ -2903,17 +3155,17 @@ void main() {
             return ratio;
           }
 
-          // Pass 1: coarse sweep across responsive font-size [9.6px .. 13.6px]
-          for (let fs = 9.6; fs <= 13.61; fs += 0.2) {
+          // Pass 1: coarse sweep around width-proportional ideal font-size
+          for (let fs = minFs; fs <= maxFs + 0.01; fs += 0.2) {
             evalCandidate(fs, 0.05);
           }
 
-          // Pass 2: fine polish around winning font-size with subtle tracking [0.032em .. 0.068em]
+          // Pass 2: fine polish around winning font-size with subtle tracking [0.034em .. 0.066em]
           const seedFs = bestFs;
           const fsOffsets = [-0.15, -0.08, 0, 0.08, 0.15];
           const spList = [0.05, 0.046, 0.054, 0.042, 0.058, 0.038, 0.062, 0.034, 0.066];
           for (let i = 0; i < fsOffsets.length; i++) {
-            const fs = Math.max(9.5, Math.min(13.8, seedFs + fsOffsets[i]));
+            const fs = Math.max(minFs, Math.min(maxFs, seedFs + fsOffsets[i]));
             for (let j = 0; j < spList.length; j++) {
               const r = evalCandidate(fs, spList[j]);
               if (r >= 0.945 && r <= 0.992 && Math.abs(spList[j] - 0.05) <= 0.008) break;
@@ -2934,6 +3186,106 @@ void main() {
             litBody.style.fontSize = finalFs;
             litBody.style.letterSpacing = finalSp;
           }
+
+          // Deep-embed the seam monologue inside the transition wave band (~86% tucked)
+          // so it belongs to the wave rather than crowding the serious editorial preface below.
+          if (isSeamWall) {
+            const wallH = baseBody.getBoundingClientRect().height;
+            if (wallH > 10) {
+              const tuckPx = Math.min(148, Math.max(62, Math.round(wallH * 0.86)));
+              el.style.marginTop = `-${tuckPx}px`;
+            }
+            if (typeof syncSeamWallWave === 'function' && lastHeroWaveState) {
+              syncSeamWallWave(lastHeroWaveState.u, lastHeroWaveState.rect, true);
+            }
+          }
+        }
+
+        const isSeamWallHost = !!(el.parentElement && el.parentElement.classList.contains('seam-dark-room'));
+        if (isSeamWallHost) {
+          // Mount an 8-band 1:1 wave-contour SVG mask so the whisper text glimmers softly
+          // in and out along the exact rolling halftone wave silhouette during scroll.
+          const SVG_NS = 'http://www.w3.org/2000/svg';
+          const BAND_SPECS = [
+            { k: -0.08, op: 0.09 },
+            { k: 0.04, op: 0.12 },
+            { k: 0.16, op: 0.15 },
+            { k: 0.28, op: 0.20 },
+            { k: 0.40, op: 0.26 },
+            { k: 0.52, op: 0.35 },
+            { k: 0.64, op: 0.50 },
+            { k: 0.78, op: 1.00 }
+          ];
+          const maskSvg = document.createElementNS(SVG_NS, 'svg');
+          maskSvg.setAttribute('aria-hidden', 'true');
+          maskSvg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;';
+          const defs = document.createElementNS(SVG_NS, 'defs');
+          const maskEl = document.createElementNS(SVG_NS, 'mask');
+          maskEl.setAttribute('id', 'fo9c-seam-wave-mask');
+          maskEl.setAttribute('maskUnits', 'userSpaceOnUse');
+          maskEl.setAttribute('maskContentUnits', 'userSpaceOnUse');
+          const bandPaths = BAND_SPECS.map(spec => {
+            const p = document.createElementNS(SVG_NS, 'path');
+            p.setAttribute('fill', '#ffffff');
+            p.setAttribute('fill-opacity', String(spec.op));
+            maskEl.appendChild(p);
+            return p;
+          });
+          defs.appendChild(maskEl);
+          maskSvg.appendChild(defs);
+          el.parentElement.appendChild(maskSvg);
+          el.classList.add('has-wave-mask');
+
+          let lastWaveSig = '';
+          syncSeamWallWave = function (u, canvasRect, force) {
+            if (!canvasRect || canvasRect.height < 10) return;
+            const wallW = el.offsetWidth;
+            const wallH = el.offsetHeight;
+            if (wallW < 20 || wallH < 10) return;
+
+            const rise = glslSmoothstep(0.05, 0.94, Math.max(0, Math.min(1, u)));
+            const liftPx = Math.round(rise * Math.min(68, wallH * 0.52) * 10) / 10;
+
+            const sig = `${u.toFixed(4)}|${Math.round(canvasRect.width)}|${Math.round(canvasRect.height)}|${Math.round(wallW)}|${Math.round(wallH)}`;
+            if (!force && sig === lastWaveSig) return;
+            lastWaveSig = sig;
+
+            el.style.transform = `translate3d(0, -${liftPx}px, 0)`;
+            const wRect = el.getBoundingClientRect();
+            const offsetX = wRect.left - canvasRect.left;
+            const cH = canvasRect.height;
+            const cBot = canvasRect.bottom;
+            const wTop = wRect.top;
+
+            maskEl.setAttribute('x', '0');
+            maskEl.setAttribute('y', '0');
+            maskEl.setAttribute('width', String(Math.ceil(wallW)));
+            maskEl.setAttribute('height', String(Math.ceil(wallH)));
+
+            const STEPS = 32;
+            const xs = new Array(STEPS + 1);
+            const waveYs = new Array(STEPS + 1);
+            const menPxs = new Array(STEPS + 1);
+            for (let i = 0; i <= STEPS; i++) {
+              const lx = (wallW * i) / STEPS;
+              const sample = evalHeroWaveSample(offsetX + lx, cH, u);
+              xs[i] = lx;
+              waveYs[i] = (cBot - sample.surfaceY * cH) - wTop;
+              menPxs[i] = sample.meniscus * cH;
+            }
+
+            const bottomY = (wallH + 6).toFixed(1);
+            const rightX = wallW.toFixed(1);
+            for (let b = 0; b < BAND_SPECS.length; b++) {
+              const k = BAND_SPECS[b].k;
+              let d = `M0,${bottomY} L0,${(waveYs[0] + k * menPxs[0]).toFixed(1)}`;
+              for (let i = 1; i <= STEPS; i++) {
+                d += ` L${xs[i].toFixed(1)},${(waveYs[i] + k * menPxs[i]).toFixed(1)}`;
+              }
+              d += ` L${rightX},${bottomY} Z`;
+              bandPaths[b].setAttribute('d', d);
+            }
+          };
         }
 
         function scheduleWallFit() {
@@ -2954,15 +3306,19 @@ void main() {
             wallRo.observe(el);
           }
           window.addEventListener('resize', scheduleWallFit, { passive: true });
+          window.addEventListener('fo9c:typochange', scheduleWallFit);
         } catch {}
 
         const host = el.parentElement;
-        if (host) {
-          host.addEventListener('pointermove', e => {
+        const moveTarget = (host && host.classList.contains('seam-dark-room') && host.parentElement)
+          ? host.parentElement
+          : host;
+        if (moveTarget) {
+          moveTarget.addEventListener('pointermove', e => {
             const r = el.getBoundingClientRect();
             const x = e.clientX - r.left;
             const y = e.clientY - r.top;
-            if (y >= -40 && y <= r.height + 100) {
+            if (y >= -40 && y <= r.height + 80) {
               lit.style.setProperty('--wx', `${x.toFixed(1)}px`);
               lit.style.setProperty('--wy', `${y.toFixed(1)}px`);
               el.classList.add('is-lit');
@@ -2971,7 +3327,7 @@ void main() {
             }
           }, { passive: true });
 
-          host.addEventListener('pointerleave', () => {
+          moveTarget.addEventListener('pointerleave', () => {
             el.classList.remove('is-lit');
           });
         }
@@ -3249,6 +3605,7 @@ void main() {
   };
 
   function bootCore() {
+    ensureSiteTypoFonts();
     initInstantNavigation();
     initHeaderAndDrawer();
     initWallsAndFooter();
