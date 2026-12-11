@@ -396,12 +396,11 @@
 
     /* =========================================================
        BLOCK 1.5: BORDERLESS SEAMLESS DIAGONAL EMBLEM WALL
-       6 Flywheel-Decelerated Darkroom Hover + Background Schemes (01–06)
        ========================================================= */
     .stack-ribbon-band {
       position: relative;
       padding: 0;
-      margin: clamp(26px, 3.6vh, 46px) 0 clamp(32px, 4.4vh, 58px);
+      margin: clamp(64px, 8.8vh, 112px) 0 clamp(48px, 6.4vh, 84px);
       border: 0;
     }
 
@@ -409,10 +408,7 @@
     .stk-diag-viewport {
       --mx: 50%;
       --my: 50%;
-      --mx-p: 50%;
-      --my-p: 50%;
       --hover-mix: 0;
-      --beam-angle: -20deg;
       position: relative;
       height: clamp(360px, 46vh, 480px);
       overflow: hidden;
@@ -428,33 +424,6 @@
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.36) 9%, #000 22%, #000 78%, rgba(0, 0, 0, 0.36) 91%, transparent 100%);
     }
 
-    /* Background Layer A: Gallery Chiaroscuro Light Shafts (06: etch) */
-    .stk-bg-etch {
-      position: absolute;
-      inset: -14%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      background:
-        radial-gradient(290px circle at var(--mx) var(--my), rgba(244, 242, 238, 0.085), rgba(34, 197, 94, 0.04) 42%, transparent 72%),
-        linear-gradient(var(--beam-angle), transparent 28%, rgba(244, 242, 238, 0.024) 44%, rgba(34, 197, 94, 0.055) 49%, rgba(244, 242, 238, 0.018) 54%, transparent 68%);
-    }
-    .stack-ribbon-band[data-fx="etch"] .stk-bg-etch {
-      opacity: calc(0.24 + var(--hover-mix, 0) * 0.76);
-    }
-
-    /* Background Layer B: Live 2D Canvas (01 Glyph / 02 Silver / 03 Mesh / 04 Radar / 05 Wave) */
-    .stk-bg-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      pointer-events: none;
-      z-index: 0;
-    }
-
     .stk-diag-plane {
       position: absolute;
       left: -20%;
@@ -464,7 +433,7 @@
       display: flex;
       flex-direction: column;
       gap: clamp(26px, 2.8vh, 36px);
-      transform: translateY(-50%) rotate(-11deg);
+      transform: translate3d(0, -50%, 0) rotate(-11deg);
       transform-origin: center center;
       will-change: transform;
     }
@@ -488,10 +457,7 @@
       width: clamp(30px, 2.4vw, 38px);
       height: clamp(30px, 2.4vw, 38px);
       color: rgba(244, 242, 238, 0.72);
-      transition:
-        color 0.26s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, color;
     }
     .stk-svg-icon svg {
       width: 100%;
@@ -510,7 +476,6 @@
       background: transparent;
       box-shadow: none;
       white-space: nowrap;
-      cursor: default;
       opacity: 0.78;
       will-change: transform, opacity;
       transform-origin: center center;
@@ -526,113 +491,6 @@
       color: rgba(244, 242, 238, 0.86);
       line-height: 1;
       white-space: nowrap;
-      transition: color 0.26s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.3s ease;
-    }
-    .stk-badge-tile.is-focused {
-      z-index: 4;
-    }
-    .stk-badge-tile.is-focused .stk-svg-icon {
-      color: var(--green);
-      filter: drop-shadow(0 0 20px rgba(34, 197, 94, 0.48));
-      transform: scale(1.06);
-    }
-    .stk-badge-tile.is-focused .stk-badge-name {
-      color: #FFFFFF;
-      text-shadow: 0 0 22px rgba(255, 255, 255, 0.20);
-    }
-    /* 02 Silver Halide: crisp warm-silver exposure highlight */
-    .stack-ribbon-band[data-fx="silver"] .stk-badge-tile.is-focused .stk-svg-icon {
-      color: #FFFFFF;
-      filter: drop-shadow(0 0 18px rgba(244, 242, 238, 0.52));
-    }
-    .stack-ribbon-band[data-fx="silver"] .stk-badge-tile.is-focused .stk-badge-name {
-      color: #FFFFFF;
-      text-shadow: 0 0 24px rgba(244, 242, 238, 0.35);
-    }
-    /* 01 Glyph Reveal: subtle emerald decode glow */
-    .stack-ribbon-band[data-fx="glyph"] .stk-badge-tile.is-focused .stk-badge-name {
-      text-shadow: 0 0 18px rgba(34, 197, 94, 0.34);
-    }
-    /* 06 Chiaroscuro Etch: sculptural darkroom elevation */
-    .stack-ribbon-band[data-fx="etch"] .stk-badge-tile.is-focused .stk-svg-icon {
-      color: var(--green);
-      filter: drop-shadow(0 6px 22px rgba(34, 197, 94, 0.44));
-    }
-
-    /* Whisper-quiet bottom-right mode switcher */
-    .stk-float-overlay {
-      position: absolute;
-      right: 0;
-      bottom: -4px;
-      z-index: 8;
-      display: flex;
-      justify-content: flex-end;
-      pointer-events: none;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
-    }
-    .stk-fx-switcher {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 5px 10px;
-      opacity: 0.50;
-      transition: opacity 0.22s ease;
-    }
-    .stack-ribbon-band:hover .stk-fx-switcher,
-    .stk-fx-switcher:focus-within {
-      opacity: 1;
-    }
-    .stk-fx-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      padding: 4px 0;
-      margin: 0;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.03em;
-      color: rgba(244, 242, 238, 0.44);
-      position: relative;
-      white-space: nowrap;
-      transition: color 0.18s ease;
-    }
-    .stk-fx-btn:hover {
-      color: rgba(244, 242, 238, 0.90);
-    }
-    .stk-fx-btn.is-active {
-      color: #FFFFFF;
-    }
-    .stk-fx-btn.is-active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 1.5px;
-      background: var(--green);
-    }
-    .stk-fx-btn:focus-visible {
-      outline: 2px solid var(--green);
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
-    .stk-fx-num {
-      opacity: 0.56;
-    }
-    .stk-fx-btn.is-active .stk-fx-num {
-      color: var(--green);
-      opacity: 1;
-    }
-    .stk-fx-sep {
-      color: rgba(244, 242, 238, 0.18);
-      user-select: none;
     }
 
     @media (max-width: 760px) {
@@ -651,9 +509,6 @@
       }
       .stk-badge-name {
         font-size: 16.5px;
-      }
-      .stk-fx-switcher {
-        opacity: 0.85;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2244,29 +2099,11 @@
           </div>
         </div>
 
-        <!-- BLOCK 1.5: BORDERLESS SEAMLESS DIAGONAL EMBLEM WALL (6 FLYWHEEL DARKROOM MODES) -->
-        <div class="stack-ribbon-band" id="js-stack-band" data-fx="glyph" aria-label="Instruments, AI tools, software, and engineering stack">
+        <!-- BLOCK 1.5: BORDERLESS SEAMLESS DIAGONAL EMBLEM WALL (ELLIPTICAL OPTICAL DEPTH OF FIELD) -->
+        <div class="stack-ribbon-band" id="js-stack-band" aria-label="Instruments, AI tools, software, and engineering stack">
           <div class="stk-diag-viewport" id="js-stk-diag-vp">
             <div class="stk-diag-hmask">
-              <div class="stk-bg-etch" aria-hidden="true"></div>
-              <canvas class="stk-bg-canvas" id="js-stk-bg-canvas" aria-hidden="true"></canvas>
               <div class="stk-diag-plane" id="js-stk-diag-plane"></div>
-            </div>
-          </div>
-
-          <div class="stk-float-overlay">
-            <div class="stk-fx-switcher" role="tablist" aria-label="Interactive motion and background mode switcher">
-              <button type="button" class="stk-fx-btn is-active" data-fx-opt="glyph" role="tab" aria-selected="true"><span class="stk-fx-num">01</span><span data-i18n-en="Glyph Reveal" data-i18n-zh="字符显影">Glyph Reveal</span></button>
-              <span class="stk-fx-sep" aria-hidden="true">/</span>
-              <button type="button" class="stk-fx-btn" data-fx-opt="silver" role="tab" aria-selected="false"><span class="stk-fx-num">02</span><span data-i18n-en="Silver Halide" data-i18n-zh="胶片曝光">Silver Halide</span></button>
-              <span class="stk-fx-sep" aria-hidden="true">/</span>
-              <button type="button" class="stk-fx-btn" data-fx-opt="mesh" role="tab" aria-selected="false"><span class="stk-fx-num">03</span><span data-i18n-en="Vector Mesh" data-i18n-zh="拓扑连线">Vector Mesh</span></button>
-              <span class="stk-fx-sep" aria-hidden="true">/</span>
-              <button type="button" class="stk-fx-btn" data-fx-opt="radar" role="tab" aria-selected="false"><span class="stk-fx-num">04</span><span data-i18n-en="Radar Grid" data-i18n-zh="雷达扫描">Radar Grid</span></button>
-              <span class="stk-fx-sep" aria-hidden="true">/</span>
-              <button type="button" class="stk-fx-btn" data-fx-opt="wave" role="tab" aria-selected="false"><span class="stk-fx-num">05</span><span data-i18n-en="Harmonic Wave" data-i18n-zh="声波矩阵">Harmonic Wave</span></button>
-              <span class="stk-fx-sep" aria-hidden="true">/</span>
-              <button type="button" class="stk-fx-btn" data-fx-opt="etch" role="tab" aria-selected="false"><span class="stk-fx-num">06</span><span data-i18n-en="Chiaroscuro" data-i18n-zh="蚀刻浮雕">Chiaroscuro</span></button>
             </div>
           </div>
         </div>
@@ -5293,71 +5130,79 @@
       if (!band) return;
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Crisp hand-crafted monochrome SVG trademarks (24x24 viewBox, pure currentColor)
+      // Official monochrome SVG trademarks (24x24 viewBox, pure currentColor)
+      // AI & platform marks sourced directly from icons.lobehub.com (lobehub/lobe-icons);
+      // dev/3D graphics marks sourced from official Simple Icons.
       const BRAND_SVGS = {
-        claude: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l1.15 6.35 4.45-4.7-2.65 5.9 6.35-1.15-5.3 3.7 5.3 3.7-6.35-1.15 2.65 5.9-4.45-4.7L12 21.8l-1.15-6.35-4.45 4.7 2.65-5.9-6.35 1.15 5.3-3.7-5.3-3.7 6.35 1.15-2.65-5.9 4.45 4.7L12 2.2z"/></svg>`,
-        gemini: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.8C12 7.5 16.5 12 22.2 12 16.5 12 12 16.5 12 22.2 12 16.5 7.5 12 1.8 12 7.5 12 12 7.5 12 1.8z"/></svg>`,
-        codex: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2a4.3 4.3 0 0 1 3.9 2.5l-4.2 2.4V3.2h.3z"/><path d="M19.6 7.6a4.3 4.3 0 0 1-.2 4.6l-4.2-2.4 4.2-2.4.2.2z"/><path d="M19.6 16.4a4.3 4.3 0 0 1-3.9 2.4v-4.8l4.1 2.4h-.2z"/><path d="M12 20.8a4.3 4.3 0 0 1-3.9-2.5l4.2-2.4v4.9H12z"/><path d="M4.4 16.4a4.3 4.3 0 0 1 .2-4.6l4.2 2.4-4.2 2.4-.2-.2z"/><path d="M4.4 7.6a4.3 4.3 0 0 1 3.9-2.4V10L4.2 7.6h.2z"/><polygon points="12,9.1 14.5,10.5 14.5,13.5 12,14.9 9.5,13.5 9.5,10.5"/></svg>`,
-        cursor: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L3.2 7v10L12 22l8.8-5V7L12 2zm0 2.15L18.7 8 12 11.85 5.3 8 12 4.15zM5 9.8l6.15 3.55v6.4L5 16.2V9.8z" opacity="0.45"/><path d="M12 11.85L19 7.8v8.4L12 20.2v-8.35z"/><path d="M12 2L20.8 7 12 12 3.2 7 12 2z" opacity="0.82"/></svg>`,
-        figma: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M9 3h3v6H9a3 3 0 1 1 0-6z"/><path d="M12 3h3a3 3 0 1 1 0 6h-3V3z"/><path d="M12 9h3a3 3 0 1 1 0 6h-3V9z"/><path d="M9 9h3v6H9a3 3 0 1 1 0-6z"/><path d="M9 15h3v3a3 3 0 1 1-3-3z"/></svg>`,
-        blender: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="14" r="5.2"/><circle cx="13.5" cy="14" r="2" fill="currentColor" stroke="none"/><path d="M11 9.5L6.2 5.4"/><path d="M8.7 12.6L3 12.6"/><path d="M9.7 17.2L5.5 20.5"/></svg>`,
-        threejs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><polygon points="4,4 20.5,9.2 9.4,20.4"/><polygon points="9.4,12.2 15,14 11.2,17.8"/><line x1="6.7" y1="12.2" x2="12.2" y2="6.6"/><line x1="12.2" y1="6.6" x2="15" y2="14"/><line x1="6.7" y1="12.2" x2="15" y2="14"/></svg>`,
-        webgl2: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 20.2,7.2 20.2,16.8 12,21.5 3.8,16.8 3.8,7.2"/><polyline points="3.8,7.2 12,12 20.2,7.2"/><line x1="12" y1="12" x2="12" y2="21.5"/><polygon points="12,6.4 16.6,9 12,11.6 7.4,9" fill="currentColor" opacity="0.28"/></svg>`,
-        react: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/></svg>`,
-        typescript: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M6.8 11.5h5.2M9.4 11.5v6.8" stroke-linecap="round"/><path d="M17.8 12.6c-.4-.7-1.1-1.1-2-1.1-1.1 0-1.9.6-1.9 1.5 0 2.1 4.1 1.3 4.1 3.7 0 1.1-.9 1.8-2.2 1.8-1.1 0-1.9-.5-2.3-1.2" stroke-linecap="round"/></svg>`,
-        nextjs: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M8.6 16.2V8.2l8.5 11.2" stroke-linecap="round" stroke-linejoin="round"/><line x1="15.4" y1="8.2" x2="15.4" y2="13.2" stroke-linecap="round"/></svg>`,
-        tailwind: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 6.2c-2.6 0-4.2 1.3-4.9 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.5 2.2 2.6 0 4.2-1.3 4.9-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.3-.7-1.9-1.3-1-1-2.1-2.2-4.5-2.2zM7.1 12.1c-2.6 0-4.2 1.3-4.9 3.9 1-1.3 2.1-1.8 3.4-1.5.7.2 1.3.7 1.9 1.3 1 1 2.1 2.2 4.5 2.2 2.6 0 4.2-1.3 4.9-3.9-1 1.3-2.1 1.8-3.4 1.5-.7-.2-1.3-.7-1.9-1.3-1-1-2.1-2.2-4.5-2.2z"/></svg>`,
-        vite: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M21 4.5L12.5 20.5a.6.6 0 0 1-1 0L3 4.5a.6.6 0 0 1 .65-.88L12 5.1l8.35-1.48A.6.6 0 0 1 21 4.5z"/><path d="M14.2 3.2L9.8 11.4l2.7-.5-1.3 5.7 5-7.6-2.8.5 1.8-6.3z" fill="currentColor" stroke="none"/></svg>`,
-        python: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-3.4 0-3.2 1.5-3.2 1.5v1.8h3.4v.8H7.2S4.5 6.8 4.5 10.6s2.3 3.7 2.3 3.7h1.4v-2s-.1-2.3 2.3-2.3h3.6s2.1 0 2.1-2V5s.3-2-4.2-2z"/><path d="M12 21c3.4 0 3.2-1.5 3.2-1.5v-1.8h-3.4v-.8h5s2.7.3 2.7-3.5-2.3-3.7-2.3-3.7h-1.4v2s.1 2.3-2.3 2.3H9.9s-2.1 0-2.1 2V19s-.3 2 4.2 2z"/><circle cx="10.1" cy="5.4" r="0.8" fill="currentColor" stroke="none"/><circle cx="13.9" cy="18.6" r="0.8" fill="currentColor" stroke="none"/></svg>`,
-        vercel: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6L21.6 20H2.4L12 3.6z"/></svg>`,
-        linear: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.2 13.7l7.1 7.1a9.2 9.2 0 0 1-7.1-7.1zm-.3-2.9l10.3 10.3a9.2 9.2 0 0 1-1.9.1L2.8 12.7c0-.6 0-1.3.1-1.9zm1.2-3.2l12.3 12.3a9.5 9.5 0 0 1-1.4.8L3.3 9c.2-.5.5-1 .8-1.4zm1.9-2.3L18.7 18a9.2 9.2 0 1 0-12.7-12.7z"/></svg>`,
-        github: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4a9.6 9.6 0 0 0-3 18.7c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.1-3.3-1.1-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.5 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A9.6 9.6 0 0 0 12 2.4z"/></svg>`,
-        mcp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14.5l5.8-5.8a3.2 3.2 0 0 1 4.5 4.5l-4.6 4.6"/><path d="M8.5 18.5l6.8-6.8a3.2 3.2 0 0 1 4.5 4.5l-3.6 3.6"/><path d="M11.5 7.5l2.8-2.8a2.6 2.6 0 0 1 3.7 3.7"/></svg>`,
-        comfyui: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="14" width="5.5" height="5.5" rx="1.2"/><rect x="15.5" y="9.2" width="5.5" height="5.5" rx="1.2"/><path d="M8.5 7.2C12 7.2 12 12 15.5 12"/><path d="M8.5 16.8C12 16.8 12 12 15.5 12"/></svg>`,
-        glsl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 21,12 12,21 3,12"/><path d="M7.2 12c1.4-2 3.2-2 4.8 0s3.4 2 4.8 0"/><path d="M9.5 9.5l5 5" opacity="0.45"/></svg>`
+        // --- icons.lobehub.com (newest official SVGs) ---
+        claude: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></svg>`,
+        gemini: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/></svg>`,
+        cursor: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"/></svg>`,
+        codex: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z"/></svg>`,
+        mcp: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M15.688 2.343a2.588 2.588 0 00-3.61 0l-9.626 9.44a.863.863 0 01-1.203 0 .823.823 0 010-1.18l9.626-9.44a4.313 4.313 0 016.016 0 4.116 4.116 0 011.204 3.54 4.3 4.3 0 013.609 1.18l.05.05a4.115 4.115 0 010 5.9l-8.706 8.537a.274.274 0 000 .393l1.788 1.754a.823.823 0 010 1.18.863.863 0 01-1.203 0l-1.788-1.753a1.92 1.92 0 010-2.754l8.706-8.538a2.47 2.47 0 000-3.54l-.05-.049a2.588 2.588 0 00-3.607-.003l-7.172 7.034-.002.002-.098.097a.863.863 0 01-1.204 0 .823.823 0 010-1.18l7.273-7.133a2.47 2.47 0 00-.003-3.537z"/><path d="M14.485 4.703a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a4.115 4.115 0 000 5.9 4.314 4.314 0 006.016 0l7.12-6.982a.823.823 0 000-1.18.863.863 0 00-1.204 0l-7.119 6.982a2.588 2.588 0 01-3.61 0 2.47 2.47 0 010-3.54l7.12-6.982z"/></svg>`,
+        comfyui: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M5.485 23.76c-.568 0-1.026-.207-1.325-.598-.307-.402-.387-.964-.22-1.54l.672-2.315a.605.605 0 00-.1-.536.622.622 0 00-.494-.243H2.085c-.568 0-1.026-.207-1.325-.598-.307-.403-.387-.964-.22-1.54l2.31-7.917.255-.87c.343-1.18 1.592-2.14 2.786-2.14h2.313c.276 0 .519-.18.595-.442l.764-2.633C9.906 1.208 11.155.249 12.35.249l4.945-.008h3.62c.568 0 1.027.206 1.325.597.307.402.387.964.22 1.54l-1.035 3.566c-.343 1.178-1.593 2.137-2.787 2.137l-4.956.01H11.37a.618.618 0 00-.594.441l-1.928 6.604a.605.605 0 00.1.537c.118.153.3.243.495.243l3.275-.006h3.61c.568 0 1.026.206 1.325.598.307.402.387.964.22 1.54l-1.036 3.565c-.342 1.179-1.592 2.138-2.786 2.138l-4.957.01h-3.61z"/></svg>`,
+        figma: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path clip-rule="evenodd" d="M6.082 8.241C4.83 7.441 4 6.057 4 4.483 4 2.007 6.05 0 8.578 0h7.844C18.95 0 21 2.007 21 4.483c0 1.574-.829 2.959-2.082 3.758C20.17 9.041 21 10.426 21 12c0 2.476-2.05 4.483-4.578 4.483h-.084A4.615 4.615 0 0113.24 15.3v4.176C13.24 21.98 11.145 24 8.599 24 6.076 24 4 21.998 4 19.517c0-1.574.829-2.959 2.082-3.758C4.829 14.959 4 13.574 4 12c0-1.574.829-2.959 2.082-3.759zM13.24 12c0 1.676 1.387 3.034 3.098 3.034h.084c1.711 0 3.099-1.358 3.099-3.034 0-1.676-1.388-3.034-3.1-3.034h-.083c-1.71 0-3.098 1.358-3.098 3.034zm-1.48-3.034H8.578C6.867 8.966 5.48 10.324 5.48 12c0 1.672 1.382 3.029 3.089 3.034H11.76V8.966zm-3.182 7.517h-.01c-1.707.005-3.089 1.362-3.089 3.034 0 1.67 1.403 3.034 3.12 3.034 1.74 0 3.161-1.381 3.161-3.075v-2.993H8.578zm3.182-8.966H8.578c-1.711 0-3.099-1.358-3.099-3.034 0-1.676 1.388-3.034 3.1-3.034h3.181v6.068zm4.662 0H13.24V1.45h3.182c1.711 0 3.099 1.358 3.099 3.034 0 1.676-1.388 3.034-3.1 3.034z"/></svg>`,
+        github: `<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></svg>`,
+        vercel: `<svg viewBox="0 -1.6 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 0l12 20.785H0L12 0z"/></svg>`,
+        // --- Official Simple Icons (dev / 3D / graphics tools not on icons.lobehub.com) ---
+        blender: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg>`,
+        threejs: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg>`,
+        webgl2: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.489 10.164c-.565.548-.885 1.172-.885 1.835 0 2.167 3.415 3.921 7.631 3.921 2.339 0 4.437-.484 5.837-1.335-1.533 1.426-4.265 2.43-7.385 2.43C3.89 17.015 0 14.769 0 11.999s3.89-5.014 8.689-5.014c3.131.002 5.872 1.009 7.398 2.444-1.399-.856-3.504-1.351-5.852-1.351-2.506 0-4.73.621-6.121 1.579l.785 3.395.971-3.481h.737l.971 3.481.805-3.481h.805L7.953 14.11h-.717l-.991-3.566L5.24 14.11h-.714zm19.839 3.48h-.162v.424h-.142v-.424h-.164v-.122h.468zm.064-.122h.209l.095.364.096-.364H24v.546h-.133v-.415h-.002l-.113.415h-.109l-.115-.415h-.003v.415h-.133zm-5.699.515c-.2.084-.399.126-.601.126-.319 0-.608-.055-.863-.166q-.3825-.1665-.645-.459c-.175-.195-.311-.424-.404-.688-.093-.263-.14-.547-.14-.851 0-.313.047-.601.14-.869.093-.269.226-.502.402-.699.175-.2.39-.355.645-.468s.541-.171.863-.171c.215 0 .421.034.621.098.199.064.381.16.543.284s.295.279.399.463.169.395.193.632h-.874c-.055-.233-.159-.408-.315-.525-.155-.118-.343-.176-.567-.176-.207 0-.382.04-.526.12s-.262.187-.35.322a1.41 1.41 0 0 0-.196.459c-.039.171-.062.348-.062.532 0 .175.02.346.062.512.04.167.107.315.196.448.088.133.206.24.35.32s.319.119.526.119c.303 0 .539-.077.705-.23s.262-.375.29-.668h-.922v-.689h1.75v2.255h-.584l-.093-.472c-.162.21-.344.357-.543.441m2.708-4.14v3.395h2.033v.774h-2.949V9.897zm-9.204 1.585c.109.151.191.337.251.557.053.21.08.452.08.716v.047H9.372c.011.41.164.876.807.876.45 0 .703-.344.719-.537l.002-.042h.592l-.007.051c-.008.075-.051.222-.135.377-.049.086-.104.166-.166.239a1.3 1.3 0 0 1-.248.218c-.071.046-.158.1-.287.139-.148.047-.326.069-.543.069-.415 0-.763-.151-1.007-.434a1.43 1.43 0 0 1-.266-.482c-.06-.182-.091-.386-.091-.601 0-.485.12-.896.348-1.186.125-.158.278-.28.457-.362.191-.086.41-.131.654-.131.218 0 .413.043.581.127.165.082.304.202.415.359m-1.064.047c-.402 0-.741.357-.765.785h1.543c-.046-.528-.302-.785-.778-.785m4.373.388c.058.182.086.381.084.588 0 .19-.022.385-.064.563-.049.206-.122.39-.22.545-.11.178-.252.318-.419.415-.186.109-.408.164-.654.164-.228 0-.426-.057-.585-.173a.89.89 0 0 1-.198-.193v.282h-.561V9.983h.59v1.393c.093-.111.202-.2.324-.262.146-.078.313-.118.497-.12.199 0 .383.04.547.118.158.075.295.184.408.324.109.135.193.297.251.481m-.53.67c0-.2-.013-.459-.111-.672-.12-.26-.335-.384-.654-.384-.3 0-.506.135-.628.417-.084.195-.126.452-.126.785 0 .696.412.942.765.942.244 0 .435-.102.565-.303.125-.191.189-.462.189-.785"/></svg>`,
+        react: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg>`,
+        typescript: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>`,
+        nextjs: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>`,
+        tailwind: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg>`,
+        vite: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"/></svg>`,
+        python: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg>`,
+        linear: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg>`,
+        glsl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12,2.5 21.5,12 12,21.5 2.5,12"/><path d="M7.2 12c1.4-2 3.2-2 4.8 0s3.4 2 4.8 0"/><path d="M9.5 9.5l5 5" opacity="0.45"/></svg>`
       };
 
       const STACK_ITEMS = [
-        { id: 'claude',     name: 'Claude' },
-        { id: 'gemini',     name: 'Gemini' },
-        { id: 'cursor',     name: 'Cursor' },
-        { id: 'codex',      name: 'Codex' },
-        { id: 'mcp',        name: 'MCP' },
-        { id: 'comfyui',    name: 'ComfyUI' },
-        { id: 'figma',      name: 'Figma' },
-        { id: 'blender',    name: 'Blender' },
-        { id: 'threejs',    name: 'Three.js' },
-        { id: 'webgl2',     name: 'WebGL2' },
-        { id: 'glsl',       name: 'GLSL' },
-        { id: 'typescript', name: 'TypeScript' },
-        { id: 'react',      name: 'React' },
-        { id: 'nextjs',     name: 'Next.js' },
-        { id: 'tailwind',   name: 'Tailwind' },
-        { id: 'vite',       name: 'Vite' },
-        { id: 'python',     name: 'Python' },
-        { id: 'linear',     name: 'Linear' },
-        { id: 'github',     name: 'GitHub' },
-        { id: 'vercel',     name: 'Vercel' }
+        { id: 'claude',     name: 'Claude',     token: '// agent.reason' },
+        { id: 'gemini',     name: 'Gemini',     token: '// multimodal.io' },
+        { id: 'cursor',     name: 'Cursor',     token: '// ide.composer' },
+        { id: 'codex',      name: 'Codex',      token: '// code.synth' },
+        { id: 'mcp',        name: 'MCP',        token: '// tool.protocol' },
+        { id: 'comfyui',    name: 'ComfyUI',    token: '// node.diffusion' },
+        { id: 'figma',      name: 'Figma',      token: '// ui.geometry' },
+        { id: 'blender',    name: 'Blender',    token: '// mesh.cycles' },
+        { id: 'threejs',    name: 'Three.js',   token: '// scene.graph' },
+        { id: 'webgl2',     name: 'WebGL2',     token: '// gpu.pipeline' },
+        { id: 'glsl',       name: 'GLSL',       token: '// frag.shader' },
+        { id: 'typescript', name: 'TypeScript', token: '// strict.types' },
+        { id: 'react',      name: 'React',      token: '// ui.reconcile' },
+        { id: 'nextjs',     name: 'Next.js',    token: '// edge.ssr' },
+        { id: 'tailwind',   name: 'Tailwind',   token: '// design.tokens' },
+        { id: 'vite',       name: 'Vite',       token: '// esm.bundler' },
+        { id: 'python',     name: 'Python',     token: '// ml.runtime' },
+        { id: 'linear',     name: 'Linear',     token: '// issue.craft' },
+        { id: 'github',     name: 'GitHub',     token: '// git.archive' },
+        { id: 'vercel',     name: 'Vercel',     token: '// edge.deploy' }
       ];
 
-      const STORAGE_KEY = 'fo9c-stack-fx-v2';
-      const VALID_FX = ['glyph', 'silver', 'mesh', 'radar', 'wave', 'etch'];
-      const fxBtns = Array.from(band.querySelectorAll('[data-fx-opt]'));
-      const isZh = () => document.documentElement.dataset.lang === 'zh';
+      // Finalized Elliptical Optical Depth-of-Field Constants
+      const DOF_RADIUS = 200;
+      const ELL_RX = DOF_RADIUS * 1.45;
+      const ELL_RY = DOF_RADIUS * 0.72;
+      const DOF_BLUR = 1.0;
+      const DOF_DIM_OP = 0.60;
+      const DOF_OP_SPAN = 0.92 - DOF_DIM_OP;
+      const DOF_SCALE = 0.35;
+      const DOF_REFRACT = 5;
+      const DOF_HOVER_PACE = 0.08;
+      const FOCUS_SIGMA = 124;
+      const INV_TWO_SIGMA_SQ = 1 / (2 * FOCUS_SIGMA * FOCUS_SIGMA);
 
       const itemById = new Map(STACK_ITEMS.map(item => [item.id, item]));
       const dgVp = document.getElementById('js-stk-diag-vp');
       const dgPlane = document.getElementById('js-stk-diag-plane');
-      const bgCanvas = document.getElementById('js-stk-bg-canvas');
-      const bgCtx = bgCanvas ? bgCanvas.getContext('2d') : null;
       const dgLanes = [];
 
       const THETA = (-11 * Math.PI) / 180;
       const COS_T = Math.cos(THETA);
       const SIN_T = Math.sin(THETA);
-      const GLYPH_CHARS = '.:-+=/#*';
 
-      let activeFx = 'glyph';
       let dgHovered = false;
       let hoverMix = 0;
       let currentPace = 1.0;
@@ -5369,44 +5214,40 @@
       let vpH = 0;
       let planeW = 0;
       let planeH = 0;
+      let shearDeg = 0;
       let opticalDirty = false;
-      let canvasDirty = false;
-      let focusedTile = null;
 
-      function restoreTileName(tileObj) {
-        if (!tileObj) return;
-        if (tileObj.scrambleTimer) {
-          clearInterval(tileObj.scrambleTimer);
-          tileObj.scrambleTimer = 0;
-        }
-        if (tileObj.nameEl.textContent !== tileObj.origName) {
-          tileObj.nameEl.textContent = tileObj.origName;
-        }
-        tileObj.nameEl.style.minWidth = '';
+      function resetTileVisual(t) {
+        if (!t.styled && t.focus === 0) return;
+        t.el.style.opacity = '';
+        t.el.style.transform = '';
+        t.el.style.filter = '';
+        t.iconEl.style.color = '';
+        t.iconEl.style.transform = '';
+        t.nameEl.style.color = '';
+        t.focus = 0;
+        t.styled = false;
       }
 
-      function triggerGlyphDecode(tileObj) {
-        if (!tileObj || reduced) return;
-        restoreTileName(tileObj);
-        const orig = tileObj.origName;
-        const w = tileObj.nameEl.offsetWidth;
-        if (w > 0) tileObj.nameEl.style.minWidth = `${w}px`;
-        let frame = 0;
-        const total = 7;
-        tileObj.scrambleTimer = setInterval(() => {
-          frame += 1;
-          if (frame >= total) {
-            restoreTileName(tileObj);
-            return;
-          }
-          const revealCount = Math.floor((frame / total) * orig.length);
-          let out = orig.slice(0, revealCount);
-          for (let i = revealCount; i < orig.length; i++) {
-            const ch = orig[i];
-            out += ch === ' ' || ch === '.' ? ch : GLYPH_CHARS[(i * 7 + frame * 3) % GLYPH_CHARS.length];
-          }
-          tileObj.nameEl.textContent = out;
-        }, 32);
+      // Razor-clean continuous luminance cross-fade (zero blurry shadow smog)
+      function applyContinuousHighlight(t, f) {
+        if (f > 0.004) {
+          const ir = Math.round(244 + 11 * f);
+          const ig = Math.round(242 + 13 * f);
+          const ib = Math.round(238 + 17 * f);
+          const ia = 0.72 + 0.28 * f;
+          t.iconEl.style.color = `rgba(${ir}, ${ig}, ${ib}, ${ia.toFixed(3)})`;
+
+          const iconScale = 1 + 0.045 * f;
+          t.iconEl.style.transform = `scale(${iconScale.toFixed(4)})`;
+
+          const na = 0.84 + 0.16 * f;
+          t.nameEl.style.color = `rgba(${ir}, ${ig}, ${ib}, ${na.toFixed(3)})`;
+        } else if (t.iconEl.style.color || t.nameEl.style.color) {
+          t.iconEl.style.color = '';
+          t.iconEl.style.transform = '';
+          t.nameEl.style.color = '';
+        }
       }
 
       function measureLayout() {
@@ -5416,19 +5257,19 @@
         planeW = dgPlane.offsetWidth || vpW * 1.4;
         planeH = dgPlane.offsetHeight || vpH;
 
-        if (bgCanvas && bgCtx) {
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          bgCanvas.width = Math.max(1, Math.round(vpW * dpr));
-          bgCanvas.height = Math.max(1, Math.round(vpH * dpr));
-          bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-
         dgLanes.forEach(lane => {
-          lane.segW = Math.max(420, lane.el.scrollWidth / 4);
+          const n = lane.itemsPerSeg;
+          let exactSegW = 0;
+          if (n > 0 && lane.tiles.length >= n * 4) {
+            exactSegW = (lane.tiles[n * 3].el.offsetLeft - lane.tiles[0].el.offsetLeft) / 3;
+          } else if (n > 0 && lane.tiles[n] && lane.tiles[0]) {
+            exactSegW = lane.tiles[n].el.offsetLeft - lane.tiles[0].el.offsetLeft;
+          }
+          lane.segW = exactSegW > 120 ? exactSegW : Math.max(420, lane.el.scrollWidth / 4);
+          lane.offset = ((lane.offset % lane.segW) + lane.segW) % lane.segW - lane.segW;
           lane.uy = lane.el.offsetTop + lane.el.offsetHeight * 0.5 - planeH * 0.5;
           lane.tiles.forEach(t => {
             t.cxLocal = t.el.offsetLeft + t.el.offsetWidth * 0.5;
-            t.iconXLocal = t.el.offsetLeft + (t.iconEl ? t.iconEl.offsetWidth * 0.5 + 8 : 24);
           });
         });
       }
@@ -5459,13 +5300,14 @@
             const iconEl = tile.querySelector('.stk-svg-icon');
             const nameEl = tile.querySelector('.stk-badge-name');
             laneEl.appendChild(tile);
-            tiles.push({ el: tile, iconEl, nameEl, origName: item.name, cxLocal: 0, iconXLocal: 0, scrambleTimer: 0 });
+            tiles.push({ el: tile, iconEl, nameEl, cxLocal: 0, focus: 0, styled: false });
           });
           dgPlane.appendChild(laneEl);
           dgLanes.push({
             el: laneEl,
             dir: def.dir,
             speed: def.speed,
+            itemsPerSeg: items.length,
             offset: -180 - rIdx * 135,
             baseOp: rIdx % 2 === 0 ? 0.78 : 0.48,
             segW: 800,
@@ -5475,9 +5317,21 @@
         });
 
         measureLayout();
-        window.addEventListener('resize', measureLayout, { passive: true });
+        let measureRaf = 0;
+        const scheduleMeasure = () => {
+          if (measureRaf) return;
+          measureRaf = requestAnimationFrame(() => {
+            measureRaf = 0;
+            measureLayout();
+          });
+        };
+        window.addEventListener('resize', scheduleMeasure, { passive: true });
+        if (window.ResizeObserver) {
+          const ro = new ResizeObserver(scheduleMeasure);
+          ro.observe(dgPlane);
+        }
         if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(measureLayout);
+          document.fonts.ready.then(scheduleMeasure);
         }
 
         dgVp.addEventListener('pointerenter', e => {
@@ -5503,374 +5357,95 @@
         });
       }
 
-      function clearCanvas() {
-        if (bgCtx && canvasDirty) {
-          bgCtx.clearRect(0, 0, vpW || 1, vpH || 1);
-          canvasDirty = false;
-        }
-      }
-
-      function clearOpticalStyles() {
-        if (focusedTile) {
-          focusedTile.el.classList.remove('is-focused');
-          restoreTileName(focusedTile);
-          focusedTile = null;
-        }
-        dgLanes.forEach(lane => {
-          lane.tiles.forEach(t => {
-            t.el.style.opacity = '';
-            t.el.style.transform = '';
-            t.el.style.filter = '';
-          });
-        });
-        if (dgVp) dgVp.style.setProperty('--hover-mix', '0');
-        clearCanvas();
-        opticalDirty = false;
-      }
-
-      // 01: Developing ASCII Glyph Matrix + Viewfinder Hairlines
-      function drawGlyphCanvas(nowMs) {
-        if (!bgCtx) return;
-        bgCtx.clearRect(0, 0, vpW, vpH);
-        if (hoverMix < 0.01) { canvasDirty = false; return; }
-        canvasDirty = true;
-
-        const cell = 26;
-        const radius = 250;
-        const minC = Math.max(0, Math.floor((smoothX - radius) / cell));
-        const maxC = Math.min(Math.ceil(vpW / cell), Math.ceil((smoothX + radius) / cell));
-        const minR = Math.max(0, Math.floor((smoothY - radius) / cell));
-        const maxR = Math.min(Math.ceil(vpH / cell), Math.ceil((smoothY + radius) / cell));
-        const tick = Math.floor(nowMs / 180);
-
-        bgCtx.save();
-        const gx = bgCtx.createLinearGradient(smoothX - 180, smoothY, smoothX + 180, smoothY);
-        gx.addColorStop(0, 'rgba(34, 197, 94, 0)');
-        gx.addColorStop(0.5, `rgba(34, 197, 94, ${(0.22 * hoverMix).toFixed(3)})`);
-        gx.addColorStop(1, 'rgba(34, 197, 94, 0)');
-        bgCtx.strokeStyle = gx;
-        bgCtx.lineWidth = 1;
-        bgCtx.beginPath();
-        bgCtx.moveTo(smoothX - 180, smoothY);
-        bgCtx.lineTo(smoothX + 180, smoothY);
-        bgCtx.stroke();
-
-        const gy = bgCtx.createLinearGradient(smoothX, smoothY - 140, smoothX, smoothY + 140);
-        gy.addColorStop(0, 'rgba(34, 197, 94, 0)');
-        gy.addColorStop(0.5, `rgba(34, 197, 94, ${(0.22 * hoverMix).toFixed(3)})`);
-        gy.addColorStop(1, 'rgba(34, 197, 94, 0)');
-        bgCtx.strokeStyle = gy;
-        bgCtx.beginPath();
-        bgCtx.moveTo(smoothX, smoothY - 140);
-        bgCtx.lineTo(smoothX, smoothY + 140);
-        bgCtx.stroke();
-
-        bgCtx.font = '500 11px "IBM Plex Mono", "JetBrains Mono", monospace';
-        bgCtx.textAlign = 'center';
-        bgCtx.textBaseline = 'middle';
-
-        for (let row = minR; row <= maxR; row++) {
-          const y = row * cell + cell * 0.5;
-          for (let col = minC; col <= maxC; col++) {
-            const x = col * cell + cell * 0.5;
-            const d = Math.hypot(x - smoothX, y - smoothY);
-            if (d > radius) continue;
-            const p = 1 - d / radius;
-            const falloff = p * p * hoverMix;
-            if (falloff < 0.03) continue;
-            const hash = ((col * 37 + row * 17 + (p > 0.55 ? tick : 0)) & 63) % GLYPH_CHARS.length;
-            bgCtx.fillStyle = d < 92
-              ? `rgba(34, 197, 94, ${(falloff * 0.48).toFixed(3)})`
-              : `rgba(244, 242, 238, ${(falloff * 0.24).toFixed(3)})`;
-            bgCtx.fillText(GLYPH_CHARS[hash], x, y);
-          }
-        }
-        bgCtx.restore();
-      }
-
-      // 02: Darkroom Enlarger Aperture Reticle + Warm Silver Lamp
-      function drawSilverCanvas() {
-        if (!bgCtx) return;
-        bgCtx.clearRect(0, 0, vpW, vpH);
-        if (hoverMix < 0.01) { canvasDirty = false; return; }
-        canvasDirty = true;
-
-        const rOuter = 148 * (0.86 + 0.14 * hoverMix);
-        const rInner = 92 * (0.86 + 0.14 * hoverMix);
-        const rot = (smoothX - vpW * 0.5) * 0.0014;
-
-        bgCtx.save();
-        // Warm-silver enlarger lamp falloff
-        const lamp = bgCtx.createRadialGradient(smoothX, smoothY, 8, smoothX, smoothY, rOuter * 1.45);
-        lamp.addColorStop(0, `rgba(244, 242, 238, ${(0.085 * hoverMix).toFixed(3)})`);
-        lamp.addColorStop(0.55, `rgba(244, 242, 238, ${(0.028 * hoverMix).toFixed(3)})`);
-        lamp.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        bgCtx.fillStyle = lamp;
-        bgCtx.fillRect(0, 0, vpW, vpH);
-
-        // Precision outer hairline ring
-        bgCtx.translate(smoothX, smoothY);
-        bgCtx.rotate(rot);
-        bgCtx.strokeStyle = `rgba(244, 242, 238, ${(0.15 * hoverMix).toFixed(3)})`;
-        bgCtx.lineWidth = 1;
-        bgCtx.beginPath();
-        bgCtx.arc(0, 0, rOuter, 0, Math.PI * 2);
-        bgCtx.stroke();
-
-        // Subtle inner emerald focus aperture ring (dashed)
-        bgCtx.save();
-        bgCtx.setLineDash([4, 8]);
-        bgCtx.strokeStyle = `rgba(34, 197, 94, ${(0.24 * hoverMix).toFixed(3)})`;
-        bgCtx.beginPath();
-        bgCtx.arc(0, 0, rInner, 0, Math.PI * 2);
-        bgCtx.stroke();
-        bgCtx.restore();
-
-        // 4 cardinal optical lens ticks
-        bgCtx.strokeStyle = `rgba(244, 242, 238, ${(0.34 * hoverMix).toFixed(3)})`;
-        for (let i = 0; i < 4; i++) {
-          const a = i * (Math.PI * 0.5);
-          const ca = Math.cos(a);
-          const sa = Math.sin(a);
-          bgCtx.beginPath();
-          bgCtx.moveTo(ca * (rOuter - 7), sa * (rOuter - 7));
-          bgCtx.lineTo(ca * (rOuter + 7), sa * (rOuter + 7));
-          bgCtx.stroke();
-        }
-        bgCtx.restore();
-      }
-
-      // 03: Architectural Topology Constellation Links (snapping to icon centers)
-      function drawMeshCanvas(nearbyNodes) {
-        if (!bgCtx) return;
-        bgCtx.clearRect(0, 0, vpW, vpH);
-        if (hoverMix < 0.01) { canvasDirty = false; return; }
-        canvasDirty = true;
-
-        bgCtx.save();
-        // Subtle ambient core at cursor
-        const g = bgCtx.createRadialGradient(smoothX, smoothY, 4, smoothX, smoothY, 220);
-        g.addColorStop(0, `rgba(34, 197, 94, ${(0.095 * hoverMix).toFixed(3)})`);
-        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        bgCtx.fillStyle = g;
-        bgCtx.fillRect(0, 0, vpW, vpH);
-
-        // Sort nearest nodes and cap to top 7 for crisp architectural clarity
-        nearbyNodes.sort((a, b) => a.d - b.d);
-        const nodes = nearbyNodes.slice(0, 7);
-
-        // Inter-node thin structural filaments
-        bgCtx.lineWidth = 0.8;
-        for (let i = 0; i < nodes.length; i++) {
-          for (let j = i + 1; j < nodes.length; j++) {
-            const distIJ = Math.hypot(nodes[i].ix - nodes[j].ix, nodes[i].iy - nodes[j].iy);
-            if (distIJ < 235) {
-              const a = (1 - distIJ / 235) * 0.20 * hoverMix;
-              bgCtx.strokeStyle = `rgba(244, 242, 238, ${a.toFixed(3)})`;
-              bgCtx.beginPath();
-              bgCtx.moveTo(nodes[i].ix, nodes[i].iy);
-              bgCtx.lineTo(nodes[j].ix, nodes[j].iy);
-              bgCtx.stroke();
-            }
-          }
-        }
-
-        // Primary cursor-to-node emerald links + tiny anchor dots
-        for (let i = 0; i < Math.min(5, nodes.length); i++) {
-          const n = nodes[i];
-          const a = Math.max(0, 1 - n.d / 280) * hoverMix;
-          if (a < 0.03) continue;
-          bgCtx.strokeStyle = `rgba(34, 197, 94, ${(a * 0.40).toFixed(3)})`;
-          bgCtx.lineWidth = i === 0 ? 1.15 : 0.85;
-          bgCtx.beginPath();
-          bgCtx.moveTo(smoothX, smoothY);
-          bgCtx.lineTo(n.ix, n.iy);
-          bgCtx.stroke();
-
-          bgCtx.fillStyle = `rgba(34, 197, 94, ${(a * 0.82).toFixed(3)})`;
-          bgCtx.beginPath();
-          bgCtx.arc(n.ix, n.iy, i === 0 ? 2.8 : 2.0, 0, Math.PI * 2);
-          bgCtx.fill();
-        }
-
-        // Tiny pointer hub
-        bgCtx.strokeStyle = `rgba(34, 197, 94, ${(0.55 * hoverMix).toFixed(3)})`;
-        bgCtx.lineWidth = 1;
-        bgCtx.beginPath();
-        bgCtx.arc(smoothX, smoothY, 4.5, 0, Math.PI * 2);
-        bgCtx.stroke();
-        bgCtx.restore();
-      }
-
-      // 04: -11° Aligned Blueprint Grid + Diagonal Laser Scanline
-      function drawRadarCanvas(cursorUx, cursorUy) {
-        if (!bgCtx) return;
-        bgCtx.clearRect(0, 0, vpW, vpH);
-        if (hoverMix < 0.01) { canvasDirty = false; return; }
-        canvasDirty = true;
-
-        const cx = vpW * 0.5;
-        const cy = vpH * 0.5;
-        const step = 46;
-        const spanX = vpW * 0.85;
-        const spanY = vpH * 0.95;
-
-        bgCtx.save();
-        bgCtx.translate(cx, cy);
-        bgCtx.rotate(THETA);
-
-        // Clip/mask grid softly using radial gradient stroke aligned around cursor in local rotated space
-        const gridGrad = bgCtx.createRadialGradient(cursorUx, cursorUy, 14, cursorUx, cursorUy, 290);
-        gridGrad.addColorStop(0, `rgba(244, 242, 238, ${(0.18 * hoverMix).toFixed(3)})`);
-        gridGrad.addColorStop(0.55, `rgba(34, 197, 94, ${(0.09 * hoverMix).toFixed(3)})`);
-        gridGrad.addColorStop(1, 'rgba(244, 242, 238, 0)');
-
-        bgCtx.strokeStyle = gridGrad;
-        bgCtx.lineWidth = 1;
-        bgCtx.beginPath();
-        for (let x = -Math.ceil(spanX / step) * step; x <= spanX; x += step) {
-          bgCtx.moveTo(x, -spanY);
-          bgCtx.lineTo(x, spanY);
-        }
-        for (let y = -Math.ceil(spanY / step) * step; y <= spanY; y += step) {
-          bgCtx.moveTo(-spanX, y);
-          bgCtx.lineTo(spanX, y);
-        }
-        bgCtx.stroke();
-
-        // Diagonal laser scanline sweeping along the active lane Y
-        const beamH = 44;
-        const beamBg = bgCtx.createLinearGradient(0, cursorUy - beamH, 0, cursorUy + beamH);
-        beamBg.addColorStop(0, 'rgba(34, 197, 94, 0)');
-        beamBg.addColorStop(0.5, `rgba(34, 197, 94, ${(0.10 * hoverMix).toFixed(3)})`);
-        beamBg.addColorStop(1, 'rgba(34, 197, 94, 0)');
-        bgCtx.fillStyle = beamBg;
-        bgCtx.fillRect(-spanX, cursorUy - beamH, spanX * 2, beamH * 2);
-
-        const lineGrad = bgCtx.createLinearGradient(cursorUx - 360, cursorUy, cursorUx + 360, cursorUy);
-        lineGrad.addColorStop(0, 'rgba(34, 197, 94, 0)');
-        lineGrad.addColorStop(0.5, `rgba(34, 197, 94, ${(0.48 * hoverMix).toFixed(3)})`);
-        lineGrad.addColorStop(1, 'rgba(34, 197, 94, 0)');
-        bgCtx.strokeStyle = lineGrad;
-        bgCtx.lineWidth = 1;
-        bgCtx.beginPath();
-        bgCtx.moveTo(cursorUx - 360, cursorUy);
-        bgCtx.lineTo(cursorUx + 360, cursorUy);
-        bgCtx.stroke();
-        bgCtx.restore();
-      }
-
-      // 05: Velvet Oscillograph Harmonic Strings aligned behind the 7 diagonal lanes
-      function drawWaveCanvas(cursorUx, cursorUy, nowMs) {
-        if (!bgCtx) return;
-        bgCtx.clearRect(0, 0, vpW, vpH);
-        if (hoverMix < 0.01) { canvasDirty = false; return; }
-        canvasDirty = true;
-
-        const cx = vpW * 0.5;
-        const cy = vpH * 0.5;
-        const spanX = vpW * 0.78;
-        const phase = nowMs * 0.0038;
-
-        bgCtx.save();
-        bgCtx.translate(cx, cy);
-        bgCtx.rotate(THETA);
-
-        for (let li = 0; li < dgLanes.length; li++) {
-          const uy = dgLanes[li].uy;
-          const dyLane = Math.abs(uy - cursorUy);
-          const laneProx = Math.max(0, 1 - dyLane / 210);
-          if (laneProx < 0.02) continue;
-
-          const isPrimary = dyLane < 52;
-          bgCtx.strokeStyle = isPrimary
-            ? `rgba(34, 197, 94, ${(laneProx * 0.34 * hoverMix).toFixed(3)})`
-            : `rgba(244, 242, 238, ${(laneProx * 0.14 * hoverMix).toFixed(3)})`;
-          bgCtx.lineWidth = isPrimary ? 1.15 : 0.85;
-
-          bgCtx.beginPath();
-          const step = 16;
-          for (let x = -spanX; x <= spanX; x += step) {
-            const dx = x - cursorUx;
-            const env = Math.exp(-(dx * dx) / (2 * 165 * 165));
-            const amp = (14 * laneProx) * env * hoverMix;
-            const y = uy + Math.sin(dx * 0.028 - phase + li * 0.7) * amp;
-            if (x === -spanX) bgCtx.moveTo(x, y);
-            else bgCtx.lineTo(x, y);
-          }
-          bgCtx.stroke();
-        }
-        bgCtx.restore();
-      }
-
-      // Unified 60fps loop: signature silky flywheel hover deceleration + active scheme
+      // Unified 60fps+ loop: silky flywheel deceleration + glitch-free scroll inertia + elliptical depth of field
       let lastScrollY = window.scrollY;
       let scrollImpulse = 0;
+      let scrollSmooth = 0;
+      let lastFrameMs = performance.now();
+      let wasVisible = false;
 
       function tickStackPhysics(nowMs) {
         const tNow = nowMs || performance.now();
-        const sy = window.scrollY;
-        const dScroll = sy - lastScrollY;
-        lastScrollY = sy;
-        scrollImpulse = scrollImpulse * 0.88 + dScroll * 0.08;
+        const dt = Math.min(0.05, Math.max(0.001, (tNow - lastFrameMs) / 1000));
+        lastFrameMs = tNow;
+        const step = dt * 60;
 
         const r = band.getBoundingClientRect();
         const vh = window.innerHeight || 900;
-        const visible = r.bottom > -200 && r.top < vh + 200;
+        const visible = r.bottom > -240 && r.top < vh + 240;
 
-        if (visible && !reduced && dgLanes.length) {
-          // Signature silky flywheel deceleration on hover across all 6 schemes
-          const targetPace = dgHovered ? (activeFx === 'etch' ? 0.09 : 0.12) : 1.0;
-          currentPace += (targetPace - currentPace) * 0.055;
+        const sy = window.scrollY;
+        const rawDScroll = sy - lastScrollY;
+        lastScrollY = sy;
+
+        if (!visible) {
+          wasVisible = false;
+          scrollImpulse = 0;
+          scrollSmooth = 0;
+          requestAnimationFrame(tickStackPhysics);
+          return;
+        }
+
+        const dScroll = wasVisible ? Math.max(-90, Math.min(90, rawDScroll)) : 0;
+        wasVisible = true;
+
+        // Critically smooth two-stage scroll velocity filter (zero jump when scrolling stops)
+        const impulseDecay = Math.pow(0.89, step);
+        scrollImpulse = scrollImpulse * impulseDecay + dScroll * 0.085;
+        const smoothAlpha = 1 - Math.pow(1 - 0.18, step);
+        scrollSmooth += (scrollImpulse - scrollSmooth) * smoothAlpha;
+        if (Math.abs(scrollImpulse) < 0.0005 && Math.abs(scrollSmooth) < 0.0005) {
+          scrollImpulse = 0;
+          scrollSmooth = 0;
+        }
+
+        if (!reduced && dgLanes.length) {
+          // Signature silky flywheel deceleration on hover
+          const targetPace = dgHovered ? DOF_HOVER_PACE : 1.0;
+          currentPace += (targetPace - currentPace) * (1 - Math.pow(1 - 0.052, step));
 
           const targetMix = dgHovered ? 1.0 : 0.0;
-          hoverMix += (targetMix - hoverMix) * (dgHovered ? 0.095 : 0.065);
+          const mixRate = dgHovered ? 0.095 : 0.065;
+          hoverMix += (targetMix - hoverMix) * (1 - Math.pow(1 - mixRate, step));
+          if (!dgHovered && hoverMix < 0.001) hoverMix = 0;
 
-          smoothX += (targetX - smoothX) * 0.14;
-          smoothY += (targetY - smoothY) * 0.14;
+          const ptrAlpha = 1 - Math.pow(1 - 0.13, step);
+          smoothX += (targetX - smoothX) * ptrAlpha;
+          smoothY += (targetY - smoothY) * ptrAlpha;
 
-          const normX = vpW > 0 ? smoothX / vpW : 0.5;
-          const normY = vpH > 0 ? smoothY / vpH : 0.5;
-
-          if (hoverMix > 0.004 || activeFx === 'etch') {
-            dgVp.style.setProperty('--mx', `${smoothX.toFixed(1)}px`);
-            dgVp.style.setProperty('--my', `${smoothY.toFixed(1)}px`);
-            dgVp.style.setProperty('--mx-p', `${(normX * 100).toFixed(1)}%`);
-            dgVp.style.setProperty('--my-p', `${(normY * 100).toFixed(1)}%`);
-            dgVp.style.setProperty('--hover-mix', hoverMix.toFixed(3));
-            if (activeFx === 'etch') {
-              const angle = -22 + (normX - 0.5) * 24;
-              dgVp.style.setProperty('--beam-angle', `${angle.toFixed(1)}deg`);
-            }
+          // Gentle continuous scroll shear (never snapped on scroll stop)
+          const clampedShear = Math.max(-2.2, Math.min(2.2, scrollSmooth * 0.14));
+          shearDeg += (clampedShear - shearDeg) * (1 - Math.pow(1 - 0.11, step));
+          if (Math.abs(shearDeg) > 0.003) {
+            dgPlane.style.transform = `translate3d(0, -50%, 0) rotate(-11deg) skewX(${shearDeg.toFixed(3)}deg)`;
+          } else {
+            shearDeg = 0;
+            dgPlane.style.transform = 'translate3d(0, -50%, 0) rotate(-11deg)';
           }
 
-          // Advance counter-drifting diagonal lanes with silky flywheel pace
+          // Advance counter-drifting diagonal lanes with exact tile-pitch modulo (zero wrap jump)
           dgLanes.forEach(lane => {
-            const segW = lane.segW || Math.max(420, lane.el.scrollWidth / 4);
-            lane.offset += lane.dir * (lane.speed * currentPace + scrollImpulse * 0.42);
-            lane.offset = lane.offset % segW;
-            if (lane.offset > 0) lane.offset -= segW;
+            const segW = lane.segW;
+            if (!segW || segW <= 0) return;
+            lane.offset += lane.dir * (lane.speed * currentPace + scrollSmooth * 0.42) * step;
+            lane.offset = ((lane.offset % segW) + segW) % segW - segW;
             lane.el.style.transform = `translate3d(${lane.offset.toFixed(2)}px, 0, 0)`;
           });
 
-          if (hoverMix > 0.004) {
-            opticalDirty = true;
+          if (hoverMix > 0.003 || opticalDirty) {
             const cx = vpW * 0.5;
             const cy = vpH * 0.5;
             const halfPW = planeW * 0.5;
-            const radius = Math.max(255, Math.min(350, vpW * 0.26));
-            const invRadius = 1 / radius;
 
-            // Cursor position projected into -11° rotated plane coordinates
             const relX = smoothX - cx;
             const relY = smoothY - cy;
             const cursorUx = relX * COS_T + relY * SIN_T;
             const cursorUy = -relX * SIN_T + relY * COS_T;
 
-            let bestTile = null;
-            let bestDist = 114;
-            const nearbyNodes = activeFx === 'mesh' ? [] : null;
-            const wavePhase = tNow * 0.0038;
+            const focusAttack = 1 - Math.pow(1 - 0.11, step);
+            const focusRelease = 1 - Math.pow(1 - 0.072, step);
+
+            let anyTileActive = false;
 
             for (let li = 0; li < dgLanes.length; li++) {
               const lane = dgLanes[li];
@@ -5878,7 +5453,6 @@
               const baseOp = lane.baseOp;
               const laneOff = lane.offset;
               const tiles = lane.tiles;
-              const dyLane = Math.abs(uy - cursorUy);
 
               for (let ti = 0; ti < tiles.length; ti++) {
                 const t = tiles[ti];
@@ -5887,169 +5461,73 @@
                 const syPos = cy + ux * SIN_T + uy * COS_T;
 
                 if (sx < -190 || sx > vpW + 190 || syPos < -130 || syPos > vpH + 130) {
+                  resetTileVisual(t);
                   continue;
                 }
 
-                const dx = smoothX - sx;
-                const dy = smoothY - syPos;
-                const dist = Math.hypot(dx, dy);
+                const dx = sx - smoothX;
+                const dy = syPos - smoothY;
+                const distSq = dx * dx + dy * dy;
 
-                if (dist < bestDist) {
-                  bestDist = dist;
-                  bestTile = t;
+                // Smooth continuous Gaussian focus weight (analog cross-fade between adjacent logos)
+                const rawFocus = hoverMix > 0.003 ? Math.exp(-distSq * INV_TWO_SIGMA_SQ) * hoverMix : 0;
+                const targetFocus = rawFocus > 0.006 ? rawFocus : 0;
+                const fAlpha = targetFocus > t.focus ? focusAttack : focusRelease;
+                t.focus += (targetFocus - t.focus) * fAlpha;
+                if (t.focus < 0.003 && targetFocus === 0) t.focus = 0;
+
+                if (hoverMix <= 0.003 && t.focus === 0) {
+                  resetTileVisual(t);
+                  continue;
                 }
 
-                let p = 1 - dist * invRadius;
-                if (p < 0) p = 0;
-                const eased = p * p * (3 - 2 * p);
+                anyTileActive = true;
+                t.styled = true;
+                const f = t.focus;
+                const du = ux - cursorUx;
+                const dv = uy - cursorUy;
 
-                if (activeFx === 'glyph') {
-                  // 01: Depth-of-field unblur + micro ASCII decode on focus
-                  const targetOp = 0.20 + 0.80 * eased;
-                  const op = baseOp + (targetOp - baseOp) * hoverMix;
-                  const blurPx = (1 - eased) * 1.45 * hoverMix;
-                  const scale = 1 + 0.16 * eased * hoverMix;
-                  t.el.style.opacity = op.toFixed(3);
-                  t.el.style.filter = blurPx > 0.08 ? `blur(${blurPx.toFixed(2)}px)` : '';
-                  t.el.style.transform = eased > 0.005 ? `scale(${scale.toFixed(4)})` : '';
-                } else if (activeFx === 'silver') {
-                  // 02: Crisp circular enlarger exposure aperture (sharp falloff at r=155px)
-                  const ap = Math.max(0, 1 - dist / 195);
-                  const apEased = ap * ap * (3 - 2 * ap);
-                  const targetOp = 0.20 + 0.80 * apEased;
-                  const op = baseOp + (targetOp - baseOp) * hoverMix;
-                  const scale = 1 + 0.13 * apEased * hoverMix;
-                  t.el.style.opacity = op.toFixed(3);
-                  t.el.style.filter = '';
-                  t.el.style.transform = apEased > 0.005 ? `scale(${scale.toFixed(4)})` : '';
-                } else if (activeFx === 'mesh') {
-                  // 03: Constellation node illumination + collect exact SVG icon anchors
-                  if (dist < 280) {
-                    const iconUx = t.iconXLocal + laneOff - halfPW;
-                    const ix = cx + iconUx * COS_T - uy * SIN_T;
-                    const iy = cy + iconUx * SIN_T + uy * COS_T;
-                    nearbyNodes.push({ ix, iy, d: dist });
-                  }
-                  const targetOp = 0.22 + 0.78 * eased;
-                  const op = baseOp + (targetOp - baseOp) * hoverMix;
-                  const scale = 1 + 0.14 * eased * hoverMix;
-                  t.el.style.opacity = op.toFixed(3);
-                  t.el.style.filter = '';
-                  t.el.style.transform = eased > 0.005 ? `scale(${scale.toFixed(4)})` : '';
-                } else if (activeFx === 'radar') {
-                  // 04: Diagonal laser scanline resonance along active -11° lane
-                  const scanBand = Math.max(0, 1 - dyLane / 58);
-                  const alongX = Math.max(0, 1 - Math.abs(ux - cursorUx) / 360);
-                  const scanHit = scanBand * scanBand * alongX;
-                  const targetOp = Math.min(1, 0.20 + 0.56 * scanHit + 0.44 * eased);
-                  const op = baseOp + (targetOp - baseOp) * hoverMix;
-                  const scale = 1 + (0.08 * scanHit + 0.10 * eased) * hoverMix;
-                  t.el.style.opacity = op.toFixed(3);
-                  t.el.style.filter = '';
-                  t.el.style.transform = (scale > 1.002) ? `scale(${scale.toFixed(4)})` : '';
-                } else if (activeFx === 'wave') {
-                  // 05: Velvety transverse acoustic harmonic breathing wave
-                  const dxLocal = ux - cursorUx;
-                  const env = Math.exp(-(dxLocal * dxLocal) / (2 * 185 * 185));
-                  const laneProx = Math.max(0, 1 - dyLane / 210);
-                  const yWave = Math.sin(dxLocal * 0.028 - wavePhase + li * 0.7) * 9 * laneProx * env * hoverMix;
-                  const targetOp = Math.min(1, 0.22 + 0.78 * eased + 0.16 * env * laneProx);
-                  const op = baseOp + (targetOp - baseOp) * hoverMix;
-                  const scale = 1 + 0.14 * eased * hoverMix;
-                  t.el.style.opacity = op.toFixed(3);
-                  t.el.style.filter = '';
-                  t.el.style.transform = (Math.abs(yWave) > 0.08 || eased > 0.005)
-                    ? `translate3d(0, ${yWave.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
-                    : '';
-                } else {
-                  // 06: Ultra-quiet gallery chiaroscuro spotlight + gentle focal lift
-                  const targetOp = 0.15 + 0.85 * eased;
-                  const op = baseOp + (targetOp - baseOp) * hoverMix;
-                  const scale = 1 + 0.16 * eased * hoverMix;
-                  const liftY = -5 * eased * hoverMix;
-                  t.el.style.opacity = op.toFixed(3);
-                  t.el.style.filter = '';
-                  t.el.style.transform = eased > 0.005
-                    ? `translate3d(0, ${liftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
-                    : '';
+                const eDist = Math.sqrt((du / ELL_RX) * (du / ELL_RX) + (dv / ELL_RY) * (dv / ELL_RY));
+                const tVal = Math.max(0, 1 - eDist);
+                const lens = Math.sin(tVal * Math.PI * 0.5);
+                const lensSq = lens * lens;
+
+                let refractX = 0;
+                let refractY = 0;
+                if (tVal > 0) {
+                  const slope = Math.sin(tVal * Math.PI);
+                  const rawD = Math.sqrt(du * du + dv * dv);
+                  const invD = rawD > 0.5 ? 1 / rawD : 0;
+                  const push = DOF_REFRACT * slope * hoverMix;
+                  refractX = du * invD * push;
+                  refractY = dv * invD * push;
                 }
+
+                const targetOp = Math.min(1, DOF_DIM_OP + DOF_OP_SPAN * lensSq + 0.12 * f);
+                const op = baseOp + (targetOp - baseOp) * Math.max(hoverMix, f);
+                const scale = 1 + (DOF_SCALE * lensSq + 0.04 * f) * hoverMix;
+                const blurPx = Math.max(0, 1 - lensSq - 0.20 * f) * DOF_BLUR * hoverMix;
+
+                t.el.style.opacity = op.toFixed(3);
+                t.el.style.filter = blurPx > 0.06 ? `blur(${blurPx.toFixed(2)}px)` : '';
+                t.el.style.transform = (lensSq > 0.004 || f > 0.004 || Math.abs(refractX) > 0.04 || Math.abs(refractY) > 0.04)
+                  ? `translate3d(${refractX.toFixed(2)}px, ${refractY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
+                  : '';
+
+                applyContinuousHighlight(t, f);
               }
             }
 
-            // Render active scheme background canvas
-            if (activeFx === 'glyph') {
-              drawGlyphCanvas(tNow);
-            } else if (activeFx === 'silver') {
-              drawSilverCanvas();
-            } else if (activeFx === 'mesh') {
-              drawMeshCanvas(nearbyNodes);
-            } else if (activeFx === 'radar') {
-              drawRadarCanvas(cursorUx, cursorUy);
-            } else if (activeFx === 'wave') {
-              drawWaveCanvas(cursorUx, cursorUy, tNow);
-            } else if (canvasDirty) {
-              clearCanvas();
+            if (hoverMix > 0.003) {
+              opticalDirty = true;
+            } else if (!anyTileActive) {
+              opticalDirty = false;
             }
-
-            const nextFocus = hoverMix > 0.20 ? bestTile : null;
-            if (nextFocus !== focusedTile) {
-              if (focusedTile) {
-                focusedTile.el.classList.remove('is-focused');
-                restoreTileName(focusedTile);
-              }
-              if (nextFocus) {
-                nextFocus.el.classList.add('is-focused');
-                if (activeFx === 'glyph') {
-                  triggerGlyphDecode(nextFocus);
-                }
-              }
-              focusedTile = nextFocus;
-            }
-          } else if (opticalDirty) {
-            clearOpticalStyles();
           }
         }
         requestAnimationFrame(tickStackPhysics);
       }
       requestAnimationFrame(tickStackPhysics);
-
-      // Mode switcher + bilingual sync
-      function setFxMode(mode, persist) {
-        const next = VALID_FX.includes(mode) ? mode : 'glyph';
-        if (next !== activeFx) {
-          clearOpticalStyles();
-        }
-        activeFx = next;
-        band.setAttribute('data-fx', next);
-        fxBtns.forEach(btn => {
-          const active = btn.getAttribute('data-fx-opt') === next;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        if (persist) {
-          try { localStorage.setItem(STORAGE_KEY, next); } catch {}
-        }
-      }
-
-      fxBtns.forEach(btn => {
-        btn.addEventListener('click', () => setFxMode(btn.getAttribute('data-fx-opt'), true));
-      });
-
-      function syncStackLang() {
-        const zh = isZh();
-        band.querySelectorAll('[data-i18n-en]').forEach(el => {
-          el.textContent = zh ? el.getAttribute('data-i18n-zh') : el.getAttribute('data-i18n-en');
-        });
-      }
-
-      let savedFx = 'glyph';
-      try {
-        const s = localStorage.getItem(STORAGE_KEY);
-        if (VALID_FX.includes(s)) savedFx = s;
-      } catch {}
-      setFxMode(savedFx, false);
-      syncStackLang();
-      window.addEventListener('fo9c:langchange', syncStackLang);
     })();
   </script>
   <script type="module" src="/src/plate-code-reveal.ts"></script>

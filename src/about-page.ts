@@ -894,7 +894,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Primary daily cockpit for multi-file architecture refactors and tight code-to-visual iteration loops.',
       zh: '主力日常编程舱，用于跨文件架构重构与高密度「代码—视觉」快速迭代。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L20.5 7.4V16.6L12 21.5L3.5 16.6V7.4L12 2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5V12M20.5 7.4L12 12L3.5 7.4" stroke="currentColor" stroke-width="1.4" opacity="0.65"/><path d="M12 12L20.5 16.6L12 21.5V12Z" fill="currentColor" opacity="0.88"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M22.106 5.68L12.5.135a.998.998 0 00-.998 0L1.893 5.68a.84.84 0 00-.419.726v11.186c0 .3.16.577.42.727l9.607 5.547a.999.999 0 00.998 0l9.608-5.547a.84.84 0 00.42-.727V6.407a.84.84 0 00-.42-.726zm-.603 1.176L12.228 22.92c-.063.108-.228.064-.228-.061V12.34a.59.59 0 00-.295-.51l-9.11-5.26c-.107-.062-.063-.228.062-.228h18.55c.264 0 .428.286.296.514z"/></svg>',
   },
   {
     id: 'claude',
@@ -906,7 +906,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Long-horizon system architecture partner for state machines, shader math, and clean TypeScript design.',
       zh: '长链路系统架构搭档，用于状态机推演、着色器数学推导与清晰 TypeScript 结构设计。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5V21.5M2.5 12H21.5M5.3 5.3L18.7 18.7M18.7 5.3L5.3 18.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="2.2" fill="#1A1C21"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"/></svg>',
   },
   {
     id: 'gemini',
@@ -917,7 +917,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Native multimodal intelligence powering visual critique, audio/spatial prototypes, and long-context agents.',
       zh: '原生多模态推理底座，支撑视觉理解、音视频原型与超长上下文 Agent 实验。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5C12.7 8.1 15.9 11.3 21.5 12C15.9 12.7 12.7 15.9 12 21.5C11.3 15.9 8.1 12.7 2.5 12C8.1 11.3 11.3 8.1 12 2.5Z" fill="currentColor"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"/></svg>',
   },
   {
     id: 'vercel',
@@ -928,7 +928,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Zero-friction preview deployments and global edge routing so live prototypes replace static slide decks.',
       zh: '零摩擦预览部署与全球边缘路由，让团队直接评审可运行原型而非静态 PPT。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4L21 19.5H3L12 4Z" fill="currentColor"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 -1.6 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 0l12 20.785H0L12 0z"/></svg>',
   },
   {
     id: 'nextjs',
@@ -940,7 +940,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Production React architecture for content-dense applications, streaming AI routes, and server actions.',
       zh: '面向生产级应用的 React 架构底座，支撑流式 AI 路由、SSR 与高密度产品界面。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 16V8L16.5 18.2M15.5 8V13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></svg>',
   },
   {
     id: 'linear',
@@ -951,7 +951,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Daily sprint tracker and timeless reference for keyboard-first speed, quiet surfaces, and precision.',
       zh: '日常研发排期工具，也是键盘优先速度、克制暗灰层次与细节精度的长期参照。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M5.6 15.2L8.8 18.4M4.3 11.4L12.6 19.7M6.3 7.6L16.4 17.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.886 4.18A11.982 11.982 0 0 1 11.99 0C18.624 0 24 5.376 24 12.009c0 3.64-1.62 6.903-4.18 9.105L2.887 4.18ZM1.817 5.626l16.556 16.556c-.524.33-1.075.62-1.65.866L.951 7.277c.247-.575.537-1.126.866-1.65ZM.322 9.163l14.515 14.515c-.71.172-1.443.282-2.195.322L0 11.358a12 12 0 0 1 .322-2.195Zm-.17 4.862 9.823 9.824a12.02 12.02 0 0 1-9.824-9.824Z"/></svg>',
   },
 
   // Row 2 — Creative AI, Sandboxes & Frontier Compute
@@ -976,7 +976,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'On-demand serverless GPU endpoints for custom vision pipelines, audio models, and fast batch inference.',
       zh: '秒级冷启动的无服务器 GPU 算力层，用于部署自定义视觉管线与生成式推理服务。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5L7.5 6.5H10.5L12 11.2L13.5 6.5H16.5L20.5 17.5H16.8L15 11.8L13.2 17.5H10.8L9 11.8L7.2 17.5H3.5Z" fill="currentColor"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.89 5.57 0 14.002l2.521 4.4h5.05l4.396-7.718 4.512 7.709 4.996.037L24 14.057l-4.857-8.452-5.073-.015-2.076 3.598L9.94 5.57Zm.837.729h3.787l1.845 3.252H7.572Zm9.189.021 3.803.012 4.228 7.355-3.736-.027zm-9.82.346L6.94 9.914l-4.209 7.389-1.892-3.3Zm9.187.014 4.297 7.343-1.892 3.282-4.3-7.344zm-6.713 3.6h3.79l-4.212 7.394H3.361Zm11.64 4.109 3.74.027-1.893 3.281-3.74-.027z"/></svg>',
   },
   {
     id: 'elevenlabs',
@@ -987,7 +987,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Expressive voice synthesis and tactile sound-design sketches for conversational & spatial prototypes.',
       zh: '高表现力语音与环境音效原型工具，为对话式及空间交互作品补全听觉维度。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="4.5" width="2.6" height="15" fill="currentColor"/><rect x="13.4" y="4.5" width="2.6" height="15" fill="currentColor"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M5 0h5v24H5V0zM14 0h5v24h-5V0z"/></svg>',
   },
   {
     id: 'bfl',
@@ -998,7 +998,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'High-discipline monochrome plate, texture, and material study generation with exact lighting control.',
       zh: '用于生成建筑级黑白摄影样张、材质贴图与克制光影实验的前沿视觉模型。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5L20 19.5H4L12 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 19.5L14 9.5L17.5 19.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M17.113 10.248H14.56l-2.553-3.616-7.963 11.27h2.558l5.405-7.654h2.552l-5.404 7.653h2.565l5.392-7.653L24 20 19.97 20v-2.091l-2.857-4.044-2.842 4.037V20H0L12.008 3l5.105 7.249z"/></svg>',
   },
   {
     id: 'krea',
@@ -1010,7 +1010,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Live visual exploration canvas for silhouette composition, surface sheen, and art-direction sprints.',
       zh: '实时交互式视觉探索画布，用于快速推敲轮廓比例、表面质感与美术方向。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="8" cy="7.5" r="2.8" fill="currentColor"/><circle cx="8" cy="16.5" r="2.8" fill="currentColor"/><path d="M13 6.5L18.5 12L13 17.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M7.421.017c1.956-.137 3.68 1.224 3.932 3.103.24 1.784-.982 3.51-2.818 3.915-.46.102-.97.073-1.458.135a5.126 5.126 0 00-3.042 1.483l-.01.005-.01-.001-.007-.006-.003-.01a.03.03 0 01.005-.017.044.044 0 00.008-.025 485.376 485.376 0 01-.011-5.028C4.01 1.711 5.478.155 7.42.017z"/><path d="M7.627 15.562c-2.488-.02-4.271-2.47-3.405-4.761a3.665 3.665 0 013.052-2.336c.425-.045.936-.034 1.345-.109 2.104-.39 3.73-2 4.058-4.049.073-.454.034-.996.142-1.478.497-2.232 3.055-3.484 5.203-2.476 1.119.527 1.87 1.522 2.056 2.71.037.243.05.545.037.905-.243 6.468-5.768 11.647-12.488 11.592m3.135 1.03a.044.044 0 01-.024-.022v-.007l.002-.006c0-.003 0-.004.003-.005l.006-.003c2.553-.585 4.764-1.76 6.635-3.526.033-.031.064-.029.092.007.299.396.613.82.863 1.225a11.736 11.736 0 011.755 5.414c.027.391.036.693.026.907-.093 1.888-1.672 3.41-3.665 3.421-1.763.011-3.313-1.192-3.647-2.875-.08-.399-.056-.95-.122-1.371-.208-1.295-.841-2.344-1.899-3.144l-.025-.015zm-3.73 7.352c-1.498-.26-2.703-1.424-2.972-2.871a5.537 5.537 0 01-.055-.905V15.38c0-.016.005-.018.017-.008.979.87 2.009 1.402 3.353 1.49l.36.011c1.751.057 3.234 1.204 3.576 2.87.506 2.464-1.724 4.645-4.28 4.2z"/></svg>',
   },
   {
     id: 'worldlabs',
@@ -1034,7 +1034,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Scene graph & camera optics backbone behind OASIS and interactive hardware orbital prototypes.',
       zh: 'OASIS 建筑空间与 3D 硬件原型背后的实时场景图与相机光学渲染底座。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5L19.5 9.2L8.5 19.5L4.5 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 7.1L14 14.3L6.5 12.2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.38 0a.268.268 0 0 0-.256.332l2.894 11.716a.268.268 0 0 0 .01.04l2.89 11.708a.268.268 0 0 0 .447.128L23.802 7.15a.268.268 0 0 0-.112-.45l-5.784-1.667a.268.268 0 0 0-.123-.035L6.38 1.715a.268.268 0 0 0-.144-.04L.456.01A.268.268 0 0 0 .38 0zm.374.654L5.71 2.08 1.99 5.664zM6.61 2.34l4.864 1.4-3.65 3.515zm-.522.12l1.217 4.926-4.877-1.4zm6.28 1.538l4.878 1.404-3.662 3.53zm-.52.13l1.208 4.9-4.853-1.392zm6.3 1.534l4.947 1.424-3.715 3.574zm-.524.12l1.215 4.926-4.876-1.398zm-15.432.696l4.964 1.424-3.726 3.586zM8.047 8.15l4.877 1.4-3.66 3.527zm-.518.137l1.236 5.017-4.963-1.432zm6.274 1.535l4.965 1.425-3.73 3.586zm-.52.127l1.235 5.012-4.958-1.43zm-9.63 2.438l4.873 1.406-3.656 3.523zm5.854 1.687l4.863 1.403-3.648 3.51zm-.54.04l1.214 4.927-4.875-1.4zm-3.896 4.02l5.037 1.442-3.782 3.638z"/></svg>',
   },
   {
     id: 'webgl2',
@@ -1046,7 +1046,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Hand-written fragment shaders for domain-warped boundary waves, volumetric fog, and fluid vorticity trails.',
       zh: '手写 GLSL 片元着色器，驱动全站微点阵波浪边界、体积雾与尾页流体涡度尾迹。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" stroke="currentColor" stroke-width="1.4"/><path d="M4 12H20M12 4V20M4 16L16 4M8 20L20 8" stroke="currentColor" stroke-width="1.15" opacity="0.72"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.489 10.164c-.565.548-.885 1.172-.885 1.835 0 2.167 3.415 3.921 7.631 3.921 2.339 0 4.437-.484 5.837-1.335-1.533 1.426-4.265 2.43-7.385 2.43C3.89 17.015 0 14.769 0 11.999s3.89-5.014 8.689-5.014c3.131.002 5.872 1.009 7.398 2.444-1.399-.856-3.504-1.351-5.852-1.351-2.506 0-4.73.621-6.121 1.579l.785 3.395.971-3.481h.737l.971 3.481.805-3.481h.805L7.953 14.11h-.717l-.991-3.566L5.24 14.11h-.714zm19.839 3.48h-.162v.424h-.142v-.424h-.164v-.122h.468zm.064-.122h.209l.095.364.096-.364H24v.546h-.133v-.415h-.002l-.113.415h-.109l-.115-.415h-.003v.415h-.133zm-5.699.515c-.2.084-.399.126-.601.126-.319 0-.608-.055-.863-.166q-.3825-.1665-.645-.459c-.175-.195-.311-.424-.404-.688-.093-.263-.14-.547-.14-.851 0-.313.047-.601.14-.869.093-.269.226-.502.402-.699.175-.2.39-.355.645-.468s.541-.171.863-.171c.215 0 .421.034.621.098.199.064.381.16.543.284s.295.279.399.463.169.395.193.632h-.874c-.055-.233-.159-.408-.315-.525-.155-.118-.343-.176-.567-.176-.207 0-.382.04-.526.12s-.262.187-.35.322a1.41 1.41 0 0 0-.196.459c-.039.171-.062.348-.062.532 0 .175.02.346.062.512.04.167.107.315.196.448.088.133.206.24.35.32s.319.119.526.119c.303 0 .539-.077.705-.23s.262-.375.29-.668h-.922v-.689h1.75v2.255h-.584l-.093-.472c-.162.21-.344.357-.543.441m2.708-4.14v3.395h2.033v.774h-2.949V9.897zm-9.204 1.585c.109.151.191.337.251.557.053.21.08.452.08.716v.047H9.372c.011.41.164.876.807.876.45 0 .703-.344.719-.537l.002-.042h.592l-.007.051c-.008.075-.051.222-.135.377-.049.086-.104.166-.166.239a1.3 1.3 0 0 1-.248.218c-.071.046-.158.1-.287.139-.148.047-.326.069-.543.069-.415 0-.763-.151-1.007-.434a1.43 1.43 0 0 1-.266-.482c-.06-.182-.091-.386-.091-.601 0-.485.12-.896.348-1.186.125-.158.278-.28.457-.362.191-.086.41-.131.654-.131.218 0 .413.043.581.127.165.082.304.202.415.359m-1.064.047c-.402 0-.741.357-.765.785h1.543c-.046-.528-.302-.785-.778-.785m4.373.388c.058.182.086.381.084.588 0 .19-.022.385-.064.563-.049.206-.122.39-.22.545-.11.178-.252.318-.419.415-.186.109-.408.164-.654.164-.228 0-.426-.057-.585-.173a.89.89 0 0 1-.198-.193v.282h-.561V9.983h.59v1.393c.093-.111.202-.2.324-.262.146-.078.313-.118.497-.12.199 0 .383.04.547.118.158.075.295.184.408.324.109.135.193.297.251.481m-.53.67c0-.2-.013-.459-.111-.672-.12-.26-.335-.384-.654-.384-.3 0-.506.135-.628.417-.084.195-.126.452-.126.785 0 .696.412.942.765.942.244 0 .435-.102.565-.303.125-.191.189-.462.189-.785"/></svg>',
   },
   {
     id: 'blender',
@@ -1057,7 +1057,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Brutalist concrete massing, Cycles GI lightmap baking, and Draco/KTX2 optimization under 2.7MB.',
       zh: '粗野主义建筑体量塑形、Cycles 全局光照烘焙与 2.7MB 极限 Draco/KTX2 轻量化管线。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="13.5" cy="13.5" r="5" stroke="currentColor" stroke-width="1.6"/><circle cx="13.5" cy="13.5" r="1.8" fill="currentColor"/><path d="M4 11H9.5M6 7.5L11.5 9.8M6.5 17L10 15.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.51 13.214c.046-.8.438-1.506 1.03-2.006a3.424 3.424 0 0 1 2.212-.79c.85 0 1.631.3 2.211.79.592.5.983 1.206 1.028 2.005.045.823-.285 1.586-.865 2.153a3.389 3.389 0 0 1-2.374.938 3.393 3.393 0 0 1-2.376-.938c-.58-.567-.91-1.33-.865-2.152M7.35 14.831c.006.314.106.922.256 1.398a7.372 7.372 0 0 0 1.593 2.757 8.227 8.227 0 0 0 2.787 2.001 8.947 8.947 0 0 0 3.66.76 8.964 8.964 0 0 0 3.657-.772 8.285 8.285 0 0 0 2.785-2.01 7.428 7.428 0 0 0 1.592-2.762 6.964 6.964 0 0 0 .25-3.074 7.123 7.123 0 0 0-1.016-2.779 7.764 7.764 0 0 0-1.852-2.043h.002L13.566 2.55l-.02-.015c-.492-.378-1.319-.376-1.86.002-.547.382-.609 1.015-.123 1.415l-.001.001 3.126 2.543-9.53.01h-.013c-.788.001-1.545.518-1.695 1.172-.154.665.38 1.217 1.2 1.22V8.9l4.83-.01-8.62 6.617-.034.025c-.813.622-1.075 1.658-.563 2.313.52.667 1.625.668 2.447.004L7.414 14s-.069.52-.063.831zm12.09 1.741c-.97.988-2.326 1.548-3.795 1.55-1.47.004-2.827-.552-3.797-1.538a4.51 4.51 0 0 1-1.036-1.622 4.282 4.282 0 0 1 .282-3.519 4.702 4.702 0 0 1 1.153-1.371c.942-.768 2.141-1.183 3.396-1.185 1.256-.002 2.455.41 3.398 1.175.48.391.87.854 1.152 1.367a4.28 4.28 0 0 1 .522 1.706 4.236 4.236 0 0 1-.239 1.811 4.54 4.54 0 0 1-1.035 1.626"/></svg>',
   },
   {
     id: 'figma',
@@ -1068,7 +1068,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Swiss typographic grids, component proportion systems, and surgical spacing audits before code.',
       zh: '在写代码之前用来锁定瑞士排版网格、组件比例关系与留白节奏的设计工作台。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.5 4.5H12V9.5H9.5A2.5 2.5 0 0 1 9.5 4.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 4.5H14.5A2.5 2.5 0 0 1 14.5 9.5H12V4.5Z" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9.5H12V14.5H9.5A2.5 2.5 0 0 1 9.5 9.5Z" stroke="currentColor" stroke-width="1.5"/><circle cx="14.5" cy="12" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 14.5H12V17A2.5 2.5 0 1 1 9.5 14.5Z" stroke="currentColor" stroke-width="1.5"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path clip-rule="evenodd" d="M6.082 8.241C4.83 7.441 4 6.057 4 4.483 4 2.007 6.05 0 8.578 0h7.844C18.95 0 21 2.007 21 4.483c0 1.574-.829 2.959-2.082 3.758C20.17 9.041 21 10.426 21 12c0 2.476-2.05 4.483-4.578 4.483h-.084A4.615 4.615 0 0113.24 15.3v4.176C13.24 21.98 11.145 24 8.599 24 6.076 24 4 21.998 4 19.517c0-1.574.829-2.959 2.082-3.758C4.829 14.959 4 13.574 4 12c0-1.574.829-2.959 2.082-3.759zM13.24 12c0 1.676 1.387 3.034 3.098 3.034h.084c1.711 0 3.099-1.358 3.099-3.034 0-1.676-1.388-3.034-3.1-3.034h-.083c-1.71 0-3.098 1.358-3.098 3.034zm-1.48-3.034H8.578C6.867 8.966 5.48 10.324 5.48 12c0 1.672 1.382 3.029 3.089 3.034H11.76V8.966zm-3.182 7.517h-.01c-1.707.005-3.089 1.362-3.089 3.034 0 1.67 1.403 3.034 3.12 3.034 1.74 0 3.161-1.381 3.161-3.075v-2.993H8.578zm3.182-8.966H8.578c-1.711 0-3.099-1.358-3.099-3.034 0-1.676 1.388-3.034 3.1-3.034h3.181v6.068zm4.662 0H13.24V1.45h3.182c1.711 0 3.099 1.358 3.099 3.034 0 1.676-1.388 3.034-3.1 3.034z"/></svg>',
   },
   {
     id: 'spline',
@@ -1091,7 +1091,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Interruptible vector state machines that react continuously to pointer velocity rather than fixed timelines.',
       zh: '脱离死板时间轴、可随指针速度实时响应的轻量矢量状态机动效工具。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 5.5H13.5C15.8 5.5 17.5 7 17.5 9.2C17.5 11.4 15.8 12.8 13.5 12.8H9.5M12.5 12.8L17.8 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.643 1.475c0 .814.668 1.475 1.49 1.475H14.49c1.408 0 2.568.43 3.48 1.29.91.861 1.366 1.967 1.366 3.32 0 1.25-.456 2.274-1.367 3.072-.911.78-2.07 1.168-3.479 1.168H9.12c-.824 0-1.491.66-1.491 1.475 0 .815.667 1.475 1.491 1.475h5.93l5.342 8.482c.332.512.797.768 1.398.768.663 0 1.129-.256 1.398-.768.269-.533.217-1.096-.155-1.69l-4.753-7.56c1.284-.574 2.299-1.414 3.044-2.52.746-1.127 1.119-2.427 1.119-3.902 0-1.496-.342-2.807-1.026-3.934-.662-1.127-1.594-2.008-2.795-2.643C17.42.327 16.044 0 14.49 0H2.134C1.311 0 .643.66.643 1.475Z"/></svg>',
   },
 
   // Row 4 — Engineering Foundation & Daily Desk
@@ -1104,7 +1104,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Strict contracts for physics engines, interactive canvases, and zero-reflow state machines.',
       zh: '用严格类型契约守住物理弹簧引擎、交互画布与零重排状态机的长期稳定性。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 11H13M10.25 11V17M14.5 15.7C15 16.4 15.8 16.8 16.8 16.8C17.9 16.8 18.6 16.2 18.6 15.4C18.6 14.5 17.9 14.2 16.6 13.8C15.4 13.4 14.7 13 14.7 12.1C14.7 11.3 15.4 10.7 16.5 10.7C17.4 10.7 18 11 18.5 11.6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>',
   },
   {
     id: 'vite',
@@ -1115,7 +1115,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Sub-second builds and crisp multi-page ES module bundling that keep creative momentum unbroken.',
       zh: '毫秒级热构建与干净的多页 ES 模块打包管线，让创作心流不被编译打断。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 6L12 19.5L19.5 6L12 8.2L4.5 6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 4.5L10.5 11.5H13.5L11.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.056 23.238a.57.57 0 0 1-1.02-.355v-5.202c0-.63-.512-1.143-1.144-1.143H5.148a.57.57 0 0 1-.464-.903l3.777-5.29c.54-.753 0-1.804-.93-1.804H.57a.574.574 0 0 1-.543-.746.6.6 0 0 1 .08-.157L5.008.78a.57.57 0 0 1 .467-.24h14.589a.57.57 0 0 1 .466.903l-3.778 5.29c-.54.755 0 1.806.93 1.806h5.745c.238 0 .424.138.513.322a.56.56 0 0 1-.063.603z"/></svg>',
   },
   {
     id: 'tailwind',
@@ -1126,7 +1126,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Disciplined spacing scale and restrained dark-charcoal surface tokens without CSS bloat.',
       zh: '以克制的间距刻度与暗炭灰表面令牌系统维持界面一致性，拒绝样式冗余。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 11.2C7.3 8.4 9 7.2 11.4 7.8C13.2 8.2 14.1 9.5 15.4 9.8C16.7 10.1 17.8 9.4 18.5 8.2C17.7 11 16 12.2 13.6 11.6C11.8 11.2 10.9 9.9 9.6 9.6C8.3 9.3 7.2 10 6.5 11.2ZM5.5 16.2C6.3 13.4 8 12.2 10.4 12.8C12.2 13.2 13.1 14.5 14.4 14.8C15.7 15.1 16.8 14.4 17.5 13.2C16.7 16 15 17.2 12.6 16.6C10.8 16.2 9.9 14.9 8.6 14.6C7.3 14.3 6.2 15 5.5 16.2Z" fill="currentColor"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg>',
   },
   {
     id: 'cloudflare',
@@ -1137,7 +1137,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Workers, R2 asset buckets, and ultra-low-latency global delivery for heavy 3D & media plates.',
       zh: '借助 Workers 与 R2 对象存储，为高分辨率视觉样张与 3D 资产提供全球低延迟分发。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.8 16.5H17.8C19.3 16.5 20.5 15.4 20.5 14C20.5 12.7 19.5 11.6 18.2 11.5C17.9 8.9 15.7 7 13 7C10.8 7 8.9 8.3 8.1 10.2C7.8 10.1 7.4 10 7 10C5.1 10 3.5 11.5 3.5 13.3C3.5 15.1 5 16.5 6.8 16.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M16.493 17.4c.135-.52.08-.983-.161-1.338-.215-.328-.592-.519-1.05-.519l-8.663-.109a.148.148 0 01-.135-.082c-.027-.054-.027-.109-.027-.163.027-.082.108-.164.189-.164l8.744-.11c1.05-.054 2.153-.9 2.556-1.937l.511-1.31c.027-.055.027-.11.027-.164C17.92 8.91 15.66 7 12.942 7c-2.503 0-4.628 1.638-5.381 3.903a2.432 2.432 0 00-1.803-.491c-1.21.109-2.153 1.092-2.287 2.32-.027.328 0 .628.054.9C1.56 13.688 0 15.326 0 17.319c0 .19.027.355.027.545 0 .082.08.137.161.137h15.983c.08 0 .188-.055.215-.164l.107-.437"/><path d="M19.238 11.75h-.242c-.054 0-.108.054-.135.109l-.35 1.2c-.134.52-.08.983.162 1.338.215.328.592.518 1.05.518l1.855.11c.054 0 .108.027.135.082.027.054.027.109.027.163-.027.082-.108.164-.188.164l-1.91.11c-1.05.054-2.153.9-2.557 1.937l-.134.355c-.027.055.026.137.107.137h6.592c.081 0 .162-.055.162-.137.107-.41.188-.846.188-1.31-.027-2.62-2.153-4.777-4.762-4.777"/></svg>',
   },
   {
     id: 'raycast',
@@ -1148,7 +1148,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Custom scripts, color pickers, and instant clipboard pipelines keeping both hands on the keyboard.',
       zh: '自定义脚本、取色与剪贴板工作流中枢，让双手始终留在键盘上保持专注。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 14.5L4 12L12 4L20 12L17.5 14.5M9.5 17.5L12 20L14.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.5L15.5 12L12 15.5L8.5 12L12 8.5Z" fill="currentColor"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.004 15.492v2.504L0 11.992l1.258-1.249Zm2.504 2.504H6.004L12.008 24l1.253-1.253zm14.24-4.747L24 11.997 12.003 0 10.75 1.251 15.491 6h-2.865L9.317 2.692 8.065 3.944l2.06 2.06H8.691v9.31H18v-1.432l2.06 2.06 1.252-1.252-3.312-3.32V8.506ZM6.63 5.372 5.38 6.625l1.342 1.343 1.251-1.253Zm10.655 10.655-1.247 1.251 1.342 1.343 1.253-1.251zM3.944 8.059 2.692 9.31l3.312 3.314v-2.506zm9.936 9.937h-2.504l3.314 3.312 1.25-1.252z"/></svg>',
   },
   {
     id: 'github',
@@ -1159,7 +1159,7 @@ const CRAFT_TOOLS: CraftTool[] = [
       en: 'Clean commit history, automated checks, and open-source laboratory archives.',
       zh: '清晰的提交脉络、自动化构建检查与开源实验室作品档案库。',
     },
-    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><circle cx="9.5" cy="9.5" r="1.4" fill="currentColor"/><circle cx="14.5" cy="9.5" r="1.4" fill="currentColor"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/><path d="M9.5 10.9V12.5C9.5 13.8 10.6 14.5 12 14.5C13.4 14.5 14.5 13.8 14.5 12.5V10.9" stroke="currentColor" stroke-width="1.35"/></svg>',
+    svg: '<svg class="ab-tool-mark" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></svg>',
   },
 ];
 
